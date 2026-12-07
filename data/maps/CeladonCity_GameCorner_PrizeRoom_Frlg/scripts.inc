@@ -18,20 +18,17 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeClerkMons::
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeMon
 	end
 
-@ My Perfect Fire Red: bigger Pokemon prize list (user added Bagon, Larvitar, Beldum), scrolling menu.
+@ My Perfect Fire Red: bigger Pokemon prize list (user: Dratini, Bagon, Larvitar, Beldum, Porygon), scrolling menu.
 CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeMon::
 	message CeladonCity_GameCorner_PrizeRoom_Text_WhichPrize
 	waitmessage
-	dynmultichoice 15, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, CeladonCity_GameCorner_PrizeRoom_Text_PrizeAbra, CeladonCity_GameCorner_PrizeRoom_Text_PrizeClefairy, CeladonCity_GameCorner_PrizeRoom_Text_PrizeDratini, CeladonCity_GameCorner_PrizeRoom_Text_PrizeScyther, CeladonCity_GameCorner_PrizeRoom_Text_PrizeBagon, CeladonCity_GameCorner_PrizeRoom_Text_PrizeLarvitar, CeladonCity_GameCorner_PrizeRoom_Text_PrizeBeldum, CeladonCity_GameCorner_PrizeRoom_Text_PrizePorygon, CeladonCity_GameCorner_PrizeRoom_Text_PrizeNoThanks
+	dynmultichoice 15, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, CeladonCity_GameCorner_PrizeRoom_Text_PrizeDratini, CeladonCity_GameCorner_PrizeRoom_Text_PrizeBagon, CeladonCity_GameCorner_PrizeRoom_Text_PrizeLarvitar, CeladonCity_GameCorner_PrizeRoom_Text_PrizeBeldum, CeladonCity_GameCorner_PrizeRoom_Text_PrizePorygon, CeladonCity_GameCorner_PrizeRoom_Text_PrizeNoThanks
 	switch VAR_RESULT
-	case 0, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeAbra
-	case 1, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeClefairy
-	case 2, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeDratini
-	case 3, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeScyther
-	case 4, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeBagon
-	case 5, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeLarvitar
-	case 6, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeBeldum
-	case 7, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizePorygon
+	case 0, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeDratini
+	case 1, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeBagon
+	case 2, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeLarvitar
+	case 3, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeBeldum
+	case 4, CeladonCity_GameCorner_PrizeRoom_EventScript_PrizePorygon
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
 	end
 
@@ -40,31 +37,10 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange::
 	release
 	end
 
-CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeAbra::
-	setvar VAR_TEMP_1, SPECIES_ABRA
-	setvar VAR_TEMP_2, 180
-	setvar VAR_TEMP_3, 9
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
-	end
-
-CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeClefairy::
-	setvar VAR_TEMP_1, SPECIES_CLEFAIRY
-	setvar VAR_TEMP_2, 500
-	setvar VAR_TEMP_3, 8
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
-	end
-
 CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeDratini::
 	setvar VAR_TEMP_1, SPECIES_DRATINI
 	setvar VAR_TEMP_2, 2800
 	setvar VAR_TEMP_3, 18
-	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
-	end
-
-CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeScyther::
-	setvar VAR_TEMP_1, SPECIES_SCYTHER
-	setvar VAR_TEMP_2, 5500
-	setvar VAR_TEMP_3, 25
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
 	end
 
@@ -107,17 +83,8 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon::
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
 	end
 
-CeladonCity_GameCorner_PrizeRoom_Text_PrizeAbra::
-	.string "ABRA       180 COINS$"
-
-CeladonCity_GameCorner_PrizeRoom_Text_PrizeClefairy::
-	.string "CLEFAIRY   500 COINS$"
-
 CeladonCity_GameCorner_PrizeRoom_Text_PrizeDratini::
 	.string "DRATINI   2800 COINS$"
-
-CeladonCity_GameCorner_PrizeRoom_Text_PrizeScyther::
-	.string "SCYTHER   5500 COINS$"
 
 CeladonCity_GameCorner_PrizeRoom_Text_PrizeBagon::
 	.string "BAGON     6500 COINS$"
