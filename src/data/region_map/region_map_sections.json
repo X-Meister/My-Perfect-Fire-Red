@@ -1296,7 +1296,7 @@
     },
     {
       "id": "MAPSEC_TRAINER_TOWER",
-      "name": "TRAINER TOWER",
+      "name": "BATTLE TOWER",
       "x": 5,
       "y": 6,
       "width": 1,
@@ -1392,7 +1392,7 @@
     },
     {
       "id": "MAPSEC_TRAINER_TOWER_2",
-      "name": "TRAINER TOWER",
+      "name": "BATTLE TOWER",
       "name_clone": true,
       "x": 5,
       "y": 6,

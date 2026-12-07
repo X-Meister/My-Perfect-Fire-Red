@@ -69,6 +69,12 @@
 #define FLAG_MPFR_GOT_TM100 0x7E1
 #define FLAG_MPFR_INF_REPEL_ON 0x7E2
 #define FLAG_MPFR_GOT_INF_REPEL 0x7E3
+// My Perfect Fire Red: Battle Tower (Emerald logic running in Kanto)
+#define FLAG_CANCEL_BATTLE_ROOM_CHALLENGE    0x7E4
+#define FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER 0x7E5
+#define FLAG_SYS_TOWER_SILVER                0x7E6
+#define FLAG_SYS_TOWER_GOLD                  0x7E7
+#define FLAG_HIDE_APPRENTICE                 0x7E8
 #define FLAG_MPFR_SCREAM_TAIL_DONE     FLAG_0x4F3 // Scream Tail static (Mt. Moon 1F) done; was the Celio gift flag
 #define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
 #define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest
@@ -1618,7 +1624,6 @@
 #define FLAG_DEFEATED_MAGMA_SPACE_CENTER     0 // Set when Team Magma is defeated at Mossdeep's Space Center.
 #define FLAG_MET_HIDDEN_POWER_GIVER          0
 
-#define FLAG_CANCEL_BATTLE_ROOM_CHALLENGE    0
 
 #define FLAG_LANDMARK_MIRAGE_TOWER           0
 #define FLAG_RECEIVED_TM_BRICK_BREAK         0
@@ -1821,7 +1826,6 @@
 #define FLAG_CHOSE_CLAW_FOSSIL               0
 #define FLAG_RECEIVED_POWDER_JAR             0
 
-#define FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER 0
 
 #define FLAG_MET_BATTLE_FRONTIER_BREEDER     0
 #define FLAG_MET_BATTLE_FRONTIER_MANIAC      0
@@ -2084,7 +2088,6 @@
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0
-#define FLAG_HIDE_APPRENTICE                                        0
 #define FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN                0
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_1               0
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_2               0
@@ -2635,8 +2638,6 @@
 #define FLAG_LANDMARK_SKY_PILLAR                    0
 #define FLAG_SYS_SHOAL_ITEM                         0
 #define FLAG_LANDMARK_BERRY_MASTERS_HOUSE           0
-#define FLAG_SYS_TOWER_SILVER                       0
-#define FLAG_SYS_TOWER_GOLD                         0
 #define FLAG_SYS_DOME_SILVER                        0
 #define FLAG_SYS_DOME_GOLD                          0
 #define FLAG_SYS_PALACE_SILVER                      0

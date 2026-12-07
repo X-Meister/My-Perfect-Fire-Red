@@ -30,7 +30,7 @@ BattleFrontier_BattleTowerElevator_EventScript_WarpToNextRoom::
 	return
 
 BattleFrontier_BattleTowerElevator_EventScript_WarpToCorridor::
-	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_CORRIDOR, 8, 1
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_CORRIDOR, 8, 2
 	waitstate
 	return
 

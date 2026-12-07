@@ -11,9 +11,7 @@ BattleFrontier_BattleTowerLobby_OnResume:
 
 BattleFrontier_BattleTowerLobby_OnTransition:
 	call BattleFrontier_BattleTowerLobby_EventScript_ShowOrHideReporter
-	apprentice_shouldcheckgone
-	goto_if_eq VAR_0x8004, FALSE, BattleFrontier_BattleTowerLobby_EventScript_ShowApprentice  @ VAR_0x8004 always TRUE here
-	goto_if_set FLAG_DAILY_APPRENTICE_LEAVES, BattleFrontier_BattleTowerLobby_EventScript_HideApprentice
+	goto BattleFrontier_BattleTowerLobby_EventScript_HideApprentice  @ MPFR: no Apprentice in Kanto
 BattleFrontier_BattleTowerLobby_EventScript_ShowApprentice::
 	clearflag FLAG_HIDE_APPRENTICE
 	apprentice_setgfx
@@ -80,6 +78,7 @@ BattleFrontier_BattleTowerLobby_EventScript_GiveBattlePoints::
 	msgbox BattleFrontier_BattleTowerLobby_Text_AwardYouTheseBattlePoints, MSGBOX_DEFAULT
 	frontier_givepoints
 	msgbox BattleFrontier_Text_ObtainedXBattlePoints, MSGBOX_GETPOINTS
+	call MPFR_EventScript_TowerTM100
 	call BattleFrontier_BattleTowerLobby_EventScript_AskSaveBattle
 	tower_get TOWER_DATA_WIN_STREAK
 	goto_if_ne VAR_RESULT, 49, BattleFrontier_BattleTowerLobby_EventScript_LookForwardToChallenge
@@ -622,19 +621,52 @@ BattleFrontier_BattleTowerLobby_EventScript_ShowYouToLinkMultiBattleRoom::
 	delay 48
 BattleFrontier_BattleTowerLobby_EventScript_WalkToElevator::
 	closemessage
-	call BattleFrontier_BattleTowerLobby_EventScript_SetAttendantTalkedTo
-	call BattleFrontier_BattleTowerLobby_EventScript_GetDoorXCoord
-	applymovement VAR_LAST_TALKED, BattleFrontier_BattleTowerLobby_Movement_WalkToElevator
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerLobby_Movement_WalkToElevator
+	@ MPFR: Kanto lobby. The player walks through the counter gate to the elevator at (17,8).
+	setmetatile 17, 10, METATILE_TrainerTower_Floor_ShadeBottomLeft, FALSE
+	special DrawWholeMapView
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES, MPFR_EventScript_TowerWalkFromSingles
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES, MPFR_EventScript_TowerWalkFromDoubles
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_MULTIS, MPFR_EventScript_TowerWalkFromMultis
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, MPFR_EventScript_TowerWalkFromLinkMultis
 	waitmovement 0
-	opendoor VAR_0x8004, 1
-	waitdooranim
-	applymovement VAR_LAST_TALKED, BattleFrontier_BattleTowerLobby_Movement_AttendantEnterElevator
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerLobby_Movement_PlayerEnterElevator
+	playse SE_DOOR
+	applymovement LOCALID_PLAYER, MPFR_Movement_TowerEnterElevator
 	waitmovement 0
-	closedoor VAR_0x8004, 1
-	waitdooranim
 	return
+
+MPFR_EventScript_TowerWalkFromSingles::
+	applymovement LOCALID_PLAYER, MPFR_Movement_TowerWalkFrom12
+	return
+MPFR_EventScript_TowerWalkFromDoubles::
+	applymovement LOCALID_PLAYER, MPFR_Movement_TowerWalkFrom13
+	return
+MPFR_EventScript_TowerWalkFromMultis::
+	applymovement LOCALID_PLAYER, MPFR_Movement_TowerWalkFrom16
+	return
+MPFR_EventScript_TowerWalkFromLinkMultis::
+	applymovement LOCALID_PLAYER, MPFR_Movement_TowerWalkFrom18
+	return
+
+MPFR_Movement_TowerWalkFrom12:
+	walk_right
+MPFR_Movement_TowerWalkFrom13:
+	walk_right
+	walk_right
+	walk_right
+MPFR_Movement_TowerWalkFrom16:
+	walk_right
+	walk_up
+	walk_up
+	step_end
+MPFR_Movement_TowerWalkFrom18:
+	walk_left
+	walk_up
+	walk_up
+	step_end
+MPFR_Movement_TowerEnterElevator:
+	walk_up
+	set_invisible
+	step_end
 
 BattleFrontier_BattleTowerLobby_Movement_WalkToElevator:
 	walk_up

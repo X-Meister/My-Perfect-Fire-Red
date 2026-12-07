@@ -34,6 +34,8 @@ CeladonCity_DepartmentStore_4F_Items::
 	.2byte ITEM_ICE_STONE
 	.2byte ITEM_SUN_STONE
 	.2byte ITEM_MOON_STONE
+	.2byte ITEM_BLACK_AUGURITE
+	.2byte ITEM_PEAT_BLOCK
 	.2byte ITEM_NONE
 	release
 	end

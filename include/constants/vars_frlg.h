@@ -130,6 +130,7 @@
 #define VAR_0x4092                 0x4092
 #define VAR_MPFR_ITEM_RESPAWN_STEPS VAR_0x4092 // steps since former hidden items last respawned
 #define VAR_0x4093                 0x4093
+#define VAR_FRONTIER_BATTLE_MODE   VAR_0x4093 // MPFR: Battle Tower mode (singles/doubles/multis)
 #define VAR_0x4094                 0x4094
 #define VAR_0x4095                 0x4095
 #define VAR_0x4096                 0x4096
@@ -354,7 +355,6 @@
 #define VAR_MIRAGE_TOWER_STATE                           0
 #define VAR_FOSSIL_MANIAC_STATE                          0
 #define VAR_CABLE_CLUB_TUTORIAL_STATE                    0
-#define VAR_FRONTIER_BATTLE_MODE                         0
 #define VAR_HAS_ENTERED_BATTLE_FRONTIER                  0 // Var is used like a flag.
 #define VAR_SCOTT_STATE                                  0
 #define VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE               0

@@ -74,7 +74,8 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_MpfrBattleTower"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -541,10 +542,6 @@
     "SafariZone_Southwest",
     "SafariZone_South",
     "BattleFrontier_OutsideWest",
-    "BattleFrontier_BattleTowerLobby",
-    "BattleFrontier_BattleTowerElevator",
-    "BattleFrontier_BattleTowerCorridor",
-    "BattleFrontier_BattleTowerBattleRoom",
     "SouthernIsland_Exterior",
     "SouthernIsland_Interior",
     "SafariZone_RestHouse",
@@ -1160,5 +1157,11 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_MpfrBattleTower": [
+    "BattleFrontier_BattleTowerLobby",
+    "BattleFrontier_BattleTowerElevator",
+    "BattleFrontier_BattleTowerCorridor",
+    "BattleFrontier_BattleTowerBattleRoom"
   ]
 }

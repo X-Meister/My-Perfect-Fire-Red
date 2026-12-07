@@ -286,8 +286,8 @@ MPFR_EventScript_TowerTM100End:
 	return
 
 MPFR_Text_TowerTM100:
-	.string "And for your first climb to the\n"
-	.string "top, a little something extra!$"
+	.string "And for clearing your first round,\n"
+	.string "a little something extra!$"
 
 MPFR_Text_TowerTM100After:
 	.string "TM100 is CLOSE COMBAT. Hit with\n"
@@ -353,3 +353,22 @@ MPFR_Text_PostgameAideNotYet:
 	.string "I'm here to support the greatest\n"
 	.string "TRAINERS. Come back once you've\l"
 	.string "proven yourself against everyone.$"
+
+@ Battle Tower (replaces Trainer Tower): challenges open after beating Prof. Rowan.
+MPFR_EventScript_TowerSinglesGate::
+	goto_if_not_defeated TRAINER_PROF_ROWAN_FINAL_BOSS, MPFR_EventScript_TowerClosed
+	goto BattleFrontier_BattleTowerLobby_EventScript_SinglesAttendant
+
+MPFR_EventScript_TowerDoublesGate::
+	goto_if_not_defeated TRAINER_PROF_ROWAN_FINAL_BOSS, MPFR_EventScript_TowerClosed
+	goto BattleFrontier_BattleTowerLobby_EventScript_DoublesAttendant
+
+MPFR_EventScript_TowerClosed::
+	msgbox MPFR_Text_TowerClosed, MSGBOX_NPC
+	end
+
+MPFR_Text_TowerClosed:
+	.string "Welcome to the BATTLE TOWER.\p"
+	.string "Challenges open to TRAINERS who\n"
+	.string "have defeated PROF. ROWAN.\p"
+	.string "We look forward to your return!$"
