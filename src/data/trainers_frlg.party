@@ -14117,32 +14117,32 @@ AI: Smart Trainer / Ace Pokemon
 Ariados @ Focus Sash
 Ability: Insomnia
 Level: 70
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
 - Sticky Web
-- Rage Powder
 - Toxic Thread
-- Megahorn
+- First Impression
+- Sucker Punch
+
+Crobat @ Mental Herb
+Ability: Inner Focus
+Level: 71
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Tailwind
+- Brave Bird
+- Taunt
+- U-turn
 
 Overqwil @ Black Sludge
 Ability: Intimidate
 Level: 70
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Toxic Spikes
-- Crunch
-- Gunk Shot
+- Barb Barrage
+- Throat Chop
 - Taunt
-
-Crobat @ Heavy-Duty Boots
-Ability: Infiltrator
-Level: 71
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Brave Bird
-- Cross Poison
-- Tailwind
-- Roost
+- Protect
 
 Muk-Alola @ Black Sludge
 Ability: Poison Touch
@@ -14159,10 +14159,10 @@ Ability: Unburden
 Level: 73
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+- Fake Out
 - Dire Claw
 - Close Combat
-- Swords Dance
-- Fake Out
+- Protect
 
 Beedrill @ Beedrillite
 Ability: Swarm
@@ -14172,7 +14172,7 @@ Jolly Nature
 - Poison Jab
 - U-turn
 - Drill Run
-- Knock Off
+- Protect
 
 === TRAINER_LEADER_SABRINA_REMATCH ===
 Name: SABRINA
