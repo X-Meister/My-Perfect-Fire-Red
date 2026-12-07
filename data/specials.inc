@@ -324,6 +324,8 @@ gSpecials::
 	def_special MpfrAttachSurfBlob
 	def_special MpfrDetachSurfBlobs
 	def_special MpfrLoanRayquaza
+	def_special MpfrHyperTrainCheck
+	def_special MpfrHyperTrainStat
 	def_special MpfrReturnLoan
 	def_special MpfrSetupDeoxysBattle
 	def_special TryUpdateRusturfTunnelState

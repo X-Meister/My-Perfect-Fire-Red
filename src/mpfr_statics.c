@@ -216,8 +216,6 @@ void MpfrSetupStaticBattle(void)
     CreateScriptedWildMon(sMpfrStatics[i].species, sMpfrStatics[i].level,
                           sMpfrStatics[i].species == SPECIES_KYOGRE ? ITEM_BLUE_ORB
                         : sMpfrStatics[i].species == SPECIES_GROUDON ? ITEM_RED_ORB : ITEM_NONE);
-    if (sMpfrStatics[i].paradox)
-        SetBoxMonPerfectIVs(&gParties[B_TRAINER_OPPONENT_A][0].box, 3);
     gSpecialVar_0x8004 = sMpfrStatics[i].species;
     gSpecialVar_Result = TRUE;
 }
@@ -546,4 +544,106 @@ void MpfrReturnLoan(void)
 void MpfrSetupDeoxysBattle(void)
 {
     CreateScriptedWildMon(SPECIES_DEOXYS, 70, ITEM_NONE);
+}
+
+// ---- Hyper Training (One Island Pokemon Center; Bottle Caps from Celio) ----
+#define MPFR_HYPER_TRAIN_MIN_LEVEL 50 // Gen 9 rule
+
+static bool32 IsStatMaxed(struct Pokemon *mon, u32 stat)
+{
+    return GetMonData(mon, MON_DATA_HYPER_TRAINED_HP + stat) || GetMonData(mon, MON_DATA_HP_IV + stat) >= MAX_PER_STAT_IVS;
+}
+
+// special: VAR_0x8004 = party slot. VAR_RESULT 0 = can train, 1 = egg/empty, 2 = level too low, 3 = every stat already maxed
+void MpfrHyperTrainCheck(void)
+{
+    struct Pokemon *mon;
+    u32 i;
+    gSpecialVar_Result = 1;
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return;
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return;
+    gSpecialVar_Result = 2;
+    if (GetMonData(mon, MON_DATA_LEVEL) < MPFR_HYPER_TRAIN_MIN_LEVEL)
+        return;
+    gSpecialVar_Result = 3;
+    for (i = 0; i < NUM_STATS; i++)
+        if (!IsStatMaxed(mon, i))
+            gSpecialVar_Result = 0;
+}
+
+// special: VAR_0x8004 = party slot, VAR_0x8005 = stat (0 HP,1 Atk,2 Def,3 Spe,4 SpA,5 SpD) or NUM_STATS for all.
+// VAR_RESULT TRUE if anything changed.
+void MpfrHyperTrainStat(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    bool32 on = TRUE;
+    u32 i;
+    gSpecialVar_Result = FALSE;
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        if (gSpecialVar_0x8005 != NUM_STATS && gSpecialVar_0x8005 != i)
+            continue;
+        if (IsStatMaxed(mon, i))
+            continue;
+        SetMonData(mon, MON_DATA_HYPER_TRAINED_HP + i, &on);
+        gSpecialVar_Result = TRUE;
+    }
+    if (gSpecialVar_Result)
+        CalculateMonStats(mon);
+}
+
+// ---- Legendary IVs/nature (user): every legendary, mythical and Paradox gets 3 perfect IVs in its best
+// stats and a fitting nature. Called from CreateScriptedWildMon and roamer creation.
+bool32 MpfrIsLegendSpecies(u16 species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[SanitizeSpeciesId(species)];
+    return info->isRestrictedLegendary || info->isSubLegendary || info->isMythical || info->isParadox;
+}
+
+static void GetLegendBases(u16 species, u32 *base)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[SanitizeSpeciesId(species)];
+    base[STAT_HP] = info->baseHP;
+    base[STAT_ATK] = info->baseAttack;
+    base[STAT_DEF] = info->baseDefense;
+    base[STAT_SPEED] = info->baseSpeed;
+    base[STAT_SPATK] = info->baseSpAttack;
+    base[STAT_SPDEF] = info->baseSpDefense;
+}
+
+// Physical or special by the higher attacking stat; Jolly/Timid when Speed is at least that high, else Adamant/Modest
+u32 MpfrLegendNature(u16 species)
+{
+    u32 base[NUM_STATS];
+    bool32 physical;
+    GetLegendBases(species, base);
+    physical = base[STAT_ATK] >= base[STAT_SPATK];
+    if (base[STAT_SPEED] >= (physical ? base[STAT_ATK] : base[STAT_SPATK]))
+        return physical ? NATURE_JOLLY : NATURE_TIMID;
+    return physical ? NATURE_ADAMANT : NATURE_MODEST;
+}
+
+// 31 IVs in the 3 highest base stats, skipping the attacking stat the nature lowers; the rest stay random
+void MpfrApplyLegendIVs(struct Pokemon *mon)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 base[NUM_STATS], skip, n, i, best;
+    u32 perfect = MAX_PER_STAT_IVS;
+    bool8 used[NUM_STATS] = {0};
+    GetLegendBases(species, base);
+    skip = (base[STAT_ATK] >= base[STAT_SPATK]) ? STAT_SPATK : STAT_ATK;
+    used[skip] = TRUE;
+    for (n = 0; n < 3; n++)
+    {
+        best = NUM_STATS;
+        for (i = 0; i < NUM_STATS; i++)
+            if (!used[i] && (best == NUM_STATS || base[i] > base[best]))
+                best = i;
+        used[best] = TRUE;
+        SetMonData(mon, MON_DATA_HP_IV + best, &perfect);
+    }
+    CalculateMonStats(mon);
 }

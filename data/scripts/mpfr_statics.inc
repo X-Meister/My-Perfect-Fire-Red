@@ -791,3 +791,126 @@ MPFR_Text_BirthBirchLater:
 	.string "BIRCH: Talk to me when you're\n"
 	.string "ready!$"
 
+
+@ One Island Pokemon Center: Hyper Trainer (Bottle Caps from Celio)
+MPFR_EventScript_HyperTrainer::
+	lock
+	faceplayer
+	msgbox MPFR_Text_HyperIntro
+	checkitem ITEM_GOLD_BOTTLE_CAP
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitem ITEM_BOTTLE_CAP
+	copyvar VAR_0x8007, VAR_RESULT
+	goto_if_ne VAR_0x8006, FALSE, MPFR_EventScript_HyperHasCaps
+	goto_if_ne VAR_0x8007, FALSE, MPFR_EventScript_HyperHasCaps
+	msgbox MPFR_Text_HyperNoCaps
+	release
+	end
+
+MPFR_EventScript_HyperHasCaps:
+	msgbox MPFR_Text_HyperWhich
+	closemessage
+	special ChoosePartyMon
+	goto_if_ge VAR_0x8004, PARTY_SIZE, MPFR_EventScript_HyperBye
+	special MpfrHyperTrainCheck
+	goto_if_eq VAR_RESULT, 1, MPFR_EventScript_HyperBye
+	goto_if_eq VAR_RESULT, 2, MPFR_EventScript_HyperTooLow
+	goto_if_eq VAR_RESULT, 3, MPFR_EventScript_HyperMaxed
+	goto_if_eq VAR_0x8006, FALSE, MPFR_EventScript_HyperPickStat
+	msgbox MPFR_Text_HyperUseGold, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_HyperPickStatIfCaps
+	setvar VAR_0x8005, NUM_STATS
+	special MpfrHyperTrainStat
+	removeitem ITEM_GOLD_BOTTLE_CAP
+	goto MPFR_EventScript_HyperDone
+
+MPFR_EventScript_HyperPickStatIfCaps:
+	goto_if_eq VAR_0x8007, FALSE, MPFR_EventScript_HyperBye
+MPFR_EventScript_HyperPickStat:
+	msgbox MPFR_Text_HyperWhichStat
+	dynmultichoice 0, 0, TRUE, 7, 0, DYN_MULTICHOICE_CB_NONE, MPFR_Text_StatHP, MPFR_Text_StatAtk, MPFR_Text_StatDef, MPFR_Text_StatSpe, MPFR_Text_StatSpA, MPFR_Text_StatSpD, MPFR_Text_StatCancel
+	goto_if_ge VAR_RESULT, NUM_STATS, MPFR_EventScript_HyperBye
+	copyvar VAR_0x8005, VAR_RESULT
+	special MpfrHyperTrainStat
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_HyperStatMaxed
+	removeitem ITEM_BOTTLE_CAP
+MPFR_EventScript_HyperDone:
+	playfanfare MUS_LEVEL_UP
+	msgbox MPFR_Text_HyperDone
+	waitfanfare
+	release
+	end
+
+MPFR_EventScript_HyperStatMaxed:
+	msgbox MPFR_Text_HyperStatMaxed
+	release
+	end
+
+MPFR_EventScript_HyperTooLow:
+	msgbox MPFR_Text_HyperTooLow
+	release
+	end
+
+MPFR_EventScript_HyperMaxed:
+	msgbox MPFR_Text_HyperMaxed
+	release
+	end
+
+MPFR_EventScript_HyperBye:
+	msgbox MPFR_Text_HyperBye
+	release
+	end
+
+MPFR_Text_HyperIntro:
+	.string "I'm the HYPER TRAINER!\p"
+	.string "Bring me BOTTLE CAPS and I'll\n"
+	.string "train a POKéMON of Lv. 50 or\l"
+	.string "higher to its very limit!$"
+
+MPFR_Text_HyperNoCaps:
+	.string "No BOTTLE CAPS? Then come back\n"
+	.string "when you've found some!$"
+
+MPFR_Text_HyperWhich:
+	.string "Which POKéMON should I train?$"
+
+MPFR_Text_HyperUseGold:
+	.string "Use a GOLD BOTTLE CAP to max\n"
+	.string "out every stat at once?$"
+
+MPFR_Text_HyperWhichStat:
+	.string "Which stat should I max out?$"
+
+MPFR_Text_HyperDone:
+	.string "Hyper Training complete!\n"
+	.string "Your POKéMON is at its peak!$"
+
+MPFR_Text_HyperStatMaxed:
+	.string "That stat is already at its\n"
+	.string "peak. Nothing to train there!$"
+
+MPFR_Text_HyperTooLow:
+	.string "That POKéMON needs to be at least\n"
+	.string "Lv. 50 first!$"
+
+MPFR_Text_HyperMaxed:
+	.string "Every stat of that POKéMON is\n"
+	.string "already at its peak!$"
+
+MPFR_Text_HyperBye:
+	.string "Come back anytime!$"
+
+MPFR_Text_StatHP:
+	.string "HP$"
+MPFR_Text_StatAtk:
+	.string "ATTACK$"
+MPFR_Text_StatDef:
+	.string "DEFENSE$"
+MPFR_Text_StatSpe:
+	.string "SPEED$"
+MPFR_Text_StatSpA:
+	.string "SP. ATK$"
+MPFR_Text_StatSpD:
+	.string "SP. DEF$"
+MPFR_Text_StatCancel:
+	.string "CANCEL$"

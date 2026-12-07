@@ -334,6 +334,7 @@ OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass::
 	waitmessage
 	waitfanfare
 	call EventScript_RestorePrevTextColor
+	call MPFR_EventScript_CelioRubyReward
 	goto OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass
 	end
 
@@ -934,7 +935,32 @@ MPFR_EventScript_CelioTickets::
 	giveitem ITEM_MYSTIC_TICKET
 	giveitem ITEM_AURORA_TICKET
 	msgbox MPFR_Text_CelioTicketsAfter
+	msgbox MPFR_Text_CelioSapphireReward
+	giveitem ITEM_GOLD_BOTTLE_CAP
+	giveitem ITEM_MASTER_BALL
 	return
+
+@ User chose the "training kit" rewards
+MPFR_EventScript_CelioRubyReward::
+	msgbox MPFR_Text_CelioRubyReward
+	giveitem ITEM_ABILITY_PATCH
+	giveitem ITEM_BOTTLE_CAP, 5
+	msgbox MPFR_Text_CelioCapsHint
+	return
+
+MPFR_Text_CelioRubyReward:
+	.string "CELIO: Oh, and please take these\n"
+	.string "as thanks for the RUBY.$"
+
+MPFR_Text_CelioCapsHint:
+	.string "CELIO: The HYPER TRAINER over\n"
+	.string "there collects BOTTLE CAPS.\p"
+	.string "He can bring out a POKéMON's\n"
+	.string "full potential with them.$"
+
+MPFR_Text_CelioSapphireReward:
+	.string "CELIO: And one more thing.\n"
+	.string "These are rare, so use them well!$"
 
 MPFR_Text_CelioTicketsIntro:
 	.string "I have something else for you, too.\p"

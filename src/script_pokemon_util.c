@@ -1,4 +1,7 @@
 #include "global.h"
+bool32 MpfrIsLegendSpecies(u16 species);
+u32 MpfrLegendNature(u16 species);
+void MpfrApplyLegendIVs(struct Pokemon *mon);
 #include "battle.h"
 #include "battle_gfx_sfx_util.h"
 #include "berry.h"
@@ -128,10 +131,12 @@ void CreateScriptedWildMon(enum Species species, u8 level, enum Item item)
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species,
         GetSynchronizedGender(STATIC_WILDMON_ORIGIN, species),
-        GetSynchronizedNature(STATIC_WILDMON_ORIGIN, species),
+        MpfrIsLegendSpecies(species) ? MpfrLegendNature(species) : GetSynchronizedNature(STATIC_WILDMON_ORIGIN, species),
         RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
+    if (MpfrIsLegendSpecies(species))
+        MpfrApplyLegendIVs(&gParties[B_TRAINER_OPPONENT_A][0]);
     if (item)
     {
         heldItem[0] = item;
