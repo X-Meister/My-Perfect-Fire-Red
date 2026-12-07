@@ -66,9 +66,9 @@ Route11_EastEntrance_2F_EventScript_Aide::
 	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
 	msgbox Route11_EastEntrance_2F_Text_GreatHereYouGo
-	checkitemspace ITEM_ITEMFINDER
+	checkitemspace ITEM_ABILITY_CAPSULE
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
-	giveitem_msg Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide, ITEM_ITEMFINDER
+	giveitem_msg Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide, ITEM_ABILITY_CAPSULE
 	setflag FLAG_GOT_ITEMFINDER
 	msgbox Route11_EastEntrance_2F_Text_ExplainItemfinder
 	release
@@ -81,7 +81,7 @@ Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder::
 
 Route11_EastEntrance_2F_EventScript_GetAideRequestInfo::
 	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
-	bufferitemname STR_VAR_2, ITEM_ITEMFINDER
+	bufferitemname STR_VAR_2, ITEM_ABILITY_CAPSULE
 	return
 
 Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30::
@@ -107,16 +107,10 @@ Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide::
 	.string "from the AIDE.$"
 
 Route11_EastEntrance_2F_Text_ExplainItemfinder::
-	.string "There are items on the ground that\n"
-	.string "may be hidden from view.\p"
-	.string "Use the ITEMFINDER to detect any\n"
-	.string "hidden items close to you.\p"
-	.string "The machine is a bit limited.\n"
-	.string "It can't pinpoint item locations.\p"
-	.string "What it does is show the direction\n"
-	.string "where the item is.\p"
-	.string "Use it to get your bearings, then\n"
-	.string "search the suspect area by hand.$"
+	.string "An ABILITY CAPSULE swaps a POKéMON's\n"
+	.string "ABILITY to its other normal one.\p"
+	.string "Try it on a POKéMON whose ABILITY\n"
+	.string "doesn't suit your plans!$"
 
 Route11_EastEntrance_2F_Text_BigMonAsleepOnRoad::
 	.string "Let's see what the binoculars have\n"

@@ -30,6 +30,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HIDE_HO_OH"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_HI_NAVEL_ROCK_SUMMIT_SACRED_ASH",
+      "flag": "FLAG_HIDDEN_ITEM_NAVEL_ROCK_SUMMIT_SACRED_ASH"
     }
   ],
   "warp_events": [
@@ -52,16 +66,5 @@
       "script": "NavelRock_Summit_EventScript_HoOh"
     }
   ],
-  "bg_events": [
-    {
-      "type": "hidden_item",
-      "x": 9,
-      "y": 11,
-      "elevation": 3,
-      "item": "ITEM_SACRED_ASH",
-      "flag": "FLAG_HIDDEN_ITEM_NAVEL_ROCK_SUMMIT_SACRED_ASH",
-      "quantity": 1,
-      "underfoot": true
-    }
-  ]
+  "bg_events": []
 }

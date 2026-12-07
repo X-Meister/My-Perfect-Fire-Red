@@ -1081,6 +1081,21 @@ u16 GetLocalWaterMon(void)
     return SPECIES_NONE;
 }
 
+// My Perfect Fire Red: former hidden items (now item balls) reappear every MPFR_ITEM_RESPAWN_STEPS steps.
+#include "data/mpfr_respawn_items.h"
+#define MPFR_ITEM_RESPAWN_STEPS 2000
+void MpfrUpdateItemRespawn(void)
+{
+    u16 steps = VarGet(VAR_MPFR_ITEM_RESPAWN_STEPS) + 1;
+    if (steps >= MPFR_ITEM_RESPAWN_STEPS)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sMpfrRespawnItemFlags); i++)
+            FlagClear(sMpfrRespawnItemFlags[i]);
+        steps = 0;
+    }
+    VarSet(VAR_MPFR_ITEM_RESPAWN_STEPS, steps);
+}
+
 bool8 UpdateRepelCounter(void)
 {
     u16 repelLureVar = VarGet(VAR_REPEL_STEP_COUNT);

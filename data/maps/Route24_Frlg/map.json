@@ -153,6 +153,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MPFR_EventScript_TM54Ball",
       "flag": "FLAG_MPFR_TM54_BALL"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 19,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_HI_ROUTE24_PECHA_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE24_PECHA_BERRY"
     }
   ],
   "warp_events": [],
@@ -176,16 +190,5 @@
       "script": "Route24_EventScript_RocketTriggerRight"
     }
   ],
-  "bg_events": [
-    {
-      "type": "hidden_item",
-      "x": 19,
-      "y": 4,
-      "elevation": 3,
-      "item": "ITEM_PECHA_BERRY",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE24_PECHA_BERRY",
-      "quantity": 1,
-      "underfoot": false
-    }
-  ]
+  "bg_events": []
 }

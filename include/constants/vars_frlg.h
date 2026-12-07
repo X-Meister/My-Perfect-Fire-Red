@@ -128,6 +128,7 @@
 #define VAR_0x4091                 0x4091
 #define VAR_MPFR_TRIO_STAGE        VAR_0x4091 // weather trio quest: 0 none, 1 Kyogre/Groudon, 2 Birth Island
 #define VAR_0x4092                 0x4092
+#define VAR_MPFR_ITEM_RESPAWN_STEPS VAR_0x4092 // steps since former hidden items last respawned
 #define VAR_0x4093                 0x4093
 #define VAR_0x4094                 0x4094
 #define VAR_0x4095                 0x4095

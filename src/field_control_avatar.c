@@ -683,8 +683,11 @@ static bool32 TrySetupDiveEmergeScript(void)
     return FALSE;
 }
 
+void MpfrUpdateItemRespawn(void);
+
 bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
+    MpfrUpdateItemRespawn(); // MPFR: every step counts toward item respawn
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)

@@ -209,6 +209,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MPFR_EventScript_TM59Ball",
       "flag": "FLAG_MPFR_TM59_BALL"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 15,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_HI_ROUTE9_ETHER",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_ETHER"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 63,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_HI_ROUTE9_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_RARE_CANDY"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 48,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_HI_ROUTE9_CHESTO_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_CHESTO_BERRY"
     }
   ],
   "warp_events": [],
@@ -221,36 +263,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route9_EventScript_RouteSign"
-    },
-    {
-      "type": "hidden_item",
-      "x": 15,
-      "y": 7,
-      "elevation": 0,
-      "item": "ITEM_ETHER",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_ETHER",
-      "quantity": 1,
-      "underfoot": false
-    },
-    {
-      "type": "hidden_item",
-      "x": 63,
-      "y": 2,
-      "elevation": 3,
-      "item": "ITEM_RARE_CANDY",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_RARE_CANDY",
-      "quantity": 1,
-      "underfoot": false
-    },
-    {
-      "type": "hidden_item",
-      "x": 48,
-      "y": 2,
-      "elevation": 3,
-      "item": "ITEM_CHESTO_BERRY",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE9_CHESTO_BERRY",
-      "quantity": 1,
-      "underfoot": false
     }
   ]
 }
