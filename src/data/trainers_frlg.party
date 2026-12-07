@@ -14707,6 +14707,79 @@ Adamant Nature
 - Ice Punch
 - Rain Dance
 
+=== TRAINER_PROF_OAK_SUPERBOSS ===
+Name: OAK
+Class: Pkmn Prof Frlg
+Pic: Professor Oak Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Zapdos @ Heavy-Duty Boots
+Ability: Static
+Level: 86
+EVs: 248 HP / 188 Def / 72 Spe
+Bold Nature
+IVs: 0 Atk
+- Volt Switch
+- Hurricane
+- Heat Wave
+- Roost
+
+Slowbro @ Rocky Helmet
+Ability: Regenerator
+Level: 86
+EVs: 248 HP / 252 Def / 8 SpD
+Relaxed Nature
+IVs: 0 Atk / 0 Spe
+- Scald
+- Future Sight
+- Slack Off
+- Teleport
+
+Clefable @ Leftovers
+Ability: Unaware
+Level: 87
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Moonblast
+- Thunder Wave
+- Soft-Boiled
+- Stealth Rock
+
+Snorlax @ Leftovers
+Ability: Thick Fat
+Level: 87
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Body Slam
+- Earthquake
+- Curse
+- Rest
+
+Dragonite @ Heavy-Duty Boots
+Ability: Multiscale
+Level: 88
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Extreme Speed
+
+Mewtwo @ Mewtwonite Y
+Ability: Unnerve
+Level: 90
+EVs: 88 Def / 204 SpA / 216 Spe
+Timid Nature
+IVs: 0 Atk
+- Nasty Plot
+- Psystrike
+- Fire Blast
+- Ice Beam
+
 === TRAINER_LEADER_BROCK_REMATCH ===
 Name: BROCK
 Class: Leader Frlg
