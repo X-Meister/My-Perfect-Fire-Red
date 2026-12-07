@@ -141,6 +141,7 @@ EWRAM_DATA enum Species gDexNavSpecies = SPECIES_NONE;
 //GUI
 static void Task_DexNavWaitFadeIn(u8 taskId);
 static void Task_DexNavMain(u8 taskId);
+static void DexNavGuiInit(MainCallback callback);
 static void PrintCurrentSpeciesInfo(void);
 // SEARCH
 static bool8 TryStartHiddenMonFieldEffect(enum EncounterType environment, u8 xSize, u8 ySize, bool8 smallScan);
@@ -182,7 +183,7 @@ static const u32 sHiddenMonIconGfx[] = INCGFX_U32("graphics/dexnav/hidden.png", 
 // strings
 static const u8 sText_DexNav_NoInfo[] = _("--------");
 static const u8 sText_DexNav_CaptureToSee[] = _("Capture first!");
-static const u8 sText_DexNav_PressRToRegister[] = _("R TO REGISTER!");
+static const u8 sText_DexNav_PressRToRegister[] = _("R TO REGISTER! SELECT: MAP"); // MPFR: map lives in the DexNav
 static const u8 sText_DexNav_SearchForRegisteredSpecies[] = _("Search {STR_VAR_1}");
 static const u8 sText_DexNav_NotFoundHere[] = _("This Pokémon cannot be found here!");
 static const u8 sText_ThreeQmarks[] = _("???");
@@ -1839,6 +1840,26 @@ static void Task_DexNavExitAndSearch(u8 taskId)
     SetMainCallback2(CB2_ReturnToField);
 }
 
+// My Perfect Fire Red: the Town Map lives in the DexNav (user 2026-12-07). SELECT opens the
+// region map; closing it returns to the DexNav, which then exits to the original callback.
+static MainCallback sMpfrDexNavMapReturnCallback;
+
+static void CB2_MpfrReopenDexNavAfterMap(void)
+{
+    DexNavGuiInit(sMpfrDexNavMapReturnCallback);
+}
+
+static void Task_MpfrDexNavOpenMap(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        sMpfrDexNavMapReturnCallback = sDexNavUiDataPtr->savedCallback;
+        DexNavGuiFreeResources();
+        DestroyTask(taskId);
+        FieldInitRegionMap(CB2_MpfrReopenDexNavAfterMap);
+    }
+}
+
 static void Task_DexNavFadeAndExit(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -2332,6 +2353,12 @@ static void Task_DexNavMain(u8 taskId)
         PlaySE(SE_POKENAV_OFF);
         BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
         task->func = Task_DexNavFadeAndExit;
+    }
+    else if (JOY_NEW(SELECT_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
+        task->func = Task_MpfrDexNavOpenMap;
     }
     else if (JOY_NEW(DPAD_UP))
     {

@@ -128,17 +128,16 @@ PalletTown_RivalsHouse_EventScript_PleaseGiveMonsRest::
 PalletTown_RivalsHouse_EventScript_GiveTownMap::
 	msgbox PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp
 	closemessage
-	checkitemspace ITEM_TOWN_MAP
+	checkitemspace ITEM_EXP_SHARE @ MPFR: map lives in the DexNav; Daisy gives the Exp. Share (user 2026-12-07)
 	goto_if_eq VAR_RESULT, FALSE, PalletTown_RivalsHouse_EventScript_NoRoomForTownMap
 	applymovement LOCALID_DAISY, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	removeobject LOCALID_TOWN_MAP
 	setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2
 	delay 15
 	applymovement LOCALID_DAISY, Common_Movement_FacePlayer
 	waitmovement 0
 	delay 12
-	giveitem_msg PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy, ITEM_TOWN_MAP, 1, MUS_RG_OBTAIN_KEY_ITEM
+	giveitem_msg PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy, ITEM_EXP_SHARE, 1, MUS_RG_OBTAIN_KEY_ITEM
 	release
 	end
 
@@ -181,7 +180,7 @@ PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp::
 	.string "Here, this will help you.$"
 
 PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy::
-	.string "{PLAYER} received a TOWN MAP\n"
+	.string "{PLAYER} received an EXP. SHARE\n"
 	.string "from DAISY.$"
 
 PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
@@ -189,9 +188,10 @@ PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
 	.string "your BAG.$"
 
 PalletTown_RivalsHouse_Text_ExplainTownMap::
-	.string "You can use the TOWN MAP to find\n"
-	.string "out where you are, or check the\l"
-	.string "names of places.$"
+	.string "Turn the EXP. SHARE on from your\n"
+	.string "BAG, and your whole team gets EXP.\p"
+	.string "And if you want a map, press SELECT\n"
+	.string "in the DEXNAV!$"
 
 PalletTown_RivalsHouse_Text_PleaseGiveMonsRest::
 	.string "DAISY: Just like people, POKéMON\n"

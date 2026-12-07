@@ -1406,7 +1406,7 @@ PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap::
 	.string "won't be necessary for this.\p"
 	.string "I know! I'll borrow a TOWN MAP\n"
 	.string "from my sis!\p"
-	.string "I'll tell her not to lend you one,\n"
+	.string "I'll tell her not to help you out,\n"
 	.string "{PLAYER}! Hahaha!\p"
 	.string "Don't bother coming around to\n"
 	.string "my place after this!$"
