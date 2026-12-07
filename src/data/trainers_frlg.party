@@ -13519,50 +13519,72 @@ Class: Elite Four Frlg
 Pic: Elite Four Lorelei Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Purple
 
-Dewgong
-Level: 64
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Ice Beam
-- Surf
-- Signal Beam
-- Double Team
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 75
+EVs: 252 HP / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Aurora Veil
+- Freeze-Dry
+- Moonblast
+- Encore
 
-Cloyster
-Level: 63
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Ice Beam
-- Surf
-- Supersonic
-- Rain Dance
+Articuno @ Heavy-Duty Boots
+Ability: Pressure
+Level: 75
+EVs: 248 HP / 8 Def / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Freeze-Dry
+- Roost
+- Hurricane
+- Haze
 
-Piloswine
-Level: 63
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Blizzard
+Sandslash-Alola @ Life Orb
+Ability: Slush Rush
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Swords Dance
+- Triple Axel
+- Iron Head
 - Earthquake
-- Double Edge
-- Rock Slide
 
-Jynx
-Level: 66
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Iron Bundle @ Booster Energy
+Ability: Quark Drive
+Level: 76
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Freeze-Dry
+- Hydro Pump
 - Ice Beam
-- Psychic
-- Lovely Kiss
-- Attract
+- Encore
 
-Lapras @ Cheri Berry
-Level: 66
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Ice Beam
-- Surf
-- Psychic
-- Thunder
+Cloyster @ White Herb
+Ability: Skill Link
+Level: 77
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Shell Smash
+- Icicle Spear
+- Rock Blast
+- Ice Shard
+
+Glalie @ Glalitite
+Ability: Inner Focus
+Level: 78
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Earthquake
+- Ice Shard
+- Explosion
 
 === TRAINER_ELITE_FOUR_BRUNO_2 ===
 Name: BRUNO
@@ -13570,50 +13592,69 @@ Class: Elite Four Frlg
 Pic: Elite Four Bruno Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Green
 
-Steelix
-Level: 65
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Iron Tail
-- Crunch
-- Rock Tomb
+Zapdos-Galar @ Choice Band
+Ability: Defiant
+Level: 76
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Brave Bird
+- Close Combat
+- Thunderous Kick
+- U-turn
 
-Hitmonchan
-Level: 65
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sky Uppercut
-- Mach Punch
-- Rock Slide
-- Counter
+Machamp @ Flame Orb
+Ability: Guts
+Level: 76
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Close Combat
+- Facade
+- Knock Off
+- Bullet Punch
 
-Hitmonlee
-Level: 65
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Mega Kick
-- Foresight
-- Earthquake
-- Rock Slide
+Sirfetch'd @ Leek
+Ability: Scrappy
+Level: 77
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Close Combat
+- Leaf Blade
+- Knock Off
+- First Impression
 
-Steelix
-Level: 66
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Steelix @ Leftovers
+Ability: Sturdy
+Level: 77
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Stealth Rock
+- Heavy Slam
 - Earthquake
-- Iron Tail
-- Crunch
-- Dragon Breath
+- Toxic
 
-Machamp @ Persim Berry
-Level: 68
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Cross Chop
-- Earthquake
-- Brick Break
-- Rock Slide
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Level: 78
+EVs: 4 Def / 252 Atk / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Close Combat
+- Ice Spinner
+- Rapid Spin
+
+Heracross @ Heracronite
+Ability: Moxie
+Level: 79
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Swords Dance
+- Close Combat
+- Pin Missile
+- Rock Blast
 
 === TRAINER_ELITE_FOUR_AGATHA_2 ===
 Name: AGATHA
