@@ -1785,6 +1785,26 @@ static const struct SpriteFrameImage sPicTable_PushableBoulderFrlg[] = {
     overworld_frame(gObjectEventPic_PushableBoulderFrlg, 2, 2, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_MpfrRowan[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrRowan, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MpfrBirch[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrBirch, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MpfrElm[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrElm, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MpfrJessie[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrJessie, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MpfrJames[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrJames, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_RocketM[] = {
     overworld_ascending_frames(gObjectEventPic_RocketM, 2, 4),
 };

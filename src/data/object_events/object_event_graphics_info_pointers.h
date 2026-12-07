@@ -283,6 +283,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerMLan
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerFLand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WorkerM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WorkerF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrRowan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrBirch;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrElm;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrJessie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrJames;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GBAKid;
@@ -692,6 +697,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SWIMMER_F_LAND]           = &gObjectEventGraphicsInfo_SwimmerFLand,
     [OBJ_EVENT_GFX_WORKER_M]                 = &gObjectEventGraphicsInfo_WorkerM,
     [OBJ_EVENT_GFX_WORKER_F]                 = &gObjectEventGraphicsInfo_WorkerF,
+    [OBJ_EVENT_GFX_MPFR_ROWAN] = &gObjectEventGraphicsInfo_MpfrRowan,
+    [OBJ_EVENT_GFX_MPFR_BIRCH] = &gObjectEventGraphicsInfo_MpfrBirch,
+    [OBJ_EVENT_GFX_MPFR_ELM] = &gObjectEventGraphicsInfo_MpfrElm,
+    [OBJ_EVENT_GFX_MPFR_JESSIE] = &gObjectEventGraphicsInfo_MpfrJessie,
+    [OBJ_EVENT_GFX_MPFR_JAMES] = &gObjectEventGraphicsInfo_MpfrJames,
     [OBJ_EVENT_GFX_ROCKET_M]                 = &gObjectEventGraphicsInfo_RocketM,
     [OBJ_EVENT_GFX_ROCKET_F]                 = &gObjectEventGraphicsInfo_RocketF,
     [OBJ_EVENT_GFX_GBA_KID]                  = &gObjectEventGraphicsInfo_GBAKid,

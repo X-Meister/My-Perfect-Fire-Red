@@ -387,6 +387,16 @@ const u16 gObjectEventPal_Lugia[] = INCGFX_U16("graphics/object_events/palettes/
 
 const u16 gObjectEventPaletteLight[] = INCGFX_U16("graphics/object_events/palettes/light.pal", ".gbapal");
 const u16 gObjectEventPaletteLight2[] = INCGFX_U16("graphics/object_events/palettes/light2.pal", ".gbapal");
+const u16 gObjectEventPic_MpfrRowan[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_rowan.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MpfrRowan[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_rowan.png", ".gbapal");
+const u16 gObjectEventPic_MpfrBirch[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_birch.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_MpfrBirch[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_birch.png", ".gbapal");
+const u16 gObjectEventPic_MpfrElm[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_elm.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_MpfrElm[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_elm.png", ".gbapal");
+const u16 gObjectEventPic_MpfrJessie[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_jessie.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_MpfrJessie[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_jessie.png", ".gbapal");
+const u16 gObjectEventPic_MpfrJames[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_james.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_MpfrJames[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_james.png", ".gbapal");
 const u16 gObjectEventPal_Substitute[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/substitute.png", ".gbapal");
 
 const u16 gObjectEventPaletteEmotes[] = INCGFX_U16("graphics/misc/emotes.pal", ".gbapal");

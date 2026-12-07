@@ -166,7 +166,7 @@
     {
       "local_id": "LOCALID_OAKS_LAB_PROF_ELM",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ELM",
       "x": 5,
       "y": 3,
       "elevation": 3,
@@ -181,7 +181,7 @@
     {
       "local_id": "LOCALID_OAKS_LAB_PROF_BIRCH",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_BIRCH",
       "x": 7,
       "y": 3,
       "elevation": 3,
