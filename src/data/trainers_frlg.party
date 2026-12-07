@@ -14186,46 +14186,46 @@ AI: Smart Trainer / Ace Pokemon
 Mr. Mime @ Light Clay
 Ability: Filter
 Level: 70
-EVs: 252 HP / 4 SpA / 252 Spe
+EVs: 252 HP / 4 SpD / 252 Spe
 Timid Nature
 IVs: 0 Atk
-- Fake Out
 - Reflect
 - Light Screen
-- Psychic
+- Fake Out
+- Wide Guard
 
 Slowking-Galar @ Black Sludge
 Ability: Regenerator
 Level: 70
 EVs: 252 HP / 4 SpA / 252 SpD
 Sassy Nature
-IVs: 0 Atk
+IVs: 0 Atk / 0 Spe
+- Trick Room
 - Sludge Bomb
 - Psychic
-- Flamethrower
-- Slack Off
+- Chilly Reception
 
 Wobbuffet @ Sitrus Berry
 Ability: Shadow Tag
 Level: 71
-EVs: 252 HP / 252 Def / 4 SpD
-Bold Nature
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
 IVs: 0 Atk
+- Encore
 - Counter
 - Mirror Coat
-- Encore
 - Destiny Bond
 
-Gardevoir @ Leftovers
+Gardevoir @ Life Orb
 Ability: Trace
 Level: 72
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
-- Dazzling Gleam
+- Moonblast
 - Psychic
-- Calm Mind
 - Mystical Fire
+- Protect
 
 Iron Valiant @ Booster Energy
 Ability: Quark Drive
@@ -14234,8 +14234,8 @@ EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Spirit Break
 - Close Combat
-- Knock Off
-- Swords Dance
+- Wide Guard
+- Encore
 
 Alakazam @ Alakazite
 Ability: Magic Guard
@@ -14246,7 +14246,7 @@ IVs: 0 Atk
 - Psychic
 - Shadow Ball
 - Focus Blast
-- Calm Mind
+- Protect
 
 === TRAINER_LEADER_BLAINE_REMATCH ===
 Name: BLAINE
