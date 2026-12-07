@@ -1,5 +1,15 @@
 ViridianCity_Gym_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, ViridianCity_Gym_OnTransition
 	.byte 0
+
+@ Jessie & James (FLAG_TEMP_4 objects) only appear after becoming Champion
+ViridianCity_Gym_OnTransition::
+	call_if_unset FLAG_SYS_GAME_CLEAR, ViridianCity_Gym_EventScript_HideJessieJames
+	end
+
+ViridianCity_Gym_EventScript_HideJessieJames::
+	setflag FLAG_TEMP_4
+	return
 
 ViridianCity_Gym_EventScript_Giovanni::
 	famechecker FAMECHECKER_GIOVANNI, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005

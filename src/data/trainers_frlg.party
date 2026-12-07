@@ -13814,3 +13814,585 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 Muk
 Level: 39
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+
+=== TRAINER_LEADER_BROCK_REMATCH ===
+Name: BROCK
+Class: Leader Frlg
+Pic: Leader Brock Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Golem-Alola @ Focus Sash
+Ability: Galvanize
+Level: 70
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Stealth Rock
+- Double-Edge
+- Earthquake
+- Explosion
+
+Omastar @ White Herb
+Ability: Shell Armor
+Level: 70
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Shell Smash
+- Hydro Pump
+- Ice Beam
+- Earth Power
+
+Kabutops @ Life Orb
+Ability: Weak Armor
+Level: 71
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Swords Dance
+- Liquidation
+- Stone Edge
+- Aqua Jet
+
+Aerodactyl @ Heavy-Duty Boots
+Ability: Unnerve
+Level: 72
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Tailwind
+- Stone Edge
+- Earthquake
+- Dual Wingbeat
+
+Rhyperior @ Weakness Policy
+Ability: Solid Rock
+Level: 73
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Polish
+- Stone Edge
+- Earthquake
+- Megahorn
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 74
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Stone Edge
+- Crunch
+- Earthquake
+
+=== TRAINER_LEADER_MISTY_REMATCH ===
+Name: MISTY
+Class: Leader Frlg
+Pic: Leader Misty Frlg
+Gender: Male
+Music: Cute
+Double Battle: No
+AI: Smart Trainer
+
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 70
+EVs: 248 HP / 252 Def / 8 SpD
+Bold Nature
+- Hurricane
+- Scald
+- U-turn
+- Roost
+
+Kingdra @ Life Orb
+Ability: Swift Swim
+Level: 70
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Draco Meteor
+- Hydro Pump
+- Ice Beam
+- Rain Dance
+
+Ludicolo @ Expert Belt
+Ability: Swift Swim
+Level: 71
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Fake Out
+
+Lapras @ Assault Vest
+Ability: Water Absorb
+Level: 72
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Freeze-Dry
+- Hydro Pump
+- Thunderbolt
+- Ice Shard
+
+Gyarados @ Lum Berry
+Ability: Intimidate
+Level: 73
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Starmie @ Starminite
+Ability: Analytic
+Level: 74
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Thunderbolt
+- Hydro Pump
+- Recover
+
+=== TRAINER_LEADER_LT_SURGE_REMATCH ===
+Name: LT. SURGE
+Class: Leader Frlg
+Pic: Leader Lt Surge Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Electrode-Hisui @ Focus Sash
+Ability: Aftermath
+Level: 70
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Volt Switch
+- Leaf Storm
+- Thunder Wave
+- Taunt
+
+Magnezone @ Choice Specs
+Ability: Magnet Pull
+Level: 70
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Tri Attack
+
+Electivire @ Life Orb
+Ability: Motor Drive
+Level: 71
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Wild Charge
+- Ice Punch
+- Earthquake
+- Cross Chop
+
+Ampharos @ Leftovers
+Ability: Static
+Level: 72
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Thunderbolt
+- Dragon Pulse
+- Focus Blast
+- Thunder Wave
+
+Sandy Shocks @ Booster Energy
+Ability: Quark Drive
+Level: 73
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Earth Power
+- Thunderbolt
+- Spikes
+- Volt Switch
+
+Raichu @ Raichunite Y
+Ability: Lightning Rod
+Level: 74
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Nasty Plot
+- Thunderbolt
+- Focus Blast
+- Grass Knot
+
+=== TRAINER_LEADER_ERIKA_REMATCH ===
+Name: ERIKA
+Class: Leader Frlg
+Pic: Leader Erika Frlg
+Gender: Male
+Music: Cute
+Double Battle: No
+AI: Smart Trainer
+
+Jumpluff @ Heat Rock
+Ability: Chlorophyll
+Level: 70
+EVs: 252 HP / 4 Def / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Sunny Day
+- Sleep Powder
+- Encore
+- Leech Seed
+
+Exeggutor-Alola @ Sitrus Berry
+Ability: Harvest
+Level: 70
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Draco Meteor
+- Flamethrower
+- Giga Drain
+- Sunny Day
+
+Breloom @ Focus Sash
+Ability: Technician
+Level: 71
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Spore
+- Mach Punch
+- Bullet Seed
+- Rock Tomb
+
+Roserade @ Life Orb
+Ability: Natural Cure
+Level: 72
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Leaf Storm
+- Sludge Bomb
+- Toxic Spikes
+- Shadow Ball
+
+Sudowoodo @ Rocky Helmet
+Ability: Rock Head
+Level: 73
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Head Smash
+- Wood Hammer
+- Sucker Punch
+- Stealth Rock
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 74
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Giga Drain
+- Sludge Bomb
+- Earth Power
+- Synthesis
+
+=== TRAINER_LEADER_KOGA_REMATCH ===
+Name: KOGA
+Class: Leader Frlg
+Pic: Leader Koga Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Ariados @ Focus Sash
+Ability: Insomnia
+Level: 70
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Sticky Web
+- Toxic Thread
+- Megahorn
+- Sucker Punch
+
+Overqwil @ Black Sludge
+Ability: Intimidate
+Level: 70
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Toxic Spikes
+- Crunch
+- Gunk Shot
+- Taunt
+
+Crobat @ Heavy-Duty Boots
+Ability: Infiltrator
+Level: 71
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Cross Poison
+- U-turn
+- Roost
+
+Muk-Alola @ Black Sludge
+Ability: Poison Touch
+Level: 72
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Knock Off
+- Poison Jab
+- Minimize
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 73
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dire Claw
+- Close Combat
+- Swords Dance
+- Fake Out
+
+Beedrill @ Beedrillite
+Ability: Swarm
+Level: 74
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Poison Jab
+- U-turn
+- Drill Run
+- Knock Off
+
+=== TRAINER_LEADER_SABRINA_REMATCH ===
+Name: SABRINA
+Class: Leader Frlg
+Pic: Leader Sabrina Frlg
+Gender: Male
+Music: Cute
+Double Battle: No
+AI: Smart Trainer
+
+Mr. Mime @ Light Clay
+Ability: Filter
+Level: 70
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Reflect
+- Light Screen
+- Psychic
+- Encore
+
+Slowking-Galar @ Black Sludge
+Ability: Regenerator
+Level: 70
+EVs: 252 HP / 4 SpA / 252 SpD
+Sassy Nature
+IVs: 0 Atk
+- Sludge Bomb
+- Psychic
+- Flamethrower
+- Slack Off
+
+Wobbuffet @ Sitrus Berry
+Ability: Shadow Tag
+Level: 71
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Counter
+- Mirror Coat
+- Encore
+- Destiny Bond
+
+Gardevoir @ Leftovers
+Ability: Trace
+Level: 72
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Moonblast
+- Psychic
+- Calm Mind
+- Mystical Fire
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Level: 73
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Spirit Break
+- Close Combat
+- Knock Off
+- Swords Dance
+
+Alakazam @ Alakazite
+Ability: Magic Guard
+Level: 74
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Calm Mind
+
+=== TRAINER_LEADER_BLAINE_REMATCH ===
+Name: BLAINE
+Class: Leader Frlg
+Pic: Leader Blaine Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Ninetales @ Heat Rock
+Ability: Drought
+Level: 70
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Flamethrower
+- Solar Beam
+- Will-O-Wisp
+- Nasty Plot
+
+Gouging Fire @ Life Orb
+Ability: Protosynthesis
+Level: 70
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Raging Fury
+- Dragon Claw
+- Morning Sun
+- Dragon Dance
+
+Arcanine-Hisui @ Choice Band
+Ability: Rock Head
+Level: 71
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Head Smash
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+
+Typhlosion-Hisui @ Volcanic Core
+Ability: Blaze
+Level: 72
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Eruption
+- Shadow Ball
+- Focus Blast
+- Extrasensory
+
+Magmortar @ Assault Vest
+Ability: Vital Spirit
+Level: 73
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Fire Blast
+- Thunderbolt
+- Focus Blast
+- Clear Smog
+
+Charizard @ Charizardite Y
+Ability: Solar Power
+Level: 74
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Solar Beam
+- Fire Blast
+- Focus Blast
+- Air Slash
+
+=== TRAINER_ROCKET_JESSIE_REMATCH ===
+Name: JESSIE
+Class: Team Rocket Frlg
+Pic: Rocket Grunt F Frlg
+Gender: Female
+Music: Dangerous
+Double Battle: Yes
+AI: Smart Trainer
+
+Meowth @ Rocket Ball
+Ability: Technician
+Level: 78
+EVs: 252 Atk / 4 SpA / 252 Spe
+Jolly Nature
+- Fake Out
+- Feint
+- Icy Wind
+- Protect
+
+Arbok @ Sitrus Berry
+Ability: Intimidate
+Level: 70
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Glare
+- Breaking Swipe
+- Gunk Shot
+- Protect
+
+Wobbuffet @ Sitrus Berry
+Ability: Shadow Tag
+Level: 72
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Encore
+- Counter
+- Mirror Coat
+- Destiny Bond
+
+=== TRAINER_ROCKET_JAMES_REMATCH ===
+Name: JAMES
+Class: Team Rocket Frlg
+Pic: Rocket Grunt M Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: Yes
+AI: Smart Trainer
+
+Great Tusk @ Clear Amulet
+Ability: Protosynthesis
+Level: 73
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Close Combat
+- Ice Spinner
+- Protect
+
+Weezing @ Covert Cloak
+Ability: Levitate
+Level: 71
+EVs: 252 HP / 52 Def / 4 SpA / 156 SpD / 44 Spe
+Bold Nature
+IVs: 0 Atk
+- Sludge Bomb
+- Will-O-Wisp
+- Taunt
+- Protect
+
+Gyarados @ Gyaradosite
+Ability: Intimidate
+Level: 74
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Crunch
+- Protect
