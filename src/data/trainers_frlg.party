@@ -14040,25 +14040,26 @@ Music: Cute
 Double Battle: Yes
 AI: Smart Trainer / Ace Pokemon
 
-Jumpluff @ Heat Rock
+Jumpluff @ Covert Cloak
 Ability: Chlorophyll
 Level: 70
-EVs: 252 HP / 4 Def / 252 Spe
+EVs: 252 HP / 4 SpD / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Sunny Day
-- Sleep Powder
 - Tailwind
+- Sleep Powder
 - Rage Powder
 
-Exeggutor-Alola @ Sitrus Berry
-Ability: Harvest
-Level: 70
-EVs: 252 HP / 252 SpA / 4 SpD
-Quiet Nature
-- Draco Meteor
-- Flamethrower
-- Giga Drain
+Roserade @ Life Orb
+Ability: Natural Cure
+Level: 72
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Leaf Storm
+- Sludge Bomb
+- Weather Ball
 - Protect
 
 Breloom @ Focus Sash
@@ -14069,28 +14070,29 @@ Jolly Nature
 - Spore
 - Mach Punch
 - Bullet Seed
-- Rock Tomb
-
-Roserade @ Life Orb
-Ability: Natural Cure
-Level: 72
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Leaf Storm
-- Sludge Bomb
-- Shadow Ball
 - Protect
 
-Sudowoodo @ Rocky Helmet
+Exeggutor-Alola @ Sitrus Berry
+Ability: Harvest
+Level: 70
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+IVs: 0 Atk
+- Draco Meteor
+- Giga Drain
+- Flamethrower
+- Trick Room
+
+Sudowoodo @ Life Orb
 Ability: Rock Head
 Level: 73
-EVs: 252 HP / 252 Atk / 4 Def
-Adamant Nature
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+IVs: 0 Spe
 - Head Smash
 - Wood Hammer
-- Sucker Punch
-- Stealth Rock
+- Hammer Arm
+- Protect
 
 Venusaur @ Venusaurite
 Ability: Chlorophyll
