@@ -550,6 +550,11 @@ EventScript_ChooseMoveTutorMon::
 	return
 
 EventScript_CanOnlyBeLearnedOnce::
+.if I_REUSABLE_TMS == TRUE
+	@ My Perfect Fire Red: tutors are reusable, so skip the "only once" warning.
+	setvar VAR_RESULT, YES
+	return
+.endif
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special DisableMsgBoxWalkaway
 	signmsg
