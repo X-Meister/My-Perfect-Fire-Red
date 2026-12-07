@@ -120,6 +120,7 @@
 #define VAR_0x408C                 0x408C
 #define VAR_0x408D                 0x408D
 #define VAR_0x408E                 0x408E
+#define VAR_MPFR_MOM_GAVE_SHOES    VAR_0x408E // My Perfect Fire Red: 1 once Mom gave the Running Shoes
 #define VAR_0x408F                 0x408F
 #define VAR_0x4090                 0x4090
 #define VAR_0x4091                 0x4091

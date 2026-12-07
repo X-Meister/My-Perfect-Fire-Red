@@ -16,6 +16,7 @@ PewterCity_Gym_EventScript_DefeatedBrock::
 	setvar VAR_MAP_SCENE_PEWTER_CITY, 1
 	setflag FLAG_HIDE_PEWTER_CITY_GYM_GUIDE
 	clearflag FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
+	call_if_set FLAG_SYS_B_DASH, PewterCity_Gym_EventScript_SkipRunningShoesAide
 	set_gym_trainers_frlg 1
 	goto PewterCity_Gym_EventScript_GiveTM39
 	end
@@ -199,4 +200,10 @@ PewterCity_Gym_Text_GymStatuePlayerWon::
 	.string "LEADER: BROCK\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
+
+@ My Perfect Fire Red: Mom already gave the Running Shoes, so the Pewter aide never appears.
+PewterCity_Gym_EventScript_SkipRunningShoesAide::
+	setvar VAR_MAP_SCENE_PEWTER_CITY, 2
+	setflag FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
+	return
 

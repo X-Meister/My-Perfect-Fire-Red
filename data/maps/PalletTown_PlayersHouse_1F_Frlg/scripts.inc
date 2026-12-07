@@ -8,11 +8,42 @@ PalletTown_PlayersHouse_1F_EventScript_Mom::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale
 	call_if_eq VAR_RESULT, FEMALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouFemale
+	call_if_eq VAR_MPFR_MOM_GAVE_SHOES, 0, PalletTown_PlayersHouse_1F_EventScript_MomGiveShoes
 	closemessage
 	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_FaceOriginalDirection
 	waitmovement 0
 	release
 	end
+
+@ My Perfect Fire Red: Mom gives the Running Shoes at the start instead of the aide in Pewter City.
+PalletTown_PlayersHouse_1F_EventScript_MomStopsForShoes::
+	lockall
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox PalletTown_PlayersHouse_1F_Text_MomWaitPlayer
+	call PalletTown_PlayersHouse_1F_EventScript_MomGiveShoes
+	closemessage
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	releaseall
+	end
+
+PalletTown_PlayersHouse_1F_EventScript_MomGiveShoes::
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox PalletTown_PlayersHouse_1F_Text_MomTakeTheseShoes
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	message PalletTown_PlayersHouse_1F_Text_ReceivedRunningShoesFromMom
+	waitmessage
+	waitfanfare
+	msgbox PewterCity_Text_SwitchedShoesWithRunningShoes
+	signmsg
+	msgbox PewterCity_Text_ExplainRunningShoes
+	normalmsg
+	call EventScript_RestorePrevTextColor
+	setflag FLAG_SYS_B_DASH
+	setvar VAR_MPFR_MOM_GAVE_SHOES, 1
+	return
 
 PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale::
 	msgbox PalletTown_PlayersHouse_1F_Text_AllBoysLeaveOakLookingForYou
@@ -90,3 +121,17 @@ PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad::
 
 PalletTown_PlayersHouse_1F_Text_OopsWrongSide::
 	.string "Oops, wrong side…$"
+
+PalletTown_PlayersHouse_1F_Text_MomWaitPlayer::
+	.string "MOM: {PLAYER}, wait a second!$"
+
+PalletTown_PlayersHouse_1F_Text_MomTakeTheseShoes::
+	.string "MOM: If you're heading out, you'll\n"
+	.string "need good shoes.\p"
+	.string "I got you these RUNNING SHOES.\n"
+	.string "Take good care of them!$"
+
+PalletTown_PlayersHouse_1F_Text_ReceivedRunningShoesFromMom::
+	.string "{PLAYER} received the\n"
+	.string "RUNNING SHOES from MOM!$"
+
