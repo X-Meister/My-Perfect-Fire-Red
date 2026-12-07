@@ -597,6 +597,7 @@ BattleFrontier_BattleTowerLobby_EventScript_EnterElevator::
 	setvar VAR_0x8004, FRONTIER_UTIL_FUNC_SET_PARTY_ORDER
 	call BattleFrontier_BattleTowerLobby_EventScript_GetPartySize
 	special CallFrontierUtilFunc
+	callnative MpfrScaleTowerPartyTo50
 	setvar VAR_RESULT, 0
 BattleFrontier_BattleTowerLobby_EventScript_WaitForLinkOpponentLoad::
 	tower_loadlinkopponents

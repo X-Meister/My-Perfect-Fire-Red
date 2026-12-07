@@ -967,6 +967,10 @@ void TrySetDayLimitToFormChange(struct Pokemon *mon);
 enum Type CheckDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId battler, enum MonState state);
 uq4_12_t GetDynamaxLevelHPMultiplier(u32 dynamaxLevel, bool32 inverseMultiplier);
 enum Species GetBaseSpecies(enum Species species);
+// MPFR Battle Tower rule (user 2026-12-07): legendaries allowed, only Rayquaza is banned.
+#define MPFR_FRONTIER_BANNED(species) (GetBaseSpecies(species) == SPECIES_RAYQUAZA)
+// MPFR: in Battle Tower battles legendaries can't Mega Evolve or Primal Revert.
+#define MPFR_IS_LEGEND(species) (gSpeciesInfo[species].isRestrictedLegendary || gSpeciesInfo[species].isSubLegendary || gSpeciesInfo[species].isMythical)
 enum Species GetRegionalFormByRegion(enum Species species, enum Region region);
 bool32 IsSpeciesForeignRegionalForm(enum Species species, enum Region currentRegion);
 enum Type GetTeraTypeFromPersonality(struct Pokemon *mon);

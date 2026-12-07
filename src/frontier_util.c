@@ -2052,9 +2052,9 @@ static void AppendIfValid(enum Species species, enum Item heldItem, u16 hp, enum
 
     if (species == SPECIES_EGG || species == SPECIES_NONE)
         return;
-    if (gSpeciesInfo[species].isFrontierBanned)
+    if (MPFR_FRONTIER_BANNED(species))
         return;
-    if (lvlMode == FRONTIER_LVL_50 && monLevel > FRONTIER_MAX_LEVEL_50)
+    if (lvlMode == FRONTIER_LVL_50 && monLevel > FRONTIER_MAX_LEVEL_50 && VarGet(VAR_FRONTIER_FACILITY) != FRONTIER_FACILITY_TOWER)
         return;
 
     for (i = 0; i < *count && speciesArray[i] != species; i++)
@@ -2149,7 +2149,7 @@ static void CheckPartyIneligibility(void)
             if (!IsSpeciesEnabled(i))
                 continue;
             baseSpecies = GetBaseSpecies(i);
-            if (baseSpecies == i && gSpeciesInfo[baseSpecies].isFrontierBanned)
+            if (baseSpecies == i && MPFR_FRONTIER_BANNED(baseSpecies))
             {
                 if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(baseSpecies), FLAG_GET_CAUGHT))
                     totalCaughtBanned++;
@@ -2161,7 +2161,7 @@ static void CheckPartyIneligibility(void)
             enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
             if (species == SPECIES_EGG || species == SPECIES_NONE)
                 continue;
-            if (gSpeciesInfo[GetBaseSpecies(species)].isFrontierBanned)
+            if (MPFR_FRONTIER_BANNED(species))
             {
                 bool32 addToList = TRUE;
                 for (j = 0; j < totalPartyBanned; j++)
@@ -3348,7 +3348,7 @@ static u16 *MakeCaughtBannedSpeciesList(u32 totalBannedSpecies)
             continue;
 
         enum Species baseSpecies = GetBaseSpecies(i);
-        if (baseSpecies == i && gSpeciesInfo[baseSpecies].isFrontierBanned)
+        if (baseSpecies == i && MPFR_FRONTIER_BANNED(baseSpecies))
         {
             if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(baseSpecies), FLAG_GET_CAUGHT))
             {

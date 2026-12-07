@@ -7373,7 +7373,7 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
         return TRUE;
     default: // Battle Frontier
         species = GetMonData(mon, MON_DATA_SPECIES);
-        if (gSpeciesInfo[species].isFrontierBanned)
+        if (MPFR_FRONTIER_BANNED(species))
             return FALSE;
         return TRUE;
     }
@@ -7491,7 +7491,7 @@ static u8 GetBattleEntryLevelCap(void)
     case FACILITY_UNION_ROOM:
         return UNION_ROOM_MAX_LEVEL;
     default: // Battle Frontier
-        if (gSpecialVar_0x8004 == FRONTIER_LVL_50)
+        if (gSpecialVar_0x8004 == FRONTIER_LVL_50 && VarGet(VAR_FRONTIER_FACILITY) != FRONTIER_FACILITY_TOWER) // MPFR: Tower scales to 50
             return FRONTIER_MAX_LEVEL_50;
         return FRONTIER_MAX_LEVEL_OPEN;
     }

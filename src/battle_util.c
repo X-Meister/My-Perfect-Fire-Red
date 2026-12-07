@@ -4816,6 +4816,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
 
 bool32 TryPrimalReversion(enum BattlerId battler)
 {
+    if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER)) // MPFR: no Primals in the Battle Tower
+        return FALSE;
     if (TryBattleFormChange(battler, FORM_CHANGE_BATTLE_PRIMAL_REVERSION, GetBattlerAbility(battler)))
     {
         gBattleScripting.battler = battler;
@@ -8669,6 +8671,10 @@ bool32 CanMegaEvolve(enum BattlerId battler)
 
     // Check if battler is holding a Z-Crystal.
     if (holdEffect == HOLD_EFFECT_Z_CRYSTAL)
+        return FALSE;
+
+    // MPFR: no legendary Megas in the Battle Tower.
+    if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER) && MPFR_IS_LEGEND(gBattleMons[battler].species))
         return FALSE;
 
     enum Ability ability = GetBattlerAbility(battler);
