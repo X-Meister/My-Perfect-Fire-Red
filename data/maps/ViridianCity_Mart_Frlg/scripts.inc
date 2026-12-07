@@ -109,3 +109,60 @@ ViridianCity_Mart_Text_GotToBuySomePotions::
 	.string "You never know when your POKéMON\n"
 	.string "will need quick healing.$"
 
+
+@ My Perfect Fire Red: Old Rod in Viridian, like Yellow Legacy.
+ViridianCity_Mart_EventScript_FishingGuru::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_OLD_ROD, ViridianCity_Mart_EventScript_FishingGuruAlreadyGave
+	msgbox ViridianCity_Mart_Text_FishingGuruDoYouLikeToFish, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, ViridianCity_Mart_EventScript_FishingGuruDeclined
+	checkitemspace ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, FALSE, ViridianCity_Mart_EventScript_FishingGuruNoRoom
+	msgbox ViridianCity_Mart_Text_FishingGuruTakeThis
+	giveitem_msg ViridianCity_Mart_Text_ReceivedOldRod, ITEM_OLD_ROD
+	setflag FLAG_GOT_OLD_ROD
+	msgbox ViridianCity_Mart_Text_FishingGuruBrother
+	release
+	end
+
+ViridianCity_Mart_EventScript_FishingGuruAlreadyGave::
+	msgbox ViridianCity_Mart_Text_FishingGuruBrother
+	release
+	end
+
+ViridianCity_Mart_EventScript_FishingGuruDeclined::
+	msgbox ViridianCity_Mart_Text_FishingGuruDisappointing
+	release
+	end
+
+ViridianCity_Mart_EventScript_FishingGuruNoRoom::
+	msgbox ViridianCity_Mart_Text_FishingGuruNoRoom
+	release
+	end
+
+ViridianCity_Mart_Text_FishingGuruDoYouLikeToFish::
+	.string "I'm a FISHING GURU in training!\p"
+	.string "I simply looove fishing!\n"
+	.string "Tell me, do you like to fish?$"
+
+ViridianCity_Mart_Text_FishingGuruTakeThis::
+	.string "Grand! I like your style.\n"
+	.string "Take this and fish, young friend!$"
+
+ViridianCity_Mart_Text_ReceivedOldRod::
+	.string "{PLAYER} received an OLD ROD from\n"
+	.string "the FISHING GURU.$"
+
+ViridianCity_Mart_Text_FishingGuruBrother::
+	.string "My brother in VERMILION CITY has\n"
+	.string "an even better ROD.\p"
+	.string "Go see him when you get there!$"
+
+ViridianCity_Mart_Text_FishingGuruDisappointing::
+	.string "Oh…\n"
+	.string "That's so disappointing…$"
+
+ViridianCity_Mart_Text_FishingGuruNoRoom::
+	.string "Oh, no! I had a gift for you,\n"
+	.string "but you have no room for it!$"

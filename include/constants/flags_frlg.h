@@ -12,6 +12,7 @@
 // My Perfect Fire Red flag aliases (0x020-0x023 are used by configs, see docs).
 #define FLAG_MPFR_HIDE_MEGA_AIDE      FLAG_0x024
 #define FLAG_MPFR_RECEIVED_MEGA_RING  FLAG_0x025
+#define FLAG_MPFR_GOT_SECOND_FOSSIL   FLAG_0x027 // Fuchsia fishing guru's brother gives the Mt. Moon fossil you left behind
 #define FLAG_MPFR_RELEARNER_UNLOCKED  FLAG_0x026 // Celadon Pokemon Center aide, after enough species caught
 #define FLAG_0x026               0x026
 #define FLAG_0x027               0x027
