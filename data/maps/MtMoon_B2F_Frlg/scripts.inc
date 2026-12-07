@@ -50,56 +50,61 @@ MtMoon_B2F_EventScript_MiguelGoPickFossil::
 	release
 	end
 
+@ My Perfect Fire Red: pick 1 of 4 fossils; Miguel's three friends split the rest.
+@ An aide outside Mt. Moon (Route 4) revives it at Lv 5.
 MtMoon_B2F_EventScript_DomeFossil::
 	lock
 	faceplayer
 	msgbox MtMoon_B2F_Text_YouWantDomeFossil, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtMoon_B2F_EventScript_DontTakeFossil
-	removeobject LOCALID_DOME_FOSSIL
 	giveitem_msg MtMoon_B2F_Text_ObtainedDomeFossil, ITEM_DOME_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
-	closemessage
-	delay 10
-	applymovement LOCALID_MIGUEL, MtMoon_B2F_Movement_MiguelToHelixFossil
-	waitmovement 0
-	copyobjectxytoperm LOCALID_MIGUEL
-	textcolor NPC_TEXT_COLOR_MALE
-	playfanfare MUS_RG_OBTAIN_KEY_ITEM
-	message MtMoon_B2F_Text_ThenThisFossilIsMine
-	waitmessage
-	waitfanfare
-	removeobject LOCALID_HELIX_FOSSIL
 	setflag FLAG_GOT_DOME_FOSSIL
-	setflag FLAG_GOT_FOSSIL_FROM_MT_MOON
-	release
+	goto MtMoon_B2F_EventScript_ShareRest
 	end
-
-MtMoon_B2F_Movement_MiguelToHelixFossil::
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	step_end
 
 MtMoon_B2F_EventScript_HelixFossil::
 	lock
 	faceplayer
 	msgbox MtMoon_B2F_Text_YouWantHelixFossil, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtMoon_B2F_EventScript_DontTakeFossil
-	removeobject LOCALID_HELIX_FOSSIL
 	giveitem_msg MtMoon_B2F_Text_ObtainedHelixFossil, ITEM_HELIX_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
+	setflag FLAG_GOT_HELIX_FOSSIL
+	goto MtMoon_B2F_EventScript_ShareRest
+	end
+
+MtMoon_B2F_EventScript_RootFossil::
+	lock
+	faceplayer
+	msgbox MtMoon_B2F_Text_YouWantRootFossil, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtMoon_B2F_EventScript_DontTakeFossil
+	giveitem_msg MtMoon_B2F_Text_ObtainedRootFossil, ITEM_ROOT_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
+	goto MtMoon_B2F_EventScript_ShareRest
+	end
+
+MtMoon_B2F_EventScript_ClawFossil::
+	lock
+	faceplayer
+	msgbox MtMoon_B2F_Text_YouWantClawFossil, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtMoon_B2F_EventScript_DontTakeFossil
+	giveitem_msg MtMoon_B2F_Text_ObtainedClawFossil, ITEM_CLAW_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
+	goto MtMoon_B2F_EventScript_ShareRest
+	end
+
+MtMoon_B2F_EventScript_ShareRest::
 	closemessage
 	delay 10
-	applymovement LOCALID_MIGUEL, MtMoon_B2F_Movement_MiguelToDomeFossil
-	waitmovement 0
-	copyobjectxytoperm LOCALID_MIGUEL
 	textcolor NPC_TEXT_COLOR_MALE
+	msgbox MtMoon_B2F_Text_WellSplitTheRest
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM
-	message MtMoon_B2F_Text_ThenThisFossilIsMine
-	waitmessage
-	waitfanfare
 	removeobject LOCALID_DOME_FOSSIL
-	setflag FLAG_GOT_HELIX_FOSSIL
+	removeobject LOCALID_HELIX_FOSSIL
+	removeobject LOCALID_ROOT_FOSSIL
+	removeobject LOCALID_CLAW_FOSSIL
+	waitfanfare
+	setflag FLAG_HIDE_DOME_FOSSIL
+	setflag FLAG_HIDE_HELIX_FOSSIL
 	setflag FLAG_GOT_FOSSIL_FROM_MT_MOON
+	msgbox MtMoon_B2F_Text_AideOutsideRevives
 	release
 	end
 
@@ -107,11 +112,52 @@ MtMoon_B2F_EventScript_DontTakeFossil::
 	release
 	end
 
-MtMoon_B2F_Movement_MiguelToDomeFossil::
-	walk_up
-	walk_up
-	walk_up
-	step_end
+MtMoon_B2F_EventScript_FossilFriend::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_FOSSIL_FROM_MT_MOON, MtMoon_B2F_EventScript_FossilFriendAfter
+	msgbox MtMoon_B2F_Text_FossilFriendBefore
+	release
+	end
+
+MtMoon_B2F_EventScript_FossilFriendAfter::
+	msgbox MtMoon_B2F_Text_FossilFriendAfter
+	release
+	end
+
+MtMoon_B2F_Text_YouWantRootFossil::
+	.string "You want the ROOT FOSSIL?$"
+
+MtMoon_B2F_Text_ObtainedRootFossil::
+	.string "{PLAYER} obtained the\n"
+	.string "ROOT FOSSIL!$"
+
+MtMoon_B2F_Text_YouWantClawFossil::
+	.string "You want the CLAW FOSSIL?$"
+
+MtMoon_B2F_Text_ObtainedClawFossil::
+	.string "{PLAYER} obtained the\n"
+	.string "CLAW FOSSIL!$"
+
+MtMoon_B2F_Text_WellSplitTheRest::
+	.string "MIGUEL: All right, that one's\n"
+	.string "yours. My friends and I will\l"
+	.string "split the other three!$"
+
+MtMoon_B2F_Text_AideOutsideRevives::
+	.string "Oh, and one of PROF. OAK's AIDES\n"
+	.string "is waiting just outside MT. MOON.\p"
+	.string "I hear the AIDE can bring\n"
+	.string "fossils back to life!$"
+
+MtMoon_B2F_Text_FossilFriendBefore::
+	.string "MIGUEL found these fossils first!\n"
+	.string "We're just here to help dig.$"
+
+MtMoon_B2F_Text_FossilFriendAfter::
+	.string "We split the fossils fair and\n"
+	.string "square. I can't wait to see\l"
+	.string "what mine turns into!$"
 
 MtMoon_B2F_EventScript_Grunt1::
 	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT, MtMoon_B2F_Text_Grunt1Intro, MtMoon_B2F_Text_Grunt1Defeat
@@ -135,26 +181,24 @@ MtMoon_B2F_EventScript_Grunt4::
 
 MtMoon_B2F_Text_MiguelIntro::
 	.string "Hey, stop!\p"
-	.string "I found these fossils!\n"
-	.string "They're both mine!$"
+	.string "We found these fossils!\n"
+	.string "They're all ours!$"
 
 MtMoon_B2F_Text_MiguelDefeat::
 	.string "Okay!\n"
 	.string "I'll share!$"
 
 MtMoon_B2F_Text_WellEachTakeAFossil::
-	.string "We'll each take a fossil!\n"
-	.string "No being greedy!$"
+	.string "Fine, pick one fossil!\n"
+	.string "We'll share the rest!$"
 
 MtMoon_B2F_Text_ThenThisFossilIsMine::
 	.string "All right.\n"
 	.string "Then this fossil is mine!$"
 
 MtMoon_B2F_Text_LabOnCinnabarRegeneratesFossils::
-	.string "Far away, on CINNABAR ISLAND,\n"
-	.string "there's a POKéMON LAB.\p"
-	.string "They do research on regenerating\n"
-	.string "fossils.$"
+	.string "PROF. OAK's AIDE outside MT. MOON\n"
+	.string "can bring your fossil back to life!$"
 
 MtMoon_B2F_Text_Grunt1Intro::
 	.string "We, TEAM ROCKET, shall find the\n"

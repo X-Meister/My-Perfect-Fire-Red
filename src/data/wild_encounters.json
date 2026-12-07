@@ -14519,11 +14519,6 @@
                 "species": "SPECIES_GIRAFARIG"
               },
               {
-                "min_level": 22,
-                "max_level": 27,
-                "species": "SPECIES_VENONAT"
-              },
-              {
                 "min_level": 26,
                 "max_level": 31,
                 "species": "SPECIES_CHANSEY"
@@ -14537,6 +14532,11 @@
                 "min_level": 26,
                 "max_level": 31,
                 "species": "SPECIES_PINSIR"
+              },
+              {
+                "min_level": 26,
+                "max_level": 31,
+                "species": "SPECIES_AERODACTYL"
               }
             ]
           },
@@ -14673,11 +14673,6 @@
                 "species": "SPECIES_GIRAFARIG"
               },
               {
-                "min_level": 22,
-                "max_level": 27,
-                "species": "SPECIES_VENONAT"
-              },
-              {
                 "min_level": 26,
                 "max_level": 31,
                 "species": "SPECIES_CHANSEY"
@@ -14691,6 +14686,11 @@
                 "min_level": 26,
                 "max_level": 31,
                 "species": "SPECIES_PINSIR"
+              },
+              {
+                "min_level": 26,
+                "max_level": 31,
+                "species": "SPECIES_AERODACTYL"
               }
             ]
           },
@@ -14802,11 +14802,6 @@
                 "species": "SPECIES_EXEGGCUTE"
               },
               {
-                "min_level": 22,
-                "max_level": 29,
-                "species": "SPECIES_EXEGGCUTE"
-              },
-              {
                 "min_level": 25,
                 "max_level": 31,
                 "species": "SPECIES_PHANPY"
@@ -14842,9 +14837,14 @@
                 "species": "SPECIES_TAUROS"
               },
               {
-                "min_level": 25,
-                "max_level": 31,
-                "species": "SPECIES_AIPOM"
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_AERODACTYL"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_LILEEP"
               }
             ]
           },
@@ -14862,19 +14862,19 @@
                 "species": "SPECIES_PSYDUCK"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 24,
+                "max_level": 33,
+                "species": "SPECIES_OMANYTE"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 24,
+                "max_level": 33,
+                "species": "SPECIES_KABUTO"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 24,
+                "max_level": 33,
+                "species": "SPECIES_KABUTO"
               }
             ]
           },
@@ -14956,11 +14956,6 @@
                 "species": "SPECIES_EXEGGCUTE"
               },
               {
-                "min_level": 22,
-                "max_level": 29,
-                "species": "SPECIES_EXEGGCUTE"
-              },
-              {
                 "min_level": 25,
                 "max_level": 31,
                 "species": "SPECIES_PHANPY"
@@ -14996,9 +14991,14 @@
                 "species": "SPECIES_TAUROS"
               },
               {
-                "min_level": 25,
-                "max_level": 31,
-                "species": "SPECIES_AIPOM"
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_AERODACTYL"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_LILEEP"
               }
             ]
           },
@@ -15016,19 +15016,19 @@
                 "species": "SPECIES_PSYDUCK"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 24,
+                "max_level": 33,
+                "species": "SPECIES_OMANYTE"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 24,
+                "max_level": 33,
+                "species": "SPECIES_KABUTO"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 24,
+                "max_level": 33,
+                "species": "SPECIES_KABUTO"
               }
             ]
           },
@@ -15150,9 +15150,9 @@
                 "species": "SPECIES_TAUROS_PALDEA_AQUA"
               },
               {
-                "min_level": 26,
-                "max_level": 31,
-                "species": "SPECIES_GLIGAR"
+                "min_level": 28,
+                "max_level": 32,
+                "species": "SPECIES_ANORITH"
               }
             ]
           },
@@ -15165,9 +15165,9 @@
                 "species": "SPECIES_PSYDUCK"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 24,
+                "max_level": 33,
+                "species": "SPECIES_KABUTO"
               },
               {
                 "min_level": 20,
@@ -15304,9 +15304,9 @@
                 "species": "SPECIES_TAUROS_PALDEA_AQUA"
               },
               {
-                "min_level": 26,
-                "max_level": 31,
-                "species": "SPECIES_GLIGAR"
+                "min_level": 28,
+                "max_level": 32,
+                "species": "SPECIES_ANORITH"
               }
             ]
           },
@@ -15319,9 +15319,9 @@
                 "species": "SPECIES_PSYDUCK"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 24,
+                "max_level": 33,
+                "species": "SPECIES_KABUTO"
               },
               {
                 "min_level": 20,
@@ -15418,11 +15418,6 @@
                 "species": "SPECIES_NIDORAN_M"
               },
               {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_NIDORAN_M"
-              },
-              {
                 "min_level": 25,
                 "max_level": 30,
                 "species": "SPECIES_YANMA"
@@ -15458,9 +15453,14 @@
                 "species": "SPECIES_HERACROSS"
               },
               {
-                "min_level": 25,
-                "max_level": 30,
-                "species": "SPECIES_KANGASKHAN"
+                "min_level": 27,
+                "max_level": 32,
+                "species": "SPECIES_LILEEP"
+              },
+              {
+                "min_level": 27,
+                "max_level": 32,
+                "species": "SPECIES_ANORITH"
               }
             ]
           },
@@ -15488,9 +15488,9 @@
                 "species": "SPECIES_PSYDUCK"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 28,
+                "max_level": 35,
+                "species": "SPECIES_OMANYTE"
               }
             ]
           },
@@ -15572,11 +15572,6 @@
                 "species": "SPECIES_NIDORAN_M"
               },
               {
-                "min_level": 22,
-                "max_level": 28,
-                "species": "SPECIES_NIDORAN_M"
-              },
-              {
                 "min_level": 25,
                 "max_level": 30,
                 "species": "SPECIES_YANMA"
@@ -15612,9 +15607,14 @@
                 "species": "SPECIES_HERACROSS"
               },
               {
-                "min_level": 25,
-                "max_level": 30,
-                "species": "SPECIES_KANGASKHAN"
+                "min_level": 27,
+                "max_level": 32,
+                "species": "SPECIES_LILEEP"
+              },
+              {
+                "min_level": 27,
+                "max_level": 32,
+                "species": "SPECIES_ANORITH"
               }
             ]
           },
@@ -15642,9 +15642,9 @@
                 "species": "SPECIES_PSYDUCK"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 28,
+                "max_level": 35,
+                "species": "SPECIES_OMANYTE"
               }
             ]
           },

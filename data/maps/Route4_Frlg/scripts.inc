@@ -95,3 +95,97 @@ Route4_Text_PeopleLikeAndRespectBrock::
 	.string "People like and respect him.\p"
 	.string "I want to become a GYM LEADER\n"
 	.string "like him.$"
+
+@ My Perfect Fire Red: Oak's Aide outside Mt. Moon revives fossils at Lv 5.
+Route4_EventScript_FossilAide::
+	lock
+	faceplayer
+	checkitem ITEM_HELIX_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Route4_EventScript_FossilAideHelix
+	checkitem ITEM_DOME_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Route4_EventScript_FossilAideDome
+	checkitem ITEM_ROOT_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Route4_EventScript_FossilAideRoot
+	checkitem ITEM_CLAW_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Route4_EventScript_FossilAideClaw
+	checkitem ITEM_OLD_AMBER
+	goto_if_eq VAR_RESULT, TRUE, Route4_EventScript_FossilAideAmber
+	msgbox Route4_Text_FossilAideNoFossil
+	release
+	end
+
+Route4_EventScript_FossilAideHelix::
+	setvar VAR_0x8008, ITEM_HELIX_FOSSIL
+	setvar VAR_0x8009, SPECIES_OMANYTE
+	goto Route4_EventScript_FossilAideOffer
+	end
+
+Route4_EventScript_FossilAideDome::
+	setvar VAR_0x8008, ITEM_DOME_FOSSIL
+	setvar VAR_0x8009, SPECIES_KABUTO
+	goto Route4_EventScript_FossilAideOffer
+	end
+
+Route4_EventScript_FossilAideRoot::
+	setvar VAR_0x8008, ITEM_ROOT_FOSSIL
+	setvar VAR_0x8009, SPECIES_LILEEP
+	goto Route4_EventScript_FossilAideOffer
+	end
+
+Route4_EventScript_FossilAideClaw::
+	setvar VAR_0x8008, ITEM_CLAW_FOSSIL
+	setvar VAR_0x8009, SPECIES_ANORITH
+	goto Route4_EventScript_FossilAideOffer
+	end
+
+Route4_EventScript_FossilAideAmber::
+	setvar VAR_0x8008, ITEM_OLD_AMBER
+	setvar VAR_0x8009, SPECIES_AERODACTYL
+	goto Route4_EventScript_FossilAideOffer
+	end
+
+Route4_EventScript_FossilAideOffer::
+	bufferitemname STR_VAR_1, VAR_0x8008
+	bufferspeciesname STR_VAR_2, VAR_0x8009
+	msgbox Route4_Text_FossilAideOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route4_EventScript_FossilAideDecline
+	givemon VAR_0x8009, 5
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Route4_EventScript_FossilAideNoRoom
+	removeitem VAR_0x8008
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	msgbox Route4_Text_FossilAideRevived
+	waitfanfare
+	release
+	end
+
+Route4_EventScript_FossilAideDecline::
+	msgbox Route4_Text_FossilAideDecline
+	release
+	end
+
+Route4_EventScript_FossilAideNoRoom::
+	msgbox Route4_Text_FossilAideNoRoom
+	release
+	end
+
+Route4_Text_FossilAideNoFossil::
+	.string "Hi! I'm one of PROF. OAK's AIDES.\p"
+	.string "I can bring POKéMON fossils back\n"
+	.string "to life. Bring me one any time!$"
+
+Route4_Text_FossilAideOffer::
+	.string "Hi! I'm one of PROF. OAK's AIDES.\p"
+	.string "Oh! That's a {STR_VAR_1}!\n"
+	.string "Shall I bring {STR_VAR_2} back\l"
+	.string "to life for you?$"
+
+Route4_Text_FossilAideRevived::
+	.string "{PLAYER} received {STR_VAR_2}!$"
+
+Route4_Text_FossilAideDecline::
+	.string "Come back any time you change\n"
+	.string "your mind!$"
+
+Route4_Text_FossilAideNoRoom::
+	.string "Your party and boxes are full!\n"
+	.string "Make some room first.$"
