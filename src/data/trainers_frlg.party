@@ -14266,17 +14266,17 @@ IVs: 0 Atk
 - Heat Wave
 - Solar Beam
 - Will-O-Wisp
-- Nasty Plot
+- Protect
 
 Gouging Fire @ Life Orb
 Ability: Protosynthesis
 Level: 70
 EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Raging Fury
-- Dragon Claw
-- Morning Sun
-- Dragon Dance
+Jolly Nature
+- Heat Crash
+- Breaking Swipe
+- Howl
+- Burning Bulwark
 
 Arcanine-Hisui @ Choice Band
 Ability: Rock Head
@@ -14286,7 +14286,7 @@ Adamant Nature
 - Head Smash
 - Flare Blitz
 - Extreme Speed
-- Wild Charge
+- Close Combat
 
 Typhlosion-Hisui @ Volcanic Core
 Ability: Blaze
@@ -14295,9 +14295,9 @@ EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Eruption
+- Heat Wave
 - Shadow Ball
-- Focus Blast
-- Extrasensory
+- Protect
 
 Magmortar @ Assault Vest
 Ability: Vital Spirit
@@ -14307,19 +14307,19 @@ Modest Nature
 IVs: 0 Atk
 - Fire Blast
 - Thunderbolt
-- Focus Blast
+- Solar Beam
 - Clear Smog
 
 Charizard @ Charizardite Y
-Ability: Solar Power
+Ability: Blaze
 Level: 74
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
-- Solar Beam
 - Heat Wave
-- Focus Blast
-- Air Slash
+- Weather Ball
+- Solar Beam
+- Protect
 
 === TRAINER_ROCKET_JESSIE_REMATCH ===
 Name: JESSIE
