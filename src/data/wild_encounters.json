@@ -13205,11 +13205,6 @@
                 "species": "SPECIES_DIGLETT"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_TRAPINCH"
-              },
-              {
                 "min_level": 15,
                 "max_level": 25,
                 "species": "SPECIES_DIGLETT"
@@ -13220,14 +13215,14 @@
                 "species": "SPECIES_TRAPINCH"
               },
               {
+                "min_level": 20,
+                "max_level": 29,
+                "species": "SPECIES_BALTOY"
+              },
+              {
                 "min_level": 15,
                 "max_level": 25,
                 "species": "SPECIES_DIGLETT"
-              },
-              {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_TRAPINCH"
               },
               {
                 "min_level": 23,
@@ -13240,6 +13235,11 @@
                 "species": "SPECIES_TRAPINCH"
               },
               {
+                "min_level": 20,
+                "max_level": 29,
+                "species": "SPECIES_BALTOY"
+              },
+              {
                 "min_level": 23,
                 "max_level": 31,
                 "species": "SPECIES_DUGTRIO"
@@ -13247,7 +13247,7 @@
               {
                 "min_level": 20,
                 "max_level": 29,
-                "species": "SPECIES_TRAPINCH"
+                "species": "SPECIES_BALTOY"
               },
               {
                 "min_level": 23,
@@ -13274,11 +13274,6 @@
                 "species": "SPECIES_DIGLETT"
               },
               {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_TRAPINCH"
-              },
-              {
                 "min_level": 15,
                 "max_level": 25,
                 "species": "SPECIES_DIGLETT"
@@ -13289,14 +13284,14 @@
                 "species": "SPECIES_TRAPINCH"
               },
               {
+                "min_level": 20,
+                "max_level": 29,
+                "species": "SPECIES_BALTOY"
+              },
+              {
                 "min_level": 15,
                 "max_level": 25,
                 "species": "SPECIES_DIGLETT"
-              },
-              {
-                "min_level": 20,
-                "max_level": 29,
-                "species": "SPECIES_TRAPINCH"
               },
               {
                 "min_level": 23,
@@ -13309,6 +13304,11 @@
                 "species": "SPECIES_TRAPINCH"
               },
               {
+                "min_level": 20,
+                "max_level": 29,
+                "species": "SPECIES_BALTOY"
+              },
+              {
                 "min_level": 23,
                 "max_level": 31,
                 "species": "SPECIES_DUGTRIO"
@@ -13316,7 +13316,7 @@
               {
                 "min_level": 20,
                 "max_level": 29,
-                "species": "SPECIES_TRAPINCH"
+                "species": "SPECIES_BALTOY"
               },
               {
                 "min_level": 23,
@@ -31240,9 +31240,9 @@
                 "species": "SPECIES_KRABBY"
               },
               {
-                "min_level": 15,
-                "max_level": 21,
-                "species": "SPECIES_KRABBY"
+                "min_level": 18,
+                "max_level": 24,
+                "species": "SPECIES_QWILFISH"
               },
               {
                 "min_level": 20,
@@ -31262,7 +31262,7 @@
               {
                 "min_level": 24,
                 "max_level": 33,
-                "species": "SPECIES_CHINCHOU"
+                "species": "SPECIES_QWILFISH"
               },
               {
                 "min_level": 28,
@@ -31394,9 +31394,9 @@
                 "species": "SPECIES_KRABBY"
               },
               {
-                "min_level": 15,
-                "max_level": 21,
-                "species": "SPECIES_KRABBY"
+                "min_level": 18,
+                "max_level": 24,
+                "species": "SPECIES_QWILFISH"
               },
               {
                 "min_level": 20,
@@ -31416,7 +31416,7 @@
               {
                 "min_level": 24,
                 "max_level": 33,
-                "species": "SPECIES_CHINCHOU"
+                "species": "SPECIES_QWILFISH"
               },
               {
                 "min_level": 28,
