@@ -316,8 +316,9 @@ VermilionCity_Gym_Text_ReceivedTM34FromLtSurge::
 	.string "from LT. SURGE.$"
 
 VermilionCity_Gym_Text_ExplainTM34::
-	.string "TM34 contains SHOCK WAVE!\p"
-	.string "Teach it to an ELECTRIC POKéMON!$"
+	.string "TM34 contains VOLT SWITCH!\p"
+	.string "Hit the foe, then switch out!\n"
+	.string "That's lightning-fast strategy!$"
 
 VermilionCity_Gym_Text_MakeRoomInYourBag::
 	.string "Yo, kid, make room in your BAG!$"

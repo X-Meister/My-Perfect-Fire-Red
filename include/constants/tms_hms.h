@@ -8,10 +8,10 @@
     F(CALM_MIND) \
     F(ROAR) \
     F(TOXIC) \
-    F(HAIL) \
+    F(SNOWSCAPE) \
     F(BULK_UP) \
     F(BULLET_SEED) \
-    F(HIDDEN_POWER) \
+    F(U_TURN) \
     F(SUNNY_DAY) \
     F(TAUNT) \
     F(ICE_BEAM) \
@@ -21,36 +21,36 @@
     F(PROTECT) \
     F(RAIN_DANCE) \
     F(GIGA_DRAIN) \
-    F(SAFEGUARD) \
-    F(FRUSTRATION) \
+    F(WILL_O_WISP) \
+    F(KNOCK_OFF) \
     F(SOLAR_BEAM) \
-    F(IRON_TAIL) \
+    F(IRON_HEAD) \
     F(THUNDERBOLT) \
     F(THUNDER) \
     F(EARTHQUAKE) \
-    F(RETURN) \
+    F(BODY_SLAM) \
     F(DIG) \
     F(PSYCHIC) \
     F(SHADOW_BALL) \
     F(BRICK_BREAK) \
-    F(DOUBLE_TEAM) \
+    F(STEALTH_ROCK) \
     F(REFLECT) \
-    F(SHOCK_WAVE) \
+    F(VOLT_SWITCH) \
     F(FLAMETHROWER) \
     F(SLUDGE_BOMB) \
     F(SANDSTORM) \
     F(FIRE_BLAST) \
     F(ROCK_TOMB) \
     F(AERIAL_ACE) \
-    F(TORMENT) \
+    F(DARK_PULSE) \
     F(FACADE) \
-    F(SECRET_POWER) \
+    F(SEED_BOMB) \
     F(REST) \
-    F(ATTRACT) \
+    F(SWORDS_DANCE) \
     F(THIEF) \
-    F(STEEL_WING) \
+    F(FLASH_CANNON) \
     F(SKILL_SWAP) \
-    F(SNATCH) \
+    F(NASTY_PLOT) \
     F(OVERHEAT)
 
 #define FOREACH_HM(F) \
