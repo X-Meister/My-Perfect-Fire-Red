@@ -136,6 +136,7 @@ enum HoldEffect
     HOLD_EFFECT_OGERPON_MASK,
     // Gen2 hold effect
     HOLD_EFFECT_BERSERK_GENE,
+    HOLD_EFFECT_VOLCANIC_CORE, // My Perfect Fire Red: Typhlosion's signature item
     HOLD_EFFECT_COUNT
 };
 

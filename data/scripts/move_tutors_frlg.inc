@@ -577,3 +577,51 @@ Movement_JumpInPlaceRight:
 Text_MoveCanOnlyBeLearnedOnce::
 	.string "This move can be learned only\n"
 	.string "once. Is that okay?$"
+
+@ My Perfect Fire Red: Lavender channeler teaches HEX and explains how Quilava evolves into Hisuian Typhlosion.
+LavenderTown_PokemonCenter_1F_EventScript_HexChanneler::
+	lock
+	faceplayer
+	msgbox Text_HexChannelerLegend
+	msgbox Text_HexChannelerTeach, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_HexChannelerDeclined
+	msgbox Text_HexChannelerWhichMon
+	setvar VAR_0x8005, MOVE_HEX
+	call EventScript_ChooseMoveTutorMon
+	goto_if_eq VAR_RESULT, FALSE, EventScript_HexChannelerDeclined
+	msgbox Text_HexChannelerTaught
+	release
+	end
+
+EventScript_HexChannelerDeclined::
+	msgbox Text_HexChannelerDeclined
+	release
+	end
+
+Text_HexChannelerLegend::
+	.string "Long ago, in a cold land called\n"
+	.string "HISUI, the flames of TYPHLOSION\l"
+	.string "burned with restless spirits.\p"
+	.string "If a QUILAVA knows the move HEX\n"
+	.string "when it reaches Lv. 36…\p"
+	.string "…it will become that ghostly\n"
+	.string "TYPHLOSION of legend.\p"
+	.string "If it does not know HEX, it grows\n"
+	.string "into the TYPHLOSION you know.$"
+
+Text_HexChannelerTeach::
+	.string "The spirits here taught me HEX.\n"
+	.string "Shall I pass it to your\l"
+	.string "CYNDAQUIL or QUILAVA?$"
+
+Text_HexChannelerWhichMon::
+	.string "Which POKéMON should listen\n"
+	.string "to the spirits?$"
+
+Text_HexChannelerTaught::
+	.string "The spirits are with it now.\n"
+	.string "Raise it with care…$"
+
+Text_HexChannelerDeclined::
+	.string "Come back if the spirits\n"
+	.string "call to you…$"

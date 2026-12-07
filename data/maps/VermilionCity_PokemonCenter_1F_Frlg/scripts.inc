@@ -34,12 +34,12 @@ VermilionCity_PokemonCenter_1F_EventScript_MegaAide::
 	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
 	end
 
-@ Johto and Hoenn trios (Typhlosion has no Mega, so Cyndaquil players get Houndoominite).
+@ Johto and Hoenn trios. Typhlosion has no Mega, so Cyndaquil players get its signature Volcanic Core.
 VermilionCity_PokemonCenter_1F_EventScript_MegaAideJohto::
 	switch VAR_STARTER_MON
 	case 0, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_MEGANIUMITE
 	case 1, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_FERALIGITE
-	case 2, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_HOUNDOOMINITE
+	case 2, VermilionCity_PokemonCenter_1F_EventScript_MegaAideVolcanicCore
 	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
 	end
 
@@ -61,8 +61,10 @@ VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_FERALIGITE::
 	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
 	end
 
-VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_HOUNDOOMINITE::
-	giveitem ITEM_HOUNDOOMINITE
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideVolcanicCore::
+	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideNoTyphlosionMega
+	giveitem ITEM_VOLCANIC_CORE
+	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideVolcanicCoreHint
 	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
 	end
 
@@ -203,3 +205,15 @@ VermilionCity_PokemonCenter_1F_Text_MegaAideExplain::
 	.string "Then you can MEGA EVOLVE it once\n"
 	.string "per battle. Other MEGA STONES are\l"
 	.string "hidden all over KANTO!$"
+
+VermilionCity_PokemonCenter_1F_Text_MegaAideNoTyphlosionMega::
+	.string "Hmm… TYPHLOSION has no MEGA STONE.\n"
+	.string "But the PROF. made this instead!$"
+
+VermilionCity_PokemonCenter_1F_Text_MegaAideVolcanicCoreHint::
+	.string "When TYPHLOSION holds the\n"
+	.string "VOLCANIC CORE, its SP. ATK and\l"
+	.string "SPEED rise, almost like a MEGA!\p"
+	.string "Oh, and a CHANNELER in LAVENDER's\n"
+	.string "POKéMON CENTER knows an old\l"
+	.string "legend about QUILAVA.$"

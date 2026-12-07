@@ -13939,6 +13939,24 @@ const struct ItemInfo gItemsInfo[] =
 
 // Battle Mechanic Key Items
 
+    [ITEM_VOLCANIC_CORE] =
+    {
+        .name = ITEM_NAME("Volcanic Core"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_VOLCANIC_CORE,
+        .description = COMPOUND_STRING(
+            "Typhlosion's core.\n"
+            "Ups its Sp. Atk a\n"
+            "lot and its Speed."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Magmarizer,
+        .iconPalette = gItemIconPalette_Magmarizer,
+    },
+
     [ITEM_MEGA_RING] =
     {
         .name = ITEM_NAME("Mega Ring"),
