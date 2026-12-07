@@ -239,25 +239,72 @@ CeladonCity_GameCorner_EventScript_DontPlaySlotMachine::
 	releaseall
 	end
 
+@ My Perfect Fire Red: every machine runs the HGSS-style flip-panel game instead of slots.
 CeladonCity_GameCorner_EventScript_SlotMachine::
 	goto_if_unset FLAG_GOT_COIN_CASE, CeladonCity_GameCorner_EventScript_SlotMachineNoCoinCase
-	msgbox CeladonCity_GameCorner_Text_SlotMachineWantToPlay, MSGBOX_YESNO
+	call CeladonCity_GameCorner_EventScript_FlipBufferLevel
+	msgbox CeladonCity_GameCorner_Text_FlipWantToPlay, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CeladonCity_GameCorner_EventScript_DontPlaySlotMachine
-	setfieldeffectargument 0, LOCALID_PLAYER
-#ifdef BUGFIX
-	setfieldeffectargument 1, MAP_NUM(MAP_CELADON_CITY_GAME_CORNER)
-	setfieldeffectargument 2, MAP_GROUP(MAP_CELADON_CITY_GAME_CORNER)
-#else
-	@ Map num/group were provided in the wrong order
-	setfieldeffectargument 1, MAP_GROUP(MAP_CELADON_CITY_GAME_CORNER)
-	setfieldeffectargument 2, MAP_NUM(MAP_CELADON_CITY_GAME_CORNER)
-#endif
-	dofieldeffect FLDEFF_SMILEY_FACE_ICON
-	waitfieldeffect FLDEFF_SMILEY_FACE_ICON
-	specialvar VAR_RESULT, GetRandomSlotMachineId
-	playslotmachine VAR_RESULT
+	goto_if_eq VAR_MPFR_FLIP_LEVEL, 0, CeladonCity_GameCorner_EventScript_FlipExplain
+CeladonCity_GameCorner_EventScript_FlipPlay::
+	copyvar VAR_0x8004, VAR_MPFR_FLIP_LEVEL
+	goto_if_ne VAR_0x8004, 0, CeladonCity_GameCorner_EventScript_FlipStart
+	setvar VAR_0x8004, 1
+CeladonCity_GameCorner_EventScript_FlipStart::
+	fadescreen FADE_TO_BLACK
+	special ShowVoltorbFlip
+	waitstate
+	copyvar VAR_0x8007, VAR_0x8004
+	goto_if_eq VAR_RESULT, 1, CeladonCity_GameCorner_EventScript_FlipWin
+	goto_if_eq VAR_RESULT, 2, CeladonCity_GameCorner_EventScript_FlipQuit
+	@ Lost: level drops to the number of cards flipped (minimum 1).
+	goto_if_ge VAR_0x8006, VAR_0x8007, CeladonCity_GameCorner_EventScript_FlipLoseMsg
+	copyvar VAR_MPFR_FLIP_LEVEL, VAR_0x8006
+	goto_if_ne VAR_MPFR_FLIP_LEVEL, 0, CeladonCity_GameCorner_EventScript_FlipLoseMsg
+	setvar VAR_MPFR_FLIP_LEVEL, 1
+CeladonCity_GameCorner_EventScript_FlipLoseMsg::
+	call CeladonCity_GameCorner_EventScript_FlipBufferLevel
+	msgbox CeladonCity_GameCorner_Text_FlipLost
+	goto CeladonCity_GameCorner_EventScript_FlipAgain
+	end
+
+CeladonCity_GameCorner_EventScript_FlipWin::
+	addcoins VAR_0x8005
+	goto_if_ge VAR_0x8007, 8, CeladonCity_GameCorner_EventScript_FlipWinMsg
+	addvar VAR_0x8007, 1
+	copyvar VAR_MPFR_FLIP_LEVEL, VAR_0x8007
+CeladonCity_GameCorner_EventScript_FlipWinMsg::
+	buffernumberstring STR_VAR_2, VAR_0x8005
+	call CeladonCity_GameCorner_EventScript_FlipBufferLevel
+	playse SE_SHOP
+	msgbox CeladonCity_GameCorner_Text_FlipWon
+	goto CeladonCity_GameCorner_EventScript_FlipAgain
+	end
+
+CeladonCity_GameCorner_EventScript_FlipQuit::
+	addcoins VAR_0x8005
+	buffernumberstring STR_VAR_2, VAR_0x8005
+	call CeladonCity_GameCorner_EventScript_FlipBufferLevel
+	msgbox CeladonCity_GameCorner_Text_FlipQuit
+CeladonCity_GameCorner_EventScript_FlipAgain::
+	msgbox CeladonCity_GameCorner_Text_FlipPlayAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, CeladonCity_GameCorner_EventScript_FlipPlay
 	releaseall
 	end
+
+CeladonCity_GameCorner_EventScript_FlipExplain::
+	setvar VAR_MPFR_FLIP_LEVEL, 1
+	msgbox CeladonCity_GameCorner_Text_FlipRules
+	goto CeladonCity_GameCorner_EventScript_FlipPlay
+	end
+
+CeladonCity_GameCorner_EventScript_FlipBufferLevel::
+	copyvar VAR_0x8007, VAR_MPFR_FLIP_LEVEL
+	goto_if_ne VAR_0x8007, 0, CeladonCity_GameCorner_EventScript_FlipBufferLevelDone
+	setvar VAR_0x8007, 1
+CeladonCity_GameCorner_EventScript_FlipBufferLevelDone::
+	buffernumberstring STR_VAR_1, VAR_0x8007
+	return
 
 CeladonCity_GameCorner_EventScript_SlotMachine1::
 	lockall
@@ -612,3 +659,33 @@ CeladonCity_GameCorner_Text_SomeonesKeys::
 	.string "Someone's keys!\n"
 	.string "They'll be back.$"
 
+
+CeladonCity_GameCorner_Text_FlipWantToPlay::
+	.string "It's a flip-panel game!\n"
+	.string "LEVEL {STR_VAR_1}. Want to play?$"
+
+CeladonCity_GameCorner_Text_FlipRules::
+	.string "Flip panels to find ×2 and ×3\n"
+	.string "cards. Your COINS multiply!\p"
+	.string "Each row and column shows its total\n"
+	.string "and how many VOLTORB are hidden.\p"
+	.string "Flip a VOLTORB and you lose this\n"
+	.string "round's COINS.\p"
+	.string "L and R pick a memo mark, A flips\n"
+	.string "or marks. B quits and keeps COINS.$"
+
+CeladonCity_GameCorner_Text_FlipWon::
+	.string "Board cleared! You got\n"
+	.string "{STR_VAR_2} COINS!\p"
+	.string "Now at LEVEL {STR_VAR_1}!$"
+
+CeladonCity_GameCorner_Text_FlipLost::
+	.string "Oh no! You get 0 COINS!\n"
+	.string "Now at LEVEL {STR_VAR_1}.$"
+
+CeladonCity_GameCorner_Text_FlipQuit::
+	.string "You quit and kept\n"
+	.string "{STR_VAR_2} COINS.$"
+
+CeladonCity_GameCorner_Text_FlipPlayAgain::
+	.string "Play again?$"

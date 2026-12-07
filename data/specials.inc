@@ -638,3 +638,4 @@ gSpecials::
 	def_special CheckAddCoins
 	def_special CountPlayerBadges
 	def_special GetMpfrStarterSpecies
+	def_special ShowVoltorbFlip
