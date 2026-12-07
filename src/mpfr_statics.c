@@ -13,6 +13,8 @@
 #include "constants/battle.h"
 #include "battle.h"
 #include "random.h"
+#include "field_weather.h"
+#include "constants/weather.h"
 #include "event_object_movement.h"
 
 struct MpfrStatic
@@ -37,8 +39,8 @@ static const struct MpfrStatic sMpfrStatics[] =
     { MAPID(MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER),    SPECIES_REGIROCK,    65, FALSE, 0, 0 },
     { MAPID(MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK),          SPECIES_REGICE,         65, FALSE, 0, 0 },
     { MAPID(MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER), SPECIES_REGISTEEL,   65, FALSE, 0, 0 },
-    { MAPID(MAP_SEAFOAM_ISLANDS_B4F),                    SPECIES_KYOGRE,         70, FALSE, 0, 0 },
-    { MAPID(MAP_MT_EMBER_RUBY_PATH_B5F),                 SPECIES_GROUDON,        70, FALSE, 0, 0 },
+    { MAPID(MAP_SEAFOAM_ISLANDS_B4F),                    SPECIES_KYOGRE,         70, FALSE, 0, 0, FLAG_MPFR_JIRACHI_EVENT_DONE },
+    { MAPID(MAP_MT_EMBER_RUBY_PATH_B5F),                 SPECIES_GROUDON,        70, FALSE, 0, 0, FLAG_MPFR_JIRACHI_EVENT_DONE },
     { MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY), SPECIES_RAYQUAZA,       70, FALSE, SPECIES_KYOGRE, SPECIES_GROUDON },
     { MAPID(MAP_SIX_ISLAND_DOTTED_HOLE_B4F),             SPECIES_ARTICUNO_GALAR, 65, FALSE, 0, 0 },
     { MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE),   SPECIES_ZAPDOS_GALAR,   65, FALSE, 0, 0 },
@@ -115,10 +117,36 @@ static void UpdateEventProfVisibility(void)
     }
 }
 
+static bool32 IsStaticDoneBySpecies(u16 species)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sMpfrStatics); i++)
+        if (sMpfrStatics[i].species == species)
+            return FlagGet(FLAG_MPFR_STATIC_DONE_START + i);
+    return FALSE;
+}
+
+// Weather trio quest: rain near Seafoam while Kyogre is free, drought near Mt. Ember while Groudon is free,
+// and the rain/sun clash over Sevault Canyon once both are caught, until Rayquaza is caught or knocked out.
+static void UpdateWeatherTrioWeather(void)
+{
+    u16 id = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        return;
+    if ((id == MAPID(MAP_ROUTE19) || id == MAPID(MAP_ROUTE20)) && !IsStaticDoneBySpecies(SPECIES_KYOGRE))
+        SetSavedWeather(WEATHER_DOWNPOUR);
+    else if ((id == MAPID(MAP_ONE_ISLAND_KINDLE_ROAD) || id == MAPID(MAP_MT_EMBER_EXTERIOR)) && !IsStaticDoneBySpecies(SPECIES_GROUDON))
+        SetSavedWeather(WEATHER_DROUGHT);
+    else if ((id == MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE) || id == MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON))
+             && IsCaught(SPECIES_KYOGRE) && IsCaught(SPECIES_GROUDON) && !IsStaticDoneBySpecies(SPECIES_RAYQUAZA))
+        SetSavedWeather(WEATHER_ABNORMAL);
+}
+
 void MpfrUpdateStaticVisibility(void)
 {
     s32 i = FindCurrentStatic();
     UpdateEventProfVisibility();
+    UpdateWeatherTrioWeather();
     if (i >= 0 && IsStaticAvailable(i))
         FlagClear(FLAG_MPFR_STATIC_HIDE);
     else
@@ -132,7 +160,10 @@ void MpfrSetupStaticBattle(void)
     gSpecialVar_Result = FALSE;
     if (i < 0 || !IsStaticAvailable(i))
         return;
-    CreateScriptedWildMon(sMpfrStatics[i].species, sMpfrStatics[i].level, ITEM_NONE);
+    // Kyogre and Groudon carry their Primal orbs (user)
+    CreateScriptedWildMon(sMpfrStatics[i].species, sMpfrStatics[i].level,
+                          sMpfrStatics[i].species == SPECIES_KYOGRE ? ITEM_BLUE_ORB
+                        : sMpfrStatics[i].species == SPECIES_GROUDON ? ITEM_RED_ORB : ITEM_NONE);
     if (sMpfrStatics[i].paradox)
         SetBoxMonPerfectIVs(&gParties[B_TRAINER_OPPONENT_A][0].box, 3);
     gSpecialVar_0x8004 = sMpfrStatics[i].species;
