@@ -1,4 +1,5 @@
 #include "global.h"
+#include "badge_scaled_trainers.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -4869,6 +4870,7 @@ static void KeepMoveSelectorVisible(u8 firstSpriteId)
 static inline bool32 ShouldShowMoveRelearner(void)
 {
     return (P_SUMMARY_SCREEN_MOVE_RELEARNER
+         && CountPlayerBadges() >= MPFR_RELEARNER_BADGES // My Perfect Fire Red: unlocks mid-game
          && !sMonSummaryScreen->lockMovesFlag
          && sMonSummaryScreen->mode != SUMMARY_MODE_BOX_CURSOR
          && sMonSummaryScreen->hasRelearnableMoves

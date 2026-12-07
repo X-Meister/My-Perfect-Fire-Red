@@ -49,6 +49,7 @@ Info taken from https://bulbapedia.bulbagarden.net/wiki/Stats_judge.
 
 // Move Relearner summary screen
 #define P_SUMMARY_SCREEN_MOVE_RELEARNER  TRUE   // If TRUE, shows an option for Pokémon to relearn moves on the summary screen moves page.
+#define MPFR_RELEARNER_BADGES            4      // My Perfect Fire Red: badges needed before the summary-screen relearner (level-up, egg, TM, tutor moves) appears.
 #define P_SUMMARY_MOVE_RELEARNER_FULL_PP TRUE   // If TRUE, the move relearner in the summary screen restores relearned moves' PP to full.
 
 #endif // GUARD_CONFIG_SUMMARY_SCREEN_H
