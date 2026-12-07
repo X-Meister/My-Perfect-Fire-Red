@@ -39,6 +39,7 @@ struct MpfrStatic
 };
 
 #define MPFR_TRIO_STAGE_PARADOX 4
+#define MPFR_STATIC_FLAG_SLOTS 24 // 0x4C3-0x4DA done, 0x4DB-0x4F2 caught
 
 #define MAPID(m) ((MAP_GROUP(m) << 8) | MAP_NUM(m))
 
@@ -70,9 +71,11 @@ static const struct MpfrStatic sMpfrStatics[] =
     { MAPID(MAP_SAFFRON_CITY_DOJO),                      SPECIES_IRON_HANDS,     60, TRUE, 0, 0 },
     { MAPID(MAP_ROCK_TUNNEL_B1F),                        SPECIES_IRON_THORNS,    60, TRUE, 0, 0 },
     { MAPID(MAP_SILPH_CO_11F),                           SPECIES_IRON_VALIANT,   60, TRUE, 0, 0 },
+    // 25th entry: uses the old Celio gift flag as its done flag (0x4xx flags are all taken)
+    { MAPID(MAP_MT_MOON_1F),                             SPECIES_SCREAM_TAIL,    60, TRUE, 0, 0 },
 };
 
-STATIC_ASSERT(ARRAY_COUNT(sMpfrStatics) <= 24, MpfrStaticsFitFlags);
+STATIC_ASSERT(ARRAY_COUNT(sMpfrStatics) <= MPFR_STATIC_FLAG_SLOTS + 1, MpfrStaticsFitFlags);
 
 static bool32 IsCaught(u16 species)
 {
@@ -89,10 +92,22 @@ static s32 FindCurrentStatic(void)
     return -1;
 }
 
+static u16 StaticDoneFlag(u32 i)
+{
+    return i < MPFR_STATIC_FLAG_SLOTS ? FLAG_MPFR_STATIC_DONE_START + i : FLAG_MPFR_SCREAM_TAIL_DONE;
+}
+
+static bool32 IsStaticCaught(u32 i)
+{
+    if (i < MPFR_STATIC_FLAG_SLOTS)
+        return FlagGet(FLAG_MPFR_STATIC_CAUGHT_START + i);
+    return IsCaught(sMpfrStatics[i].species);
+}
+
 static bool32 IsStaticAvailable(u32 i)
 {
     const struct MpfrStatic *s = &sMpfrStatics[i];
-    if (!FlagGet(FLAG_SYS_GAME_CLEAR) || FlagGet(FLAG_MPFR_STATIC_DONE_START + i))
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR) || FlagGet(StaticDoneFlag(i)))
         return FALSE;
     if (s->require1 != SPECIES_NONE && !IsCaught(s->require1))
         return FALSE;
@@ -151,7 +166,7 @@ bool32 IsStaticDoneBySpecies(u16 species)
     u32 i;
     for (i = 0; i < ARRAY_COUNT(sMpfrStatics); i++)
         if (sMpfrStatics[i].species == species)
-            return FlagGet(FLAG_MPFR_STATIC_DONE_START + i);
+            return FlagGet(StaticDoneFlag(i));
     return FALSE;
 }
 
@@ -213,8 +228,8 @@ void MpfrMarkStaticDone(void)
     s32 i = FindCurrentStatic();
     if (i >= 0)
     {
-        FlagSet(FLAG_MPFR_STATIC_DONE_START + i);
-        if (gBattleOutcome == B_OUTCOME_CAUGHT)
+        FlagSet(StaticDoneFlag(i));
+        if (gBattleOutcome == B_OUTCOME_CAUGHT && i < MPFR_STATIC_FLAG_SLOTS)
             FlagSet(FLAG_MPFR_STATIC_CAUGHT_START + i);
     }
     FlagSet(FLAG_MPFR_STATIC_HIDE);
@@ -235,8 +250,8 @@ void MpfrResetStaticLegends(void)
     };
     u32 i;
     for (i = 0; i < ARRAY_COUNT(sMpfrStatics); i++)
-        if (!FlagGet(FLAG_MPFR_STATIC_CAUGHT_START + i))
-            FlagClear(FLAG_MPFR_STATIC_DONE_START + i);
+        if (!IsStaticCaught(i))
+            FlagClear(StaticDoneFlag(i));
     for (i = 0; i < ARRAY_COUNT(sVanilla); i++)
     {
         if (!IsCaught(sVanilla[i][0]))
@@ -246,16 +261,6 @@ void MpfrResetStaticLegends(void)
         }
     }
     MpfrReleaseRoamers();
-}
-
-// special: Celio's thanks for the Ruby. VAR_RESULT = MON_GIVEN_TO_PARTY / MON_GIVEN_TO_PC / MON_CANT_GIVE
-void MpfrGiveScreamTail(void)
-{
-    struct Pokemon mon;
-    CreateRandomMon(&mon, SPECIES_SCREAM_TAIL, 50);
-    SetBoxMonPerfectIVs(&mon.box, 3);
-    CalculateMonStats(&mon);
-    gSpecialVar_Result = GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
 }
 
 // ---- Deoxys form changer (Pewter Museum 2F meteorite) ----

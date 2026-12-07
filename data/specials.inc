@@ -316,7 +316,6 @@ gSpecials::
 	def_special MpfrSetupStaticBattle
 	def_special MpfrMarkStaticDone
 	def_special MpfrResetStaticLegends
-	def_special MpfrGiveScreamTail
 	def_special MpfrHasPartyDeoxys
 	def_special MpfrSetDeoxysForm
 	def_special MpfrPostStaticScene

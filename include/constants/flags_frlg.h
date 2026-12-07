@@ -32,7 +32,7 @@
 #define FLAG_MPFR_STATIC_HIDE          FLAG_0x4C2 // recomputed on every map load by MpfrUpdateStaticVisibility (src/mpfr_statics.c)
 #define FLAG_MPFR_STATIC_DONE_START    FLAG_0x4C3 // 0x4C3-0x4DA: one per postgame static, set when caught/defeated, cleared at Hall of Fame if not caught
 #define FLAG_MPFR_STATIC_CAUGHT_START  FLAG_0x4DB // 0x4DB-0x4F2: same statics, set only when caught
-#define FLAG_MPFR_GOT_SCREAM_TAIL      FLAG_0x4F3 // Celio's thanks for the Ruby
+#define FLAG_MPFR_SCREAM_TAIL_DONE     FLAG_0x4F3 // Scream Tail static (Mt. Moon 1F) done; was the Celio gift flag
 #define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
 #define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest
 #define FLAG_MPFR_JIRACHI_EVENT_DONE   FLAG_0x4F7 // Birch's scene in Mt. Moon B2F
