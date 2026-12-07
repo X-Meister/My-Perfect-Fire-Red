@@ -6,6 +6,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "badge_scaled_trainers.h"
 #include "battle_special.h"
 #include "battle_partner.h"
 #include "battle_tower.h"
@@ -2267,7 +2268,22 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
 }
 
+static void CreateNPCTrainerPartyInternal(struct Pokemon *party, u16 trainerNum);
+
+// My Perfect Fire Red: gym leaders and gym trainers scale with badge count.
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+{
+    u16 partyTrainerNum = GetBadgeScaledLeaderPartyTrainerId(trainerNum);
+    if (partyTrainerNum != trainerNum)
+    {
+        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(partyTrainerNum));
+        return;
+    }
+    CreateNPCTrainerPartyInternal(party, trainerNum);
+    ApplyBadgeScalingToTrainerParty(party, trainerNum);
+}
+
+static void CreateNPCTrainerPartyInternal(struct Pokemon *party, u16 trainerNum)
 {
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {

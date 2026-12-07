@@ -1,0 +1,93 @@
+#include "global.h"
+#include "badge_scaled_trainers.h"
+#include "event_data.h"
+#include "pokemon.h"
+#include "constants/flags.h"
+#include "constants/opponents.h"
+
+// My Perfect Fire Red: Yellow Legacy-style gym scaling. See src/data/badge_scaled_trainers.h.
+
+#if IS_FRLG
+#include "data/badge_scaled_trainers.h"
+
+static const struct BadgeScaledGym *FindGym(u16 trainerId, bool32 *isLeader)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sBadgeScaledGyms); i++)
+    {
+        const struct BadgeScaledGym *gym = &sBadgeScaledGyms[i];
+        if (gym->leader == trainerId)
+        {
+            *isLeader = TRUE;
+            return gym;
+        }
+        for (u32 j = 0; j < ARRAY_COUNT(gym->gymTrainers) && gym->gymTrainers[j] != 0; j++)
+        {
+            if (gym->gymTrainers[j] == trainerId)
+            {
+                *isLeader = FALSE;
+                return gym;
+            }
+        }
+    }
+    return NULL;
+}
+
+static u32 GetGymSlot(const struct BadgeScaledGym *gym)
+{
+    u32 slot = 0;
+    for (u32 flag = FLAG_BADGE01_GET; flag < FLAG_BADGE01_GET + NUM_BADGES; flag++)
+    {
+        if (flag != gym->badgeFlag && FlagGet(flag))
+            slot++;
+    }
+    return min(slot, NUM_BADGES - 1);
+}
+
+u16 GetBadgeScaledLeaderPartyTrainerId(u16 trainerId)
+{
+    bool32 isLeader;
+    const struct BadgeScaledGym *gym = FindGym(trainerId, &isLeader);
+    if (gym == NULL || !isLeader)
+        return trainerId;
+    u16 team = gym->leaderTeams[GetGymSlot(gym)];
+    return team != 0 ? team : trainerId;
+}
+
+void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId)
+{
+    bool32 isLeader;
+    const struct BadgeScaledGym *gym = FindGym(trainerId, &isLeader);
+    if (gym == NULL)
+        return;
+
+    u32 slot = GetGymSlot(gym);
+    if (isLeader && gym->leaderTeams[slot] != 0)
+        return; // Hand-made team for this slot.
+
+    s32 offset = (s32)sGymAceLevelBySlot[slot] - (s32)sGymAceLevelBySlot[gym->vanillaSlot];
+    if (offset == 0)
+        return;
+
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&party[i], MON_DATA_SPECIES);
+        if (species == SPECIES_NONE)
+            continue;
+        s32 level = (s32)GetMonData(&party[i], MON_DATA_LEVEL) + offset;
+        level = max(MIN_LEVEL, min(MAX_LEVEL, level));
+        u32 exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+        SetMonData(&party[i], MON_DATA_EXP, &exp);
+        SetMonData(&party[i], MON_DATA_LEVEL, &level);
+        CalculateMonStats(&party[i]);
+    }
+}
+#else
+u16 GetBadgeScaledLeaderPartyTrainerId(u16 trainerId)
+{
+    return trainerId;
+}
+
+void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId)
+{
+}
+#endif
