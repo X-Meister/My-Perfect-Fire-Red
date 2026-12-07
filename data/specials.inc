@@ -313,6 +313,12 @@ gSpecials::
 	def_special Script_ClearHeldMovement
 	def_special InitRoamer
 	def_special MpfrReleaseRoamers
+	def_special MpfrSetupStaticBattle
+	def_special MpfrMarkStaticDone
+	def_special MpfrResetStaticLegends
+	def_special MpfrGiveScreamTail
+	def_special MpfrHasPartyDeoxys
+	def_special MpfrSetDeoxysForm
 	def_special TryUpdateRusturfTunnelState
 	def_special IsGrassTypeInParty
 	def_special DoContestHallWarp, waitstate=1

@@ -215,6 +215,7 @@ OneIsland_PokemonCenter_1F_EventScript_Celio::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_CelioGiveBillFact::
+	call_if_unset FLAG_MPFR_GOT_EVENT_TICKETS, MPFR_EventScript_CelioTickets
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou
 	random 3
 	goto_if_eq VAR_RESULT, 0, OneIsland_PokemonCenter_1F_EventScript_BillFact1
@@ -237,6 +238,7 @@ OneIsland_PokemonCenter_1F_EventScript_BillFact2::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_CelioJustGivenSapphire::
+	call_if_unset FLAG_MPFR_GOT_EVENT_TICKETS, MPFR_EventScript_CelioTickets
 	msgbox OneIsland_PokemonCenter_1F_Text_WishYouBestOfLuck
 	release
 	end
@@ -278,10 +280,12 @@ OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire::
 	setflag FLAG_HIDE_LORELEI_IN_HER_HOUSE
 	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 6
 	@ MPFR: roamers are released by Elm and Birch after the first Champion win
+	call MPFR_EventScript_CelioTickets
 	release
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass::
+	call_if_unset FLAG_MPFR_GOT_SCREAM_TAIL, MPFR_EventScript_CelioScreamTail
 	msgbox OneIsland_PokemonCenter_1F_Text_PassLetYouGetToAllIslands
 	release
 	end
@@ -331,6 +335,7 @@ OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass::
 	waitmessage
 	waitfanfare
 	call EventScript_RestorePrevTextColor
+	call MPFR_EventScript_CelioScreamTail
 	goto OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass
 	end
 
@@ -919,3 +924,81 @@ OneIsland_PokemonCenter_1F_Text_MachineLinkedWithKantoAndHoenn::
 OneIsland_PokemonCenter_1F_Text_ObtainedTriPass::
 	.string "Obtained the TRI-PASS!$"
 
+
+@ ---- My Perfect Fire Red: Celio's rewards ----
+MPFR_EventScript_CelioScreamTail::
+	msgbox MPFR_Text_CelioScreamTailIntro
+	setvar VAR_TEMP_1, SPECIES_SCREAM_TAIL
+	special MpfrGiveScreamTail
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, MPFR_EventScript_CelioScreamTailNoRoom
+	setflag FLAG_MPFR_GOT_SCREAM_TAIL
+	playfanfare MUS_LEVEL_UP
+	message MPFR_Text_ObtainedScreamTail
+	waitmessage
+	waitfanfare
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, MPFR_EventScript_CelioScreamTailPC
+	bufferspeciesname STR_VAR_1, SPECIES_SCREAM_TAIL
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_CelioScreamTailDone
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto MPFR_EventScript_CelioScreamTailDone
+
+MPFR_EventScript_CelioScreamTailPC:
+	bufferspeciesname STR_VAR_1, SPECIES_SCREAM_TAIL
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, YES, Common_EventScript_NameReceivedBoxMon
+	call Common_EventScript_TransferredToPC
+MPFR_EventScript_CelioScreamTailDone:
+	msgbox MPFR_Text_CelioScreamTailAfter
+	return
+
+MPFR_EventScript_CelioScreamTailNoRoom:
+	msgbox MPFR_Text_CelioScreamTailNoRoom
+	return
+
+MPFR_EventScript_CelioTickets::
+	msgbox MPFR_Text_CelioTicketsIntro
+	setflag FLAG_MPFR_GOT_EVENT_TICKETS
+	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+	setflag FLAG_RECEIVED_MYSTIC_TICKET
+	setflag FLAG_RECEIVED_AURORA_TICKET
+	giveitem ITEM_MYSTIC_TICKET
+	giveitem ITEM_AURORA_TICKET
+	msgbox MPFR_Text_CelioTicketsAfter
+	return
+
+MPFR_Text_CelioScreamTailIntro:
+	.string "Oh, and one more thing.\p"
+	.string "While I was studying the network,\n"
+	.string "this POKéMON turned up near the\l"
+	.string "machine. Nobody knows where it\l"
+	.string "came from.\p"
+	.string "It looks a lot like JIGGLYPUFF,\n"
+	.string "but it's ancient somehow.\p"
+	.string "I think it'll be happier traveling\n"
+	.string "with you. Please take it!$"
+
+MPFR_Text_ObtainedScreamTail:
+	.string "{PLAYER} received SCREAM TAIL!$"
+
+MPFR_Text_CelioScreamTailAfter:
+	.string "There are rumors of more strange\n"
+	.string "POKéMON like it all over KANTO\l"
+	.string "and the SEVII ISLANDS.$"
+
+MPFR_Text_CelioScreamTailNoRoom:
+	.string "Oh, you have no room for another\n"
+	.string "POKéMON. Come back when you do!$"
+
+MPFR_Text_CelioTicketsIntro:
+	.string "I have something else for you, too.\p"
+	.string "These TICKETS came through the\n"
+	.string "network from HOENN. They're for\l"
+	.string "islands the SEAGALLOP can reach\l"
+	.string "from VERMILION.$"
+
+MPFR_Text_CelioTicketsAfter:
+	.string "Show them at VERMILION's harbor.\n"
+	.string "I wonder what's out there...$"

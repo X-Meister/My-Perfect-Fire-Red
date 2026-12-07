@@ -26,8 +26,40 @@ PewterCity_Museum_2F_EventScript_SpaceShuttle::
 	end
 
 PewterCity_Museum_2F_EventScript_MoonStone::
-	msgbox PewterCity_Museum_1F_Text_MeteoriteThatFellOnMtMoon, MSGBOX_SIGN
+	lockall
+	msgbox PewterCity_Museum_1F_Text_MeteoriteThatFellOnMtMoon
+	special MpfrHasPartyDeoxys
+	goto_if_eq VAR_RESULT, FALSE, PewterCity_Museum_2F_EventScript_MoonStoneEnd
+	msgbox MPFR_Text_DeoxysReactsToMeteorite
+	dynmultichoice 0, 0, TRUE, 5, 0, DYN_MULTICHOICE_CB_NONE, MPFR_Text_DeoxysNormal, MPFR_Text_DeoxysAttack, MPFR_Text_DeoxysDefense, MPFR_Text_DeoxysSpeed, MPFR_Text_DeoxysLeave
+	goto_if_ge VAR_RESULT, 4, PewterCity_Museum_2F_EventScript_MoonStoneEnd
+	copyvar VAR_0x8004, VAR_RESULT
+	special MpfrSetDeoxysForm
+	playse SE_M_DETECT
+	waitse
+	msgbox MPFR_Text_DeoxysChangedForm
+PewterCity_Museum_2F_EventScript_MoonStoneEnd:
+	releaseall
 	end
+
+MPFR_Text_DeoxysReactsToMeteorite:
+	.string "DEOXYS is reacting to the\n"
+	.string "meteorite!\p"
+	.string "Which FORME should it take?$"
+
+MPFR_Text_DeoxysChangedForm:
+	.string "DEOXYS changed its FORME!$"
+
+MPFR_Text_DeoxysNormal:
+	.string "NORMAL FORME$"
+MPFR_Text_DeoxysAttack:
+	.string "ATTACK FORME$"
+MPFR_Text_DeoxysDefense:
+	.string "DEFENSE FORME$"
+MPFR_Text_DeoxysSpeed:
+	.string "SPEED FORME$"
+MPFR_Text_DeoxysLeave:
+	.string "LEAVE IT$"
 
 Text_SeismicTossTeach::
 	.string "The secrets of space…\n"

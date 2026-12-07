@@ -29,6 +29,11 @@
 #define FLAG_MPFR_HIDE_VISITING_PROFS  FLAG_0x4BF // Elm + Birch objects in Oak's lab
 #define FLAG_MPFR_PROFS_DONE           FLAG_0x4C0 // all three professors beaten, Elm + Birch left
 #define FLAG_MPFR_HIDE_ROWAN           FLAG_0x4C1 // Rowan (final boss) in Cerulean Cave B1F, shown after the 3 professors until beaten
+#define FLAG_MPFR_STATIC_HIDE          FLAG_0x4C2 // recomputed on every map load by MpfrUpdateStaticVisibility (src/mpfr_statics.c)
+#define FLAG_MPFR_STATIC_DONE_START    FLAG_0x4C3 // 0x4C3-0x4DA: one per postgame static, set when caught/defeated, cleared at Hall of Fame if not caught
+#define FLAG_MPFR_STATIC_CAUGHT_START  FLAG_0x4DB // 0x4DB-0x4F2: same statics, set only when caught
+#define FLAG_MPFR_GOT_SCREAM_TAIL      FLAG_0x4F3 // Celio's thanks for the Ruby
+#define FLAG_MPFR_GOT_EVENT_TICKETS    FLAG_0x4F4 // Celio gives the Mystic + Aurora Tickets after the Sapphire
 #define FLAG_0x026               0x026
 #define FLAG_0x027               0x027
 
