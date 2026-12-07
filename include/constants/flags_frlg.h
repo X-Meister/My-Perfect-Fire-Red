@@ -8,6 +8,10 @@
 #define FLAG_0x023               0x023
 #define FLAG_0x024               0x024
 #define FLAG_0x025               0x025
+
+// My Perfect Fire Red flag aliases (0x020-0x023 are used by configs, see docs).
+#define FLAG_MPFR_HIDE_MEGA_AIDE      FLAG_0x024
+#define FLAG_MPFR_RECEIVED_MEGA_RING  FLAG_0x025
 #define FLAG_0x026               0x026
 #define FLAG_0x027               0x027
 

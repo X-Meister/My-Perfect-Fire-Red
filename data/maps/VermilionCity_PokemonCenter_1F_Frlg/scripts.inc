@@ -5,6 +5,52 @@ VermilionCity_PokemonCenter_1F_Frlg_MapScripts::
 
 VermilionCity_PokemonCenter_1F_OnTransition::
 	setrespawn HEAL_LOCATION_VERMILION_CITY
+	call VermilionCity_PokemonCenter_1F_EventScript_SetMegaAideVisibility
+	end
+
+@ My Perfect Fire Red: Professor Oak's Aide hands out Mega Evolution once the player holds any 3 badges.
+VermilionCity_PokemonCenter_1F_EventScript_SetMegaAideVisibility::
+	setflag FLAG_MPFR_HIDE_MEGA_AIDE
+	specialvar VAR_RESULT, CountPlayerBadges
+	goto_if_lt VAR_RESULT, 3, VermilionCity_PokemonCenter_1F_EventScript_SetMegaAideVisibilityEnd
+	clearflag FLAG_MPFR_HIDE_MEGA_AIDE
+VermilionCity_PokemonCenter_1F_EventScript_SetMegaAideVisibilityEnd::
+	return
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAide::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_RECEIVED_MEGA_RING, VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideIntro, MSGBOX_DEFAULT
+	giveitem ITEM_MEGA_RING
+	setflag FLAG_MPFR_RECEIVED_MEGA_RING
+	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideStarterStone, MSGBOX_DEFAULT
+	switch VAR_STARTER_MON
+	case 0, VermilionCity_PokemonCenter_1F_EventScript_MegaAideVenusaurite
+	case 1, VermilionCity_PokemonCenter_1F_EventScript_MegaAideBlastoisinite
+	case 2, VermilionCity_PokemonCenter_1F_EventScript_MegaAideCharizardites
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideVenusaurite::
+	giveitem ITEM_VENUSAURITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideBlastoisinite::
+	giveitem ITEM_BLASTOISINITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideCharizardites::
+	giveitem ITEM_CHARIZARDITE_X
+	giveitem ITEM_CHARIZARDITE_Y
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter::
+	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideExplain, MSGBOX_DEFAULT
+	release
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_Nurse::
@@ -87,3 +133,24 @@ VermilionCity_PokemonCenter_1F_Text_ExplainVSSeeker::
 	.string "it will let you know immediately.\p"
 	.string "Charge its battery and use it\n"
 	.string "while you're on a road.$"
+
+VermilionCity_PokemonCenter_1F_Text_MegaAideIntro::
+	.string "Ah, {PLAYER}! I'm one of\n"
+	.string "PROF. OAK's AIDES.\p"
+	.string "Three BADGES already? The PROF.\n"
+	.string "said you'd be ready for this.\p"
+	.string "It's a MEGA RING. Its KEY STONE\n"
+	.string "reacts to MEGA STONES held by\l"
+	.string "POKéMON you trust.$"
+
+VermilionCity_PokemonCenter_1F_Text_MegaAideStarterStone::
+	.string "The PROF. also asked me to give\n"
+	.string "you a stone for the POKéMON\l"
+	.string "you chose in PALLET TOWN.$"
+
+VermilionCity_PokemonCenter_1F_Text_MegaAideExplain::
+	.string "Once your partner is fully evolved,\n"
+	.string "have it hold its MEGA STONE.\p"
+	.string "Then you can MEGA EVOLVE it once\n"
+	.string "per battle. Other MEGA STONES are\l"
+	.string "hidden all over KANTO!$"

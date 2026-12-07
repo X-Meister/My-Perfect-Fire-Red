@@ -7,6 +7,18 @@
 
 // My Perfect Fire Red: Yellow Legacy-style gym scaling. See src/data/badge_scaled_trainers.h.
 
+// Special: VAR_RESULT = number of badges the player holds.
+u16 CountPlayerBadges(void)
+{
+    u16 count = 0;
+    for (u32 flag = FLAG_BADGE01_GET; flag < FLAG_BADGE01_GET + NUM_BADGES; flag++)
+    {
+        if (FlagGet(flag))
+            count++;
+    }
+    return count;
+}
+
 #if IS_FRLG
 #include "data/badge_scaled_trainers.h"
 
