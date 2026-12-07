@@ -135,7 +135,7 @@ enum PartyBattleOrder
 #define UNION_ROOM_KB_ROW_COUNT 10
 #define SAVED_TRENDS_COUNT 5
 #define PYRAMID_BAG_ITEMS_COUNT 10
-#define ROAMER_COUNT 1 // Number of maximum concurrent active roamers
+#define ROAMER_COUNT 5 // MPFR: 3 beasts + 2 Latis. Slot 0 stays in the vanilla save spot, 1-4 live at the end of SaveBlock1. Number of maximum concurrent active roamers
 
 enum BagCounts
 {

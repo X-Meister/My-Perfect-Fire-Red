@@ -85,6 +85,7 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	waitmovement 0
 	msgbox PokemonLeague_ChampionsRoom_Text_OakImDisappointedRival
 	closemessage
+	call_if_unset FLAG_SYS_GAME_CLEAR, MPFR_EventScript_ChampionRoamersNews
 	applymovement LOCALID_CHAMPIONS_ROOM_PROF_OAK, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	delay 20
@@ -370,3 +371,66 @@ PokemonLeague_ChampionsRoom_Text_OakPlayerComeWithMe::
 	.string "{PLAYER}!\n"
 	.string "Come with me!$"
 
+
+@ My Perfect Fire Red (user 2026-12-07): on the first Champion win, Elm comes up on the player's right
+@ and tells of the three Johto beasts, then Birch comes up and tells of the Latis. They start roaming Kanto.
+MPFR_EventScript_ChampionRoamersNews::
+	addobject LOCALID_CHAMPIONS_ROOM_PROF_ELM
+	applymovement LOCALID_CHAMPIONS_ROOM_PROF_ELM, MPFR_Movement_ElmEnterChampionsRoom
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox MPFR_Text_ElmLegendaryBeasts
+	closemessage
+	addobject LOCALID_CHAMPIONS_ROOM_PROF_BIRCH
+	applymovement LOCALID_CHAMPIONS_ROOM_PROF_BIRCH, MPFR_Movement_BirchEnterChampionsRoom
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox MPFR_Text_BirchLatis
+	closemessage
+	special MpfrReleaseRoamers
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+MPFR_Movement_ElmEnterChampionsRoom::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_up
+	walk_in_place_faster_left
+	step_end
+
+MPFR_Movement_BirchEnterChampionsRoom::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_in_place_faster_up
+	step_end
+
+MPFR_Text_ElmLegendaryBeasts::
+	.string "ELM: {PLAYER}! Congratulations,\n"
+	.string "CHAMPION!\p"
+	.string "I rushed here with big news.\p"
+	.string "ENTEI, RAIKOU and SUICUNE, the three\n"
+	.string "legendary beasts only known in JOHTO,\l"
+	.string "have been seen roaming KANTO!\p"
+	.string "They never stay in one place for\n"
+	.string "long. Keep your eyes open!$"
+
+MPFR_Text_BirchLatis::
+	.string "BIRCH: Ha ha! Me too, {PLAYER}!\p"
+	.string "LATIAS and LATIOS, the eon POKéMON\n"
+	.string "of HOENN, are flying all over\l"
+	.string "KANTO's routes!\p"
+	.string "Only a true CHAMPION could catch\n"
+	.string "them. Good luck out there!$"

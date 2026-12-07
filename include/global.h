@@ -1202,7 +1202,7 @@ struct SaveBlock1
                u8 padding[4];
     /*0x31B3*/ struct ExternalEventData externalEventData;
     /*0x31C7*/ struct ExternalEventFlags externalEventFlags;
-    /*0x31DC*/ struct Roamer roamer[ROAMER_COUNT];
+    /*0x31DC*/ struct Roamer roamer[1]; // MPFR: kept at 1 so old saves keep their layout; see mpfrRoamers
 #if FREE_ENIGMA_BERRY == FALSE
     /*0x31F8*/ struct EnigmaBerry enigmaBerry;
 #endif //FREE_ENIGMA_BERRY
@@ -1235,6 +1235,7 @@ struct SaveBlock1
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
     struct DaycareMon route5DayCareMon;
 #endif
+    struct Roamer mpfrRoamers[ROAMER_COUNT - 1]; // MPFR: extra roamers, appended so old saves stay compatible
     // sizeof: 0x3???
 };
 

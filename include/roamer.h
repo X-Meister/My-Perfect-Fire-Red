@@ -3,6 +3,8 @@
 
 void DeactivateAllRoamers(void);
 void InitRoamer(void);
+void MpfrReleaseRoamers(void);
+struct Roamer *GetRoamer(u32 index);
 void UpdateLocationHistoryForRoamer(void);
 void RoamerMoveToOtherLocationSet(u32 roamerIndex);
 void RoamerMove(u32 roamerIndex);

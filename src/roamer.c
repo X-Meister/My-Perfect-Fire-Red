@@ -4,10 +4,16 @@
 #include "pokemon.h"
 #include "random.h"
 #include "roamer.h"
+#include "pokedex.h"
+#include "constants/maps.h"
 
 // Despite having a variable to track it, the roamer is
 // hard-coded to only ever be in map group 0
+#if IS_FRLG
+#define ROAMER_MAP_GROUP MAP_GROUP(MAP_ROUTE1)
+#else
 #define ROAMER_MAP_GROUP 0
+#endif
 
 enum
 {
@@ -15,7 +21,14 @@ enum
     MAP_NUM, // map number
 };
 
-#define ROAMER(index) (&gSaveBlock1Ptr->roamer[index])
+#define ROAMER(index) GetRoamer(index)
+
+struct Roamer *GetRoamer(u32 index)
+{
+    if (index == 0)
+        return &gSaveBlock1Ptr->roamer[0];
+    return &gSaveBlock1Ptr->mpfrRoamers[index - 1];
+}
 EWRAM_DATA static u8 sLocationHistory[ROAMER_COUNT][3][2] = {0};
 EWRAM_DATA static u8 sRoamerLocation[ROAMER_COUNT][2] = {0};
 EWRAM_DATA u8 gEncounteredRoamerIndex = 0;
@@ -34,6 +47,39 @@ EWRAM_DATA u8 gEncounteredRoamerIndex = 0;
 //         map in the location table there is not a location set that starts with
 //         that map then the roamer will be significantly less likely to move away
 //         from that map when it lands there.
+#if IS_FRLG
+// My Perfect Fire Red: Kanto routes (each set = a route and its neighbours).
+static const u8 sRoamerLocations[][6] =
+{
+    { MAP_NUM(MAP_ROUTE1), MAP_NUM(MAP_ROUTE2), MAP_NUM(MAP_ROUTE21_NORTH), MAP_NUM(MAP_ROUTE22), ___, ___ },
+    { MAP_NUM(MAP_ROUTE2), MAP_NUM(MAP_ROUTE1), MAP_NUM(MAP_ROUTE3), MAP_NUM(MAP_ROUTE22), ___, ___ },
+    { MAP_NUM(MAP_ROUTE3), MAP_NUM(MAP_ROUTE2), MAP_NUM(MAP_ROUTE4), MAP_NUM(MAP_ROUTE1), ___, ___ },
+    { MAP_NUM(MAP_ROUTE4), MAP_NUM(MAP_ROUTE3), MAP_NUM(MAP_ROUTE24), MAP_NUM(MAP_ROUTE5), ___, ___ },
+    { MAP_NUM(MAP_ROUTE5), MAP_NUM(MAP_ROUTE4), MAP_NUM(MAP_ROUTE6), MAP_NUM(MAP_ROUTE24), MAP_NUM(MAP_ROUTE9), ___ },
+    { MAP_NUM(MAP_ROUTE6), MAP_NUM(MAP_ROUTE5), MAP_NUM(MAP_ROUTE11), MAP_NUM(MAP_ROUTE8), ___, ___ },
+    { MAP_NUM(MAP_ROUTE7), MAP_NUM(MAP_ROUTE8), MAP_NUM(MAP_ROUTE16), MAP_NUM(MAP_ROUTE5), ___, ___ },
+    { MAP_NUM(MAP_ROUTE8), MAP_NUM(MAP_ROUTE7), MAP_NUM(MAP_ROUTE12), MAP_NUM(MAP_ROUTE10), ___, ___ },
+    { MAP_NUM(MAP_ROUTE9), MAP_NUM(MAP_ROUTE10), MAP_NUM(MAP_ROUTE24), MAP_NUM(MAP_ROUTE5), ___, ___ },
+    { MAP_NUM(MAP_ROUTE10), MAP_NUM(MAP_ROUTE9), MAP_NUM(MAP_ROUTE8), MAP_NUM(MAP_ROUTE12), ___, ___ },
+    { MAP_NUM(MAP_ROUTE11), MAP_NUM(MAP_ROUTE6), MAP_NUM(MAP_ROUTE12), MAP_NUM(MAP_ROUTE5), ___, ___ },
+    { MAP_NUM(MAP_ROUTE12), MAP_NUM(MAP_ROUTE11), MAP_NUM(MAP_ROUTE13), MAP_NUM(MAP_ROUTE10), ___, ___ },
+    { MAP_NUM(MAP_ROUTE13), MAP_NUM(MAP_ROUTE12), MAP_NUM(MAP_ROUTE14), MAP_NUM(MAP_ROUTE11), ___, ___ },
+    { MAP_NUM(MAP_ROUTE14), MAP_NUM(MAP_ROUTE13), MAP_NUM(MAP_ROUTE15), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE15), MAP_NUM(MAP_ROUTE14), MAP_NUM(MAP_ROUTE18), MAP_NUM(MAP_ROUTE19), ___, ___ },
+    { MAP_NUM(MAP_ROUTE16), MAP_NUM(MAP_ROUTE7), MAP_NUM(MAP_ROUTE17), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE17), MAP_NUM(MAP_ROUTE16), MAP_NUM(MAP_ROUTE18), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE18), MAP_NUM(MAP_ROUTE17), MAP_NUM(MAP_ROUTE15), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE19), MAP_NUM(MAP_ROUTE20), MAP_NUM(MAP_ROUTE15), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE20), MAP_NUM(MAP_ROUTE19), MAP_NUM(MAP_ROUTE21_SOUTH), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE21_NORTH), MAP_NUM(MAP_ROUTE21_SOUTH), MAP_NUM(MAP_ROUTE1), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE21_SOUTH), MAP_NUM(MAP_ROUTE21_NORTH), MAP_NUM(MAP_ROUTE20), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE22), MAP_NUM(MAP_ROUTE1), MAP_NUM(MAP_ROUTE2), MAP_NUM(MAP_ROUTE23), ___, ___ },
+    { MAP_NUM(MAP_ROUTE23), MAP_NUM(MAP_ROUTE22), MAP_NUM(MAP_ROUTE1), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE24), MAP_NUM(MAP_ROUTE25), MAP_NUM(MAP_ROUTE4), MAP_NUM(MAP_ROUTE5), ___, ___ },
+    { MAP_NUM(MAP_ROUTE25), MAP_NUM(MAP_ROUTE24), MAP_NUM(MAP_ROUTE4), ___, ___, ___ },
+    { ___, ___, ___, ___, ___, ___ },
+};
+#else
 static const u8 sRoamerLocations[][6] =
 {
     { MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE118), MAP_NUM(MAP_ROUTE134), ___ },
@@ -59,6 +105,7 @@ static const u8 sRoamerLocations[][6] =
     { ___, ___, ___, ___, ___, ___ },
 };
 
+#endif
 #undef ___
 #define NUM_LOCATION_SETS (ARRAY_COUNT(sRoamerLocations) - 1)
 #define NUM_LOCATIONS_PER_SET (ARRAY_COUNT(sRoamerLocations[0]))
@@ -159,6 +206,35 @@ void InitRoamer(void)
         TryAddRoamer(SPECIES_LATIAS, 40);
     else
         TryAddRoamer(SPECIES_LATIOS, 40);
+}
+
+// My Perfect Fire Red: after the first Champion win Elm releases the three beasts and Birch the
+// Latis (user 2026-12-07). Also called at every Hall of Fame so a knocked-out roamer that was not
+// caught comes back.
+static bool32 IsSpeciesRoaming(enum Species species)
+{
+    u32 i;
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        if (ROAMER(i)->active && ROAMER(i)->species == species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+void MpfrReleaseRoamers(void)
+{
+    static const u16 sMpfrRoamers[] = {SPECIES_ENTEI, SPECIES_RAIKOU, SPECIES_SUICUNE, SPECIES_LATIAS, SPECIES_LATIOS};
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sMpfrRoamers); i++)
+    {
+        enum Species species = sMpfrRoamers[i];
+        if (IsSpeciesRoaming(species))
+            continue;
+        if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+            continue;
+        TryAddRoamer(species, 60);
+    }
 }
 
 void UpdateLocationHistoryForRoamer(void)
