@@ -58,6 +58,7 @@ IndigoPlateau_PokemonCenter_1F_Items::
 	.2byte ITEM_REVIVE
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_TM95
 	.2byte ITEM_NONE
 	release
 	end
@@ -80,6 +81,7 @@ IndigoPlateau_PokemonCenter_1F_PostgameItems::
 	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_ABILITY_CAPSULE
 	.2byte ITEM_ABILITY_PATCH
+	.2byte ITEM_TM95
 	.2byte ITEM_NONE
 	release
 	end

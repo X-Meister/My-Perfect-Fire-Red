@@ -1,0 +1,294 @@
+@ MPFR: TM51-TM100 item balls and gifts (TM doc, user-approved draft)
+MPFR_EventScript_TM52Ball::
+	finditem ITEM_TM52
+	end
+
+MPFR_EventScript_TM53Ball::
+	finditem ITEM_TM53
+	end
+
+MPFR_EventScript_TM54Ball::
+	finditem ITEM_TM54
+	end
+
+MPFR_EventScript_TM58Ball::
+	finditem ITEM_TM58
+	end
+
+MPFR_EventScript_TM59Ball::
+	finditem ITEM_TM59
+	end
+
+MPFR_EventScript_TM61Ball::
+	finditem ITEM_TM61
+	end
+
+MPFR_EventScript_TM62Ball::
+	finditem ITEM_TM62
+	end
+
+MPFR_EventScript_TM63Ball::
+	finditem ITEM_TM63
+	end
+
+MPFR_EventScript_TM67Ball::
+	finditem ITEM_TM67
+	end
+
+MPFR_EventScript_TM69Ball::
+	finditem ITEM_TM69
+	end
+
+MPFR_EventScript_TM71Ball::
+	finditem ITEM_TM71
+	end
+
+MPFR_EventScript_TM72Ball::
+	finditem ITEM_TM72
+	end
+
+MPFR_EventScript_TM76Ball::
+	finditem ITEM_TM76
+	end
+
+MPFR_EventScript_TM77Ball::
+	finditem ITEM_TM77
+	end
+
+MPFR_EventScript_TM79Ball::
+	finditem ITEM_TM79
+	end
+
+MPFR_EventScript_TM82Ball::
+	finditem ITEM_TM82
+	end
+
+MPFR_EventScript_TM83Ball::
+	finditem ITEM_TM83
+	end
+
+MPFR_EventScript_TM85Ball::
+	finditem ITEM_TM85
+	end
+
+MPFR_EventScript_TM86Ball::
+	finditem ITEM_TM86
+	end
+
+MPFR_EventScript_TM87Ball::
+	finditem ITEM_TM87
+	end
+
+MPFR_EventScript_TM88Ball::
+	finditem ITEM_TM88
+	end
+
+MPFR_EventScript_TM89Ball::
+	finditem ITEM_TM89
+	end
+
+MPFR_EventScript_TM92Ball::
+	finditem ITEM_TM92
+	end
+
+MPFR_EventScript_TM93Ball::
+	finditem ITEM_TM93
+	end
+
+MPFR_EventScript_TM94Ball::
+	finditem ITEM_TM94
+	end
+
+MPFR_EventScript_TM96Ball::
+	finditem ITEM_TM96
+	end
+
+MPFR_EventScript_TM97Ball::
+	finditem ITEM_TM97
+	end
+
+MPFR_EventScript_TM99Ball::
+	finditem ITEM_TM99
+	end
+
+MPFR_EventScript_TM68Gift::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_GOT_TM68, MPFR_EventScript_TM68After
+	goto_if_not_defeated TRAINER_BLACK_BELT_KOICHI, MPFR_EventScript_TM68NotYet
+	msgbox MPFR_Text_TM68Give
+
+	giveitem ITEM_TM68
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_TMGiftNoRoom
+	setflag FLAG_MPFR_GOT_TM68
+MPFR_EventScript_TM68After:
+	msgbox MPFR_Text_TM68After
+	release
+	end
+
+MPFR_EventScript_TM68NotYet:
+	msgbox MPFR_Text_TM68NotYet
+	release
+	end
+
+MPFR_EventScript_TM70Gift::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_GOT_TM70, MPFR_EventScript_TM70After
+	goto_if_unset FLAG_BADGE04_GET, MPFR_EventScript_TM70NotYet
+	msgbox MPFR_Text_TM70Give
+
+	giveitem ITEM_TM70
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_TMGiftNoRoom
+	setflag FLAG_MPFR_GOT_TM70
+MPFR_EventScript_TM70After:
+	msgbox MPFR_Text_TM70After
+	release
+	end
+
+MPFR_EventScript_TM70NotYet:
+	msgbox MPFR_Text_TM70NotYet
+	release
+	end
+
+MPFR_EventScript_TM84Gift::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_GOT_TM84, MPFR_EventScript_TM84After
+	goto_if_unset FLAG_BADGE05_GET, MPFR_EventScript_TM84NotYet
+	msgbox MPFR_Text_TM84Give
+
+	giveitem ITEM_TM84
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_TMGiftNoRoom
+	setflag FLAG_MPFR_GOT_TM84
+MPFR_EventScript_TM84After:
+	msgbox MPFR_Text_TM84After
+	release
+	end
+
+MPFR_EventScript_TM84NotYet:
+	msgbox MPFR_Text_TM84NotYet
+	release
+	end
+
+MPFR_EventScript_TM78Gift::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_GOT_TM78, MPFR_EventScript_TM78After
+	goto_if_unset FLAG_BADGE06_GET, MPFR_EventScript_TM78NotYet
+	msgbox MPFR_Text_TM78Give
+
+	giveitem ITEM_TM78
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_TMGiftNoRoom
+	setflag FLAG_MPFR_GOT_TM78
+MPFR_EventScript_TM78After:
+	msgbox MPFR_Text_TM78After
+	release
+	end
+
+MPFR_EventScript_TM78NotYet:
+	msgbox MPFR_Text_TM78NotYet
+	release
+	end
+
+MPFR_EventScript_TM91Gift::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_GOT_TM91, MPFR_EventScript_TM91After
+	goto_if_unset FLAG_BADGE08_GET, MPFR_EventScript_TM91NotYet
+	msgbox MPFR_Text_TM91Give
+
+	giveitem ITEM_TM91
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_TMGiftNoRoom
+	setflag FLAG_MPFR_GOT_TM91
+MPFR_EventScript_TM91After:
+	msgbox MPFR_Text_TM91After
+	release
+	end
+
+MPFR_EventScript_TM91NotYet:
+	msgbox MPFR_Text_TM91NotYet
+	release
+	end
+
+MPFR_EventScript_TMGiftNoRoom:
+	release
+	end
+
+MPFR_Text_TM68Give:
+	.string "You beat our master! Then you've\n"
+	.string "earned our secret technique.$"
+
+MPFR_Text_TM68After:
+	.string "TM68 is DRAIN PUNCH. It heals\n"
+	.string "you while it hits!$"
+
+MPFR_Text_TM68NotYet:
+	.string "Defeat our master first!\n"
+	.string "Then we'll talk.$"
+
+MPFR_Text_TM70Give:
+	.string "You beat ERIKA! She asked me to\n"
+	.string "give you this.$"
+
+MPFR_Text_TM70After:
+	.string "TM70 is ENERGY BALL. It's a\n"
+	.string "wonderful GRASS move.$"
+
+MPFR_Text_TM70NotYet:
+	.string "Please challenge ERIKA first!$"
+
+MPFR_Text_TM84Give:
+	.string "Heh, you beat KOGA! Take this,\n"
+	.string "ninja to ninja.$"
+
+MPFR_Text_TM84After:
+	.string "TM84 is TOXIC SPIKES. Foes get\n"
+	.string "poisoned just by switching in!$"
+
+MPFR_Text_TM84NotYet:
+	.string "Beat KOGA first. Heh heh…$"
+
+MPFR_Text_TM78Give:
+	.string "SABRINA foresaw you would win.\n"
+	.string "She wanted you to have this.$"
+
+MPFR_Text_TM78After:
+	.string "TM78 is PSYSHOCK. A psychic\n"
+	.string "wave that hits like a punch!$"
+
+MPFR_Text_TM78NotYet:
+	.string "SABRINA is waiting. Beat her\n"
+	.string "first.$"
+
+MPFR_Text_TM91Give:
+	.string "You beat the boss… He left\n"
+	.string "this for whoever did.$"
+
+MPFR_Text_TM91After:
+	.string "TM91 is EARTH POWER. It makes\n"
+	.string "the ground erupt!$"
+
+MPFR_Text_TM91NotYet:
+	.string "Our boss hasn't lost yet.\n"
+	.string "Beat him first.$"
+
+
+@ TM100: one-time bonus from the Trainer Tower owner after your first full clear
+MPFR_EventScript_TowerTM100::
+	goto_if_set FLAG_MPFR_GOT_TM100, MPFR_EventScript_TowerTM100End
+	msgbox MPFR_Text_TowerTM100
+	giveitem ITEM_TM100
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_TowerTM100End
+	setflag FLAG_MPFR_GOT_TM100
+	msgbox MPFR_Text_TowerTM100After
+MPFR_EventScript_TowerTM100End:
+	return
+
+MPFR_Text_TowerTM100:
+	.string "And for your first climb to the\n"
+	.string "top, a little something extra!$"
+
+MPFR_Text_TowerTM100After:
+	.string "TM100 is CLOSE COMBAT. Hit with\n"
+	.string "everything you've got!$"

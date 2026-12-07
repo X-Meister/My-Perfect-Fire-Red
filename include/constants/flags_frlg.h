@@ -32,6 +32,41 @@
 #define FLAG_MPFR_STATIC_HIDE          FLAG_0x4C2 // recomputed on every map load by MpfrUpdateStaticVisibility (src/mpfr_statics.c)
 #define FLAG_MPFR_STATIC_DONE_START    FLAG_0x4C3 // 0x4C3-0x4DA: one per postgame static, set when caught/defeated, cleared at Hall of Fame if not caught
 #define FLAG_MPFR_STATIC_CAUGHT_START  FLAG_0x4DB // 0x4DB-0x4F2: same statics, set only when caught
+// MPFR: TM51-100 flags live in the unused top of the trainer-flag range (0x7C0+; TRAINERS_COUNT_FRLG must stay < 0x2C0)
+#define FLAG_MPFR_TM52_BALL 0x7C0
+#define FLAG_MPFR_TM53_BALL 0x7C1
+#define FLAG_MPFR_TM54_BALL 0x7C2
+#define FLAG_MPFR_TM58_BALL 0x7C3
+#define FLAG_MPFR_TM59_BALL 0x7C4
+#define FLAG_MPFR_TM61_BALL 0x7C5
+#define FLAG_MPFR_TM62_BALL 0x7C6
+#define FLAG_MPFR_TM63_BALL 0x7C7
+#define FLAG_MPFR_TM67_BALL 0x7C8
+#define FLAG_MPFR_TM69_BALL 0x7C9
+#define FLAG_MPFR_TM71_BALL 0x7CA
+#define FLAG_MPFR_TM72_BALL 0x7CB
+#define FLAG_MPFR_TM76_BALL 0x7CC
+#define FLAG_MPFR_TM77_BALL 0x7CD
+#define FLAG_MPFR_TM79_BALL 0x7CE
+#define FLAG_MPFR_TM82_BALL 0x7CF
+#define FLAG_MPFR_TM83_BALL 0x7D0
+#define FLAG_MPFR_TM85_BALL 0x7D1
+#define FLAG_MPFR_TM86_BALL 0x7D2
+#define FLAG_MPFR_TM87_BALL 0x7D3
+#define FLAG_MPFR_TM88_BALL 0x7D4
+#define FLAG_MPFR_TM89_BALL 0x7D5
+#define FLAG_MPFR_TM92_BALL 0x7D6
+#define FLAG_MPFR_TM93_BALL 0x7D7
+#define FLAG_MPFR_TM94_BALL 0x7D8
+#define FLAG_MPFR_TM96_BALL 0x7D9
+#define FLAG_MPFR_TM97_BALL 0x7DA
+#define FLAG_MPFR_TM99_BALL 0x7DB
+#define FLAG_MPFR_GOT_TM68 0x7DC
+#define FLAG_MPFR_GOT_TM70 0x7DD
+#define FLAG_MPFR_GOT_TM84 0x7DE
+#define FLAG_MPFR_GOT_TM78 0x7DF
+#define FLAG_MPFR_GOT_TM91 0x7E0
+#define FLAG_MPFR_GOT_TM100 0x7E1
 #define FLAG_MPFR_SCREAM_TAIL_DONE     FLAG_0x4F3 // Scream Tail static (Mt. Moon 1F) done; was the Celio gift flag
 #define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
 #define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest

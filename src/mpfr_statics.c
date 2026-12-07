@@ -647,3 +647,6 @@ void MpfrApplyLegendIVs(struct Pokemon *mon)
     }
     CalculateMonStats(mon);
 }
+
+// MPFR TM51-100 flags sit at 0x7C0+ inside the trainer-flag range; keep trainers below that.
+STATIC_ASSERT(TRAINER_FLAGS_START + TRAINERS_COUNT_FRLG <= FLAG_MPFR_TM52_BALL, MpfrTmFlagsClearOfTrainers);

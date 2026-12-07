@@ -6,7 +6,7 @@
     F(DRAGON_CLAW) \
     F(WATER_PULSE) \
     F(CALM_MIND) \
-    F(ROAR) \
+    F(FLIP_TURN) \
     F(TOXIC) \
     F(SNOWSCAPE) \
     F(BULK_UP) \
@@ -42,16 +42,66 @@
     F(FIRE_BLAST) \
     F(ROCK_TOMB) \
     F(AERIAL_ACE) \
-    F(DARK_PULSE) \
+    F(OUTRAGE) \
     F(FACADE) \
-    F(SEED_BOMB) \
+    F(POWER_GEM) \
     F(REST) \
-    F(SWORDS_DANCE) \
+    F(POLLEN_PUFF) \
     F(THIEF) \
     F(FLASH_CANNON) \
     F(SKILL_SWAP) \
     F(NASTY_PLOT) \
-    F(OVERHEAT)
+    F(OVERHEAT) \
+    F(THUNDER_WAVE) \
+    F(SWIFT) \
+    F(ICY_WIND) \
+    F(LOW_KICK) \
+    F(FIRE_FANG) \
+    F(THUNDER_FANG) \
+    F(ICE_FANG) \
+    F(BULLDOZE) \
+    F(ACROBATICS) \
+    F(ENDURE) \
+    F(CHILLING_WATER) \
+    F(CHARGE_BEAM) \
+    F(HEX) \
+    F(AGILITY) \
+    F(SUBSTITUTE) \
+    F(SLEEP_TALK) \
+    F(ZEN_HEADBUTT) \
+    F(DRAIN_PUNCH) \
+    F(ROCK_SLIDE) \
+    F(ENERGY_BALL) \
+    F(AIR_SLASH) \
+    F(SHADOW_CLAW) \
+    F(FIRE_PUNCH) \
+    F(THUNDER_PUNCH) \
+    F(ICE_PUNCH) \
+    F(POISON_JAB) \
+    F(X_SCISSOR) \
+    F(PSYSHOCK) \
+    F(DAZZLING_GLEAM) \
+    F(LEECH_LIFE) \
+    F(ENCORE) \
+    F(IRON_DEFENSE) \
+    F(SPIKES) \
+    F(TOXIC_SPIKES) \
+    F(CRUNCH) \
+    F(SCALD) \
+    F(LIQUIDATION) \
+    F(WILD_CHARGE) \
+    F(STONE_EDGE) \
+    F(PLAY_ROUGH) \
+    F(EARTH_POWER) \
+    F(HEAT_WAVE) \
+    F(HURRICANE) \
+    F(DRAGON_PULSE) \
+    F(FOCUS_BLAST) \
+    F(DRAGON_DANCE) \
+    F(TRICK_ROOM) \
+    F(TAILWIND) \
+    F(GUNK_SHOT) \
+    F(CLOSE_COMBAT)
 
 #define FOREACH_HM(F) \
     F(CUT) \

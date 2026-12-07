@@ -280,6 +280,12 @@ struct PokeblockFeeder
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+struct ItemSlot
+{
+    enum Item itemId;
+    u16 quantity;
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -308,6 +314,7 @@ struct SaveBlock3
     struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
 #endif // !OW_DISABLE_POKEFEEDERS
 #endif // OW_ALLOW_SAFARI_SAVING
+    struct ItemSlot mpfrTMsHMs[BAG_TMHM_COUNT]; // MPFR: TM/HM pocket (100 TMs)
     u32 mpfrHeldMon[20]; // MPFR: struct BoxPokemon (80 bytes);: the party Pokemon Birch holds while Rayquaza is on loan (Birth Island)
 }; /* max size 1624 bytes */
 
@@ -710,11 +717,6 @@ struct WarpData
     s16 x, y;
 };
 
-struct ItemSlot
-{
-    enum Item itemId;
-    u16 quantity;
-};
 
 struct Roamer
 {
@@ -1114,7 +1116,7 @@ struct Bag
     struct ItemSlot items[BAG_ITEMS_COUNT];
     struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
     struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
-    struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
+    struct ItemSlot TMsHMs[BAG_TMHM_LEGACY_COUNT]; // MPFR: legacy, see SaveBlock3 mpfrTMsHMs
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 

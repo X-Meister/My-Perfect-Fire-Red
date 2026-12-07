@@ -1033,6 +1033,7 @@ gStdScripts_End::
 	.include "data/scripts/mpfr_gym_rematch.inc"
 	.include "data/scripts/mpfr_mega_stones.inc"
 	.include "data/scripts/mpfr_statics.inc"
+	.include "data/scripts/mpfr_tms.inc"
 	.include "data/scripts/cable_club_frlg.inc"
 	.include "data/scripts/trainer_card_frlg.inc"
 	.include "data/text/trainer_card_frlg.inc"

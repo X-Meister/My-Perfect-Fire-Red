@@ -298,6 +298,7 @@ TrainerTower_Roof_EventScript_NoRoomForPrize::
 	goto TrainerTower_Roof_EventScript_CheckFinalTime
 
 TrainerTower_Roof_EventScript_CheckFinalTime::
+	call MPFR_EventScript_TowerTM100
 	ttower_checkfinaltime
 	switch VAR_RESULT
 	case 0, TrainerTower_Roof_EventScript_NewRecord

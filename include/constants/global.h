@@ -142,7 +142,8 @@ enum BagCounts
     BAG_ITEMS_COUNT = 30,
     BAG_KEYITEMS_COUNT = 30,
     BAG_POKEBALLS_COUNT = 16,
-    BAG_TMHM_COUNT = 64,
+    BAG_TMHM_COUNT = 110, // MPFR: TM01-TM100 + 8 HMs; lives in SaveBlock3
+    BAG_TMHM_LEGACY_COUNT = 64, // MPFR: old SaveBlock1 pocket, migrated on load
     BAG_BERRIES_COUNT = 46,
 };
 

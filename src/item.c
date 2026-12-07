@@ -154,8 +154,35 @@ void SetBagItemsPointers(void)
     InitializeBagPocket(POCKET_ITEMS, BAG_ITEMS_COUNT, gSaveBlock1Ptr->bag.items);
     InitializeBagPocket(POCKET_KEY_ITEMS, BAG_KEYITEMS_COUNT, gSaveBlock1Ptr->bag.keyItems);
     InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
-    InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_COUNT, gSaveBlock1Ptr->bag.TMsHMs);
+    InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_COUNT, gSaveBlock3Ptr->mpfrTMsHMs);
     InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
+    MpfrMigrateTmPocket();
+}
+
+// MPFR: the TM pocket moved to SaveBlock3 (100 TMs don't fit in SaveBlock1). Saves made before
+// that keep their TMs in the old pocket: move them over once, then clear the old one.
+void MpfrMigrateTmPocket(void)
+{
+    struct ItemSlot *old = gSaveBlock1Ptr->bag.TMsHMs;
+    struct ItemSlot *new = gSaveBlock3Ptr->mpfrTMsHMs;
+    u32 i, j;
+    for (i = 0; i < BAG_TMHM_LEGACY_COUNT; i++)
+    {
+        if (old[i].itemId == ITEM_NONE)
+            continue;
+        for (j = 0; j < BAG_TMHM_COUNT; j++)
+        {
+            if (new[j].itemId == old[i].itemId)
+                break;
+            if (new[j].itemId == ITEM_NONE)
+            {
+                new[j] = old[i];
+                break;
+            }
+        }
+        old[i].itemId = ITEM_NONE;
+        old[i].quantity = 0;
+    }
 }
 
 u8 *CopyItemName(enum Item itemId, u8 *dst)

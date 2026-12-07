@@ -30,6 +30,9 @@ CeruleanCity_Mart_Items::
 	.2byte ITEM_BURN_HEAL
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_REPEL
+	.2byte ITEM_TM55
+	.2byte ITEM_TM56
+	.2byte ITEM_TM57
 	.2byte ITEM_NONE
 	release
 	end
