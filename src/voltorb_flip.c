@@ -78,6 +78,7 @@ enum
     WIN_INFO_BLUE_Y,
     WIN_INFO_PURPLE_Y,
 
+    WIN_QUIT_CONFIRM,
     WIN_COUNT,
 };
 
@@ -106,6 +107,7 @@ struct VoltorbFlipState
     u8 cursorX;
     u8 cursorY;
     u8 cursorWriteValue;
+    bool8 confirmingQuit;
 };
 
 extern const u8 gText_DexNational[];
@@ -376,6 +378,16 @@ static const struct WindowTemplate sVoltorbFlipWinTemplates[WIN_COUNT + 1] =
         .paletteNum = 15,
         .baseBlock = 82,
     },
+    [WIN_QUIT_CONFIRM] =
+    {
+        .bg = 0,
+        .tilemapLeft = 22,
+        .tilemapTop = 9,
+        .width = 7,
+        .height = 6,
+        .paletteNum = 15,
+        .baseBlock = 91,
+    },
     [WIN_COUNT] = DUMMY_WIN_TEMPLATE,
 };
 
@@ -558,13 +570,38 @@ static void Task_VoltorbFlipWaitForKeyPress(u8 taskId)
     u8 gameState = CalculateBoardState();
     AGB_ASSERT(sVoltorbFlipState != NULL);
 
-    if (JOY_NEW(B_BUTTON))
+    // My Perfect Fire Red: B asks to confirm; quitting keeps the coins earned so far (HGSS rule).
+    if (sVoltorbFlipState->confirmingQuit)
     {
-        // My Perfect Fire Red: quitting keeps the coins earned so far (HGSS rule).
-        SetVoltorbFlipResults(2);
+        if (JOY_NEW(B_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            sVoltorbFlipState->confirmingQuit = FALSE;
+            FillWindowPixelBuffer(WIN_QUIT_CONFIRM, PIXEL_FILL(0));
+            ClearWindowTilemap(WIN_QUIT_CONFIRM);
+            CopyWindowToVram(WIN_QUIT_CONFIRM, COPYWIN_FULL);
+        }
+        else if (JOY_NEW(A_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            SetVoltorbFlipResults(2);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gTasks[taskId].func = Task_VoltorbFlipFadeOut;
+        }
+        return;
+    }
 
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gTasks[taskId].func = Task_VoltorbFlipFadeOut;
+    if (JOY_NEW(B_BUTTON) && gameState == GAME_STATE_IN_PROGRESS)
+    {
+        static const u8 sText_QuitConfirm[] = _("Quit?\nA: Yes\nB: No");
+        u8 color[3] = {1, 2, 3};
+
+        PlaySE(SE_SELECT);
+        sVoltorbFlipState->confirmingQuit = TRUE;
+        FillWindowPixelBuffer(WIN_QUIT_CONFIRM, PIXEL_FILL(1));
+        AddTextPrinterParameterized4(WIN_QUIT_CONFIRM, FONT_SMALL, 4, 2, 0, 0, color, TEXT_SKIP_DRAW, sText_QuitConfirm);
+        PutWindowTilemap(WIN_QUIT_CONFIRM);
+        CopyWindowToVram(WIN_QUIT_CONFIRM, COPYWIN_FULL);
         return;
     }
 
