@@ -45,6 +45,66 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HIDE_DEOXYS"
+    },
+    {
+      "local_id": "LOCALID_MPFR_BIRTH_BIRCH",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_BIRCH",
+      "x": 16,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_BirthBirch",
+      "flag": "FLAG_MPFR_EVENT_PROF_HIDE"
+    },
+    {
+      "local_id": "LOCALID_MPFR_BIRTH_RAYQUAZA_FIGHT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAYQUAZA)",
+      "x": 14,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_MPFR_EVENT_PROF_HIDE"
+    },
+    {
+      "local_id": "LOCALID_MPFR_BIRTH_DEOXYS_FIGHT",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(DEOXYS)",
+      "x": 18,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_MPFR_EVENT_PROF_HIDE"
+    },
+    {
+      "local_id": "LOCALID_MPFR_STATIC_RAYQUAZA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAYQUAZA)",
+      "x": 14,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_StaticMon",
+      "flag": "FLAG_MPFR_STATIC_HIDE"
     }
   ],
   "warp_events": [
@@ -56,10 +116,6 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
-  "bg_events": [
-
-  ]
+  "coord_events": [],
+  "bg_events": []
 }

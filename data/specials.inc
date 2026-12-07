@@ -319,6 +319,14 @@ gSpecials::
 	def_special MpfrGiveScreamTail
 	def_special MpfrHasPartyDeoxys
 	def_special MpfrSetDeoxysForm
+	def_special MpfrPostStaticScene
+	def_special MpfrStaticPreScene
+	def_special MpfrPlaceForWalkIn
+	def_special MpfrAttachSurfBlob
+	def_special MpfrDetachSurfBlobs
+	def_special MpfrLoanRayquaza
+	def_special MpfrReturnLoan
+	def_special MpfrSetupDeoxysBattle
 	def_special TryUpdateRusturfTunnelState
 	def_special IsGrassTypeInParty
 	def_special DoContestHallWarp, waitstate=1

@@ -15,6 +15,7 @@ BirthIsland_Exterior_Frlg_OnTransition::
 	setvar VAR_DEOXYS_ROCK_LEVEL, 0
 	call_if_set FLAG_FOUGHT_DEOXYS, BirthIsland_Exterior_Frlg_EventScript_HideDeoxysAndPuzzle
 	call_if_unset FLAG_FOUGHT_DEOXYS, BirthIsland_Exterior_Frlg_EventScript_TryShowDeoxysPuzzle
+	call MPFR_EventScript_BirthIslandQuestObjects
 	end
 
 BirthIsland_Exterior_Frlg_EventScript_HideDeoxysAndPuzzle::

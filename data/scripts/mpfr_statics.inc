@@ -2,6 +2,9 @@
 MPFR_EventScript_StaticMon::
 	lock
 	faceplayer
+	special MpfrStaticPreScene
+	call_if_eq VAR_RESULT, 1, MPFR_EventScript_MistyScene
+	call_if_eq VAR_RESULT, 2, MPFR_EventScript_BlaineScene
 	special MpfrSetupStaticBattle
 	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_StaticMonEnd
 	waitse
@@ -24,7 +27,13 @@ MPFR_EventScript_StaticMonEnd:
 
 MPFR_EventScript_StaticMonGone:
 	special MpfrMarkStaticDone
-	goto EventScript_RemoveStaticMon
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	special MpfrPostStaticScene
+	call_if_eq VAR_RESULT, 1, MPFR_EventScript_TrioIntroScene
+	call_if_eq VAR_RESULT, 2, MPFR_EventScript_BirchToBirthIsland
+	release
 	end
 
 @ ---- Mythical events: the professors meet you at the spot, then the mythical appears ----
@@ -181,20 +190,520 @@ MPFR_Text_MtMoonBirchIntro:
 MPFR_Text_MtMoonBirchOutro:
 	.string "BIRCH: JIRACHI! Your wish came\n"
 	.string "true!\p"
-	.string "Oh, one more thing, {PLAYER}.\n"
-	.string "Have you noticed the weather?\p"
-	.string "Pouring rain around SEAFOAM\n"
-	.string "ISLANDS. A heat wave on ONE\l"
-	.string "ISLAND near MT. EMBER.\p"
-	.string "In HOENN, that means only one\n"
-	.string "thing. KYOGRE of the sea and\l"
-	.string "GROUDON of the land are awake!\p"
-	.string "KYOGRE must be in the deepest\n"
-	.string "pool of SEAFOAM ISLANDS.\p"
-	.string "GROUDON must be at the bottom\n"
-	.string "of MT. EMBER's RUBY PATH.\p"
-	.string "If you catch them both, the sky\n"
-	.string "may not stay quiet for long.\l"
-	.string "RAYQUAZA keeps those two in check.\p"
-	.string "Watch the sky over SEVAULT\n"
-	.string "CANYON! See you at OAK's lab!$"
+	.string "Go on, show it what you've got!\n"
+	.string "I'll see you back at OAK's lab!$"
+
+@ ---- Weather trio quest (user design) ----
+MPFR_EventScript_WalkIn::
+	addobject VAR_0x8004
+	special MpfrPlaceForWalkIn
+	call_if_eq VAR_RESULT, 4, MPFR_EventScript_WalkIn_1_0
+	call_if_eq VAR_RESULT, 5, MPFR_EventScript_WalkIn_1_1
+	call_if_eq VAR_RESULT, 6, MPFR_EventScript_WalkIn_1_2
+	call_if_eq VAR_RESULT, 8, MPFR_EventScript_WalkIn_2_0
+	call_if_eq VAR_RESULT, 9, MPFR_EventScript_WalkIn_2_1
+	call_if_eq VAR_RESULT, 10, MPFR_EventScript_WalkIn_2_2
+	call_if_eq VAR_RESULT, 12, MPFR_EventScript_WalkIn_3_0
+	call_if_eq VAR_RESULT, 13, MPFR_EventScript_WalkIn_3_1
+	call_if_eq VAR_RESULT, 14, MPFR_EventScript_WalkIn_3_2
+	call_if_eq VAR_RESULT, 16, MPFR_EventScript_WalkIn_4_0
+	call_if_eq VAR_RESULT, 17, MPFR_EventScript_WalkIn_4_1
+	call_if_eq VAR_RESULT, 18, MPFR_EventScript_WalkIn_4_2
+	return
+
+MPFR_EventScript_WalkIn_1_0:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_1_0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_1_0:
+	walk_in_place_faster_up
+	step_end
+
+MPFR_EventScript_WalkIn_1_1:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_1_1
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_1_1:
+	walk_up
+	walk_in_place_faster_up
+	step_end
+
+MPFR_EventScript_WalkIn_1_2:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_1_2
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_1_2:
+	walk_up
+	walk_up
+	walk_in_place_faster_up
+	step_end
+
+MPFR_EventScript_WalkIn_2_0:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_2_0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_2_0:
+	walk_in_place_faster_down
+	step_end
+
+MPFR_EventScript_WalkIn_2_1:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_2_1
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_2_1:
+	walk_down
+	walk_in_place_faster_down
+	step_end
+
+MPFR_EventScript_WalkIn_2_2:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_2_2
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_2_2:
+	walk_down
+	walk_down
+	walk_in_place_faster_down
+	step_end
+
+MPFR_EventScript_WalkIn_3_0:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_3_0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_3_0:
+	walk_in_place_faster_right
+	step_end
+
+MPFR_EventScript_WalkIn_3_1:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_3_1
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_3_1:
+	walk_right
+	walk_in_place_faster_right
+	step_end
+
+MPFR_EventScript_WalkIn_3_2:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_3_2
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_3_2:
+	walk_right
+	walk_right
+	walk_in_place_faster_right
+	step_end
+
+MPFR_EventScript_WalkIn_4_0:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_4_0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_4_0:
+	walk_in_place_faster_left
+	step_end
+
+MPFR_EventScript_WalkIn_4_1:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_4_1
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_4_1:
+	walk_left
+	walk_in_place_faster_left
+	step_end
+
+MPFR_EventScript_WalkIn_4_2:
+	applymovement VAR_0x8004, MPFR_Movement_WalkIn_4_2
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	return
+
+MPFR_Movement_WalkIn_4_2:
+	walk_left
+	walk_left
+	walk_in_place_faster_left
+	step_end
+
+MPFR_EventScript_TrioIntroScene::
+	setvar VAR_0x8004, LOCALID_MPFR_TRIO_BIRCH
+	call MPFR_EventScript_WalkIn
+	msgbox MPFR_Text_TrioBirch1
+	closemessage
+	setvar VAR_0x8004, LOCALID_MPFR_TRIO_OAK
+	call MPFR_EventScript_WalkIn
+	msgbox MPFR_Text_TrioOak
+	closemessage
+	setvar VAR_0x8004, LOCALID_MPFR_TRIO_ELM
+	call MPFR_EventScript_WalkIn
+	msgbox MPFR_Text_TrioElm
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_FacePlayer
+	msgbox MPFR_Text_TrioBirch2
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_TRIO_BIRCH
+	removeobject LOCALID_MPFR_TRIO_OAK
+	removeobject LOCALID_MPFR_TRIO_ELM
+	setvar VAR_MPFR_TRIO_STAGE, 1
+	fadescreen FADE_FROM_BLACK
+	return
+
+MPFR_EventScript_BirchToBirthIsland::
+	call MPFR_EventScript_WalkIn
+	msgbox MPFR_Text_BirchToBirthIsland
+	checkitem ITEM_AURORA_TICKET
+	call_if_eq VAR_RESULT, FALSE, MPFR_EventScript_BirchGiveAuroraTicket
+	msgbox MPFR_Text_BirchMeetThere
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_0x8004
+	setvar VAR_MPFR_TRIO_STAGE, 2
+	fadescreen FADE_FROM_BLACK
+	return
+
+@ Seafoam Islands B4F: Misty, Team Aqua, Kyogre
+MPFR_EventScript_BirchGiveAuroraTicket:
+	msgbox MPFR_Text_BirchNoTicket
+	giveitem ITEM_AURORA_TICKET
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+	setflag FLAG_RECEIVED_AURORA_TICKET
+	return
+
+MPFR_EventScript_SeafoamMisty::
+	lock
+	faceplayer
+	call MPFR_EventScript_MistyScene
+	release
+	end
+
+MPFR_EventScript_MistyScene::
+	applymovement LOCALID_MPFR_SEAFOAM_MISTY, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox MPFR_Text_MistyKyogre
+	closemessage
+	addobject LOCALID_MPFR_SEAFOAM_AQUA_1
+	addobject LOCALID_MPFR_SEAFOAM_AQUA_2
+	setvar VAR_0x8004, LOCALID_MPFR_SEAFOAM_AQUA_1
+	setvar VAR_0x8005, 0
+	special MpfrAttachSurfBlob
+	setvar VAR_0x8004, LOCALID_MPFR_SEAFOAM_AQUA_2
+	setvar VAR_0x8005, 1
+	special MpfrAttachSurfBlob
+	applymovement LOCALID_MPFR_SEAFOAM_MISTY, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_MPFR_SEAFOAM_AQUA_1, MPFR_Movement_AquaFlee1
+	applymovement LOCALID_MPFR_SEAFOAM_AQUA_2, MPFR_Movement_AquaFlee2
+	waitmovement LOCALID_MPFR_SEAFOAM_AQUA_2
+	special MpfrDetachSurfBlobs
+	removeobject LOCALID_MPFR_SEAFOAM_AQUA_1
+	removeobject LOCALID_MPFR_SEAFOAM_AQUA_2
+	applymovement LOCALID_MPFR_SEAFOAM_MISTY, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox MPFR_Text_MistyChase
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_SEAFOAM_MISTY
+	setflag FLAG_MPFR_MISTY_SCENE_DONE
+	fadescreen FADE_FROM_BLACK
+	return
+
+MPFR_Movement_AquaFlee1:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	set_invisible
+	step_end
+
+MPFR_Movement_AquaFlee2:
+	delay_8
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	set_invisible
+	step_end
+
+@ Mt. Ember Ruby Path B5F: Blaine, Team Magma, Groudon
+MPFR_EventScript_RubyBlaine::
+	lock
+	faceplayer
+	call MPFR_EventScript_BlaineScene
+	release
+	end
+
+MPFR_EventScript_BlaineScene::
+	applymovement LOCALID_MPFR_RUBY_BLAINE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox MPFR_Text_BlaineGroudon
+	closemessage
+	addobject LOCALID_MPFR_RUBY_MAGMA_1
+	addobject LOCALID_MPFR_RUBY_MAGMA_2
+	applymovement LOCALID_MPFR_RUBY_MAGMA_1, MPFR_Movement_MagmaFlee1
+	applymovement LOCALID_MPFR_RUBY_MAGMA_2, MPFR_Movement_MagmaFlee2
+	waitmovement LOCALID_MPFR_RUBY_MAGMA_2
+	removeobject LOCALID_MPFR_RUBY_MAGMA_1
+	removeobject LOCALID_MPFR_RUBY_MAGMA_2
+	applymovement LOCALID_MPFR_RUBY_BLAINE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox MPFR_Text_BlaineChase
+	closemessage
+	applymovement LOCALID_MPFR_RUBY_BLAINE, MPFR_Movement_BlaineChase
+	waitmovement 0
+	removeobject LOCALID_MPFR_RUBY_BLAINE
+	setflag FLAG_MPFR_BLAINE_SCENE_DONE
+	return
+
+MPFR_Movement_MagmaFlee1:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_right
+	set_invisible
+	step_end
+
+MPFR_Movement_MagmaFlee2:
+	delay_8
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	set_invisible
+	step_end
+
+MPFR_Movement_BlaineChase:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	set_invisible
+	step_end
+
+@ Birth Island: Birch holds a Pokemon, Rayquaza helps against Deoxys, then wants to battle you
+MPFR_EventScript_BirthBirch::
+	lock
+	faceplayer
+	msgbox MPFR_Text_BirthBirchIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_BirthBirchLater
+	msgbox MPFR_Text_BirthBirchWhich
+	closemessage
+	special ChoosePartyMon
+	goto_if_ge VAR_0x8004, PARTY_SIZE, MPFR_EventScript_BirthBirchLater
+	special MpfrLoanRayquaza
+	playfanfare MUS_LEVEL_UP
+	message MPFR_Text_RayquazaJoined
+	waitmessage
+	waitfanfare
+	msgbox MPFR_Text_BirthBirchGo
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	waitse
+	playmoncry SPECIES_DEOXYS, CRY_MODE_ENCOUNTER
+	waitmoncry
+	delay 10
+	special MpfrSetupDeoxysBattle
+	special BattleSetup_StartLegendaryBattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MPFR_EventScript_BirthDeoxysRan
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MPFR_EventScript_BirthDeoxysRan
+	call_if_eq VAR_RESULT, B_OUTCOME_WON, MPFR_EventScript_BirthDeoxysFlewAway
+	setflag FLAG_MPFR_TRIO_DEOXYS_DONE
+	setflag FLAG_FOUGHT_DEOXYS
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_BIRTH_DEOXYS_FIGHT
+	special MpfrReturnLoan
+	fadescreen FADE_FROM_BLACK
+	msgbox MPFR_Text_BirthBirchReturned
+	msgbox MPFR_Text_BirthBirchFormidable
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_BIRTH_RAYQUAZA_FIGHT
+	removeobject LOCALID_MPFR_BIRTH_BIRCH
+	clearflag FLAG_MPFR_STATIC_HIDE
+	addobject LOCALID_MPFR_STATIC_RAYQUAZA
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+MPFR_EventScript_BirthDeoxysFlewAway:
+	setflag FLAG_DEOXYS_FLEW_AWAY
+	return
+
+MPFR_EventScript_BirthDeoxysRan:
+	special MpfrReturnLoan
+	msgbox MPFR_Text_BirthBirchRan
+	release
+	end
+
+MPFR_EventScript_BirthBirchLater:
+	msgbox MPFR_Text_BirthBirchLater
+	release
+	end
+
+MPFR_EventScript_BirthIslandQuestObjects::
+	goto_if_lt VAR_MPFR_TRIO_STAGE, 2, Common_EventScript_NopReturn
+	goto_if_set FLAG_MPFR_TRIO_DEOXYS_DONE, Common_EventScript_NopReturn
+	setflag FLAG_HIDE_DEOXYS
+	setflag FLAG_HIDE_BIRTH_ISLAND_METEORITE
+	return
+
+MPFR_Text_TrioBirch1:
+	.string "BIRCH: {PLAYER}! You caught\n"
+	.string "JIRACHI! Amazing!\p"
+	.string "But… something isn't right.\n"
+	.string "Can you feel the ground shaking?\p"
+	.string "I've seen this before, back in\n"
+	.string "HOENN. The rain wouldn't stop,\l"
+	.string "and the sun burned the land dry…$"
+
+MPFR_Text_TrioOak:
+	.string "OAK: There you are, {PLAYER}!\n"
+	.string "BIRCH, you felt it too?\p"
+	.string "A storm has been pouring over\n"
+	.string "SEAFOAM ISLANDS and it won't stop!\p"
+	.string "Fishermen say something enormous\n"
+	.string "is in the deepest pool, on the\l"
+	.string "bottom floor of SEAFOAM.$"
+
+MPFR_Text_TrioElm:
+	.string "ELM: And ONE ISLAND is baking in a\n"
+	.string "heat wave!\p"
+	.string "The rock at the very bottom of\n"
+	.string "MT. EMBER's RUBY PATH is glowing\l"
+	.string "red hot!$"
+
+MPFR_Text_TrioBirch2:
+	.string "BIRCH: Then it's KYOGRE of the sea\n"
+	.string "and GROUDON of the land!\p"
+	.string "{PLAYER}, you're the CHAMPION.\n"
+	.string "Please calm them down before they\l"
+	.string "flood or scorch the islands!$"
+
+MPFR_Text_BirchToBirthIsland:
+	.string "BIRCH: You caught both KYOGRE and\n"
+	.string "GROUDON! Incredible!\p"
+	.string "I kept wondering why RAYQUAZA never\n"
+	.string "came down to calm them.\p"
+	.string "Now I know! RAYQUAZA is locked in\n"
+	.string "battle with DEOXYS on BIRTH ISLAND!\p"
+	.string "Take the SEAGALLOP from VERMILION\n"
+	.string "with the AURORA TICKET.$"
+
+MPFR_Text_BirchNoTicket:
+	.string "You don't have one? Here, take\n"
+	.string "mine. I'll ride with the crew.$"
+
+MPFR_Text_BirchMeetThere:
+	.string "I'll meet you on BIRTH ISLAND!$"
+
+MPFR_Text_MistyKyogre:
+	.string "MISTY: {PLAYER}! Careful!\p"
+	.string "KYOGRE is rampaging! It's been\n"
+	.string "flooding these caves for days.\p"
+	.string "Something has bothered this\n"
+	.string "beautiful creature…$"
+
+MPFR_Text_MistyChase:
+	.string "MISTY: Those were TEAM AQUA!\n"
+	.string "They must have stirred it up!\p"
+	.string "I'm going after them! {PLAYER},\n"
+	.string "you calm KYOGRE down!$"
+
+MPFR_Text_BlaineGroudon:
+	.string "BLAINE: Hah! {PLAYER}! Stay back!\p"
+	.string "GROUDON is raging. Something has\n"
+	.string "made this magnificent creature\l"
+	.string "upset!$"
+
+MPFR_Text_BlaineChase:
+	.string "BLAINE: TEAM MAGMA! So they're the\n"
+	.string "ones who riled it up!\p"
+	.string "I'll chase them down! {PLAYER},\n"
+	.string "take care of GROUDON!$"
+
+MPFR_Text_BirthBirchIntro:
+	.string "BIRCH: {PLAYER}! Look up there!\p"
+	.string "RAYQUAZA and DEOXYS have been\n"
+	.string "fighting for days. RAYQUAZA is\l"
+	.string "worn out!\p"
+	.string "Let me hold one of your POKéMON.\n"
+	.string "RAYQUAZA will take its place and\l"
+	.string "fight DEOXYS with you!\p"
+	.string "Are you ready?$"
+
+MPFR_Text_BirthBirchWhich:
+	.string "Which POKéMON should I hold?$"
+
+MPFR_Text_RayquazaJoined:
+	.string "RAYQUAZA joined your team!$"
+
+MPFR_Text_BirthBirchGo:
+	.string "BIRCH: Now go! Stop DEOXYS!$"
+
+MPFR_Text_BirthBirchReturned:
+	.string "BIRCH gave your POKéMON back.$"
+
+MPFR_Text_BirthBirchFormidable:
+	.string "BIRCH: You did it!\p"
+	.string "RAYQUAZA watched how you fought.\n"
+	.string "It found you formidable!\p"
+	.string "It wants to battle you now,\n"
+	.string "one on one! Good luck, {PLAYER}!$"
+
+MPFR_Text_BirthBirchRan:
+	.string "BIRCH: DEOXYS is still here.\n"
+	.string "Here's your POKéMON back.\p"
+	.string "Talk to me when you want to\n"
+	.string "try again!$"
+
+MPFR_Text_BirthBirchLater:
+	.string "BIRCH: Talk to me when you're\n"
+	.string "ready!$"
+

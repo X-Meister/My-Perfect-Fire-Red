@@ -277,6 +277,51 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MPFR_EventScript_MtMoonBirch",
       "flag": "FLAG_MPFR_EVENT_PROF_HIDE"
+    },
+    {
+      "local_id": "LOCALID_MPFR_TRIO_BIRCH",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_BIRCH",
+      "x": 19,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_MPFR_SCENE_OBJ_HIDE"
+    },
+    {
+      "local_id": "LOCALID_MPFR_TRIO_OAK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_OAK",
+      "x": 18,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_MPFR_SCENE_OBJ_HIDE"
+    },
+    {
+      "local_id": "LOCALID_MPFR_TRIO_ELM",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ELM",
+      "x": 19,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_MPFR_SCENE_OBJ_HIDE"
     }
   ],
   "warp_events": [

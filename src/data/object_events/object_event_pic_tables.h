@@ -2514,3 +2514,19 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+static const struct SpriteFrameImage sPicTable_MpfrAquaM[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrAquaM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MpfrAquaF[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrAquaF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MpfrMagmaM[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrMagmaM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MpfrMagmaF[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrMagmaF, 2, 4),
+};

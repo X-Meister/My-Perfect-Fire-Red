@@ -39,6 +39,11 @@
 #define FLAG_MPFR_EVENT_PROF_HIDE      FLAG_0x4F8 // professor waiting at a mythical spot (recomputed per map)
 #define FLAG_MPFR_HIDE_LAB_ELM         FLAG_0x4F9
 #define FLAG_MPFR_HIDE_LAB_BIRCH       FLAG_0x4FA
+#define FLAG_MPFR_SCENE_OBJ_HIDE       FLAG_0x4FB // always set: cutscene-only objects (shown with addobject)
+#define FLAG_MPFR_MISTY_SCENE_DONE     FLAG_0x4FC // Misty + Team Aqua at Kyogre
+#define FLAG_MPFR_BLAINE_SCENE_DONE    FLAG_0x4FD // Blaine + Team Magma at Groudon
+#define FLAG_MPFR_TRIO_DEOXYS_DONE     FLAG_0x4FE // Birth Island: Deoxys fought with loaned Rayquaza
+#define FLAG_MPFR_RAYQUAZA_LOANED      FLAG_0x4FF // Birch is holding a party Pokemon
 #define FLAG_MPFR_GOT_EVENT_TICKETS    FLAG_0x4F4 // Celio gives the Mystic + Aurora Tickets after the Sapphire
 #define FLAG_0x026               0x026
 #define FLAG_0x027               0x027

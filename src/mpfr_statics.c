@@ -16,6 +16,15 @@
 #include "field_weather.h"
 #include "constants/weather.h"
 #include "event_object_movement.h"
+#include "field_effect.h"
+#include "fieldmap.h"
+#include "string_util.h"
+#include "constants/field_effects.h"
+#include "field_effect_helpers.h"
+#include "constants/map_event_ids.h"
+#include "constants/event_objects.h"
+
+bool32 IsStaticDoneBySpecies(u16 species);
 
 struct MpfrStatic
 {
@@ -26,6 +35,7 @@ struct MpfrStatic
     u16 require1;     // species that must be caught first (SPECIES_NONE = none)
     u16 require2;
     u16 requireFlag;  // event flag that must be set first (0 = none)
+    u8 requireStage;  // VAR_MPFR_TRIO_STAGE must be at least this
 };
 
 #define MAPID(m) ((MAP_GROUP(m) << 8) | MAP_NUM(m))
@@ -39,9 +49,9 @@ static const struct MpfrStatic sMpfrStatics[] =
     { MAPID(MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER),    SPECIES_REGIROCK,    65, FALSE, 0, 0 },
     { MAPID(MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK),          SPECIES_REGICE,         65, FALSE, 0, 0 },
     { MAPID(MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER), SPECIES_REGISTEEL,   65, FALSE, 0, 0 },
-    { MAPID(MAP_SEAFOAM_ISLANDS_B4F),                    SPECIES_KYOGRE,         70, FALSE, 0, 0, FLAG_MPFR_JIRACHI_EVENT_DONE },
-    { MAPID(MAP_MT_EMBER_RUBY_PATH_B5F),                 SPECIES_GROUDON,        70, FALSE, 0, 0, FLAG_MPFR_JIRACHI_EVENT_DONE },
-    { MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY), SPECIES_RAYQUAZA,       70, FALSE, SPECIES_KYOGRE, SPECIES_GROUDON },
+    { MAPID(MAP_SEAFOAM_ISLANDS_B4F),                    SPECIES_KYOGRE,         70, FALSE, 0, 0, 0, 1 },
+    { MAPID(MAP_MT_EMBER_RUBY_PATH_B5F),                 SPECIES_GROUDON,        70, FALSE, 0, 0, 0, 1 },
+    { MAPID(MAP_BIRTH_ISLAND_EXTERIOR_FRLG),          SPECIES_RAYQUAZA,       70, FALSE, SPECIES_KYOGRE, SPECIES_GROUDON, FLAG_MPFR_TRIO_DEOXYS_DONE },
     { MAPID(MAP_SIX_ISLAND_DOTTED_HOLE_B4F),             SPECIES_ARTICUNO_GALAR, 65, FALSE, 0, 0 },
     { MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE),   SPECIES_ZAPDOS_GALAR,   65, FALSE, 0, 0 },
     { MAPID(MAP_FIVE_ISLAND_LOST_CAVE_ROOM14),           SPECIES_MOLTRES_GALAR,  65, FALSE, 0, 0 },
@@ -88,6 +98,8 @@ static bool32 IsStaticAvailable(u32 i)
         return FALSE;
     if (s->requireFlag != 0 && !FlagGet(s->requireFlag))
         return FALSE;
+    if (VarGet(VAR_MPFR_TRIO_STAGE) < s->requireStage)
+        return FALSE;
     return TRUE;
 }
 
@@ -115,9 +127,21 @@ static void UpdateEventProfVisibility(void)
             continue;
         FlagClear(FLAG_MPFR_EVENT_PROF_HIDE);
     }
+    // Weather trio quest NPCs
+    if (id == MAPID(MAP_SEAFOAM_ISLANDS_B4F) && VarGet(VAR_MPFR_TRIO_STAGE) >= 1
+     && !FlagGet(FLAG_MPFR_MISTY_SCENE_DONE) && !IsStaticDoneBySpecies(SPECIES_KYOGRE))
+        FlagClear(FLAG_MPFR_EVENT_PROF_HIDE);
+    if (id == MAPID(MAP_MT_EMBER_RUBY_PATH_B5F) && VarGet(VAR_MPFR_TRIO_STAGE) >= 1
+     && !FlagGet(FLAG_MPFR_BLAINE_SCENE_DONE) && !IsStaticDoneBySpecies(SPECIES_GROUDON))
+        FlagClear(FLAG_MPFR_EVENT_PROF_HIDE);
+    if (id == MAPID(MAP_BIRTH_ISLAND_EXTERIOR_FRLG) && VarGet(VAR_MPFR_TRIO_STAGE) >= 2
+     && !FlagGet(FLAG_MPFR_TRIO_DEOXYS_DONE))
+        FlagClear(FLAG_MPFR_EVENT_PROF_HIDE);
 }
 
-static bool32 IsStaticDoneBySpecies(u16 species)
+void MpfrReturnLoan(void);
+
+bool32 IsStaticDoneBySpecies(u16 species)
 {
     u32 i;
     for (i = 0; i < ARRAY_COUNT(sMpfrStatics); i++)
@@ -131,14 +155,14 @@ static bool32 IsStaticDoneBySpecies(u16 species)
 static void UpdateWeatherTrioWeather(void)
 {
     u16 id = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
-    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+    u16 stage = VarGet(VAR_MPFR_TRIO_STAGE);
+    if (stage == 0)
         return;
     if ((id == MAPID(MAP_ROUTE19) || id == MAPID(MAP_ROUTE20)) && !IsStaticDoneBySpecies(SPECIES_KYOGRE))
         SetSavedWeather(WEATHER_DOWNPOUR);
     else if ((id == MAPID(MAP_ONE_ISLAND_KINDLE_ROAD) || id == MAPID(MAP_MT_EMBER_EXTERIOR)) && !IsStaticDoneBySpecies(SPECIES_GROUDON))
         SetSavedWeather(WEATHER_DROUGHT);
-    else if ((id == MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE) || id == MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON))
-             && IsCaught(SPECIES_KYOGRE) && IsCaught(SPECIES_GROUDON) && !IsStaticDoneBySpecies(SPECIES_RAYQUAZA))
+    else if (id == MAPID(MAP_BIRTH_ISLAND_EXTERIOR_FRLG) && stage >= 2 && !IsStaticDoneBySpecies(SPECIES_RAYQUAZA))
         SetSavedWeather(WEATHER_ABNORMAL);
 }
 
@@ -147,6 +171,10 @@ void MpfrUpdateStaticVisibility(void)
     s32 i = FindCurrentStatic();
     UpdateEventProfVisibility();
     UpdateWeatherTrioWeather();
+    FlagSet(FLAG_MPFR_SCENE_OBJ_HIDE);
+    if (FlagGet(FLAG_MPFR_RAYQUAZA_LOANED)
+     && (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) != MAPID(MAP_BIRTH_ISLAND_EXTERIOR_FRLG))
+        MpfrReturnLoan(); // e.g. whited out during the Deoxys battle
     if (i >= 0 && IsStaticAvailable(i))
         FlagClear(FLAG_MPFR_STATIC_HIDE);
     else
@@ -312,4 +340,196 @@ void MpfrMaybeStarterEncounter(enum Species *species, u8 *level, bool32 surfing)
         }
         return;
     }
+}
+
+
+// ---- Weather trio quest helpers ----
+// special: after a static battle. VAR_RESULT = 1: Jirachi caught, start the quest (Mt. Moon scene).
+// 2: second of Kyogre/Groudon caught, Birch sends you to Birth Island (VAR_0x8004 = Birch's local id). 0: nothing.
+void MpfrPostStaticScene(void)
+{
+    s32 i = FindCurrentStatic();
+    u16 species, stage = VarGet(VAR_MPFR_TRIO_STAGE);
+    gSpecialVar_Result = 0;
+    if (i < 0 || gBattleOutcome != B_OUTCOME_CAUGHT)
+        return;
+    species = sMpfrStatics[i].species;
+    if (species == SPECIES_JIRACHI && stage == 0)
+        gSpecialVar_Result = 1;
+    else if ((species == SPECIES_KYOGRE || species == SPECIES_GROUDON) && stage == 1
+          && IsCaught(SPECIES_KYOGRE) && IsCaught(SPECIES_GROUDON))
+    {
+        gSpecialVar_Result = 2;
+        gSpecialVar_0x8004 = (species == SPECIES_KYOGRE) ? LOCALID_MPFR_SEAFOAM_BIRCH : LOCALID_MPFR_RUBY_BIRCH;
+    }
+}
+
+// special: before a static battle. VAR_RESULT = 1 Misty scene first, 2 Blaine scene first, 0 none.
+void MpfrStaticPreScene(void)
+{
+    s32 i = FindCurrentStatic();
+    gSpecialVar_Result = 0;
+    if (i < 0)
+        return;
+    if (sMpfrStatics[i].species == SPECIES_KYOGRE && !FlagGet(FLAG_MPFR_MISTY_SCENE_DONE))
+        gSpecialVar_Result = 1;
+    else if (sMpfrStatics[i].species == SPECIES_GROUDON && !FlagGet(FLAG_MPFR_BLAINE_SCENE_DONE))
+        gSpecialVar_Result = 2;
+}
+
+static bool32 IsFreeTileForScene(s16 x, s16 y)
+{
+    if (MapGridGetCollisionAt(x, y) || MapGridGetElevationAt(x, y) == 1)
+        return FALSE;
+    return GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT;
+}
+
+// special: VAR_0x8004 = local id (already added). Puts it a few tiles from the player so it can walk up.
+// VAR_RESULT = side * 4 + steps: side = DIR_* of the player it stands on, steps 0-2 to walk up. 0 = not placed.
+void MpfrPlaceForWalkIn(void)
+{
+    static const s8 sOffsets[][2] = { [DIR_SOUTH] = {0, 1}, [DIR_NORTH] = {0, -1}, [DIR_WEST] = {-1, 0}, [DIR_EAST] = {1, 0} };
+    static const u8 sOrder[] = { DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH };
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 px = player->currentCoords.x, py = player->currentCoords.y;
+    s32 dist, k, d;
+    for (dist = 3; dist >= 1; dist--)
+    {
+        for (k = 0; k < (s32)ARRAY_COUNT(sOrder); k++)
+        {
+            u8 dir = sOrder[k];
+            bool32 ok = TRUE;
+            for (d = 1; d <= dist; d++)
+                if (!IsFreeTileForScene(px + sOffsets[dir][0] * d, py + sOffsets[dir][1] * d))
+                    ok = FALSE;
+            if (!ok)
+                continue;
+            {
+                u8 objId = GetObjectEventIdByLocalId(gSpecialVar_0x8004);
+                if (objId < OBJECT_EVENTS_COUNT)
+                {
+                    MoveObjectEventToMapCoords(&gObjectEvents[objId], px + sOffsets[dir][0] * dist, py + sOffsets[dir][1] * dist);
+                    gObjectEvents[objId].currentElevation = player->currentElevation;
+                    gObjectEvents[objId].previousElevation = player->currentElevation;
+                }
+            }
+            gSpecialVar_Result = dir * 4 + (dist - 1);
+            return;
+        }
+    }
+    gSpecialVar_Result = 0;
+}
+
+// Surf blobs under the fleeing Team Aqua grunts
+static EWRAM_DATA u8 sMpfrBlobSprites[2] = {0}; // sprite id + 1, 0 = none
+
+static void SpriteCB_MpfrNpcSurfBlob(struct Sprite *sprite)
+{
+    struct Sprite *objSprite = &gSprites[gObjectEvents[sprite->data[2]].spriteId];
+    sprite->x = objSprite->x;
+    sprite->y = objSprite->y + 8;
+    sprite->x2 = objSprite->x2;
+    sprite->y2 = objSprite->y2;
+    sprite->invisible = objSprite->invisible;
+    sprite->oam.priority = objSprite->oam.priority;
+    sprite->subpriority = objSprite->subpriority + 1;
+}
+
+// special: VAR_0x8004 = local id, VAR_0x8005 = blob slot (0/1)
+void MpfrAttachSurfBlob(void)
+{
+    u8 objId = GetObjectEventIdByLocalId(gSpecialVar_0x8004);
+    u8 spriteId;
+    if (objId >= OBJECT_EVENTS_COUNT || gSpecialVar_0x8005 > 1)
+        return;
+    gObjectEvents[objId].fixedPriority = TRUE;
+    gSprites[gObjectEvents[objId].spriteId].oam.priority = 1;
+    gFieldEffectArguments[0] = gObjectEvents[objId].currentCoords.x;
+    gFieldEffectArguments[1] = gObjectEvents[objId].currentCoords.y;
+    gFieldEffectArguments[2] = objId;
+    spriteId = FieldEffectStart(FLDEFF_SURF_BLOB);
+    if (spriteId < MAX_SPRITES)
+    {
+        gSprites[spriteId].data[2] = objId;
+        gSprites[spriteId].oam.paletteNum = gSprites[gObjectEvents[gPlayerAvatar.objectEventId].spriteId].oam.paletteNum;
+        gSprites[spriteId].callback = SpriteCB_MpfrNpcSurfBlob;
+        StartSpriteAnim(&gSprites[spriteId], 1); // facing north
+    }
+    sMpfrBlobSprites[gSpecialVar_0x8005] = (spriteId < MAX_SPRITES) ? spriteId + 1 : 0;
+}
+
+void MpfrDetachSurfBlobs(void)
+{
+    u32 i;
+    for (i = 0; i < 2; i++)
+    {
+        if (sMpfrBlobSprites[i] != 0)
+            DestroySprite(&gSprites[sMpfrBlobSprites[i] - 1]);
+        sMpfrBlobSprites[i] = 0;
+    }
+}
+
+// ---- Birth Island: Birch holds one party Pokemon, Rayquaza joins for the Deoxys battle ----
+#define MPFR_LOAN_OT_ID 0x0B1C4
+STATIC_ASSERT(sizeof(struct BoxPokemon) <= sizeof(((struct SaveBlock3 *)0)->mpfrHeldMon), MpfrHeldMonFits);
+
+static const u8 sText_Birch[] = _("BIRCH");
+
+// special: VAR_0x8004 = party slot chosen
+void MpfrLoanRayquaza(void)
+{
+    struct Pokemon *loan;
+    u32 otId = MPFR_LOAN_OT_ID;
+    u8 slot = gSpecialVar_0x8004;
+    if (slot >= PARTY_SIZE || FlagGet(FLAG_MPFR_RAYQUAZA_LOANED))
+        return;
+    memcpy(gSaveBlock3Ptr->mpfrHeldMon, &gPlayerParty[slot].box, sizeof(struct BoxPokemon));
+    loan = &gPlayerParty[slot];
+    CreateMon(loan, SPECIES_RAYQUAZA, 70, Random32(), OTID_STRUCT_PRESET(otId));
+    GiveMonInitialMoveset(loan);
+    SetMonData(loan, MON_DATA_OT_NAME, sText_Birch);
+    SetMonData(loan, MON_DATA_MET_LOCATION, &slot); // remembers the original slot
+    CalculateMonStats(loan);
+    if (slot != 0) // Rayquaza leads the fight
+    {
+        struct Pokemon tmp = gPlayerParty[0];
+        gPlayerParty[0] = gPlayerParty[slot];
+        gPlayerParty[slot] = tmp;
+    }
+    FlagSet(FLAG_MPFR_RAYQUAZA_LOANED);
+}
+
+void MpfrReturnLoan(void)
+{
+    u32 i;
+    if (!FlagGet(FLAG_MPFR_RAYQUAZA_LOANED))
+        return;
+    FlagClear(FLAG_MPFR_RAYQUAZA_LOANED);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_RAYQUAZA
+         && GetMonData(&gPlayerParty[i], MON_DATA_OT_ID) == MPFR_LOAN_OT_ID)
+        {
+            u32 slot = GetMonData(&gPlayerParty[i], MON_DATA_MET_LOCATION);
+            BoxMonToMon((struct BoxPokemon *)gSaveBlock3Ptr->mpfrHeldMon, &gPlayerParty[i]);
+            if (slot < PARTY_SIZE && slot != i && GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES) != SPECIES_NONE)
+            {
+                struct Pokemon tmp = gPlayerParty[i];
+                gPlayerParty[i] = gPlayerParty[slot];
+                gPlayerParty[slot] = tmp;
+            }
+            return;
+        }
+    }
+    {
+        struct Pokemon mon;
+        BoxMonToMon((struct BoxPokemon *)gSaveBlock3Ptr->mpfrHeldMon, &mon);
+        GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+    } // Rayquaza not found: still give the Pokemon back
+}
+
+// special: wild Deoxys for the Birth Island battle
+void MpfrSetupDeoxysBattle(void)
+{
+    CreateScriptedWildMon(SPECIES_DEOXYS, 70, ITEM_NONE);
 }
