@@ -1101,6 +1101,7 @@ static void HandleSetEffectFling(struct BattleCalcValues *cv, struct SetEffect *
             SetMoveEffect(cv, se);
             break;
         case HOLD_EFFECT_LIGHT_BALL:
+        case HOLD_EFFECT_ROCKET_BALL:
             se->moveEffect = MOVE_EFFECT_PARALYSIS;
             SetMoveEffect(cv, se);
             break;

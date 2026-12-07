@@ -1054,6 +1054,7 @@ enum __attribute__((packed)) Item
 
     // My Perfect Fire Red
     ITEM_VOLCANIC_CORE = 874,
+    ITEM_ROCKET_BALL = 875,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

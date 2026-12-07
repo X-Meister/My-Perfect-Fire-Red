@@ -137,6 +137,7 @@ enum HoldEffect
     // Gen2 hold effect
     HOLD_EFFECT_BERSERK_GENE,
     HOLD_EFFECT_VOLCANIC_CORE, // My Perfect Fire Red: Typhlosion's signature item
+    HOLD_EFFECT_ROCKET_BALL,   // My Perfect Fire Red: Meowth's Light Ball
     HOLD_EFFECT_COUNT
 };
 

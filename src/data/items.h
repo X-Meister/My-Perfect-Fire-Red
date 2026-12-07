@@ -13957,6 +13957,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Magmarizer,
     },
 
+    [ITEM_ROCKET_BALL] =
+    {
+        .name = ITEM_NAME("Rocket Ball"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_ROCKET_BALL,
+        .description = COMPOUND_STRING(
+            "A Meowth's charm.\n"
+            "Doubles its Attack\n"
+            "and Sp. Atk."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_LightBall,
+        .iconPalette = gItemIconPalette_LightBall,
+    },
+
     [ITEM_MEGA_RING] =
     {
         .name = ITEM_NAME("Mega Ring"),
