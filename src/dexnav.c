@@ -1,4 +1,7 @@
 #include "global.h"
+#include "field_move.h"
+#include "party_menu.h"
+#include "region_map.h"
 #include "battle_main.h"
 #include "battle_setup.h"
 #include "bg.h"
@@ -1849,14 +1852,47 @@ static void CB2_MpfrReopenDexNavAfterMap(void)
     DexNavGuiInit(sMpfrDexNavMapReturnCallback);
 }
 
+// My Perfect Fire Red: party slot of a Pokemon that can Fly right now, or -1.
+static s32 MpfrGetFlyMonSlot(void)
+{
+    if (!IsFieldMoveUnlocked(FIELD_MOVE_FLY) || !SetUpFieldMove_Fly())
+        return -1;
+    for (u32 i = 0; i < gPlayerPartyCount; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        if (MonKnowsMove(mon, MOVE_FLY) || MonCanUseHMFieldMoveWithoutKnowing(mon, FIELD_MOVE_FLY))
+            return i;
+    }
+    return -1;
+}
+
+void CB2_MpfrReturnToDexNavFromFlyMap(void)
+{
+    gMpfrFlyMapFromDexNav = FALSE;
+    DexNavGuiInit(sMpfrDexNavMapReturnCallback);
+}
+
 static void Task_MpfrDexNavOpenMap(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+        s32 flySlot = MpfrGetFlyMonSlot();
         sMpfrDexNavMapReturnCallback = sDexNavUiDataPtr->savedCallback;
         DexNavGuiFreeResources();
         DestroyTask(taskId);
-        FieldInitRegionMap(CB2_MpfrReopenDexNavAfterMap);
+        if (flySlot >= 0)
+        {
+            // Fly map: pick a town to fly there; B returns to DexNav.
+            gPartyMenu.slotId = flySlot;
+            gMpfrFlyMapFromDexNav = TRUE;
+            SetMainCallback2(CB2_OpenFlyMap);
+        }
+        else
+        {
+            FieldInitRegionMap(CB2_MpfrReopenDexNavAfterMap);
+        }
     }
 }
 

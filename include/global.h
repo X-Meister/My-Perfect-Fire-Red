@@ -294,9 +294,6 @@ struct SaveBlock3
 #if FNPC_ENABLE_NPC_FOLLOWERS
     struct NPCFollower NPCfollower;
 #endif
-#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
-    u8 itemFlags[ITEM_FLAGS_COUNT];
-#endif
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
     u8 dexNavSearchLevels[NUM_SPECIES];
 #endif
@@ -315,6 +312,9 @@ struct SaveBlock3
 #endif // !OW_DISABLE_POKEFEEDERS
 #endif // OW_ALLOW_SAFARI_SAVING
     struct ItemSlot mpfrTMsHMs[BAG_TMHM_COUNT]; // MPFR: TM/HM pocket (100 TMs)
+#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+    u8 itemFlags[ITEM_FLAGS_COUNT]; // MPFR: moved to the end so older saves keep their layout
+#endif
     u32 mpfrHeldMon[20]; // MPFR: struct BoxPokemon (80 bytes);: the party Pokemon Birch holds while Rayquaza is on loan (Birth Island)
 }; /* max size 1624 bytes */
 

@@ -117,6 +117,10 @@ static void CB_FadeInFlyMap(void);
 static void CB_HandleFlyMapInput(void);
 static void CB_ExitFlyMap(void);
 
+// My Perfect Fire Red: Fly map opened from the DexNav (SELECT); B goes back there.
+bool8 gMpfrFlyMapFromDexNav;
+void CB2_MpfrReturnToDexNavFromFlyMap(void);
+
 static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map/cursor.pal", ".gbapal");
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.smol");
 static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_large.png", ".4bpp.smol");
@@ -2485,8 +2489,13 @@ static void CB_ExitFlyMap(void)
             {
                 struct RegionMap* tempRegionMap = &sFlyMap->regionMap;
 
+                gMpfrFlyMapFromDexNav = FALSE;
                 SetFlyDestination(tempRegionMap);
                 ReturnToFieldFromFlyMapSelect();
+            }
+            else if (gMpfrFlyMapFromDexNav)
+            {
+                SetMainCallback2(CB2_MpfrReturnToDexNavFromFlyMap);
             }
             else
             {
