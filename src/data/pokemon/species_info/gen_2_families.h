@@ -2365,8 +2365,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Azurill,
             gShinyOverworldPalette_Azurill
         )
-        .levelUpLearnset = sAzurillLevelUpLearnset,
-        .teachableLearnset = sAzurillTeachableLearnset,
+        .levelUpLearnset = sMarillLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sMarillTeachableLearnset,
         .eggMoveLearnset = sAzurillEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_MARILL, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
@@ -2595,8 +2595,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Bonsly,
             gShinyOverworldPalette_Bonsly
         )
-        .levelUpLearnset = sBonslyLevelUpLearnset,
-        .teachableLearnset = sBonslyTeachableLearnset,
+        .levelUpLearnset = sSudowoodoLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sSudowoodoTeachableLearnset,
         .eggMoveLearnset = sBonslyEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_SUDOWOODO, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC})}),
     },
@@ -4210,8 +4210,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gShinyOverworldPalette_Wynaut
         )
         .teachingType = TM_ILLITERATE,
-        .levelUpLearnset = sWynautLevelUpLearnset,
-        .teachableLearnset = sWynautTeachableLearnset,
+        .levelUpLearnset = sWobbuffetLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sWobbuffetTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 15, SPECIES_WOBBUFFET}),
     },
 #endif //P_GEN_3_CROSS_EVOS
@@ -7114,8 +7114,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Mantyke,
             gShinyOverworldPalette_Mantyke
         )
-        .levelUpLearnset = sMantykeLevelUpLearnset,
-        .teachableLearnset = sMantykeTeachableLearnset,
+        .levelUpLearnset = sMantineLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sMantineTeachableLearnset,
         .eggMoveLearnset = sMantykeEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_MANTINE, CONDITIONS({IF_SPECIES_IN_PARTY, SPECIES_REMORAID})}),
     },

@@ -6041,8 +6041,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
             gOverworldPalette_Budew,
             gShinyOverworldPalette_Budew
         )
-        .levelUpLearnset = sBudewLevelUpLearnset,
-        .teachableLearnset = sBudewTeachableLearnset,
+        .levelUpLearnset = sRoseliaLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sRoseliaTeachableLearnset,
         .eggMoveLearnset = sBudewEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_ROSELIA, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD},{IF_NOT_TIME, TIME_NIGHT})}),
     },
@@ -10239,8 +10239,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
             gOverworldPalette_Chingling,
             gShinyOverworldPalette_Chingling
         )
-        .levelUpLearnset = sChinglingLevelUpLearnset,
-        .teachableLearnset = sChinglingTeachableLearnset,
+        .levelUpLearnset = sChimechoLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sChimechoTeachableLearnset,
         .eggMoveLearnset = sChinglingEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CHIMECHO, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD},{IF_TIME, TIME_NIGHT})}),
     },

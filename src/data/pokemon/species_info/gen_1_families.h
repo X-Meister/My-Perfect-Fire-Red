@@ -2853,8 +2853,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Pichu,
             gShinyOverworldPalette_Pichu
         )
-        .levelUpLearnset = sPichuLevelUpLearnset,
-        .teachableLearnset = sPichuTeachableLearnset,
+        .levelUpLearnset = sPikachuLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sPikachuTeachableLearnset,
         .eggMoveLearnset = sPichuEggMoveLearnset,
         .formSpeciesIdTable = sPichuFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_PIKACHU, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
@@ -5172,8 +5172,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Cleffa,
             gShinyOverworldPalette_Cleffa
         )
-        .levelUpLearnset = sCleffaLevelUpLearnset,
-        .teachableLearnset = sCleffaTeachableLearnset,
+        .levelUpLearnset = sClefairyLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sClefairyTeachableLearnset,
         .eggMoveLearnset = sCleffaEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CLEFAIRY, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
@@ -5767,8 +5767,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Igglybuff,
             gShinyOverworldPalette_Igglybuff
         )
-        .levelUpLearnset = sIgglybuffLevelUpLearnset,
-        .teachableLearnset = sIgglybuffTeachableLearnset,
+        .levelUpLearnset = sJigglypuffLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sJigglypuffTeachableLearnset,
         .eggMoveLearnset = sIgglybuffEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_JIGGLYPUFF, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
@@ -15037,8 +15037,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Happiny,
             gShinyOverworldPalette_Happiny
         )
-        .levelUpLearnset = sHappinyLevelUpLearnset,
-        .teachableLearnset = sHappinyTeachableLearnset,
+        .levelUpLearnset = sChanseyLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sChanseyTeachableLearnset,
         .eggMoveLearnset = sHappinyEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CHANSEY, CONDITIONS({IF_NOT_TIME, TIME_NIGHT},{IF_HOLD_ITEM, ITEM_OVAL_STONE})},
                                 {EVO_ITEM, ITEM_OVAL_STONE, SPECIES_CHANSEY, CONDITIONS({IF_NOT_TIME, TIME_NIGHT})}),
@@ -16206,13 +16206,13 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_MimeJr,
             gShinyOverworldPalette_MimeJr
         )
-        .levelUpLearnset = sMimeJrLevelUpLearnset,
-        .teachableLearnset = sMimeJrTeachableLearnset,
+        .levelUpLearnset = sMrMimeLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sMrMimeTeachableLearnset,
         .eggMoveLearnset = sMimeJrEggMoveLearnset,
         .evolutions = EVOLUTION(
                             // My Perfect Fire Red: regional form at a themed place; the first matching entry wins.
                             #if P_GALARIAN_FORMS
-                                {EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_IN_MAPSEC, MAPSEC_SEAFOAM_ISLANDS})},
+                                {EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_IN_MAPSEC, MAPSEC_SAFFRON_CITY})},
                             #endif
                                 {EVO_LEVEL, 0, SPECIES_MR_MIME, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC})}),
     },
@@ -16826,8 +16826,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Smoochum,
             gShinyOverworldPalette_Smoochum
         )
-        .levelUpLearnset = sSmoochumLevelUpLearnset,
-        .teachableLearnset = sSmoochumTeachableLearnset,
+        .levelUpLearnset = sJynxLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sJynxTeachableLearnset,
         .eggMoveLearnset = sSmoochumEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_JYNX}),
     },
@@ -16974,8 +16974,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Elekid,
             gShinyOverworldPalette_Elekid
         )
-        .levelUpLearnset = sElekidLevelUpLearnset,
-        .teachableLearnset = sElekidTeachableLearnset,
+        .levelUpLearnset = sElectabuzzLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sElectabuzzTeachableLearnset,
         .eggMoveLearnset = sElekidEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ELECTABUZZ}),
     },
@@ -17201,8 +17201,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Magby,
             gShinyOverworldPalette_Magby
         )
-        .levelUpLearnset = sMagbyLevelUpLearnset,
-        .teachableLearnset = sMagbyTeachableLearnset,
+        .levelUpLearnset = sMagmarLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sMagmarTeachableLearnset,
         .eggMoveLearnset = sMagbyEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_MAGMAR}),
     },
@@ -19794,8 +19794,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Munchlax,
             gShinyOverworldPalette_Munchlax
         )
-        .levelUpLearnset = sMunchlaxLevelUpLearnset,
-        .teachableLearnset = sMunchlaxTeachableLearnset,
+        .levelUpLearnset = sSnorlaxLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
+        .teachableLearnset = sSnorlaxTeachableLearnset,
         .eggMoveLearnset = sMunchlaxEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_SNORLAX, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
