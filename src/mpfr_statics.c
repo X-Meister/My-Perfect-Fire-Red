@@ -38,6 +38,8 @@ struct MpfrStatic
     u8 requireStage;  // VAR_MPFR_TRIO_STAGE must be at least this
 };
 
+#define MPFR_TRIO_STAGE_PARADOX 4
+
 #define MAPID(m) ((MAP_GROUP(m) << 8) | MAP_NUM(m))
 
 static const struct MpfrStatic sMpfrStatics[] =
@@ -99,6 +101,9 @@ static bool32 IsStaticAvailable(u32 i)
     if (s->requireFlag != 0 && !FlagGet(s->requireFlag))
         return FALSE;
     if (VarGet(VAR_MPFR_TRIO_STAGE) < s->requireStage)
+        return FALSE;
+    // Paradoxes only appear once the professors confirm them at Vermilion port (user)
+    if (s->paradox && VarGet(VAR_MPFR_TRIO_STAGE) < MPFR_TRIO_STAGE_PARADOX)
         return FALSE;
     return TRUE;
 }
@@ -172,6 +177,10 @@ void MpfrUpdateStaticVisibility(void)
     UpdateEventProfVisibility();
     UpdateWeatherTrioWeather();
     FlagSet(FLAG_MPFR_SCENE_OBJ_HIDE);
+    // Back at Vermilion port after Rayquaza: the professors' Paradox scene runs (map ON_FRAME, stage 3)
+    if (VarGet(VAR_MPFR_TRIO_STAGE) == 2 && IsStaticDoneBySpecies(SPECIES_RAYQUAZA)
+     && (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) == MAPID(MAP_VERMILION_CITY))
+        VarSet(VAR_MPFR_TRIO_STAGE, 3);
     if (FlagGet(FLAG_MPFR_RAYQUAZA_LOANED)
      && (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) != MAPID(MAP_BIRTH_ISLAND_EXTERIOR_FRLG))
         MpfrReturnLoan(); // e.g. whited out during the Deoxys battle

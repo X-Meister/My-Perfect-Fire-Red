@@ -5,6 +5,7 @@ VermilionCity_Frlg_MapScripts::
 
 VermilionCity_OnFrame::
 	map_script_2 VAR_MAP_SCENE_VERMILION_CITY, 2, VermilionCity_EventScript_ExitSSAnne
+	map_script_2 VAR_MPFR_TRIO_STAGE, 3, MPFR_EventScript_PortParadoxScene
 	.2byte 0
 
 VermilionCity_EventScript_ExitSSAnne::

@@ -381,6 +381,90 @@ MPFR_EventScript_BirchToBirthIsland::
 	return
 
 @ Seafoam Islands B4F: Misty, Team Aqua, Kyogre
+@ Vermilion port, back from Birth Island: the professors confirm the Paradoxes (user design)
+MPFR_EventScript_PortParadoxScene::
+	lockall
+	setvar VAR_0x8004, LOCALID_MPFR_PORT_BIRCH
+	call MPFR_EventScript_WalkIn
+	msgbox MPFR_Text_PortBirch1
+	closemessage
+	setvar VAR_0x8004, LOCALID_MPFR_PORT_OAK
+	call MPFR_EventScript_WalkIn
+	msgbox MPFR_Text_PortOak1
+	closemessage
+	setvar VAR_0x8004, LOCALID_MPFR_PORT_ELM
+	call MPFR_EventScript_WalkIn
+	msgbox MPFR_Text_PortElm1
+	closemessage
+	call MPFR_EventScript_PortQuake
+	call MPFR_EventScript_PortQuake
+	msgbox MPFR_Text_PortQuake
+	closemessage
+	call MPFR_EventScript_PortQuake
+	msgbox MPFR_Text_PortConclusion
+	closemessage
+	setvar VAR_MPFR_TRIO_STAGE, 4
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_PORT_BIRCH
+	removeobject LOCALID_MPFR_PORT_OAK
+	removeobject LOCALID_MPFR_PORT_ELM
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+MPFR_EventScript_PortQuake:
+	setvar VAR_0x8004, 4  @ vertical pan
+	setvar VAR_0x8005, 4  @ horizontal pan
+	setvar VAR_0x8006, 24 @ num shakes
+	setvar VAR_0x8007, 3  @ shake delay
+	special ShakeCamera
+	waitstate
+	return
+
+MPFR_Text_PortBirch1:
+	.string "BIRCH: {PLAYER}! You're back!\n"
+	.string "And RAYQUAZA is with you!\p"
+	.string "KYOGRE, GROUDON and RAYQUAZA\n"
+	.string "are calm at last.$"
+
+MPFR_Text_PortOak1:
+	.string "OAK: Well done, {PLAYER}!\p"
+	.string "But something still troubles me.\n"
+	.string "MEW, CELEBI, JIRACHI, the weather\l"
+	.string "trio, DEOXYS…\p"
+	.string "Why would so many of them all\n"
+	.string "appear in KANTO at once?$"
+
+MPFR_Text_PortElm1:
+	.string "ELM: I've been asking myself the\n"
+	.string "same thing, OAK. Those strange\l"
+	.string "POKéMON people keep reporting…\p"
+	.string "They look like ones we know, but\n"
+	.string "ancient… or made of metal…$"
+
+MPFR_Text_PortQuake:
+	.string "Whoa! The whole port is shaking!\n"
+	.string "This is the biggest quake yet!$"
+
+MPFR_Text_PortConclusion:
+	.string "BIRCH: That settles it.\n"
+	.string "The PARADOX POKéMON are real.\p"
+	.string "ELM: Creatures from the distant\n"
+	.string "past and the far future, pulled\l"
+	.string "into our time…\p"
+	.string "OAK: And the rift that let them\n"
+	.string "through is what drew all those\l"
+	.string "mythical and legendary POKéMON\l"
+	.string "here in the first place!\p"
+	.string "BIRCH: They'll be showing up all\n"
+	.string "over KANTO and the SEVII ISLANDS\l"
+	.string "now. Keep your eyes open!\p"
+	.string "OAK: {PLAYER}, before we go…\p"
+	.string "We three want to test your\n"
+	.string "abilities to the fullest.\p"
+	.string "We'll be waiting for you at my\n"
+	.string "LAB in PALLET TOWN!$"
+
 MPFR_EventScript_BirchGiveAuroraTicket:
 	msgbox MPFR_Text_BirchNoTicket
 	giveitem ITEM_AURORA_TICKET

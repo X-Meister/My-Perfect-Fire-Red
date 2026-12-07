@@ -1788,17 +1788,14 @@ MPFR_EventScript_OakBackFromMansion::
 	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
 	return
 
+@ Unlocked by the Paradox scene at Vermilion port (VAR_MPFR_TRIO_STAGE 4), user design
 MPFR_EventScript_SuperbossIfReady::
-	goto_if_unset FLAG_MPFR_MEW_EVENT_DONE, MPFR_EventScript_ProfsReturn
-	goto_if_unset FLAG_MPFR_CELEBI_EVENT_DONE, MPFR_EventScript_ProfsReturn
-	goto_if_unset FLAG_MPFR_JIRACHI_EVENT_DONE, MPFR_EventScript_ProfsReturn
+	goto_if_lt VAR_MPFR_TRIO_STAGE, 4, MPFR_EventScript_ProfsReturn
+	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_ProfsReturn
 	goto MPFR_EventScript_ProfessorsSuperboss
 
 MPFR_EventScript_CheckProfessorsSuperboss::
-	goto_if_unset FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfsReturn
-	goto_if_unset FLAG_MPFR_MEW_EVENT_DONE, MPFR_EventScript_ProfsReturn
-	goto_if_unset FLAG_MPFR_CELEBI_EVENT_DONE, MPFR_EventScript_ProfsReturn
-	goto_if_unset FLAG_MPFR_JIRACHI_EVENT_DONE, MPFR_EventScript_ProfsReturn
+	goto_if_lt VAR_MPFR_TRIO_STAGE, 4, MPFR_EventScript_ProfsReturn
 	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_RowanHint
 	goto MPFR_EventScript_ProfessorsSuperboss
 
@@ -1858,8 +1855,8 @@ MPFR_EventScript_ProfsDecline::
 	end
 
 MPFR_Text_ProfsIntro::
-	.string "OAK: {PLAYER}! You beat the ELITE\n"
-	.string "FOUR and the CHAMPION once more!\p"
+	.string "OAK: {PLAYER}! You came!\n"
+	.string "As we said at the port…\p"
 	.string "ELM, BIRCH and I have watched you\n"
 	.string "grow since the day you chose your\l"
 	.string "first POKéMON here.\p"
@@ -1942,7 +1939,7 @@ MPFR_EventScript_OakTrioAlready::
 MPFR_EventScript_LabElm::
 	lock
 	faceplayer
-	call_if_set FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_SuperbossIfReady
+	call MPFR_EventScript_SuperbossIfReady
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, MPFR_EventScript_ElmOfferTrio
 	msgbox MPFR_Text_ElmChat
 	release
@@ -1965,7 +1962,7 @@ MPFR_EventScript_ElmTrioAlready::
 MPFR_EventScript_LabBirch::
 	lock
 	faceplayer
-	call_if_set FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_SuperbossIfReady
+	call MPFR_EventScript_SuperbossIfReady
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, MPFR_EventScript_BirchOfferTrio
 	msgbox MPFR_Text_BirchChat
 	release
