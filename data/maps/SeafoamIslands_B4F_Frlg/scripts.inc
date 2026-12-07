@@ -193,25 +193,25 @@ SeafoamIslands_B4F_EventScript_FastCurrentSign::
 	end
 
 Text_RockSlideTeach::
-	.string "When you're up on a rocky mountain\n"
-	.string "like this, rockslides are a threat.\p"
-	.string "Can you imagine?\n"
-	.string "Boulders tumbling down on you?\p"
+	.string "Tunnels like this are full of hard,\n"
+	.string "hard rock.\p"
+	.string "Can you imagine a tail as hard\n"
+	.string "as iron smashing through it?\p"
 	.string "That'd be, like, waaaaaaaaaaah!\n"
-	.string "Total terror!\p"
+	.string "Total power!\p"
 	.string "You don't seem to be scared.\n"
-	.string "Want to try using ROCK SLIDE?$"
+	.string "Want to try using IRON TAIL?$"
 
 Text_RockSlideDeclined::
 	.string "Oh, so you are scared after all.$"
 
 Text_RockSlideWhichMon::
 	.string "Which POKéMON should I teach\n"
-	.string "ROCK SLIDE?$"
+	.string "IRON TAIL?$"
 
 Text_RockSlideTaught::
-	.string "It might be scary to use it in this\n"
-	.string "tunnel…$"
+	.string "Swing it hard, but watch out for\n"
+	.string "the walls in this tunnel…$"
 
 SeafoamIslands_B4F_Text_BouldersMightChangeWaterFlow::
 	.string "Hint: Boulders might change the\n"

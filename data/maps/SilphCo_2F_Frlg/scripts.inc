@@ -87,23 +87,21 @@ Text_ThunderWaveTeach::
 	.string "Oh, you're not with TEAM ROCKET.\n"
 	.string "I'm sorry, I thought…\p"
 	.string "Will you forgive me if I teach\n"
-	.string "you the THUNDER WAVE technique?$"
+	.string "you the HEAL BELL technique?$"
 
 Text_ThunderWaveDeclined::
 	.string "Oh…\n"
-	.string "But THUNDER WAVE is convenient…$"
+	.string "But HEAL BELL is so soothing…$"
 
 Text_ThunderWaveWhichMon::
 	.string "Which POKéMON should I teach\n"
-	.string "THUNDER WAVE?$"
+	.string "HEAL BELL?$"
 
 Text_ThunderWaveTaught::
-	.string "THUNDER WAVE causes paralysis in\n"
-	.string "the target POKéMON.\p"
-	.string "A paralyzed POKéMON may be unable\n"
-	.string "to move in battle.\p"
-	.string "It's an ELECTRIC-type move, so it\n"
-	.string "won't work on some POKéMON.$"
+	.string "HEAL BELL rings a soothing chime\n"
+	.string "that cures your whole team's\l"
+	.string "status problems.\p"
+	.string "I could sure use it after today…$"
 
 SilphCo_2F_Text_FloorSign::
 	.string "SILPH CO. HEAD OFFICE\n"

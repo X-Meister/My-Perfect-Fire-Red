@@ -20,11 +20,11 @@ SevenIsland_EventScript_Scientist::
 
 Text_SwordsDanceTeach::
 	.string "Not many people come out here.\p"
-	.string "If I train here, I'm convinced that\n"
-	.string "I'll get stronger and stronger.\p"
-	.string "Yep, stronger and stronger…\p"
+	.string "I train here hoping to master the\n"
+	.string "ultimate DRAGON move.\p"
+	.string "A storm of meteors from the sky…\p"
 	.string "How would you like to learn a move\n"
-	.string "like that? It's SWORDS DANCE.$"
+	.string "like that? It's DRACO METEOR.$"
 
 Text_SwordsDanceDeclined::
 	.string "Well, that's fine, too.$"
@@ -34,8 +34,8 @@ Text_SwordsDanceWhichMon::
 	.string "I should teach it to.$"
 
 Text_SwordsDanceTaught::
-	.string "If only we could keep getting\n"
-	.string "stronger and stronger, eh?$"
+	.string "It drains a lot of power, but\n"
+	.string "nothing hits harder, eh?$"
 
 SevenIsland_Text_IslandSign::
 	.string "SEVEN ISLAND\n"

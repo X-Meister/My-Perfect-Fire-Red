@@ -41,17 +41,17 @@ Route4_Text_RouteSign::
 	.string "MT. MOON - CERULEAN CITY$"
 
 Text_MegaPunchTeach::
-	.string "A punch of roaring ferocity!\p"
-	.string "Packed with destructive power!\p"
+	.string "A move of overwhelming power!\p"
+	.string "Packed with destructive force!\p"
 	.string "When the chips are down,\n"
-	.string "MEGA PUNCH is the ultimate attack!\l"
+	.string "SUPERPOWER is the ultimate attack!\l"
 	.string "You agree, yes?\p"
 	.string "Now!\n"
 	.string "Let me teach it to your POKéMON!$"
 
 Text_MegaPunchDeclined::
 	.string "You'll be back when you understand\n"
-	.string "the worth of MEGA PUNCH.$"
+	.string "the worth of SUPERPOWER.$"
 
 Text_MegaPunchWhichMon::
 	.string "Fine!\n"
@@ -59,23 +59,23 @@ Text_MegaPunchWhichMon::
 
 Text_MegaPunchTaught::
 	.string "Now, we are comrades in the way of\n"
-	.string "punching!\p"
+	.string "raw power!\p"
 	.string "You should go before you're seen\n"
-	.string "by the misguided fool who trains\l"
-	.string "only his silly kicking over there.$"
+	.string "by the misguided fool who only\l"
+	.string "trains his yelling over there.$"
 
 Text_MegaKickTeach::
-	.string "A kick of brutal ferocity!\p"
-	.string "Packed with destructive power!\p"
+	.string "A roar that shakes the earth!\p"
+	.string "Packed with destructive sound!\p"
 	.string "When you get right down to it,\n"
-	.string "MEGA KICK is the ultimate attack!\l"
+	.string "HYPER VOICE is the ultimate attack!\l"
 	.string "Don't you agree?\p"
 	.string "Okay!\n"
 	.string "I'll teach it to your POKéMON!$"
 
 Text_MegaKickDeclined::
 	.string "You'll come crawling back when you\n"
-	.string "realize the value of MEGA KICK.$"
+	.string "realize the value of HYPER VOICE.$"
 
 Text_MegaKickWhichMon::
 	.string "All right!\n"
@@ -83,10 +83,10 @@ Text_MegaKickWhichMon::
 
 Text_MegaKickTaught::
 	.string "Now, we are soul mates in the way\n"
-	.string "of kicking!\p"
+	.string "of the voice!\p"
 	.string "You should run before you're seen\n"
 	.string "by the deluded nitwit who trains\l"
-	.string "only simple punching over there.$"
+	.string "only brute force over there.$"
 
 Route4_Text_PeopleLikeAndRespectBrock::
 	.string "Oh, wow, that's the BOULDERBADGE!\n"

@@ -223,22 +223,20 @@ FuchsiaCity_Text_Ellipsis::
 Text_SubstituteTeach::
 	.string "Aww, I wish I was a KANGASKHAN\n"
 	.string "baby.\p"
-	.string "I'd love to be a substitute for the\n"
-	.string "baby…\p"
-	.string "And snuggle in the mother\n"
-	.string "KANGASKHAN's belly pouch.\p"
-	.string "But only POKéMON can use the\n"
-	.string "technique SUBSTITUTE…\p"
-	.string "Want me to teach SUBSTITUTE to\n"
+	.string "Babies always strike first when\n"
+	.string "someone gets close to them!\p"
+	.string "That's like the move SUCKER PUNCH.\n"
+	.string "It hits before the foe can attack!\p"
+	.string "Want me to teach SUCKER PUNCH to\n"
 	.string "one of your POKéMON?$"
 
 Text_SubstituteDeclined::
 	.string "Oh, really?\n"
-	.string "SUBSTITUTE seems so fun…$"
+	.string "SUCKER PUNCH is so sneaky and fun…$"
 
 Text_SubstituteWhichMon::
 	.string "Which POKéMON wants to learn\n"
-	.string "SUBSTITUTE?$"
+	.string "SUCKER PUNCH?$"
 
 Text_SubstituteTaught::
 	.string "Boy, what I'd give to crawl inside\n"
