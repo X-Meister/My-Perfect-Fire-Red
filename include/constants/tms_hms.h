@@ -42,11 +42,11 @@
     F(FIRE_BLAST) \
     F(ROCK_TOMB) \
     F(AERIAL_ACE) \
-    F(OUTRAGE) \
+    F(DARK_PULSE) \
     F(FACADE) \
-    F(POWER_GEM) \
+    F(SEED_BOMB) \
     F(REST) \
-    F(POLLEN_PUFF) \
+    F(SWORDS_DANCE) \
     F(THIEF) \
     F(FLASH_CANNON) \
     F(SKILL_SWAP) \
