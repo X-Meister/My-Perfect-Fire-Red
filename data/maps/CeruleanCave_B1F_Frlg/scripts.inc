@@ -98,13 +98,13 @@ MPFR_Text_RowanIntro::
 	.string "I am ROWAN, from the SINNOH region.\p"
 	.string "OAK, ELM and BIRCH all spoke of you.\n"
 	.string "I came to see for myself.\p"
-	.string "Beyond me sleeps a POKeMON born of\n"
+	.string "Beyond me sleeps a POKéMON born of\n"
 	.string "human ambition.\p"
-	.string "Show me that your bond with POKeMON\n"
+	.string "Show me that your bond with POKéMON\n"
 	.string "is stronger than that. Ready?$"
 
 MPFR_Text_RowanHeal::
-	.string "Then your POKeMON shall face me\n"
+	.string "Then your POKéMON shall face me\n"
 	.string "at their best.$"
 
 MPFR_Text_RowanChallenge::
@@ -117,7 +117,7 @@ MPFR_Text_RowanDefeat::
 
 MPFR_Text_RowanFarewell::
 	.string "ROWAN: OAK was right about you.\p"
-	.string "The world holds far more POKeMON than\n"
+	.string "The world holds far more POKéMON than\n"
 	.string "any one region. Keep exploring,\l"
 	.string "{PLAYER}. I'll be watching.$"
 

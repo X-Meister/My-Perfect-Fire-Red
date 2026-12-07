@@ -213,17 +213,27 @@ PalletTown_ProfessorOaksLab_ChooseStarterScene::
 	clearflag FLAG_DONT_TRANSITION_MUSIC
 	savebgm MUS_DUMMY
 	fadedefaultbgm
-	msgbox PalletTown_ProfessorOaksLab_Text_RivalFedUpWithWaiting
+	msgbox MPFR_Text_OakIntroducesVisitors
+	msgbox MPFR_Text_RivalWhoAreTheOldMen
 	closemessage
-	delay 60
-	msgbox PalletTown_ProfessorOaksLab_Text_OakThreeMonsChooseOne
+	applymovement LOCALID_OAKS_LAB_PROF_ELM, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox MPFR_Text_ElmIntroduction
+	closemessage
+	applymovement LOCALID_OAKS_LAB_PROF_BIRCH, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox MPFR_Text_BirchIntroduction
+	closemessage
+	delay 30
+	msgbox MPFR_Text_OakThreeMonsChooseOne
 	closemessage
 	delay 30
 	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalReact
 	waitmovement 0
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalNoFairWhatAboutMe
 	msgbox PalletTown_ProfessorOaksLab_Text_OakBePatientRival
-	call PalletTown_ProfessorOaksLab_EventScript_AskStarterQuestion
+	setvar VAR_MPFR_STARTER_REGION, 0
+	msgbox MPFR_Text_OakEachProfBroughtMons
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2
 	releaseall
 	end
@@ -579,6 +589,7 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_OakCanReachNextTownWithMon
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, MPFR_EventScript_OakOfferTrio
 	msgbox PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose
 	release
 	end
@@ -1739,9 +1750,9 @@ PalletTown_ProfessorOaksLab_Text_OakTrioHoenn::
 @ My Perfect Fire Red: professor superbosses (user design). After any Champion rematch win,
 @ Elm and Birch visit Oak's lab; Oak, Elm, Birch fight back to back (heal between), one time only.
 @ Losing keeps progress: the next talk starts at the first professor not yet beaten.
+@ Elm and Birch stay in the lab from the start of the game until the postgame gauntlet is done (user 2026-12-07).
 MPFR_EventScript_SetVisitingProfsVisibility::
 	setflag FLAG_MPFR_HIDE_VISITING_PROFS
-	goto_if_unset FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfsReturn
 	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_ProfsReturn
 	clearflag FLAG_MPFR_HIDE_VISITING_PROFS
 MPFR_EventScript_ProfsReturn::
@@ -1808,9 +1819,9 @@ MPFR_EventScript_ProfsDecline::
 MPFR_Text_ProfsIntro::
 	.string "OAK: {PLAYER}! You beat the ELITE\n"
 	.string "FOUR and the CHAMPION once more!\p"
-	.string "My colleagues PROF. ELM of JOHTO\n"
-	.string "and PROF. BIRCH of HOENN came all\l"
-	.string "this way to meet you.\p"
+	.string "ELM, BIRCH and I have watched you\n"
+	.string "grow since the day you chose your\l"
+	.string "first POKéMON here.\p"
 	.string "We'd each like to battle you, one\n"
 	.string "after another. Are you ready?$"
 
@@ -1828,18 +1839,18 @@ MPFR_Text_OakChallenge::
 
 MPFR_Text_OakDefeat::
 	.string "Magnificent! You understand\n"
-	.string "POKeMON better than I ever did!$"
+	.string "POKéMON better than I ever did!$"
 
 MPFR_Text_ProfsHeal::
-	.string "Let's get your POKeMON healed up\n"
+	.string "Let's get your POKéMON healed up\n"
 	.string "before the next battle.$"
 
 MPFR_Text_ElmChallenge::
 	.string "ELM: My research is all about how\n"
-	.string "POKeMON grow. Let me show you!$"
+	.string "POKéMON grow. Let me show you!$"
 
 MPFR_Text_ElmDefeat::
-	.string "Amazing! Your POKeMON have grown\n"
+	.string "Amazing! Your POKéMON have grown\n"
 	.string "more than I ever imagined!$"
 
 MPFR_Text_BirchChallenge::
@@ -1852,7 +1863,7 @@ MPFR_Text_BirchDefeat::
 
 MPFR_Text_ProfsFarewell::
 	.string "ELM: Thank you, {PLAYER}. JOHTO is\n"
-	.string "full of POKeMON waiting to be met.\p"
+	.string "full of POKéMON waiting to be met.\p"
 	.string "BIRCH: And HOENN too! There's so\n"
 	.string "much more of the world to explore.\p"
 	.string "Keep exploring, {PLAYER}!$"
@@ -1863,10 +1874,180 @@ MPFR_Text_OakAfterProfs::
 	.string "There's still much more to explore!\p"
 	.string "Oh, and one more thing. My old friend\n"
 	.string "ROWAN of SINNOH is here in KANTO.\p"
-	.string "He went to see the POKeMON deep in\n"
+	.string "He went to see the POKéMON deep in\n"
 	.string "CERULEAN CAVE. Go meet him!$"
 
 MPFR_Text_RowanHint::
 	.string "OAK: PROF. ROWAN is waiting deep in\n"
 	.string "CERULEAN CAVE. Go show him how\l"
 	.string "strong you've become!$"
+
+@ My Perfect Fire Red: starter selection by professor (user 2026-12-07). While the player is choosing
+@ (lab scene 2), talking to Oak, Elm or Birch puts that professor's trio in the three POKé BALLS.
+MPFR_EventScript_OakOfferTrio::
+	goto_if_eq VAR_MPFR_STARTER_REGION, 0, MPFR_EventScript_OakTrioAlready
+	msgbox MPFR_Text_OakOfferTrio, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_TrioKeep
+	setvar VAR_MPFR_STARTER_REGION, 0
+	msgbox MPFR_Text_OakTrioSet
+	release
+	end
+
+MPFR_EventScript_OakTrioAlready::
+	msgbox MPFR_Text_OakTrioAlready
+	release
+	end
+
+MPFR_EventScript_LabElm::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfessorsSuperboss
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, MPFR_EventScript_ElmOfferTrio
+	msgbox MPFR_Text_ElmChat
+	release
+	end
+
+MPFR_EventScript_ElmOfferTrio::
+	goto_if_eq VAR_MPFR_STARTER_REGION, 1, MPFR_EventScript_ElmTrioAlready
+	msgbox MPFR_Text_ElmOfferTrio, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_TrioKeep
+	setvar VAR_MPFR_STARTER_REGION, 1
+	msgbox MPFR_Text_ElmTrioSet
+	release
+	end
+
+MPFR_EventScript_ElmTrioAlready::
+	msgbox MPFR_Text_ElmTrioAlready
+	release
+	end
+
+MPFR_EventScript_LabBirch::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfessorsSuperboss
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, MPFR_EventScript_BirchOfferTrio
+	msgbox MPFR_Text_BirchChat
+	release
+	end
+
+MPFR_EventScript_BirchOfferTrio::
+	goto_if_eq VAR_MPFR_STARTER_REGION, 2, MPFR_EventScript_BirchTrioAlready
+	msgbox MPFR_Text_BirchOfferTrio, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_TrioKeep
+	setvar VAR_MPFR_STARTER_REGION, 2
+	msgbox MPFR_Text_BirchTrioSet
+	release
+	end
+
+MPFR_EventScript_BirchTrioAlready::
+	msgbox MPFR_Text_BirchTrioAlready
+	release
+	end
+
+MPFR_EventScript_TrioKeep::
+	msgbox MPFR_Text_TrioKeep
+	release
+	end
+
+MPFR_Text_OakIntroducesVisitors::
+	.string "OAK: Ah, {PLAYER}, good timing!\p"
+	.string "The esteemed PROF. ELM and\n"
+	.string "PROF. BIRCH have come to KANTO to\l"
+	.string "collaborate on more research.$"
+
+MPFR_Text_RivalWhoAreTheOldMen::
+	.string "{RIVAL}: Gramps! Who are these\n"
+	.string "old men?$"
+
+MPFR_Text_ElmIntroduction::
+	.string "ELM: Old?! Ahem…\p"
+	.string "I'm PROF. ELM from NEW BARK TOWN\n"
+	.string "in JOHTO. I study how POKéMON\l"
+	.string "grow and evolve, and their eggs.$"
+
+MPFR_Text_BirchIntroduction::
+	.string "BIRCH: Ha ha! Don't mind him!\p"
+	.string "I'm PROF. BIRCH from LITTLEROOT\n"
+	.string "TOWN in HOENN. I study POKéMON\l"
+	.string "out in the wild, where they live!$"
+
+MPFR_Text_OakThreeMonsChooseOne::
+	.string "OAK: Mind your manners, {RIVAL}!\p"
+	.string "Now then. Here, {PLAYER}.\p"
+	.string "There are three POKéMON here.\p"
+	.string "Haha!\p"
+	.string "The POKéMON are held inside\n"
+	.string "these POKé BALLS.\p"
+	.string "When I was young, I was a serious\n"
+	.string "POKéMON TRAINER.\p"
+	.string "But now, in my old age, I have\n"
+	.string "only these three left.\p"
+	.string "You can have one.\n"
+	.string "Go on, choose!$"
+
+MPFR_Text_OakEachProfBroughtMons::
+	.string "OAK: Oh, and one more thing!\p"
+	.string "Each of us professors brought\n"
+	.string "a selection of POKéMON.\p"
+	.string "Right now my KANTO POKéMON are\n"
+	.string "in the POKé BALLS.\p"
+	.string "Talk with one of us, and we'll\n"
+	.string "swap in the POKéMON we brought.$"
+
+MPFR_Text_OakOfferTrio::
+	.string "OAK: Want my POKéMON from KANTO\n"
+	.string "back in the POKé BALLS?$"
+
+MPFR_Text_OakTrioAlready::
+	.string "OAK: My KANTO POKéMON are in\n"
+	.string "the POKé BALLS right now.\p"
+	.string "Talk to ELM or BIRCH to see\n"
+	.string "theirs instead.$"
+
+MPFR_Text_ElmOfferTrio::
+	.string "ELM: I brought three POKéMON\n"
+	.string "from JOHTO.\p"
+	.string "Shall I put them in the\n"
+	.string "POKé BALLS?$"
+
+MPFR_Text_ElmTrioAlready::
+	.string "ELM: My JOHTO POKéMON are in\n"
+	.string "the POKé BALLS right now.\p"
+	.string "Take good care of whichever one\n"
+	.string "you choose!$"
+
+MPFR_Text_BirchOfferTrio::
+	.string "BIRCH: I brought three POKéMON\n"
+	.string "all the way from HOENN!\p"
+	.string "Want them in the POKé BALLS?$"
+
+MPFR_Text_BirchTrioAlready::
+	.string "BIRCH: My HOENN POKéMON are in\n"
+	.string "the POKé BALLS right now.\p"
+	.string "Go on, pick one!$"
+
+MPFR_Text_TrioKeep::
+	.string "All right. Take your time\n"
+	.string "choosing!$"
+
+MPFR_Text_ElmChat::
+	.string "ELM: PROF. OAK's research is\n"
+	.string "fascinating. There's so much\l"
+	.string "for us to learn here in KANTO!$"
+
+MPFR_Text_BirchChat::
+	.string "BIRCH: Fieldwork in KANTO is a\n"
+	.string "real treat. Every route has\l"
+	.string "something new!$"
+
+MPFR_Text_OakTrioSet::
+	.string "OAK: There! My three POKéMON from\n"
+	.string "KANTO are back in the POKé BALLS.$"
+
+MPFR_Text_ElmTrioSet::
+	.string "ELM: Done! My three POKéMON from\n"
+	.string "JOHTO are in the POKé BALLS now.$"
+
+MPFR_Text_BirchTrioSet::
+	.string "BIRCH: There you go! My HOENN\n"
+	.string "POKéMON are in the POKé BALLS now!$"
