@@ -640,12 +640,18 @@
 #define TRAINER_LEADER_ERIKA_SLOT6                 634
 #define TRAINER_LEADER_KOGA_SLOT6                  635
 #define TRAINER_LEADER_SABRINA_SLOT5               636
+#define TRAINER_CHAMPION_REMATCH_TYPHLOSION              637
+#define TRAINER_CHAMPION_REMATCH_MEGANIUM                638
+#define TRAINER_CHAMPION_REMATCH_FERALIGATR              639
+#define TRAINER_CHAMPION_REMATCH_BLAZIKEN                640
+#define TRAINER_CHAMPION_REMATCH_SCEPTILE                641
+#define TRAINER_CHAMPION_REMATCH_SWAMPERT                642
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      637
+#define TRAINERS_COUNT_FRLG                      643
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H
