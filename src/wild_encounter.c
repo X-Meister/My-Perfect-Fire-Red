@@ -1122,7 +1122,7 @@ bool8 IsWildLevelAllowedByRepel(u8 wildLevel)
 {
     u8 i;
 
-    if (!REPEL_STEP_COUNT)
+    if (!REPEL_STEP_COUNT && !FlagGet(FLAG_MPFR_INF_REPEL_ON)) // MPFR: Infinite Repel
         return TRUE;
 
     for (i = 0; i < PARTY_SIZE; i++)

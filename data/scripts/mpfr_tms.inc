@@ -292,3 +292,64 @@ MPFR_Text_TowerTM100:
 MPFR_Text_TowerTM100After:
 	.string "TM100 is CLOSE COMBAT. Hit with\n"
 	.string "everything you've got!$"
+
+@ Postgame aide (Trainer Tower lobby): after beating Prof. Rowan, gives the Infinite Repel
+@ and hands out Exp. Candies for free (user design).
+MPFR_EventScript_PostgameAide::
+	lock
+	faceplayer
+	goto_if_not_defeated TRAINER_PROF_ROWAN_FINAL_BOSS, MPFR_EventScript_PostgameAideNotYet
+	goto_if_set FLAG_MPFR_GOT_INF_REPEL, MPFR_EventScript_PostgameAideCandies
+	msgbox MPFR_Text_PostgameAideGive
+	giveitem ITEM_INFINITE_REPEL
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_PostgameAideEnd
+	setflag FLAG_MPFR_GOT_INF_REPEL
+	msgbox MPFR_Text_InfRepelExplain
+MPFR_EventScript_PostgameAideCandies:
+	msgbox MPFR_Text_PostgameAideCandies
+	waitmessage
+	pokemart MPFR_PostgameCandies
+	msgbox MPFR_Text_PostgameAideBye
+MPFR_EventScript_PostgameAideEnd:
+	release
+	end
+
+MPFR_EventScript_PostgameAideNotYet:
+	msgbox MPFR_Text_PostgameAideNotYet
+	release
+	end
+
+	.align 2
+MPFR_PostgameCandies:
+	.2byte ITEM_EXP_CANDY_XS
+	.2byte ITEM_EXP_CANDY_S
+	.2byte ITEM_EXP_CANDY_M
+	.2byte ITEM_EXP_CANDY_L
+	.2byte ITEM_EXP_CANDY_XL
+	.2byte ITEM_NONE
+
+MPFR_Text_PostgameAideGive:
+	.string "You beat PROF. ROWAN?!\n"
+	.string "Then there's nothing left to prove.\p"
+	.string "PROF. OAK asked me to support you\n"
+	.string "here. Take this!$"
+
+MPFR_Text_InfRepelExplain:
+	.string "The INFINITE REPEL never runs out.\p"
+	.string "Turn it on in your BAG, or register\n"
+	.string "it to SELECT, to keep weaker wild\l"
+	.string "POKéMON away.$"
+
+MPFR_Text_PostgameAideCandies:
+	.string "Training a team for the TOWER?\n"
+	.string "Take as many EXP. CANDIES as you\l"
+	.string "need. They're free!$"
+
+MPFR_Text_PostgameAideBye:
+	.string "Good luck at the top!$"
+
+MPFR_Text_PostgameAideNotYet:
+	.string "I'm one of PROF. OAK's AIDES.\p"
+	.string "I'm here to support the greatest\n"
+	.string "TRAINERS. Come back once you've\l"
+	.string "proven yourself against everyone.$"

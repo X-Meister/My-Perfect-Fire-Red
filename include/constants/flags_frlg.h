@@ -67,6 +67,8 @@
 #define FLAG_MPFR_GOT_TM78 0x7DF
 #define FLAG_MPFR_GOT_TM91 0x7E0
 #define FLAG_MPFR_GOT_TM100 0x7E1
+#define FLAG_MPFR_INF_REPEL_ON 0x7E2
+#define FLAG_MPFR_GOT_INF_REPEL 0x7E3
 #define FLAG_MPFR_SCREAM_TAIL_DONE     FLAG_0x4F3 // Scream Tail static (Mt. Moon 1F) done; was the Celio gift flag
 #define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
 #define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest

@@ -273,6 +273,29 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
 #endif
 }
 
+// My Perfect Fire Red: Infinite Repel key item toggles FLAG_MPFR_INF_REPEL_ON.
+static const u8 sText_InfRepelOn[] = _("The Infinite Repel has been turned on.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_InfRepelOff[] = _("The Infinite Repel has been turned off.{PAUSE_UNTIL_PRESS}");
+void ItemUseOutOfBattle_InfiniteRepel(u8 taskId)
+{
+    const u8 *msg;
+    if (FlagGet(FLAG_MPFR_INF_REPEL_ON))
+    {
+        PlaySE(SE_PC_OFF);
+        msg = sText_InfRepelOff;
+    }
+    else
+    {
+        PlaySE(SE_REPEL);
+        msg = sText_InfRepelOn;
+    }
+    FlagToggle(FLAG_MPFR_INF_REPEL_ON);
+    if (!gTasks[taskId].data[2]) // registered key item used from the overworld
+        DisplayItemMessageOnField(taskId, msg, Task_CloseCantUseKeyItemMessage);
+    else
+        DisplayItemMessage(taskId, FONT_NORMAL, msg, CloseItemMessage);
+}
+
 void ItemUseOutOfBattle_Bike(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;

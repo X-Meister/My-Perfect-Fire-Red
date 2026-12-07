@@ -1973,7 +1973,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Exp. Candy XS"),
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies XS"),
-        .price = 20,
+        .price = 0, // MPFR: free from the postgame candy aide
         .holdEffectParam = EXP_100,
         .description = COMPOUND_STRING(
             "Grants a very small\n"
@@ -1993,7 +1993,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Exp. Candy S"),
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies S"),
-        .price = 240,
+        .price = 0, // MPFR: free from the postgame candy aide
         .holdEffectParam = EXP_800,
         .description = COMPOUND_STRING(
             "Grants a small\n"
@@ -2013,7 +2013,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Exp. Candy M"),
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies M"),
-        .price = 1000,
+        .price = 0, // MPFR: free from the postgame candy aide
         .holdEffectParam = EXP_3000,
         .description = COMPOUND_STRING(
             "Grants a moderate\n"
@@ -2033,7 +2033,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Exp. Candy L"),
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies L"),
-        .price = 3000,
+        .price = 0, // MPFR: free from the postgame candy aide
         .holdEffectParam = EXP_10000,
         .description = COMPOUND_STRING(
             "Grants a large\n"
@@ -2053,7 +2053,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Exp. Candy XL"),
         .pluralName = ITEM_PLURAL_NAME("Exp. Candies XL"),
-        .price = 10000,
+        .price = 0, // MPFR: free from the postgame candy aide
         .holdEffectParam = EXP_30000,
         .description = COMPOUND_STRING(
             "Grants a very large\n"
@@ -14127,6 +14127,22 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 30,
         .iconPic = gItemIcon_LightBall,
         .iconPalette = gItemIconPalette_LightBall,
+    },
+
+    [ITEM_INFINITE_REPEL] =
+    {
+        .name = ITEM_NAME("Infinite Repel"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Toggle on to keep\n"
+            "weaker wild Pokémon\n"
+            "away. Never runs out."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_InfiniteRepel,
+        .iconPic = gItemIcon_Repel,
+        .iconPalette = gItemIconPalette_MaxRepel,
     },
 
     [ITEM_MEGA_RING] =
