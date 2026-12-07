@@ -392,6 +392,8 @@ MPFR_EventScript_ChampionRoamersNews::
 	special MpfrReleaseRoamers
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	msgbox MPFR_Text_OakMansionInvite
+	closemessage
 	return
 
 MPFR_Movement_ElmEnterChampionsRoom::
@@ -425,7 +427,10 @@ MPFR_Text_ElmLegendaryBeasts::
 	.string "legendary beasts only known in JOHTO,\l"
 	.string "have been seen roaming KANTO!\p"
 	.string "They never stay in one place for\n"
-	.string "long. Keep your eyes open!$"
+	.string "long. Keep your eyes open!\p"
+	.string "Oh, and once things settle down,\n"
+	.string "come find me in VIRIDIAN FOREST.\l"
+	.string "I have something to show you!$"
 
 MPFR_Text_BirchLatis::
 	.string "BIRCH: Ha ha! Me too, {PLAYER}!\p"
@@ -433,4 +438,15 @@ MPFR_Text_BirchLatis::
 	.string "of HOENN, are flying all over\l"
 	.string "KANTO's routes!\p"
 	.string "Only a true CHAMPION could catch\n"
-	.string "them. Good luck out there!$"
+	.string "them. Good luck out there!\p"
+	.string "And {PLAYER}, I'll be waiting for\n"
+	.string "you deep inside MT. MOON. Don't\l"
+	.string "keep me waiting too long!$"
+
+MPFR_Text_OakMansionInvite::
+	.string "OAK: Ho ho! Then I have a place\n"
+	.string "for you to visit, too.\p"
+	.string "Once I've upgraded your POKéDEX,\n"
+	.string "meet me at the POKéMON MANSION on\l"
+	.string "CINNABAR ISLAND. Go to the bottom\l"
+	.string "floor, the old lab.$"

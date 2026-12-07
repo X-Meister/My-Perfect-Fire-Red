@@ -23,6 +23,7 @@ struct MpfrStatic
     bool8 paradox;    // 3 perfect IVs
     u16 require1;     // species that must be caught first (SPECIES_NONE = none)
     u16 require2;
+    u16 requireFlag;  // event flag that must be set first (0 = none)
 };
 
 #define MAPID(m) ((MAP_GROUP(m) << 8) | MAP_NUM(m))
@@ -30,9 +31,9 @@ struct MpfrStatic
 static const struct MpfrStatic sMpfrStatics[] =
 {
     // Legendaries
-    { MAPID(MAP_POKEMON_MANSION_B1F),                    SPECIES_MEW,            65, FALSE, 0, 0 },
-    { MAPID(MAP_VIRIDIAN_FOREST),                        SPECIES_CELEBI,         65, FALSE, 0, 0 },
-    { MAPID(MAP_MT_MOON_B2F),                            SPECIES_JIRACHI,        65, FALSE, 0, 0 },
+    { MAPID(MAP_POKEMON_MANSION_B1F),                    SPECIES_MEW,            65, FALSE, 0, 0, FLAG_MPFR_MEW_EVENT_DONE },
+    { MAPID(MAP_VIRIDIAN_FOREST),                        SPECIES_CELEBI,         65, FALSE, 0, 0, FLAG_MPFR_CELEBI_EVENT_DONE },
+    { MAPID(MAP_MT_MOON_B2F),                            SPECIES_JIRACHI,        65, FALSE, 0, 0, FLAG_MPFR_JIRACHI_EVENT_DONE },
     { MAPID(MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER),    SPECIES_REGIROCK,    65, FALSE, 0, 0 },
     { MAPID(MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK),          SPECIES_REGICE,         65, FALSE, 0, 0 },
     { MAPID(MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER), SPECIES_REGISTEEL,   65, FALSE, 0, 0 },
@@ -83,13 +84,41 @@ static bool32 IsStaticAvailable(u32 i)
         return FALSE;
     if (s->require2 != SPECIES_NONE && !IsCaught(s->require2))
         return FALSE;
+    if (s->requireFlag != 0 && !FlagGet(s->requireFlag))
+        return FALSE;
     return TRUE;
 }
 
 // Called at the start of every map's on-transition step, before objects spawn.
+static const u16 sMpfrEventProfs[][2] =
+{
+    { MAPID(MAP_POKEMON_MANSION_B1F), FLAG_MPFR_MEW_EVENT_DONE },
+    { MAPID(MAP_VIRIDIAN_FOREST),     FLAG_MPFR_CELEBI_EVENT_DONE },
+    { MAPID(MAP_MT_MOON_B2F),         FLAG_MPFR_JIRACHI_EVENT_DONE },
+};
+
+static void UpdateEventProfVisibility(void)
+{
+    u16 id = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u32 i;
+    FlagSet(FLAG_MPFR_EVENT_PROF_HIDE);
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        return;
+    for (i = 0; i < ARRAY_COUNT(sMpfrEventProfs); i++)
+    {
+        if (sMpfrEventProfs[i][0] != id || FlagGet(sMpfrEventProfs[i][1]))
+            continue;
+        // Oak only leaves his lab once he has given the National Pokedex
+        if (sMpfrEventProfs[i][1] == FLAG_MPFR_MEW_EVENT_DONE && !IsNationalPokedexEnabled())
+            continue;
+        FlagClear(FLAG_MPFR_EVENT_PROF_HIDE);
+    }
+}
+
 void MpfrUpdateStaticVisibility(void)
 {
     s32 i = FindCurrentStatic();
+    UpdateEventProfVisibility();
     if (i >= 0 && IsStaticAvailable(i))
         FlagClear(FLAG_MPFR_STATIC_HIDE);
     else

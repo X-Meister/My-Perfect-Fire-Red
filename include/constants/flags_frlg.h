@@ -33,6 +33,12 @@
 #define FLAG_MPFR_STATIC_DONE_START    FLAG_0x4C3 // 0x4C3-0x4DA: one per postgame static, set when caught/defeated, cleared at Hall of Fame if not caught
 #define FLAG_MPFR_STATIC_CAUGHT_START  FLAG_0x4DB // 0x4DB-0x4F2: same statics, set only when caught
 #define FLAG_MPFR_GOT_SCREAM_TAIL      FLAG_0x4F3 // Celio's thanks for the Ruby
+#define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
+#define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest
+#define FLAG_MPFR_JIRACHI_EVENT_DONE   FLAG_0x4F7 // Birch's scene in Mt. Moon B2F
+#define FLAG_MPFR_EVENT_PROF_HIDE      FLAG_0x4F8 // professor waiting at a mythical spot (recomputed per map)
+#define FLAG_MPFR_HIDE_LAB_ELM         FLAG_0x4F9
+#define FLAG_MPFR_HIDE_LAB_BIRCH       FLAG_0x4FA
 #define FLAG_MPFR_GOT_EVENT_TICKETS    FLAG_0x4F4 // Celio gives the Mystic + Aurora Tickets after the Sapphire
 #define FLAG_0x026               0x026
 #define FLAG_0x027               0x027

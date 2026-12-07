@@ -1753,13 +1753,52 @@ PalletTown_ProfessorOaksLab_Text_OakTrioHoenn::
 @ Elm and Birch stay in the lab from the start of the game until the postgame gauntlet is done (user 2026-12-07).
 MPFR_EventScript_SetVisitingProfsVisibility::
 	setflag FLAG_MPFR_HIDE_VISITING_PROFS
+	setflag FLAG_MPFR_HIDE_LAB_ELM
+	setflag FLAG_MPFR_HIDE_LAB_BIRCH
+	call MPFR_EventScript_SetOakAwayAtMansion
 	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_ProfsReturn
 	clearflag FLAG_MPFR_HIDE_VISITING_PROFS
+	clearflag FLAG_MPFR_HIDE_LAB_ELM
+	clearflag FLAG_MPFR_HIDE_LAB_BIRCH
+	goto_if_unset FLAG_SYS_GAME_CLEAR, MPFR_EventScript_ProfsReturn
+	@ after the first Champion win, Elm and Birch wait at their mythical spots until you meet them there
+	call_if_unset FLAG_MPFR_CELEBI_EVENT_DONE, MPFR_EventScript_SetElmAway
+	call_if_unset FLAG_MPFR_JIRACHI_EVENT_DONE, MPFR_EventScript_SetBirchAway
 MPFR_EventScript_ProfsReturn::
 	return
 
+MPFR_EventScript_SetElmAway::
+	setflag FLAG_MPFR_HIDE_LAB_ELM
+	return
+
+MPFR_EventScript_SetBirchAway::
+	setflag FLAG_MPFR_HIDE_LAB_BIRCH
+	return
+
+@ Oak waits in the Pokemon Mansion once he has given the National Pokedex, until the Mew scene
+MPFR_EventScript_SetOakAwayAtMansion::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, MPFR_EventScript_ProfsReturn
+	specialvar VAR_RESULT, IsNationalPokedexEnabled
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_ProfsReturn
+	goto_if_set FLAG_MPFR_MEW_EVENT_DONE, MPFR_EventScript_OakBackFromMansion
+	setflag FLAG_HIDE_OAK_IN_HIS_LAB
+	return
+
+MPFR_EventScript_OakBackFromMansion::
+	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
+	return
+
+MPFR_EventScript_SuperbossIfReady::
+	goto_if_unset FLAG_MPFR_MEW_EVENT_DONE, MPFR_EventScript_ProfsReturn
+	goto_if_unset FLAG_MPFR_CELEBI_EVENT_DONE, MPFR_EventScript_ProfsReturn
+	goto_if_unset FLAG_MPFR_JIRACHI_EVENT_DONE, MPFR_EventScript_ProfsReturn
+	goto MPFR_EventScript_ProfessorsSuperboss
+
 MPFR_EventScript_CheckProfessorsSuperboss::
 	goto_if_unset FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfsReturn
+	goto_if_unset FLAG_MPFR_MEW_EVENT_DONE, MPFR_EventScript_ProfsReturn
+	goto_if_unset FLAG_MPFR_CELEBI_EVENT_DONE, MPFR_EventScript_ProfsReturn
+	goto_if_unset FLAG_MPFR_JIRACHI_EVENT_DONE, MPFR_EventScript_ProfsReturn
 	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_RowanHint
 	goto MPFR_EventScript_ProfessorsSuperboss
 
@@ -1792,6 +1831,8 @@ MPFR_EventScript_ProfsBirch::
 	removeobject LOCALID_OAKS_LAB_PROF_ELM
 	removeobject LOCALID_OAKS_LAB_PROF_BIRCH
 	setflag FLAG_MPFR_HIDE_VISITING_PROFS
+	setflag FLAG_MPFR_HIDE_LAB_ELM
+	setflag FLAG_MPFR_HIDE_LAB_BIRCH
 	setflag FLAG_MPFR_PROFS_DONE
 	fadescreen FADE_FROM_BLACK
 	msgbox MPFR_Text_OakAfterProfs
@@ -1901,7 +1942,7 @@ MPFR_EventScript_OakTrioAlready::
 MPFR_EventScript_LabElm::
 	lock
 	faceplayer
-	goto_if_set FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfessorsSuperboss
+	call_if_set FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_SuperbossIfReady
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, MPFR_EventScript_ElmOfferTrio
 	msgbox MPFR_Text_ElmChat
 	release
@@ -1924,7 +1965,7 @@ MPFR_EventScript_ElmTrioAlready::
 MPFR_EventScript_LabBirch::
 	lock
 	faceplayer
-	goto_if_set FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfessorsSuperboss
+	call_if_set FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_SuperbossIfReady
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, MPFR_EventScript_BirchOfferTrio
 	msgbox MPFR_Text_BirchChat
 	release
