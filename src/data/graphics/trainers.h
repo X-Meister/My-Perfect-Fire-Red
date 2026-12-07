@@ -443,6 +443,14 @@ const u32 gTrainerFrontPic_JessieFrlg[] = INCGFX_U32("graphics/trainers/front_pi
 const u16 gTrainerPalette_JessieFrlg[] = INCGFX_U16("graphics/trainers/palettes/jessie_frlg.pal", ".gbapal");
 const u32 gTrainerFrontPic_JamesFrlg[] = INCGFX_U32("graphics/trainers/front_pics/james_frlg.png", ".4bpp.smol");
 const u16 gTrainerPalette_JamesFrlg[] = INCGFX_U16("graphics/trainers/palettes/james_frlg.pal", ".gbapal");
+// Professor Elm battle art by vitorluiscolnago (DeviantArt); Professor Birch ripped by Rocket Seviper Shadow
+const u32 gTrainerFrontPic_ProfElmMpfr[] = INCGFX_U32("graphics/trainers/front_pics/prof_elm_mpfr.png", ".4bpp.smol");
+const u16 gTrainerPalette_ProfElmMpfr[] = INCGFX_U16("graphics/trainers/palettes/prof_elm_mpfr.pal", ".gbapal");
+const u32 gTrainerFrontPic_ProfBirchMpfr[] = INCGFX_U32("graphics/trainers/front_pics/prof_birch_mpfr.png", ".4bpp.smol");
+const u16 gTrainerPalette_ProfBirchMpfr[] = INCGFX_U16("graphics/trainers/palettes/prof_birch_mpfr.pal", ".gbapal");
+// Professor Rowan: Diamond/Pearl intro sprite, ripped by Gridiron
+const u32 gTrainerFrontPic_ProfRowanMpfr[] = INCGFX_U32("graphics/trainers/front_pics/prof_rowan_mpfr.png", ".4bpp.smol");
+const u16 gTrainerPalette_ProfRowanMpfr[] = INCGFX_U16("graphics/trainers/palettes/prof_rowan_mpfr.pal", ".gbapal");
 
 const u32 gTrainerFrontPic_PsychicFFrlg[] = INCGFX_U32("graphics/trainers/front_pics/psychic_f_frlg.png", ".4bpp.smol");
 const u16 gTrainerPalette_PsychicFFrlg[] = INCGFX_U16("graphics/trainers/palettes/psychic_f_frlg.pal", ".gbapal");
@@ -1198,6 +1206,18 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_JAMES_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_JamesFrlg, gTrainerPalette_JamesFrlg),
+    },
+    [TRAINER_PIC_PROF_ELM_MPFR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ProfElmMpfr, gTrainerPalette_ProfElmMpfr),
+    },
+    [TRAINER_PIC_PROF_BIRCH_MPFR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ProfBirchMpfr, gTrainerPalette_ProfBirchMpfr),
+    },
+    [TRAINER_PIC_PROF_ROWAN_MPFR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ProfRowanMpfr, gTrainerPalette_ProfRowanMpfr),
     },
     [TRAINER_PIC_PSYCHIC_F_FRLG] =
     {

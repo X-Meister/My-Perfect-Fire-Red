@@ -14783,7 +14783,7 @@ IVs: 0 Atk
 === TRAINER_PROF_ELM_SUPERBOSS ===
 Name: ELM
 Class: Pkmn Prof Frlg
-Pic: Scientist Frlg
+Pic: Prof Elm Mpfr
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -14856,7 +14856,7 @@ Jolly Nature
 === TRAINER_PROF_BIRCH_SUPERBOSS ===
 Name: BIRCH
 Class: Pkmn Prof Frlg
-Pic: Scientist Frlg
+Pic: Prof Birch Mpfr
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -14927,7 +14927,7 @@ Jolly Nature
 === TRAINER_PROF_ROWAN_FINAL_BOSS ===
 Name: ROWAN
 Class: Pkmn Prof Frlg
-Pic: Gentleman Frlg
+Pic: Prof Rowan Mpfr
 Gender: Male
 Music: Serious
 Double Battle: No

@@ -177,8 +177,11 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_CRUSH_GIRL_FRLG,
     TRAINER_PIC_POKEMON_BREEDER_FRLG,
     TRAINER_PIC_PAINTER_FRLG,
-    TRAINER_PIC_JESSIE_FRLG, // My Perfect Fire Red (sprite by OgJazz)
-    TRAINER_PIC_JAMES_FRLG,  // My Perfect Fire Red (sprite by OgJazz)
+    TRAINER_PIC_JESSIE_FRLG, // My Perfect Fire Red (art by Blackhook)
+    TRAINER_PIC_JAMES_FRLG,  // My Perfect Fire Red
+    TRAINER_PIC_PROF_ELM_MPFR,   // My Perfect Fire Red (art by vitorluiscolnago)
+    TRAINER_PIC_PROF_BIRCH_MPFR, // My Perfect Fire Red (ripped by Rocket Seviper Shadow)
+    TRAINER_PIC_PROF_ROWAN_MPFR, // My Perfect Fire Red (DP rip by Gridiron)
     TRAINER_PIC_COUNT,
 };
 
