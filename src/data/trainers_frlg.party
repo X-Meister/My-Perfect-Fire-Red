@@ -13822,7 +13822,7 @@ Class: Leader Frlg
 Pic: Leader Brock Frlg
 Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Golem-Alola @ Focus Sash
@@ -13830,10 +13830,10 @@ Ability: Galvanize
 Level: 70
 EVs: 252 HP / 252 Atk / 4 Def
 Adamant Nature
-- Stealth Rock
 - Double-Edge
-- Earthquake
-- Explosion
+- Rock Slide
+- Stealth Rock
+- Protect
 
 Omastar @ White Herb
 Ability: Shell Armor
@@ -13852,7 +13852,7 @@ EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
 - Swords Dance
 - Liquidation
-- Stone Edge
+- Rock Slide
 - Aqua Jet
 
 Aerodactyl @ Heavy-Duty Boots
@@ -13861,19 +13861,19 @@ Level: 72
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Tailwind
-- Stone Edge
-- Earthquake
+- Rock Slide
 - Dual Wingbeat
+- Protect
 
 Rhyperior @ Weakness Policy
 Ability: Solid Rock
 Level: 73
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
-- Rock Polish
-- Stone Edge
-- Earthquake
+- Rock Slide
+- High Horsepower
 - Megahorn
+- Protect
 
 Tyranitar @ Tyranitarite
 Ability: Sand Stream
@@ -13881,9 +13881,9 @@ Level: 74
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Dragon Dance
-- Stone Edge
+- Rock Slide
 - Crunch
-- Earthquake
+- High Horsepower
 
 === TRAINER_LEADER_MISTY_REMATCH ===
 Name: MISTY
@@ -13891,7 +13891,7 @@ Class: Leader Frlg
 Pic: Leader Misty Frlg
 Gender: Male
 Music: Cute
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Pelipper @ Damp Rock
@@ -13901,18 +13901,18 @@ EVs: 248 HP / 252 Def / 8 SpD
 Bold Nature
 - Hurricane
 - Scald
-- U-turn
-- Roost
+- Tailwind
+- Protect
 
 Kingdra @ Life Orb
 Ability: Swift Swim
 Level: 70
 EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
+- Muddy Water
 - Draco Meteor
-- Hydro Pump
 - Ice Beam
-- Rain Dance
+- Protect
 
 Ludicolo @ Expert Belt
 Ability: Swift Swim
@@ -13941,8 +13941,8 @@ EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Dragon Dance
 - Waterfall
-- Earthquake
 - Ice Fang
+- Protect
 
 Starmie @ Starminite
 Ability: Analytic
@@ -13961,19 +13961,8 @@ Class: Leader Frlg
 Pic: Leader Lt Surge Frlg
 Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
-
-Electrode-Hisui @ Focus Sash
-Ability: Aftermath
-Level: 70
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Volt Switch
-- Leaf Storm
-- Thunder Wave
-- Taunt
 
 Magnezone @ Choice Specs
 Ability: Magnet Pull
@@ -13981,20 +13970,31 @@ Level: 70
 EVs: 252 HP / 252 SpA / 4 SpD
 Modest Nature
 IVs: 0 Atk
-- Thunderbolt
+- Discharge
 - Flash Cannon
 - Volt Switch
 - Tri Attack
 
 Electivire @ Life Orb
 Ability: Motor Drive
-Level: 71
+Level: 70
 EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
 - Wild Charge
 - Ice Punch
-- Earthquake
 - Cross Chop
+- Protect
+
+Electrode-Hisui @ Focus Sash
+Ability: Aftermath
+Level: 71
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Electroweb
+- Leaf Storm
+- Thunder Wave
+- Taunt
 
 Ampharos @ Leftovers
 Ability: Static
@@ -14015,8 +14015,8 @@ Timid Nature
 IVs: 0 Atk
 - Earth Power
 - Thunderbolt
-- Spikes
 - Volt Switch
+- Protect
 
 Raichu @ Raichunite Y
 Ability: Lightning Rod
@@ -14035,7 +14035,7 @@ Class: Leader Frlg
 Pic: Leader Erika Frlg
 Gender: Male
 Music: Cute
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Jumpluff @ Heat Rock
@@ -14046,8 +14046,8 @@ Timid Nature
 IVs: 0 Atk
 - Sunny Day
 - Sleep Powder
-- Encore
-- Leech Seed
+- Tailwind
+- Rage Powder
 
 Exeggutor-Alola @ Sitrus Berry
 Ability: Harvest
@@ -14057,7 +14057,7 @@ Quiet Nature
 - Draco Meteor
 - Flamethrower
 - Giga Drain
-- Sunny Day
+- Protect
 
 Breloom @ Focus Sash
 Ability: Technician
@@ -14077,8 +14077,8 @@ Timid Nature
 IVs: 0 Atk
 - Leaf Storm
 - Sludge Bomb
-- Toxic Spikes
 - Shadow Ball
+- Protect
 
 Sudowoodo @ Rocky Helmet
 Ability: Rock Head
@@ -14099,7 +14099,7 @@ IVs: 0 Atk
 - Giga Drain
 - Sludge Bomb
 - Earth Power
-- Synthesis
+- Protect
 
 === TRAINER_LEADER_KOGA_REMATCH ===
 Name: KOGA
@@ -14107,7 +14107,7 @@ Class: Leader Frlg
 Pic: Leader Koga Frlg
 Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Ariados @ Focus Sash
@@ -14116,9 +14116,9 @@ Level: 70
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
 - Sticky Web
+- Rage Powder
 - Toxic Thread
 - Megahorn
-- Sucker Punch
 
 Overqwil @ Black Sludge
 Ability: Intimidate
@@ -14137,7 +14137,7 @@ EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Brave Bird
 - Cross Poison
-- U-turn
+- Tailwind
 - Roost
 
 Muk-Alola @ Black Sludge
@@ -14176,7 +14176,7 @@ Class: Leader Frlg
 Pic: Leader Sabrina Frlg
 Gender: Male
 Music: Cute
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Mr. Mime @ Light Clay
@@ -14185,10 +14185,10 @@ Level: 70
 EVs: 252 HP / 4 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
+- Fake Out
 - Reflect
 - Light Screen
 - Psychic
-- Encore
 
 Slowking-Galar @ Black Sludge
 Ability: Regenerator
@@ -14218,7 +14218,7 @@ Level: 72
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
-- Moonblast
+- Dazzling Gleam
 - Psychic
 - Calm Mind
 - Mystical Fire
@@ -14250,7 +14250,7 @@ Class: Leader Frlg
 Pic: Leader Blaine Frlg
 Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Ninetales @ Heat Rock
@@ -14259,7 +14259,7 @@ Level: 70
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
-- Flamethrower
+- Heat Wave
 - Solar Beam
 - Will-O-Wisp
 - Nasty Plot
@@ -14313,7 +14313,7 @@ EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Solar Beam
-- Fire Blast
+- Heat Wave
 - Focus Blast
 - Air Slash
 
