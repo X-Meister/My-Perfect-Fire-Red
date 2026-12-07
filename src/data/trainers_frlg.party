@@ -13738,50 +13738,71 @@ Class: Elite Four Frlg
 Pic: Elite Four Lance Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Blue
 
-Gyarados
-Level: 68
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
+Gyarados @ Sitrus Berry
+Ability: Intimidate
+Level: 78
+EVs: 252 HP / 4 Atk / 252 Spe
+Jolly Nature
 - Dragon Dance
+- Waterfall
 - Earthquake
-- Thunder Wave
+- Taunt
 
-Dragonite
-Level: 66
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
+Kingdra @ Choice Specs
+Ability: Sniper
+Level: 78
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Dragon Pulse
+
+Aerodactyl @ Focus Sash
+Ability: Unnerve
+Level: 79
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Stone Edge
+- Dual Wingbeat
+- Taunt
+
+Roaring Moon @ Booster Energy
+Ability: Protosynthesis
+Level: 79
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Knock Off
+- Acrobatics
 - Earthquake
-- Dragon Claw
+
+Rayquaza @ Life Orb
+Ability: Air Lock
+Level: 80
+EVs: 4 Def / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dragon Ascent
+- Earthquake
+- Extreme Speed
+
+Dragonite @ Dragoninite
+Ability: Multiscale
+Level: 81
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Draco Meteor
+- Hurricane
 - Flamethrower
-
-Kingdra
-Level: 66
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
-- Dragon Dance
-- Surf
-- Ice Beam
-
-Aerodactyl
-Level: 70
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
-- Ancient Power
-- Aerial Ace
-- Earthquake
-
-Dragonite @ Persim Berry
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
-- Outrage
-- Thunderbolt
-- Ice Beam
+- Roost
 
 === TRAINER_CHAMPION_REMATCH_SQUIRTLE ===
 Name: TERRY

@@ -8678,7 +8678,10 @@ bool32 CanMegaEvolve(enum BattlerId battler)
         return TRUE;
 
     // Check if there is an entry in the form change table for Wish Mega Evolution.
-    if (GetBattleFormChangeTargetSpecies(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE, ability) != gBattleMons[battler].species)
+    // My Perfect Fire Red: opposing trainers never use move-based Mega Evolution (Rayquaza),
+    // so a trainer's Mega Stone ace keeps the one Mega per battle.
+    if (IsOnPlayerSide(battler)
+     && GetBattleFormChangeTargetSpecies(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE, ability) != gBattleMons[battler].species)
         return TRUE;
 
     // No checks passed, the mon CAN'T mega evolve.
