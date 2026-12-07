@@ -122,6 +122,7 @@
 #define VAR_0x408E                 0x408E
 #define VAR_MPFR_MOM_GAVE_SHOES    VAR_0x408E // My Perfect Fire Red: 1 once Mom gave the Running Shoes
 #define VAR_0x408F                 0x408F
+#define VAR_MPFR_STARTER_REGION    VAR_0x408F // My Perfect Fire Red: 0 Kanto, 1 Johto, 2 Hoenn starter trio
 #define VAR_0x4090                 0x4090
 #define VAR_0x4091                 0x4091
 #define VAR_0x4092                 0x4092

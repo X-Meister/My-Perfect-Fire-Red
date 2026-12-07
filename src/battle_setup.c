@@ -7,6 +7,7 @@
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "badge_scaled_trainers.h"
+#include "mpfr_starters.h"
 #include "battle_special.h"
 #include "battle_partner.h"
 #include "battle_tower.h"
@@ -2281,6 +2282,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     }
     CreateNPCTrainerPartyInternal(party, trainerNum);
     ApplyBadgeScalingToTrainerParty(party, trainerNum);
+    RemapRivalStarterLineInParty(party, trainerNum);
 }
 
 static void CreateNPCTrainerPartyInternal(struct Pokemon *party, u16 trainerNum)

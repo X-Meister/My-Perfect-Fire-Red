@@ -1991,6 +1991,9 @@ static void SetBattlerMonData(enum BattlerId battler, struct Pokemon *party, enu
 // In normal singles, if follower Pokémon exists, and the Pokémon following is being sent out, have it slide in instead of being thrown
 static bool8 ShouldDoSlideInAnim(enum BattlerId battler)
 {
+    if (!OW_FOLLOWERS_BATTLE_SLIDE_IN)
+        return FALSE;
+
     struct ObjectEvent *followerObj = GetFollowerObject();
     if (!followerObj || followerObj->invisible)
         return FALSE;

@@ -25,10 +25,59 @@ VermilionCity_PokemonCenter_1F_EventScript_MegaAide::
 	giveitem ITEM_MEGA_RING
 	setflag FLAG_MPFR_RECEIVED_MEGA_RING
 	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideStarterStone, MSGBOX_DEFAULT
+	goto_if_eq VAR_MPFR_STARTER_REGION, 1, VermilionCity_PokemonCenter_1F_EventScript_MegaAideJohto
+	goto_if_eq VAR_MPFR_STARTER_REGION, 2, VermilionCity_PokemonCenter_1F_EventScript_MegaAideHoenn
 	switch VAR_STARTER_MON
 	case 0, VermilionCity_PokemonCenter_1F_EventScript_MegaAideVenusaurite
 	case 1, VermilionCity_PokemonCenter_1F_EventScript_MegaAideBlastoisinite
 	case 2, VermilionCity_PokemonCenter_1F_EventScript_MegaAideCharizardites
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+@ Johto and Hoenn trios (Typhlosion has no Mega, so Cyndaquil players get Houndoominite).
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideJohto::
+	switch VAR_STARTER_MON
+	case 0, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_MEGANIUMITE
+	case 1, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_FERALIGITE
+	case 2, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_HOUNDOOMINITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideHoenn::
+	switch VAR_STARTER_MON
+	case 0, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_SCEPTILITE
+	case 1, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_SWAMPERTITE
+	case 2, VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_BLAZIKENITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_MEGANIUMITE::
+	giveitem ITEM_MEGANIUMITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_FERALIGITE::
+	giveitem ITEM_FERALIGITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_HOUNDOOMINITE::
+	giveitem ITEM_HOUNDOOMINITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_SCEPTILITE::
+	giveitem ITEM_SCEPTILITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_SWAMPERTITE::
+	giveitem ITEM_SWAMPERTITE
+	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
+	end
+
+VermilionCity_PokemonCenter_1F_EventScript_MegaAideGive_BLAZIKENITE::
+	giveitem ITEM_BLAZIKENITE
 	goto VermilionCity_PokemonCenter_1F_EventScript_MegaAideAfter
 	end
 

@@ -222,6 +222,7 @@ PalletTown_ProfessorOaksLab_ChooseStarterScene::
 	waitmovement 0
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalNoFairWhatAboutMe
 	msgbox PalletTown_ProfessorOaksLab_Text_OakBePatientRival
+	call PalletTown_ProfessorOaksLab_EventScript_AskStarterQuestion
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2
 	releaseall
 	end
@@ -1064,12 +1065,35 @@ PalletTown_ProfessorOaksLab_Movement_RivalExit::
 	walk_down
 	step_end
 
+@ My Perfect Fire Red: Oak's question decides whether the balls hold the Kanto, Johto or Hoenn trio.
+PalletTown_ProfessorOaksLab_EventScript_AskStarterQuestion::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakStarterQuestion
+	dynmultichoice 0, 0, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, PalletTown_ProfessorOaksLab_Text_AnswerOpenFields, PalletTown_ProfessorOaksLab_Text_AnswerOldTowns, PalletTown_ProfessorOaksLab_Text_AnswerWildSeas
+	switch VAR_RESULT
+	case 1, PalletTown_ProfessorOaksLab_EventScript_StarterRegionJohto
+	case 2, PalletTown_ProfessorOaksLab_EventScript_StarterRegionHoenn
+	setvar VAR_MPFR_STARTER_REGION, 0
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTrioKanto
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_StarterRegionJohto::
+	setvar VAR_MPFR_STARTER_REGION, 1
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTrioJohto
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_StarterRegionHoenn::
+	setvar VAR_MPFR_STARTER_REGION, 2
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTrioHoenn
+	return
+
 PalletTown_ProfessorOaksLab_EventScript_BulbasaurBall::
 	lock
 	faceplayer
 	setvar PLAYER_STARTER_NUM, 0
-	setvar PLAYER_STARTER_SPECIES, SPECIES_BULBASAUR
-	setvar RIVAL_STARTER_SPECIES, SPECIES_CHARMANDER
+	setvar VAR_0x8004, 0
+	specialvar PLAYER_STARTER_SPECIES, GetMpfrStarterSpecies @ My Perfect Fire Red: regional trio
+	setvar VAR_0x8004, 2
+	specialvar RIVAL_STARTER_SPECIES, GetMpfrStarterSpecies
 	setvar RIVAL_STARTER_ID, LOCALID_CHARMANDER_BALL
 	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
@@ -1081,6 +1105,7 @@ PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice::
 	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FaceRight
 	waitmovement 0
 	showmonpic PLAYER_STARTER_SPECIES, 10, 3
+	bufferspeciesname STR_VAR_1, PLAYER_STARTER_SPECIES
 	textcolor NPC_TEXT_COLOR_MALE
 	goto_if_eq PLAYER_STARTER_NUM, 0, PalletTown_ProfessorOaksLab_EventScript_ConfirmBulbasaur
 	goto_if_eq PLAYER_STARTER_NUM, 1, PalletTown_ProfessorOaksLab_EventScript_ConfirmSquirtle
@@ -1212,8 +1237,10 @@ PalletTown_ProfessorOaksLab_EventScript_SquirtleBall::
 	lock
 	faceplayer
 	setvar PLAYER_STARTER_NUM, 1
-	setvar PLAYER_STARTER_SPECIES, SPECIES_SQUIRTLE
-	setvar RIVAL_STARTER_SPECIES, SPECIES_BULBASAUR
+	setvar VAR_0x8004, 1
+	specialvar PLAYER_STARTER_SPECIES, GetMpfrStarterSpecies @ My Perfect Fire Red: regional trio
+	setvar VAR_0x8004, 0
+	specialvar RIVAL_STARTER_SPECIES, GetMpfrStarterSpecies
 	setvar RIVAL_STARTER_ID, LOCALID_BULBASAUR_BALL
 	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
@@ -1225,8 +1252,10 @@ PalletTown_ProfessorOaksLab_EventScript_CharmanderBall::
 	lock
 	faceplayer
 	setvar PLAYER_STARTER_NUM, 2
-	setvar PLAYER_STARTER_SPECIES, SPECIES_CHARMANDER
-	setvar RIVAL_STARTER_SPECIES, SPECIES_SQUIRTLE
+	setvar VAR_0x8004, 2
+	specialvar PLAYER_STARTER_SPECIES, GetMpfrStarterSpecies @ My Perfect Fire Red: regional trio
+	setvar VAR_0x8004, 1
+	specialvar RIVAL_STARTER_SPECIES, GetMpfrStarterSpecies
 	setvar RIVAL_STARTER_ID, LOCALID_SQUIRTLE_BALL
 	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
@@ -1402,22 +1431,22 @@ PalletTown_ProfessorOaksLab_Text_OakHeyDontGoAwayYet::
 	.string "Don't go away yet!$"
 
 PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander::
-	.string "Ah! CHARMANDER is your choice.\n"
+	.string "Ah! {STR_VAR_1} is your choice.\n"
 	.string "You should raise it patiently.\p"
 	.string "So, {PLAYER}, you're claiming the\n"
-	.string "FIRE POKéMON CHARMANDER?$"
+	.string "FIRE POKéMON {STR_VAR_1}?$"
 
 PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle::
-	.string "Hm! SQUIRTLE is your choice.\n"
+	.string "Hm! {STR_VAR_1} is your choice.\n"
 	.string "It's one worth raising.\p"
 	.string "So, {PLAYER}, you've decided on the\n"
-	.string "WATER POKéMON SQUIRTLE?$"
+	.string "WATER POKéMON {STR_VAR_1}?$"
 
 PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur::
-	.string "I see! BULBASAUR is your choice.\n"
+	.string "I see! {STR_VAR_1} is your choice.\n"
 	.string "It's very easy to raise.\p"
 	.string "So, {PLAYER}, you want to go with\n"
-	.string "the GRASS POKéMON BULBASAUR?$"
+	.string "the GRASS POKéMON {STR_VAR_1}?$"
 
 PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic::
 	.string "This POKéMON is really quite\n"
@@ -1671,3 +1700,36 @@ PalletTown_ProfessorOaksLab_Text_OakExplainsShiny::
 	.string "How curious… All three of these\n"
 	.string "POKéMON turned out SHINY!$"
 
+
+PalletTown_ProfessorOaksLab_Text_OakStarterQuestion::
+	.string "OAK: Oh, before you choose…\n"
+	.string "Humor an old man, {PLAYER}.\p"
+	.string "When you picture the journey\n"
+	.string "ahead, what do you see?$"
+
+PalletTown_ProfessorOaksLab_Text_AnswerOpenFields::
+	.string "Open fields$"
+
+PalletTown_ProfessorOaksLab_Text_AnswerOldTowns::
+	.string "Old towns$"
+
+PalletTown_ProfessorOaksLab_Text_AnswerWildSeas::
+	.string "Wild seas$"
+
+PalletTown_ProfessorOaksLab_Text_OakTrioKanto::
+	.string "OAK: Hohoho! Just like I did\n"
+	.string "when I was your age.\p"
+	.string "Then the three POKéMON from\n"
+	.string "right here in KANTO suit you.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTrioJohto::
+	.string "OAK: Hmm! A respect for history.\p"
+	.string "My friend PROF. ELM sent me three\n"
+	.string "POKéMON from JOHTO. They're in\l"
+	.string "these POKé BALLS now.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTrioHoenn::
+	.string "OAK: Hah! A true adventurer.\p"
+	.string "PROF. BIRCH's three POKéMON\n"
+	.string "from HOENN just arrived. They're\l"
+	.string "in these POKé BALLS now.$"
