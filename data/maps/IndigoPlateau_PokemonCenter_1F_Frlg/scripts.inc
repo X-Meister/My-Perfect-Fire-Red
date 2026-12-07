@@ -43,6 +43,7 @@ IndigoPlateau_PokemonCenter_1F_EventScript_Clerk::
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
+	goto_if_set FLAG_SYS_GAME_CLEAR, IndigoPlateau_PokemonCenter_1F_EventScript_ClerkPostgame
 	pokemart IndigoPlateau_PokemonCenter_1F_Items
 	msgbox gText_PleaseComeAgain
 	release
@@ -57,6 +58,28 @@ IndigoPlateau_PokemonCenter_1F_Items::
 	.2byte ITEM_REVIVE
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_NONE
+	release
+	end
+
+@ My Perfect Fire Red: after becoming Champion the clerk also sells ability items.
+IndigoPlateau_PokemonCenter_1F_EventScript_ClerkPostgame::
+	pokemart IndigoPlateau_PokemonCenter_1F_PostgameItems
+	msgbox gText_PleaseComeAgain
+	release
+	end
+
+	.align 2
+IndigoPlateau_PokemonCenter_1F_PostgameItems::
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_FULL_RESTORE
+	.2byte ITEM_MAX_POTION
+	.2byte ITEM_REVIVE
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ABILITY_CAPSULE
+	.2byte ITEM_ABILITY_PATCH
 	.2byte ITEM_NONE
 	release
 	end

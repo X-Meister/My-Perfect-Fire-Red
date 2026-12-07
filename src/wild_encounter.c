@@ -502,6 +502,12 @@ void CreateWildMon(enum Species species, u8 level)
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
+    // My Perfect Fire Red: wild Pokémon have a 5% chance of their hidden ability.
+    if (GetSpeciesAbility(species, 2) != ABILITY_NONE && RandomPercentage(RNG_NONE, MPFR_WILD_HIDDEN_ABILITY_PERCENT))
+    {
+        u32 abilityNum = 2;
+        SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_ABILITY_NUM, &abilityNum);
+    }
 }
 
 #ifdef BUGFIX
