@@ -566,29 +566,29 @@
 #define P_FAMILY_VELUZA                  P_GEN_9_POKEMON
 #define P_FAMILY_DONDOZO                 P_GEN_9_POKEMON
 #define P_FAMILY_TATSUGIRI               P_GEN_9_POKEMON
-#define P_FAMILY_GREAT_TUSK              P_GEN_9_POKEMON
-#define P_FAMILY_SCREAM_TAIL             P_GEN_9_POKEMON
+#define P_FAMILY_GREAT_TUSK              TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
+#define P_FAMILY_SCREAM_TAIL             TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
 #define P_FAMILY_BRUTE_BONNET            P_GEN_9_POKEMON
-#define P_FAMILY_FLUTTER_MANE            P_GEN_9_POKEMON
+#define P_FAMILY_FLUTTER_MANE            TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
 #define P_FAMILY_SLITHER_WING            P_GEN_9_POKEMON
-#define P_FAMILY_SANDY_SHOCKS            P_GEN_9_POKEMON
-#define P_FAMILY_IRON_TREADS             P_GEN_9_POKEMON
-#define P_FAMILY_IRON_BUNDLE             P_GEN_9_POKEMON
-#define P_FAMILY_IRON_HANDS              P_GEN_9_POKEMON
+#define P_FAMILY_SANDY_SHOCKS            TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
+#define P_FAMILY_IRON_TREADS             TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
+#define P_FAMILY_IRON_BUNDLE             TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
+#define P_FAMILY_IRON_HANDS              TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
 #define P_FAMILY_IRON_JUGULIS            P_GEN_9_POKEMON
 #define P_FAMILY_IRON_MOTH               P_GEN_9_POKEMON
-#define P_FAMILY_IRON_THORNS             P_GEN_9_POKEMON
+#define P_FAMILY_IRON_THORNS             TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
 #define P_FAMILY_FRIGIBAX                P_GEN_9_POKEMON
 #define P_FAMILY_GIMMIGHOUL              P_GEN_9_POKEMON
 #define P_FAMILY_WO_CHIEN                P_GEN_9_POKEMON
 #define P_FAMILY_CHIEN_PAO               P_GEN_9_POKEMON
 #define P_FAMILY_TING_LU                 P_GEN_9_POKEMON
 #define P_FAMILY_CHI_YU                  P_GEN_9_POKEMON
-#define P_FAMILY_ROARING_MOON            P_GEN_9_POKEMON
-#define P_FAMILY_IRON_VALIANT            P_GEN_9_POKEMON
+#define P_FAMILY_ROARING_MOON            TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
+#define P_FAMILY_IRON_VALIANT            TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
 #define P_FAMILY_KORAIDON                P_GEN_9_POKEMON
 #define P_FAMILY_MIRAIDON                P_GEN_9_POKEMON
-#define P_FAMILY_WALKING_WAKE            P_GEN_9_POKEMON
+#define P_FAMILY_WALKING_WAKE            TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
 #define P_FAMILY_IRON_LEAVES             P_GEN_9_POKEMON
 #define P_FAMILY_POLTCHAGEIST            P_GEN_9_POKEMON
 #define P_FAMILY_SINISTCHA               P_GEN_9_POKEMON
@@ -596,8 +596,8 @@
 #define P_FAMILY_MUNKIDORI               P_GEN_9_POKEMON
 #define P_FAMILY_FEZANDIPITI             P_GEN_9_POKEMON
 #define P_FAMILY_OGERPON                 P_GEN_9_POKEMON
-#define P_FAMILY_GOUGING_FIRE            P_GEN_9_POKEMON
-#define P_FAMILY_RAGING_BOLT             P_GEN_9_POKEMON
+#define P_FAMILY_GOUGING_FIRE            TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
+#define P_FAMILY_RAGING_BOLT             TRUE // Gen 1-3 Paradox (My Perfect Fire Red)
 #define P_FAMILY_IRON_BOULDER            P_GEN_9_POKEMON
 #define P_FAMILY_IRON_CROWN              P_GEN_9_POKEMON
 #define P_FAMILY_TERAPAGOS               P_GEN_9_POKEMON
