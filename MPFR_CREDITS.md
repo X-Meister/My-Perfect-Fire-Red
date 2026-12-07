@@ -9,4 +9,4 @@
 ## Overworld sprites (added 2026-12-07, supplied by the project owner)
 - Professor Rowan overworld (DPPt style): Zender1752 (DeviantArt), downscale/palette by MPFR
 - Professor Birch and Professor Elm overworlds: AveonTrainer (DeviantArt), reduced to 16x32 / 15 colors by MPFR
-- Jessie and James overworlds: supplied by the project owner (artist not stated)
+- Jessie and James overworlds: kalarie (PokéCommunity, post of Jan 7 2018; first frame based on an image found online, remaining frames by kalarie)
