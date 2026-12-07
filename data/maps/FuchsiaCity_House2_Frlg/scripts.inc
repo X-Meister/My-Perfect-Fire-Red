@@ -1,39 +1,21 @@
 FuchsiaCity_House2_Frlg_MapScripts::
 	.byte 0
 
-@ My Perfect Fire Red: the Good Rod comes from Vermilion now, so the brother gives the
-@ Mt. Moon fossil you left behind (Yellow Legacy does the same).
+@ My Perfect Fire Red: the Good Rod comes from Vermilion now; the brother gives the
+@ Galarica Cuff and Galarica Wreath (Galarian Slowpoke's evolution items).
 FuchsiaCity_House2_EventScript_FishingGurusBrother::
 	lock
 	faceplayer
-	goto_if_set FLAG_MPFR_GOT_SECOND_FOSSIL, FuchsiaCity_House2_EventScript_AlreadyGotGoodRod
-	goto_if_set FLAG_GOT_DOME_FOSSIL, FuchsiaCity_House2_EventScript_OfferHelix
-	goto_if_set FLAG_GOT_HELIX_FOSSIL, FuchsiaCity_House2_EventScript_OfferDome
-	msgbox FuchsiaCity_House2_Text_HowAreTheFishBiting
-	release
-	end
-
-FuchsiaCity_House2_EventScript_OfferHelix::
-	msgbox FuchsiaCity_House2_Text_FoundFossil
-	bufferitemname STR_VAR_2, ITEM_HELIX_FOSSIL
-	checkitemspace ITEM_HELIX_FOSSIL
+	goto_if_set FLAG_MPFR_GOT_GALARICA_ITEMS, FuchsiaCity_House2_EventScript_AlreadyGotGoodRod
+	msgbox FuchsiaCity_House2_Text_FoundGalarica
+	checkitemspace ITEM_GALARICA_CUFF
 	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_House2_EventScript_NoRoomForGoodRod
-	giveitem_msg FuchsiaCity_House2_Text_ReceivedFossil, ITEM_HELIX_FOSSIL
-	goto FuchsiaCity_House2_EventScript_GaveFossil
-	end
-
-FuchsiaCity_House2_EventScript_OfferDome::
-	msgbox FuchsiaCity_House2_Text_FoundFossil
-	bufferitemname STR_VAR_2, ITEM_DOME_FOSSIL
-	checkitemspace ITEM_DOME_FOSSIL
+	checkitemspace ITEM_GALARICA_WREATH
 	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_House2_EventScript_NoRoomForGoodRod
-	giveitem_msg FuchsiaCity_House2_Text_ReceivedFossil, ITEM_DOME_FOSSIL
-	goto FuchsiaCity_House2_EventScript_GaveFossil
-	end
-
-FuchsiaCity_House2_EventScript_GaveFossil::
-	setflag FLAG_MPFR_GOT_SECOND_FOSSIL
-	msgbox FuchsiaCity_House2_Text_FossilLab
+	giveitem ITEM_GALARICA_CUFF
+	giveitem ITEM_GALARICA_WREATH
+	setflag FLAG_MPFR_GOT_GALARICA_ITEMS
+	msgbox FuchsiaCity_House2_Text_GalaricaHint
 	release
 	end
 
@@ -47,21 +29,19 @@ FuchsiaCity_House2_EventScript_NoRoomForGoodRod::
 	release
 	end
 
-FuchsiaCity_House2_Text_FoundFossil::
+FuchsiaCity_House2_Text_FoundGalarica::
 	.string "I'm the FISHING GURU's older\n"
 	.string "brother.\p"
-	.string "I hooked this odd rock while\n"
-	.string "fishing near MT. MOON.\p"
-	.string "It's no use to me.\n"
-	.string "You can have it!$"
+	.string "I made these from GALARICA twigs\n"
+	.string "that washed up while I was fishing.\p"
+	.string "They're no use to me.\n"
+	.string "You can have them!$"
 
-FuchsiaCity_House2_Text_ReceivedFossil::
-	.string "{PLAYER} received a {STR_VAR_2}\n"
-	.string "from the FISHING GURU's brother.$"
-
-FuchsiaCity_House2_Text_FossilLab::
-	.string "I hear the lab on CINNABAR ISLAND\n"
-	.string "can bring fossils back to life!$"
+FuchsiaCity_House2_Text_GalaricaHint::
+	.string "They say a SLOWPOKE from a far-off\n"
+	.string "land changes when it wears one.\p"
+	.string "A CUFF on its arm or a WREATH on\n"
+	.string "its head… Different results!$"
 
 FuchsiaCity_House2_Text_DoYouLikeToFish::
 	.string "I'm the FISHING GURU's older\n"
