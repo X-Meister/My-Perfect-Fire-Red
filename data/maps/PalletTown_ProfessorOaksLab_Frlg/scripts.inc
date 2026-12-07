@@ -1749,7 +1749,7 @@ MPFR_EventScript_ProfsReturn::
 
 MPFR_EventScript_CheckProfessorsSuperboss::
 	goto_if_unset FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfsReturn
-	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_ProfsReturn
+	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_RowanHint
 	goto MPFR_EventScript_ProfessorsSuperboss
 
 MPFR_EventScript_ProfessorsSuperboss::
@@ -1784,6 +1784,12 @@ MPFR_EventScript_ProfsBirch::
 	setflag FLAG_MPFR_PROFS_DONE
 	fadescreen FADE_FROM_BLACK
 	msgbox MPFR_Text_OakAfterProfs
+	release
+	end
+
+MPFR_EventScript_RowanHint::
+	goto_if_defeated TRAINER_PROF_ROWAN_FINAL_BOSS, MPFR_EventScript_ProfsReturn
+	msgbox MPFR_Text_RowanHint
 	release
 	end
 
@@ -1854,4 +1860,13 @@ MPFR_Text_ProfsFarewell::
 MPFR_Text_OakAfterProfs::
 	.string "OAK: They've headed home.\p"
 	.string "Your journey isn't over, {PLAYER}.\n"
-	.string "There's still much more to explore!$"
+	.string "There's still much more to explore!\p"
+	.string "Oh, and one more thing. My old friend\n"
+	.string "ROWAN of SINNOH is here in KANTO.\p"
+	.string "He went to see the POKeMON deep in\n"
+	.string "CERULEAN CAVE. Go meet him!$"
+
+MPFR_Text_RowanHint::
+	.string "OAK: PROF. ROWAN is waiting deep in\n"
+	.string "CERULEAN CAVE. Go show him how\l"
+	.string "strong you've become!$"

@@ -28,6 +28,7 @@
 #define FLAG_MPFR_BEAT_CHAMPION_REMATCH FLAG_0x4BE // unlocks the professor superbosses in Oak's lab
 #define FLAG_MPFR_HIDE_VISITING_PROFS  FLAG_0x4BF // Elm + Birch objects in Oak's lab
 #define FLAG_MPFR_PROFS_DONE           FLAG_0x4C0 // all three professors beaten, Elm + Birch left
+#define FLAG_MPFR_HIDE_ROWAN           FLAG_0x4C1 // Rowan (final boss) in Cerulean Cave B1F, shown after the 3 professors until beaten
 #define FLAG_0x026               0x026
 #define FLAG_0x027               0x027
 

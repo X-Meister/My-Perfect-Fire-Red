@@ -258,9 +258,9 @@
 #define P_FAMILY_JIRACHI                 P_GEN_3_POKEMON
 #define P_FAMILY_DEOXYS                  P_GEN_3_POKEMON
 
-#define P_FAMILY_TURTWIG                 P_GEN_4_POKEMON
-#define P_FAMILY_CHIMCHAR                P_GEN_4_POKEMON
-#define P_FAMILY_PIPLUP                  P_GEN_4_POKEMON
+#define P_FAMILY_TURTWIG                 TRUE // MPFR: Professor Rowan (user 2026-12-07)
+#define P_FAMILY_CHIMCHAR                TRUE // MPFR: Professor Rowan (user 2026-12-07)
+#define P_FAMILY_PIPLUP                  TRUE // MPFR: Professor Rowan (user 2026-12-07)
 #define P_FAMILY_STARLY                  P_GEN_4_POKEMON
 #define P_FAMILY_BIDOOF                  P_GEN_4_POKEMON
 #define P_FAMILY_KRICKETOT               P_GEN_4_POKEMON
@@ -292,11 +292,11 @@
 #define P_FAMILY_UXIE                    P_GEN_4_POKEMON
 #define P_FAMILY_MESPRIT                 P_GEN_4_POKEMON
 #define P_FAMILY_AZELF                   P_GEN_4_POKEMON
-#define P_FAMILY_DIALGA                  P_GEN_4_POKEMON
-#define P_FAMILY_PALKIA                  P_GEN_4_POKEMON
+#define P_FAMILY_DIALGA                  TRUE // MPFR: Professor Rowan (user 2026-12-07)
+#define P_FAMILY_PALKIA                  TRUE // MPFR: Professor Rowan (user 2026-12-07)
 #define P_FAMILY_HEATRAN                 P_GEN_4_POKEMON
 #define P_FAMILY_REGIGIGAS               P_GEN_4_POKEMON
-#define P_FAMILY_GIRATINA                P_GEN_4_POKEMON
+#define P_FAMILY_GIRATINA                TRUE // MPFR: Professor Rowan (user 2026-12-07)
 #define P_FAMILY_CRESSELIA               P_GEN_4_POKEMON
 #define P_FAMILY_MANAPHY                 P_GEN_4_POKEMON
 #define P_FAMILY_DARKRAI                 P_GEN_4_POKEMON
