@@ -13810,59 +13810,73 @@ Class: Champion Frlg
 Pic: Champion Rival Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Heracross
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Megahorn
-- Earthquake
-- Counter
-- Rock Tomb
-
-Alakazam
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Alakazam @ Focus Sash
+Ability: Magic Guard
+Level: 82
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
 - Psychic
 - Shadow Ball
-- Calm Mind
-- Reflect
+- Focus Blast
+- Encore
 
-Tyranitar
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Crunch
-- Earthquake
-- Thunderbolt
-- Aerial Ace
+Articuno @ Heavy-Duty Boots
+Ability: Pressure
+Level: 82
+EVs: 248 HP / 8 Def / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Freeze-Dry
+- Roost
+- Haze
+- Hurricane
 
-Arcanine
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Arcanine @ Choice Band
+Ability: Intimidate
+Level: 83
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
 - Extreme Speed
-- Overheat
-- Aerial Ace
-- Iron Tail
+- Close Combat
+- Crunch
 
-Exeggutor
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Psychic
-- Sleep Powder
-- Light Screen
+Iron Hands @ Assault Vest
+Ability: Quark Drive
+Level: 83
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Drain Punch
+- Thunder Punch
+- Ice Punch
+- Volt Switch
 
-Blastoise @ Sitrus Berry
-Shiny: Yes
-Level: 75
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Ice Beam
+Dragonite @ Heavy-Duty Boots
+Ability: Multiscale
+Level: 84
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Extreme Speed
 - Earthquake
-- Rain Dance
+- Ice Spinner
+
+Blastoise @ Blastoisinite
+Ability: Torrent
+Level: 86
+Shiny: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Shell Smash
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
 
 === TRAINER_CHAMPION_REMATCH_BULBASAUR ===
 Name: TERRY
@@ -13870,59 +13884,75 @@ Class: Champion Frlg
 Pic: Champion Rival Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Heracross
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Megahorn
-- Earthquake
-- Counter
-- Rock Tomb
+Zapdos @ Heavy-Duty Boots
+Ability: Static
+Level: 82
+EVs: 248 HP / 252 Def / 8 SpA
+Bold Nature
+IVs: 0 Atk
+- Discharge
+- Hurricane
+- Roost
+- Volt Switch
 
-Alakazam
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Slowbro @ Rocky Helmet
+Ability: Regenerator
+Level: 82
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+IVs: 0 Atk
+- Scald
 - Psychic
-- Shadow Ball
+- Slack Off
+- Thunder Wave
+
+Clefable @ Leftovers
+Ability: Magic Guard
+Level: 83
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Moonblast
+- Flamethrower
 - Calm Mind
-- Reflect
+- Soft-Boiled
 
-Tyranitar
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Crunch
-- Earthquake
-- Thunderbolt
-- Aerial Ace
+Scream Tail @ Leftovers
+Ability: Protosynthesis
+Level: 83
+EVs: 252 HP / 4 Def / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Wish
+- Protect
+- Encore
+- Dazzling Gleam
 
-Gyarados
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Dragon Dance
-- Earthquake
-- Hyper Beam
-
-Arcanine
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Arcanine @ Choice Band
+Ability: Intimidate
+Level: 84
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
 - Extreme Speed
-- Overheat
-- Aerial Ace
-- Iron Tail
+- Close Combat
+- Crunch
 
-Venusaur @ Sitrus Berry
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Level: 86
 Shiny: Yes
-Level: 75
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Solar Beam
+EVs: 252 HP / 156 SpA / 100 Spe
+Modest Nature
+IVs: 0 Atk
+- Giga Drain
 - Sludge Bomb
-- Earthquake
-- Sunny Day
+- Earth Power
+- Synthesis
 
 === TRAINER_CHAMPION_REMATCH_CHARMANDER ===
 Name: TERRY
@@ -13930,59 +13960,73 @@ Class: Champion Frlg
 Pic: Champion Rival Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Heracross
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Megahorn
-- Earthquake
-- Counter
-- Rock Tomb
-
-Alakazam
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Shadow Ball
-- Calm Mind
-- Reflect
-
-Tyranitar
-Level: 72
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Crunch
-- Earthquake
+Jolteon @ Choice Specs
+Ability: Volt Absorb
+Level: 82
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk / 30 Def
 - Thunderbolt
-- Aerial Ace
+- Volt Switch
+- Shadow Ball
+- Hidden Power
 
-Exeggutor
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Psychic
-- Sleep Powder
-- Light Screen
+Snorlax @ Leftovers
+Ability: Thick Fat
+Level: 82
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Body Slam
+- Earthquake
+- Curse
+- Rest
 
-Gyarados
-Level: 73
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
+Gyarados @ Lum Berry
+Ability: Intimidate
+Level: 83
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
 - Dragon Dance
+- Waterfall
 - Earthquake
-- Hyper Beam
+- Ice Fang
 
-Charizard @ Sitrus Berry
-Shiny: Yes
-Level: 75
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Walking Wake @ Booster Energy
+Ability: Protosynthesis
+Level: 83
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Hydro Steam
+- Draco Meteor
+- Flamethrower
+- Dragon Pulse
+
+Mewtwo @ Life Orb
+Ability: Pressure
+Level: 84
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psystrike
+- Ice Beam
 - Fire Blast
+- Recover
+
+Charizard @ Charizardite X
+Ability: Blaze
+Level: 86
+Shiny: Yes
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Flare Blitz
 - Dragon Claw
-- Aerial Ace
-- Earthquake
+- Roost
 
 === TRAINER_CUE_BALL_PAXTON ===
 Name: PAXTON
