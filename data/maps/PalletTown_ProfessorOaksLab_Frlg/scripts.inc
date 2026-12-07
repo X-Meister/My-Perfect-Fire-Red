@@ -1404,9 +1404,9 @@ PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps::
 PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap::
 	.string "{PLAYER}, I hate to say it, but you\n"
 	.string "won't be necessary for this.\p"
-	.string "I know! I'll borrow a TOWN MAP\n"
-	.string "from my sis!\p"
-	.string "I'll tell her not to help you out,\n"
+	.string "I know! My sis has an EXP. SHARE\n"
+	.string "that trains your whole team!\p"
+	.string "I'll tell her not to give it to you,\n"
 	.string "{PLAYER}! Hahaha!\p"
 	.string "Don't bother coming around to\n"
 	.string "my place after this!$"

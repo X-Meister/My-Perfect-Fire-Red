@@ -176,7 +176,9 @@ PalletTown_RivalsHouse_Text_HeardYouBattledRival::
 PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp::
 	.string "Grandpa asked you to run an\n"
 	.string "errand?\p"
-	.string "Gee, that's lazy of him.\n"
+	.string "Gee, that's lazy of him.\p"
+	.string "My brother told me not to give you\n"
+	.string "this. Too bad for him!\p"
 	.string "Here, this will help you.$"
 
 PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy::
