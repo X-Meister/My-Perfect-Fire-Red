@@ -1792,11 +1792,26 @@ MPFR_EventScript_OakBackFromMansion::
 MPFR_EventScript_SuperbossIfReady::
 	goto_if_lt VAR_MPFR_TRIO_STAGE, 4, MPFR_EventScript_ProfsReturn
 	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_ProfsReturn
+	goto_if_unset FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfsNotReady
 	goto MPFR_EventScript_ProfessorsSuperboss
+
+@ User: they only fight you once you've beaten the Elite Four again
+MPFR_EventScript_ProfsNotReady::
+	msgbox MPFR_Text_ProfsNotReady
+	release
+	end
+
+MPFR_Text_ProfsNotReady:
+	.string "OAK: {PLAYER}, you're not ready\n"
+	.string "for us yet.\p"
+	.string "Challenge the ELITE FOUR again and\n"
+	.string "prove you can beat them a second\l"
+	.string "time. Then come back to us!$"
 
 MPFR_EventScript_CheckProfessorsSuperboss::
 	goto_if_lt VAR_MPFR_TRIO_STAGE, 4, MPFR_EventScript_ProfsReturn
 	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_RowanHint
+	goto_if_unset FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfsNotReady
 	goto MPFR_EventScript_ProfessorsSuperboss
 
 MPFR_EventScript_ProfessorsSuperboss::
