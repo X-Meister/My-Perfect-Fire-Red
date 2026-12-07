@@ -52,6 +52,30 @@ static inline enum Move FieldMove_GetMoveId(enum FieldMove fieldMove)
     return gFieldMoveInfo[fieldMove].moveID;
 }
 
+// My Perfect Fire Red: HM field moves can be used by any party Pokémon that could learn them.
+static inline bool32 FieldMove_IsHMMove(enum FieldMove fieldMove)
+{
+    switch (fieldMove)
+    {
+    case FIELD_MOVE_CUT:
+    case FIELD_MOVE_FLASH:
+    case FIELD_MOVE_ROCK_SMASH:
+    case FIELD_MOVE_STRENGTH:
+    case FIELD_MOVE_SURF:
+    case FIELD_MOVE_FLY:
+    case FIELD_MOVE_WATERFALL:
+        return TRUE;
+    case FIELD_MOVE_DIVE:
+    case FIELD_MOVE_ROCK_CLIMB:
+    case FIELD_MOVE_DEFOG:
+        return !IS_FRLG; // Not used in Kanto
+    default:
+        return FALSE;
+    }
+}
+
+bool32 MonCanUseHMFieldMoveWithoutKnowing(struct Pokemon *mon, enum FieldMove fieldMove);
+
 static inline u32 FieldMove_GetPartyMsgID(enum FieldMove fieldMove)
 {
     return gFieldMoveInfo[fieldMove].partyMsgID;

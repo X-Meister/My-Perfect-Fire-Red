@@ -2984,6 +2984,20 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         }
     }
 
+    // My Perfect Fire Red: also list menu-only HM field moves (Fly, Flash) the Pokémon could learn but doesn't know.
+    // Overworld HMs (Cut, Surf, Strength, ...) trigger from the world instead. Keep room for Switch, Item and Cancel.
+    for (j = 0; j != FIELD_MOVES_COUNT; j++)
+    {
+        if (sPartyMenuInternal->numActions >= ARRAY_COUNT(sPartyMenuInternal->actions) - 3)
+            break;
+        if (j != FIELD_MOVE_FLY && j != FIELD_MOVE_FLASH)
+            continue;
+        if (!FieldMove_IsVisible(j) || MonKnowsMove(&mons[slotId], FieldMove_GetMoveId(j)))
+            continue;
+        if (MonCanUseHMFieldMoveWithoutKnowing(&mons[slotId], j))
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+    }
+
     if (!InBattlePike())
     {
         if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)

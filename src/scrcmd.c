@@ -2333,6 +2333,24 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
         }
     }
 
+    // My Perfect Fire Red: no Pokémon knows the move, so fall back to one that could learn it.
+    if (gSpecialVar_Result == PARTY_SIZE)
+    {
+        for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
+        {
+            struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+            enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+            if (!species)
+                break;
+            if (MonCanUseHMFieldMoveWithoutKnowing(mon, fieldMove))
+            {
+                gSpecialVar_Result = i;
+                gSpecialVar_0x8004 = species;
+                break;
+            }
+        }
+    }
+
     return FALSE;
 }
 

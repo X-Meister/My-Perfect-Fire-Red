@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon.h"
 #include "event_data.h"
 #include "field_move.h"
 #include "fldeff.h"
@@ -191,3 +192,17 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .hideIfLocked = TRUE,
     },
 };
+
+bool32 MonCanUseHMFieldMoveWithoutKnowing(struct Pokemon *mon, enum FieldMove fieldMove)
+{
+    enum Species species;
+
+    if (!OW_HM_FREE_FIELD_MOVES || !FieldMove_IsHMMove(fieldMove))
+        return FALSE;
+    if (!IsFieldMoveUnlocked(fieldMove))
+        return FALSE;
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    if (species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+    return CanLearnTeachableMove(species, FieldMove_GetMoveId(fieldMove));
+}

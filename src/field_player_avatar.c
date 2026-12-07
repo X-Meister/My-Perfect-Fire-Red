@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_move.h"
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
@@ -1624,7 +1625,8 @@ bool8 PartyHasMonWithSurf(void)
         {
             if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
                 break;
-            if (MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], MOVE_SURF))
+            if (MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], MOVE_SURF)
+             || MonCanUseHMFieldMoveWithoutKnowing(&gParties[B_TRAINER_PLAYER][i], FIELD_MOVE_SURF))
                 return TRUE;
         }
     }
