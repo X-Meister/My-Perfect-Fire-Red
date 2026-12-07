@@ -636,12 +636,16 @@
 #define TRAINER_LEADER_BLAINE_REMATCH              630
 #define TRAINER_ROCKET_JESSIE_REMATCH              631
 #define TRAINER_ROCKET_JAMES_REMATCH               632
+#define TRAINER_LEADER_ERIKA_SLOT5                 633
+#define TRAINER_LEADER_ERIKA_SLOT6                 634
+#define TRAINER_LEADER_KOGA_SLOT6                  635
+#define TRAINER_LEADER_SABRINA_SLOT5               636
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      633
+#define TRAINERS_COUNT_FRLG                      637
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

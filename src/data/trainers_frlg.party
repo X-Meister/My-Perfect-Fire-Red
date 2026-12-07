@@ -5041,45 +5041,53 @@ Items: Hyper Potion / Hyper Potion / Full Heal
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Rhyhorn
-Level: 45
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Take Down
-- Rock Blast
-- Scary Face
+Dugtrio @ Focus Sash
+Ability: Arena Trap
+Level: 49
 - Earthquake
+- Sucker Punch
+- Stone Edge
+- Stealth Rock
 
-Dugtrio
-Level: 42
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Slash
-- Sand Tomb
-- Mud Slap
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Level: 50
 - Earthquake
+- Knock Off
+- Swords Dance
+- Roost
+
+Mamoswine
+Ability: Thick Fat
+Level: 50
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Stealth Rock
 
 Nidoqueen
-Level: 44
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Body Slam
-- Double Kick
-- Poison Sting
-- Earthquake
-
-Nidoking
-Level: 45
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Thrash
-- Double Kick
-- Poison Sting
-- Earthquake
-
-Rhyhorn
+Ability: Sheer Force
 Level: 50
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Take Down
-- Rock Blast
-- Scary Face
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Toxic Spikes
+
+Rhyperior
+Ability: Solid Rock
+Level: 51
+- Stone Edge
 - Earthquake
+- Megahorn
+- Rock Polish
+
+Nidoking @ Life Orb
+Ability: Sheer Force
+Level: 52
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
 
 === TRAINER_TEAM_ROCKET_GRUNT ===
 Name: GRUNT
@@ -7052,18 +7060,29 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Geodude
+Geodude @ Oran Berry
+Ability: Sturdy
 Level: 12
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
+- Stealth Rock
+- Rock Throw
 - Defense Curl
+- Rollout
 
-Onix
+Kabuto
+Ability: Battle Armor
+Level: 13
+- Aqua Jet
+- Rock Throw
+- Absorb
+- Harden
+
+Onix @ Sitrus Berry
+Ability: Sturdy
 Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Bind
 - Rock Tomb
+- Bind
+- Smack Down
+- Screech
 
 === TRAINER_LEADER_MISTY ===
 Name: MISTY
@@ -7075,21 +7094,37 @@ Items: Super Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Staryu
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Harden
-- Recover
+Psyduck
+Ability: Swift Swim
+Level: 19
+- Rain Dance
 - Water Pulse
+- Confusion
+- Disable
 
-Starmie
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Horsea
+Ability: Swift Swim
+Level: 19
+- Water Pulse
+- Twister
+- Smokescreen
+- Bubble Beam
+
+Staryu
+Ability: Natural Cure
+Level: 20
+- Water Pulse
+- Rapid Spin
 - Swift
 - Recover
-- Rapid Spin
+
+Starmie @ Sitrus Berry
+Ability: Analytic
+Level: 21
 - Water Pulse
+- Psybeam
+- Rapid Spin
+- Recover
 
 === TRAINER_LEADER_LT_SURGE ===
 Name: LT. SURGE
@@ -7101,29 +7136,37 @@ Items: Super Potion / Full Heal
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Voltorb
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sonic Boom
-- Tackle
-- Screech
-- Shock Wave
-
-Pikachu
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Quick Attack
+Voltorb-Hisui
+Ability: Soundproof
+Level: 23
 - Thunder Wave
-- Double Team
 - Shock Wave
+- Bullet Seed
+- Swift
 
-Raichu
+Magneton
+Ability: Sturdy
 Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Quick Attack
 - Thunder Wave
-- Double Team
 - Shock Wave
+- Mirror Shot
+- Supersonic
+
+Electabuzz
+Ability: Static
+Level: 25
+- Thunder Punch
+- Fire Punch
+- Low Kick
+- Quick Attack
+
+Raichu @ Sitrus Berry
+Ability: Lightning Rod
+Level: 26
+- Thunderbolt
+- Grass Knot
+- Thunder Wave
+- Quick Attack
 
 === TRAINER_LEADER_ERIKA ===
 Name: ERIKA
@@ -7135,29 +7178,45 @@ Items: Hyper Potion / Full Heal
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Victreebel
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Stun Spore
-- Acid
-- Poison Powder
-- Giga Drain
+Jumpluff
+Ability: Chlorophyll
+Level: 30
+- Sunny Day
+- Sleep Powder
+- Bullet Seed
+- Acrobatics
 
 Tangela
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Poison Powder
-- Constrict
-- Ingrain
+Ability: Regenerator
+Level: 30
 - Giga Drain
-
-Vileplume
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sleep Powder
-- Acid
+- Ancient Power
 - Stun Spore
+- Knock Off
+
+Sunflora
+Ability: Solar Power
+Level: 30
+- Solar Beam
+- Earth Power
+- Sunny Day
+- Leech Seed
+
+Victreebel
+Ability: Chlorophyll
+Level: 31
+- Leaf Blade
+- Sludge Bomb
+- Sleep Powder
+- Weather Ball
+
+Vileplume @ Miracle Seed
+Ability: Chlorophyll
+Level: 32
 - Giga Drain
+- Sludge Bomb
+- Moonblast
+- Stun Spore
 
 === TRAINER_LEADER_KOGA ===
 Name: KOGA
@@ -7169,37 +7228,45 @@ Items: Hyper Potion / Hyper Potion / Full Heal
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Koffing
-Level: 37
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Self Destruct
-- Sludge
-- Smokescreen
-- Toxic
+Ariados @ Focus Sash
+Ability: Insomnia
+Level: 35
+- Sticky Web
+- Toxic Thread
+- Poison Jab
+- Sucker Punch
 
-Muk
-Level: 39
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Qwilfish-Hisui
+Ability: Intimidate
+Level: 35
+- Toxic Spikes
+- Barb Barrage
+- Crunch
+- Aqua Jet
+
+Venomoth
+Ability: Tinted Lens
+Level: 36
+- Quiver Dance
+- Bug Buzz
+- Sludge Bomb
+- Sleep Powder
+
+Muk-Alola @ Black Sludge
+Ability: Poison Touch
+Level: 37
+- Knock Off
+- Poison Jab
 - Minimize
-- Sludge
-- Acid Armor
-- Toxic
+- Protect
 
-Koffing
-Level: 37
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Self Destruct
-- Sludge
-- Smokescreen
-- Toxic
-
-Weezing
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Sludge
-- Smokescreen
-- Toxic
+Weezing-Galar @ Black Sludge
+Ability: Neutralizing Gas
+Level: 38
+- Strange Steam
+- Will-O-Wisp
+- Destiny Bond
+- Toxic Spikes
 
 === TRAINER_LEADER_BLAINE ===
 Name: BLAINE
@@ -7211,37 +7278,53 @@ Items: Hyper Potion / Hyper Potion / Full Heal
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Growlithe
-Level: 42
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Bite
-- Roar
-- Take Down
-- Fire Blast
+Ninetales @ Heat Rock
+Ability: Drought
+Level: 46
+- Flamethrower
+- Solar Beam
+- Will-O-Wisp
+- Nasty Plot
 
-Ponyta
-Level: 40
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Stomp
-- Bounce
-- Fire Spin
+Houndoom
+Ability: Flash Fire
+Level: 46
+- Dark Pulse
 - Fire Blast
+- Sludge Bomb
+- Solar Beam
 
-Rapidash
-Level: 42
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Stomp
-- Bounce
-- Fire Spin
+Magmortar
+Ability: Vital Spirit
+Level: 46
 - Fire Blast
+- Thunderbolt
+- Focus Blast
+- Clear Smog
 
-Arcanine
+Camerupt
+Ability: Solid Rock
 Level: 47
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Bite
-- Roar
-- Take Down
+- Earth Power
 - Fire Blast
+- Stealth Rock
+- Yawn
+
+Typhlosion-Hisui @ Choice Scarf
+Ability: Blaze
+Level: 47
+- Eruption
+- Shadow Ball
+- Focus Blast
+- Extrasensory
+
+Arcanine-Hisui @ Charcoal
+Ability: Rock Head
+Level: 48
+- Head Smash
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
 
 === TRAINER_LEADER_SABRINA ===
 Name: SABRINA
@@ -7253,36 +7336,52 @@ Items: Hyper Potion / Hyper Potion / Full Heal
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Kadabra
-Level: 38
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Psybeam
+Mr. Mime @ Light Clay
+Ability: Filter
+Level: 41
 - Reflect
-- Future Sight
-- Calm Mind
-
-Mr Mime
-Level: 37
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Barrier
-- Psybeam
-- Baton Pass
-- Calm Mind
-
-Venomoth
-Level: 38
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Psybeam
-- Gust
-- Leech Life
-- Supersonic
-
-Alakazam
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Light Screen
 - Psychic
-- Recover
-- Future Sight
+- Encore
+
+Hypno
+Ability: Insomnia
+Level: 41
+- Hypnosis
+- Psychic
+- Fire Punch
+- Nasty Plot
+
+Slowbro-Galar @ Quick Claw
+Ability: Quick Draw
+Level: 41
+- Shell Side Arm
+- Psychic
+- Flamethrower
+- Slack Off
+
+Wobbuffet @ Leftovers
+Ability: Shadow Tag
+Level: 41
+- Counter
+- Mirror Coat
+- Encore
+- Destiny Bond
+
+Gardevoir
+Ability: Trace
+Level: 42
+- Moonblast
+- Psychic
+- Calm Mind
+- Mystical Fire
+
+Alakazam @ Twisted Spoon
+Ability: Magic Guard
+Level: 43
+- Psychic
+- Shadow Ball
+- Focus Blast
 - Calm Mind
 
 === TRAINER_GENTLEMAN_THOMAS ===
@@ -13815,6 +13914,222 @@ Muk
 Level: 39
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
+
+=== TRAINER_LEADER_ERIKA_SLOT5 ===
+Name: ERIKA
+Class: Leader Frlg
+Pic: Leader Erika Frlg
+Gender: Male
+Music: Cute
+Items: Hyper Potion / Full Heal
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Jumpluff
+Ability: Chlorophyll
+Level: 36
+- Sunny Day
+- Sleep Powder
+- Bullet Seed
+- Acrobatics
+
+Tangela
+Ability: Regenerator
+Level: 36
+- Giga Drain
+- Ancient Power
+- Stun Spore
+- Knock Off
+
+Exeggutor-Alola @ Sitrus Berry
+Ability: Harvest
+Level: 36
+- Dragon Hammer
+- Wood Hammer
+- Flamethrower
+- Leech Seed
+
+Victreebel
+Ability: Chlorophyll
+Level: 37
+- Leaf Blade
+- Sludge Bomb
+- Sleep Powder
+- Weather Ball
+
+Vileplume @ Miracle Seed
+Ability: Chlorophyll
+Level: 38
+- Giga Drain
+- Sludge Bomb
+- Moonblast
+- Stun Spore
+
+=== TRAINER_LEADER_ERIKA_SLOT6 ===
+Name: ERIKA
+Class: Leader Frlg
+Pic: Leader Erika Frlg
+Gender: Male
+Music: Cute
+Items: Hyper Potion / Full Heal
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Ninetales
+Ability: Drought
+Level: 41
+- Flamethrower
+- Solar Beam
+- Will-O-Wisp
+- Hypnosis
+
+Jumpluff
+Ability: Chlorophyll
+Level: 41
+- Sunny Day
+- Sleep Powder
+- Bullet Seed
+- Acrobatics
+
+Tangela
+Ability: Regenerator
+Level: 41
+- Giga Drain
+- Ancient Power
+- Stun Spore
+- Knock Off
+
+Exeggutor-Alola @ Sitrus Berry
+Ability: Harvest
+Level: 42
+- Dragon Hammer
+- Wood Hammer
+- Flamethrower
+- Leech Seed
+
+Victreebel
+Ability: Chlorophyll
+Level: 42
+- Leaf Blade
+- Sludge Bomb
+- Sleep Powder
+- Weather Ball
+
+Vileplume @ Miracle Seed
+Ability: Chlorophyll
+Level: 43
+- Giga Drain
+- Sludge Bomb
+- Moonblast
+- Stun Spore
+
+=== TRAINER_LEADER_KOGA_SLOT6 ===
+Name: KOGA
+Class: Leader Frlg
+Pic: Leader Koga Frlg
+Gender: Male
+Music: Serious
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Ariados @ Focus Sash
+Ability: Insomnia
+Level: 40
+- Sticky Web
+- Toxic Thread
+- Poison Jab
+- Sucker Punch
+
+Qwilfish-Hisui
+Ability: Intimidate
+Level: 40
+- Toxic Spikes
+- Barb Barrage
+- Crunch
+- Aqua Jet
+
+Crobat
+Ability: Inner Focus
+Level: 41
+- Cross Poison
+- U-turn
+- Taunt
+- Roost
+
+Venomoth
+Ability: Tinted Lens
+Level: 41
+- Quiver Dance
+- Bug Buzz
+- Sludge Bomb
+- Sleep Powder
+
+Muk-Alola @ Black Sludge
+Ability: Poison Touch
+Level: 42
+- Knock Off
+- Poison Jab
+- Minimize
+- Protect
+
+Weezing-Galar @ Black Sludge
+Ability: Neutralizing Gas
+Level: 43
+- Strange Steam
+- Will-O-Wisp
+- Destiny Bond
+- Toxic Spikes
+
+=== TRAINER_LEADER_SABRINA_SLOT5 ===
+Name: SABRINA
+Class: Leader Frlg
+Pic: Leader Sabrina Frlg
+Gender: Male
+Music: Cute
+Items: Hyper Potion / Hyper Potion / Full Heal
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Mr. Mime @ Light Clay
+Ability: Filter
+Level: 36
+- Reflect
+- Light Screen
+- Psychic
+- Encore
+
+Hypno
+Ability: Insomnia
+Level: 36
+- Hypnosis
+- Psychic
+- Fire Punch
+- Nasty Plot
+
+Slowbro-Galar @ Quick Claw
+Ability: Quick Draw
+Level: 37
+- Shell Side Arm
+- Psychic
+- Flamethrower
+- Slack Off
+
+Gardevoir
+Ability: Trace
+Level: 37
+- Moonblast
+- Psychic
+- Calm Mind
+- Mystical Fire
+
+Alakazam @ Twisted Spoon
+Ability: Magic Guard
+Level: 38
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Calm Mind
 
 === TRAINER_LEADER_BROCK_REMATCH ===
 Name: BROCK
