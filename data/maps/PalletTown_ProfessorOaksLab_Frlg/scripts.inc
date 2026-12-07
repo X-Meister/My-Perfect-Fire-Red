@@ -1114,10 +1114,11 @@ PalletTown_ProfessorOaksLab_EventScript_ChoseStarter::
 	hidemonpic
 	removeobject VAR_LAST_TALKED
 	msgbox PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic
+	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainsShiny
 	call EventScript_RestorePrevTextColor
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_PALLET_LADY_NOT_BLOCKING_SIGN
-	givemon PLAYER_STARTER_SPECIES, 5
+	givemon PLAYER_STARTER_SPECIES, 5, shinyMode=SHINY_MODE_ALWAYS @ My Perfect Fire Red: shiny starters
 	copyvar VAR_STARTER_MON, PLAYER_STARTER_NUM
 	bufferspeciesname STR_VAR_1, PLAYER_STARTER_SPECIES
 	message PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak
@@ -1654,4 +1655,19 @@ PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex::
 	.string "I think I'll try looking around\n"
 	.string "ONE ISLAND first…\p"
 	.string "Anyways, I'm outta here!$"
+
+@ My Perfect Fire Red: Oak explains shiny Pokémon when handing over the (shiny) starter.
+PalletTown_ProfessorOaksLab_Text_OakExplainsShiny::
+	.string "OAK: Oh! Look closely at its\n"
+	.string "colors. They're different!\p"
+	.string "That's what we call a SHINY\n"
+	.string "POKéMON. Its colors are rare,\l"
+	.string "and it sparkles when it appears.\p"
+	.string "In the wild, only about one in\n"
+	.string "thousands of POKéMON is SHINY.\p"
+	.string "Being SHINY doesn't make it any\n"
+	.string "stronger. But it does make it\l"
+	.string "one of a kind!\p"
+	.string "How curious… All three of these\n"
+	.string "POKéMON turned out SHINY!$"
 
