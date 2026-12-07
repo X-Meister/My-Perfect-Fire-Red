@@ -17,6 +17,7 @@ PalletTown_ProfessorOaksLab_OnTransition::
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForNationalDexScene
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_SetNationalDexSceneFinished
 	call_if_set FLAG_GOT_POKEBALLS_FROM_OAK_AFTER_22_RIVAL, PalletTown_ProfessorOaksLab_EventScript_SetSkipPokeBallCheck
+	call MPFR_EventScript_SetVisitingProfsVisibility
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_SetSkipPokeBallCheck::
@@ -568,6 +569,7 @@ PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter::
 PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	lock
 	faceplayer
+	call MPFR_EventScript_CheckProfessorsSuperboss
 	goto_if_set SHOWED_OAK_COMPLETE_DEX, PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 9, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
@@ -1733,3 +1735,123 @@ PalletTown_ProfessorOaksLab_Text_OakTrioHoenn::
 	.string "PROF. BIRCH's three POKéMON\n"
 	.string "from HOENN just arrived. They're\l"
 	.string "in these POKé BALLS now.$"
+
+@ My Perfect Fire Red: professor superbosses (user design). After any Champion rematch win,
+@ Elm and Birch visit Oak's lab; Oak, Elm, Birch fight back to back (heal between), one time only.
+@ Losing keeps progress: the next talk starts at the first professor not yet beaten.
+MPFR_EventScript_SetVisitingProfsVisibility::
+	setflag FLAG_MPFR_HIDE_VISITING_PROFS
+	goto_if_unset FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfsReturn
+	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_ProfsReturn
+	clearflag FLAG_MPFR_HIDE_VISITING_PROFS
+MPFR_EventScript_ProfsReturn::
+	return
+
+MPFR_EventScript_CheckProfessorsSuperboss::
+	goto_if_unset FLAG_MPFR_BEAT_CHAMPION_REMATCH, MPFR_EventScript_ProfsReturn
+	goto_if_set FLAG_MPFR_PROFS_DONE, MPFR_EventScript_ProfsReturn
+	goto MPFR_EventScript_ProfessorsSuperboss
+
+MPFR_EventScript_ProfessorsSuperboss::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_PROF_OAK_SUPERBOSS, MPFR_EventScript_ProfsResume
+	msgbox MPFR_Text_ProfsIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_ProfsDecline
+	call MPFR_EventScript_ProfsHeal
+	msgbox MPFR_Text_OakChallenge
+	trainerbattle_no_intro TRAINER_PROF_OAK_SUPERBOSS, MPFR_Text_OakDefeat
+	goto MPFR_EventScript_ProfsElm
+
+MPFR_EventScript_ProfsResume::
+	msgbox MPFR_Text_ProfsResume, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_ProfsDecline
+	goto_if_defeated TRAINER_PROF_ELM_SUPERBOSS, MPFR_EventScript_ProfsBirch
+MPFR_EventScript_ProfsElm::
+	call MPFR_EventScript_ProfsHeal
+	msgbox MPFR_Text_ElmChallenge
+	trainerbattle_no_intro TRAINER_PROF_ELM_SUPERBOSS, MPFR_Text_ElmDefeat
+MPFR_EventScript_ProfsBirch::
+	call MPFR_EventScript_ProfsHeal
+	msgbox MPFR_Text_BirchChallenge
+	trainerbattle_no_intro TRAINER_PROF_BIRCH_SUPERBOSS, MPFR_Text_BirchDefeat
+	msgbox MPFR_Text_ProfsFarewell
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_OAKS_LAB_PROF_ELM
+	removeobject LOCALID_OAKS_LAB_PROF_BIRCH
+	setflag FLAG_MPFR_HIDE_VISITING_PROFS
+	setflag FLAG_MPFR_PROFS_DONE
+	fadescreen FADE_FROM_BLACK
+	msgbox MPFR_Text_OakAfterProfs
+	release
+	end
+
+MPFR_EventScript_ProfsHeal::
+	msgbox MPFR_Text_ProfsHeal
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	return
+
+MPFR_EventScript_ProfsDecline::
+	msgbox MPFR_Text_ProfsDecline
+	release
+	end
+
+MPFR_Text_ProfsIntro::
+	.string "OAK: {PLAYER}! You beat the ELITE\n"
+	.string "FOUR and the CHAMPION once more!\p"
+	.string "My colleagues PROF. ELM of JOHTO\n"
+	.string "and PROF. BIRCH of HOENN came all\l"
+	.string "this way to meet you.\p"
+	.string "We'd each like to battle you, one\n"
+	.string "after another. Are you ready?$"
+
+MPFR_Text_ProfsResume::
+	.string "OAK: Back for more? Shall we\n"
+	.string "pick up where we left off?$"
+
+MPFR_Text_ProfsDecline::
+	.string "OAK: Take your time. We'll be\n"
+	.string "right here.$"
+
+MPFR_Text_OakChallenge::
+	.string "OAK: I sent you on this journey.\n"
+	.string "Let me see how far you've come!$"
+
+MPFR_Text_OakDefeat::
+	.string "Magnificent! You understand\n"
+	.string "POKeMON better than I ever did!$"
+
+MPFR_Text_ProfsHeal::
+	.string "Let's get your POKeMON healed up\n"
+	.string "before the next battle.$"
+
+MPFR_Text_ElmChallenge::
+	.string "ELM: My research is all about how\n"
+	.string "POKeMON grow. Let me show you!$"
+
+MPFR_Text_ElmDefeat::
+	.string "Amazing! Your POKeMON have grown\n"
+	.string "more than I ever imagined!$"
+
+MPFR_Text_BirchChallenge::
+	.string "BIRCH: I've spent my life out in\n"
+	.string "the field. Let's see what you've got!$"
+
+MPFR_Text_BirchDefeat::
+	.string "Ha ha! What a battle!\n"
+	.string "You're the real deal!$"
+
+MPFR_Text_ProfsFarewell::
+	.string "ELM: Thank you, {PLAYER}. JOHTO is\n"
+	.string "full of POKeMON waiting to be met.\p"
+	.string "BIRCH: And HOENN too! There's so\n"
+	.string "much more of the world to explore.\p"
+	.string "Keep exploring, {PLAYER}!$"
+
+MPFR_Text_OakAfterProfs::
+	.string "OAK: They've headed home.\p"
+	.string "Your journey isn't over, {PLAYER}.\n"
+	.string "There's still much more to explore!$"

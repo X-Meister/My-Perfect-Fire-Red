@@ -1,4 +1,6 @@
 EventScript_SetDefeatedEliteFourFlagsVars::
+	@ My Perfect Fire Red: entering the Hall of Fame while already Champion = Champion rematch won.
+	call_if_set FLAG_IS_CHAMPION, MPFR_EventScript_SetBeatChampionRematch
 	clearflag FLAG_HIDE_POSTGAME_GOSSIPERS
 	call EventScript_ResetEliteFour
 	special Script_UpdateTrainerFanClubGameClear
@@ -33,5 +35,15 @@ EventScript_ResetEliteFour::
 	cleartrainerflag TRAINER_CHAMPION_REMATCH_SQUIRTLE
 	cleartrainerflag TRAINER_CHAMPION_REMATCH_BULBASAUR
 	cleartrainerflag TRAINER_CHAMPION_REMATCH_CHARMANDER
+	cleartrainerflag TRAINER_CHAMPION_REMATCH_TYPHLOSION
+	cleartrainerflag TRAINER_CHAMPION_REMATCH_MEGANIUM
+	cleartrainerflag TRAINER_CHAMPION_REMATCH_FERALIGATR
+	cleartrainerflag TRAINER_CHAMPION_REMATCH_BLAZIKEN
+	cleartrainerflag TRAINER_CHAMPION_REMATCH_SCEPTILE
+	cleartrainerflag TRAINER_CHAMPION_REMATCH_SWAMPERT
 	setvar VAR_MAP_SCENE_POKEMON_LEAGUE, 0
+	return
+
+MPFR_EventScript_SetBeatChampionRematch::
+	setflag FLAG_MPFR_BEAT_CHAMPION_REMATCH
 	return

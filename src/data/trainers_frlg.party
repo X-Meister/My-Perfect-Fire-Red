@@ -14780,6 +14780,150 @@ IVs: 0 Atk
 - Fire Blast
 - Ice Beam
 
+=== TRAINER_PROF_ELM_SUPERBOSS ===
+Name: ELM
+Class: Pkmn Prof Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Raikou @ Heavy-Duty Boots
+Ability: Inner Focus
+Level: 86
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Thunderbolt
+- Volt Switch
+- Scald
+- Shadow Ball
+
+Scizor @ Choice Band
+Ability: Technician
+Level: 86
+EVs: 120 HP / 252 Atk / 136 Spe
+Adamant Nature
+- Bullet Punch
+- U-turn
+- Knock Off
+- Close Combat
+
+Suicune @ Leftovers
+Ability: Pressure
+Level: 87
+EVs: 252 HP / 120 Def / 136 Spe
+Timid Nature
+IVs: 0 Atk
+- Calm Mind
+- Scald
+- Substitute
+- Protect
+
+Celebi @ Life Orb
+Ability: Natural Cure
+Level: 87
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Nasty Plot
+- Psychic
+- Earth Power
+- Recover
+
+Lugia @ Heavy-Duty Boots
+Ability: Multiscale
+Level: 88
+EVs: 252 HP / 160 Def / 96 Spe
+Bold Nature
+IVs: 0 Atk
+- Roost
+- Ice Beam
+- Toxic
+- Whirlwind
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 90
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Stone Edge
+- Knock Off
+- Ice Punch
+
+=== TRAINER_PROF_BIRCH_SUPERBOSS ===
+Name: BIRCH
+Class: Pkmn Prof Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Milotic @ Leftovers
+Ability: Marvel Scale
+Level: 86
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Scald
+- Recover
+- Ice Beam
+- Haze
+
+Salamence @ Life Orb
+Ability: Moxie
+Level: 86
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Fire Blast
+
+Jirachi @ Choice Scarf
+Ability: Serene Grace
+Level: 87
+EVs: 252 HP / 4 SpD / 252 Spe
+Jolly Nature
+- Iron Head
+- U-turn
+- Trick
+- Healing Wish
+
+Deoxys @ Life Orb
+Ability: Pressure
+Level: 87
+EVs: 4 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Psycho Boost
+- Shadow Ball
+- Ice Beam
+- Extreme Speed
+
+Latias @ Soul Dew
+Ability: Levitate
+Level: 88
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Calm Mind
+- Draco Meteor
+- Psychic
+- Recover
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 90
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Meteor Mash
+- Psychic Fangs
+- Earthquake
+- Bullet Punch
+
 === TRAINER_LEADER_BROCK_REMATCH ===
 Name: BROCK
 Class: Leader Frlg

@@ -25,6 +25,9 @@
 #define FLAG_MPFR_GOT_AERODACTYLITE   FLAG_UNUSED_0x4AE
 #define FLAG_MPFR_GOT_BEEDRILLITE     FLAG_UNUSED_0x4AF
 #define FLAG_MPFR_GOT_PIDGEOTITE      FLAG_0x4BD
+#define FLAG_MPFR_BEAT_CHAMPION_REMATCH FLAG_0x4BE // unlocks the professor superbosses in Oak's lab
+#define FLAG_MPFR_HIDE_VISITING_PROFS  FLAG_0x4BF // Elm + Birch objects in Oak's lab
+#define FLAG_MPFR_PROFS_DONE           FLAG_0x4C0 // all three professors beaten, Elm + Birch left
 #define FLAG_0x026               0x026
 #define FLAG_0x027               0x027
 
