@@ -438,6 +438,11 @@ const u16 gTrainerPalette_ProfessorOakFrlg[] = INCGFX_U16("graphics/trainers/pal
 
 const u32 gTrainerFrontPic_RocketGruntFFrlg[] = INCGFX_U32("graphics/trainers/front_pics/rocket_grunt_f_frlg.png", ".4bpp.smol");
 const u16 gTrainerPalette_RocketGruntFFrlg[] = INCGFX_U16("graphics/trainers/palettes/rocket_grunt_f_frlg.pal", ".gbapal");
+// Jessie & James battle sprite by OgJazz (DeviantArt), free to use with credit
+const u32 gTrainerFrontPic_JessieFrlg[] = INCGFX_U32("graphics/trainers/front_pics/jessie_frlg.png", ".4bpp.smol");
+const u16 gTrainerPalette_JessieFrlg[] = INCGFX_U16("graphics/trainers/palettes/jessie_frlg.pal", ".gbapal");
+const u32 gTrainerFrontPic_JamesFrlg[] = INCGFX_U32("graphics/trainers/front_pics/james_frlg.png", ".4bpp.smol");
+const u16 gTrainerPalette_JamesFrlg[] = INCGFX_U16("graphics/trainers/palettes/james_frlg.pal", ".gbapal");
 
 const u32 gTrainerFrontPic_PsychicFFrlg[] = INCGFX_U32("graphics/trainers/front_pics/psychic_f_frlg.png", ".4bpp.smol");
 const u16 gTrainerPalette_PsychicFFrlg[] = INCGFX_U16("graphics/trainers/palettes/psychic_f_frlg.pal", ".gbapal");
@@ -1185,6 +1190,14 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ROCKET_GRUNT_F_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketGruntFFrlg, gTrainerPalette_RocketGruntFFrlg),
+    },
+    [TRAINER_PIC_JESSIE_FRLG] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_JessieFrlg, gTrainerPalette_JessieFrlg),
+    },
+    [TRAINER_PIC_JAMES_FRLG] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_JamesFrlg, gTrainerPalette_JamesFrlg),
     },
     [TRAINER_PIC_PSYCHIC_F_FRLG] =
     {

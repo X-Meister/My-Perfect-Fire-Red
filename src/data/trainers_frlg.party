@@ -14320,7 +14320,7 @@ IVs: 0 Atk
 === TRAINER_ROCKET_JESSIE_REMATCH ===
 Name: JESSIE
 Class: Team Rocket Frlg
-Pic: Rocket Grunt F Frlg
+Pic: Jessie Frlg
 Gender: Female
 Music: Dangerous
 Double Battle: Yes
@@ -14360,7 +14360,7 @@ IVs: 0 Atk
 === TRAINER_ROCKET_JAMES_REMATCH ===
 Name: JAMES
 Class: Team Rocket Frlg
-Pic: Rocket Grunt M Frlg
+Pic: James Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: Yes
