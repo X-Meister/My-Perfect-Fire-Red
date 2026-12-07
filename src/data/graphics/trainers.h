@@ -438,7 +438,7 @@ const u16 gTrainerPalette_ProfessorOakFrlg[] = INCGFX_U16("graphics/trainers/pal
 
 const u32 gTrainerFrontPic_RocketGruntFFrlg[] = INCGFX_U32("graphics/trainers/front_pics/rocket_grunt_f_frlg.png", ".4bpp.smol");
 const u16 gTrainerPalette_RocketGruntFFrlg[] = INCGFX_U16("graphics/trainers/palettes/rocket_grunt_f_frlg.pal", ".gbapal");
-// Jessie & James battle sprite by OgJazz (DeviantArt), free to use with credit
+// Jessie, Meowth & James battle sprites from "Team Rocket Rock It" by Blackhook (DeviantArt), downscaled by MPFR
 const u32 gTrainerFrontPic_JessieFrlg[] = INCGFX_U32("graphics/trainers/front_pics/jessie_frlg.png", ".4bpp.smol");
 const u16 gTrainerPalette_JessieFrlg[] = INCGFX_U16("graphics/trainers/palettes/jessie_frlg.pal", ".gbapal");
 const u32 gTrainerFrontPic_JamesFrlg[] = INCGFX_U32("graphics/trainers/front_pics/james_frlg.png", ".4bpp.smol");
