@@ -57,6 +57,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SafariZone_North_EventScript_ItemQuickClaw",
       "flag": "FLAG_HIDE_SAFARI_ZONE_NORTH_QUICK_CLAW"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 10,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_ItemPinsirite",
+      "flag": "FLAG_MPFR_HIDE_PINSIRITE"
     }
   ],
   "warp_events": [
@@ -152,9 +166,7 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
