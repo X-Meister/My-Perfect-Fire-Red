@@ -30,6 +30,7 @@
 // Eg: Replace with FLAG_UNUSED_0x264 so you can use that flag to toggle the feature.
 #define I_EXP_SHARE_FLAG        0x20         // If this flag is set, every Pokémon in the party will gain experience, regardless if they participated in the battle or not.
 #define I_EXP_SHARE_ITEM        GEN_6       // In Gen6+, the Exp. Share is a Key item that toggles the effect described above.
+#define I_FLAG_ITEM_SENT_TO_PC  0x23        // My Perfect Fire Red: set by additem when a full bag sends the item to the PC instead. 0 disables the feature.
 
 // Repel/Lure config
 // These two settings are both independent and complementary.

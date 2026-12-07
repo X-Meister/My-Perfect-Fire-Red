@@ -62,7 +62,7 @@ EventScript_ContinueObtainedItem:
 	delay 10
 	showitemdescription
 	waitfanfare
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_PutItemInPocketOrPC
 	hideitemdescription
 	setvar VAR_RESULT, TRUE
 	return
@@ -135,7 +135,7 @@ EventScript_PickUpItem::
 	bufferitemnameplural STR_VAR_2, VAR_0x8004, VAR_0x8005
 	pyramid_getlocation
 	goto_if_eq VAR_RESULT, PYRAMID_LOCATION_FLOOR, EventScript_PutBattlePyramidItemInBag
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_PutItemInPocketOrPC
 	hideitemdescription
 	return
 
@@ -223,7 +223,7 @@ EventScript_PutHiddenItemInPocket::
 	waitfanfare
 	bufferitemnameplural STR_VAR_2, VAR_0x8004, 1
 	copyvar VAR_0x8004, VAR_0x8008
-	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	call EventScript_PutItemInPocketOrPC
 	hideitemdescription
 	special TryPutTreasureInvestigatorsOnAir
 	special SetHiddenItemFlag
@@ -246,7 +246,7 @@ Std_PutItemAway::
 	bufferitemnameplural STR_VAR_2, VAR_0x8000, VAR_0x8001
 	checkitemtype VAR_0x8000
 	call EventScript_BufferPutAwayPocketName
-	msgbox gText_PutItemInPocket
+	call EventScript_PutItemInPocketOrPC
 	return
 
 EventScript_BufferPutAwayPocketName::
@@ -316,3 +316,13 @@ EventScript_NoCaseForHiddenCoins::
 	setvar VAR_RESULT, 0
 	releaseall
 	end
+
+@ My Perfect Fire Red: tells the player when a full bag sent the item to the PC.
+EventScript_PutItemInPocketOrPC::
+	goto_if_set I_FLAG_ITEM_SENT_TO_PC, EventScript_ItemSentToPC
+	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	return
+
+EventScript_ItemSentToPC::
+	msgbox gText_BagFullItemSentToPC, MSGBOX_DEFAULT
+	return

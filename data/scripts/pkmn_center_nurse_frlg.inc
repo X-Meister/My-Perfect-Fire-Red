@@ -11,20 +11,13 @@ EventScript_AfterWhiteOutHeal_Frlg::
 	releaseall
 	end
 
+@ My Perfect Fire Red: fast heal, the nurse heals right away without asking.
 EventScript_PkmnCenterNurse_Frlg::
-	message Text_WelcomeWantToHealPkmn_Frlg
-	waitmessage
-	multichoice 19, 8, MULTI_YESNO, FALSE | (TRUE << 1)
-	switch VAR_RESULT
-	case 0, EventScript_PkmnCenterNurse_HealPkmn_Frlg
-	case 1 EventScript_PkmnCenterNurse_Goodbye_Frlg
-	case MULTI_B_PRESSED, EventScript_PkmnCenterNurse_Goodbye_Frlg
+	goto EventScript_PkmnCenterNurse_HealPkmn_Frlg
 	end
 
 EventScript_PkmnCenterNurse_HealPkmn_Frlg::
 	incrementgamestat GAME_STAT_USED_POKECENTER
-	message Text_TakeYourPkmnForFewSeconds_Frlg
-	waitmessage
 	call EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg
 	goto EventScript_PkmnCenterNurse_CheckTrainerTowerAndUnionRoom_Frlg
 	end
@@ -49,11 +42,9 @@ EventScript_PkmnCenterNurse_CheckTrainerTowerAndUnionRoom_Frlg::
 	end
 
 EventScript_PkmnCenterNurse_ReturnPkmn_Frlg::
-	message Text_RestoredPkmnToFullHealth_Frlg
-	waitmessage
 	applymovement VAR_LAST_TALKED, Movement_Bow
 	waitmovement 0
-	msgbox Text_WeHopeToSeeYouAgain_Frlg
+	msgbox Text_RestoredPkmnToFullHealth_Frlg
 	return
 
 EventScript_PkmnCenterNurse_PlayerWaitingInUnionRoom_Frlg::

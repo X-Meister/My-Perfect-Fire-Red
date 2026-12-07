@@ -1,4 +1,6 @@
 #include "global.h"
+#include "battle_pyramid.h"
+#include "constants/battle_pyramid.h"
 #include "frontier_util.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -626,6 +628,15 @@ bool8 ScrCmd_additem(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     gSpecialVar_Result = AddBagItem(itemId, quantity);
+    if (I_FLAG_ITEM_SENT_TO_PC != 0)
+    {
+        FlagClear(I_FLAG_ITEM_SENT_TO_PC);
+        if (!gSpecialVar_Result && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && AddPCItem(itemId, quantity))
+        {
+            FlagSet(I_FLAG_ITEM_SENT_TO_PC);
+            gSpecialVar_Result = TRUE;
+        }
+    }
     return FALSE;
 }
 
@@ -648,6 +659,8 @@ bool8 ScrCmd_checkitemspace(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1);
 
     gSpecialVar_Result = CheckBagHasSpace(itemId, quantity);
+    if (I_FLAG_ITEM_SENT_TO_PC != 0 && !gSpecialVar_Result && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+        gSpecialVar_Result = CheckPCHasSpace(itemId, quantity);
     return FALSE;
 }
 

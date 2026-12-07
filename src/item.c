@@ -454,6 +454,13 @@ bool32 CheckPCHasItem(enum Item itemId, u16 count)
     return BagPocket_CheckPocketForItemCount(&dummyPocket, itemId, count);
 }
 
+// My Perfect Fire Red: lets item pickups go to the PC when the bag is full.
+bool32 CheckPCHasSpace(enum Item itemId, u16 count)
+{
+    struct BagPocket dummyPocket = DUMMY_PC_BAG_POCKET;
+    return BagPocket_GetFreeSpaceForItem(&dummyPocket, itemId) >= count;
+}
+
 bool32 AddPCItem(enum Item itemId, u16 count)
 {
     struct BagPocket dummyPocket = DUMMY_PC_BAG_POCKET;
