@@ -9113,8 +9113,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .levelUpLearnset = sFeebasLevelUpLearnset,
         .teachableLearnset = sFeebasTeachableLearnset,
         .eggMoveLearnset = sFeebasEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_MILOTIC, CONDITIONS({IF_MIN_BEAUTY, 170})},
-                                {EVO_ITEM, ITEM_PRISM_SCALE, SPECIES_MILOTIC},
+        // My Perfect Fire Red: evolves at Lv 20 like Magikarp (Prism Scale still works).
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_MILOTIC},
                                 {EVO_ITEM, ITEM_PRISM_SCALE, SPECIES_MILOTIC}),
     },
 
