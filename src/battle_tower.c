@@ -1009,6 +1009,11 @@ static void GetOpponentIntroSpeech(void)
     else
         trainerId = TRAINER_BATTLE_PARAM.opponentA;
 
+    if (MpfrIsMultiLegend(trainerId))
+    {
+        MpfrMultiLegendText(FRONTIER_BEFORE_TEXT, trainerId);
+        return;
+    }
 #if FREE_BATTLE_TOWER_E_READER == FALSE
     if (trainerId == TRAINER_EREADER)
         FrontierSpeechToString(gSaveBlock2Ptr->frontier.ereaderTrainer.greeting);
@@ -1553,6 +1558,12 @@ static void TowerTryCloseLink(void)
 
 static void SetMultiPartnerGfx(void)
 {
+    // MPFR: preset Multi partners have their own overworld sprites.
+    if (MpfrIsFrontPicPresetPartner(gSaveBlock2Ptr->frontier.trainerIds[17]))
+    {
+        VarSet(VAR_OBJ_GFX_ID_E, MpfrTowerPartnerGfx(gSaveBlock2Ptr->frontier.trainerIds[17]));
+        return;
+    }
     // 0xF below means use VAR_OBJ_GFX_ID_E
     SetBattleFacilityTrainerGfxId(gSaveBlock2Ptr->frontier.trainerIds[17], 0xF);
 }
@@ -1860,7 +1871,7 @@ static void ValidateApprenticesChecksums(void)
 
 void GetBattleTowerTrainerLanguage(u8 *dst, u16 trainerId)
 {
-    if (trainerId == TRAINER_EREADER)
+    if (trainerId == TRAINER_EREADER || MpfrIsMultiLegend(trainerId))
     {
         *dst = gGameLanguage;
     }

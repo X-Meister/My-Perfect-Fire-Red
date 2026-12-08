@@ -406,3 +406,72 @@ MPFR_Text_TowerSuperUnlocked:
 	.string "From now on, you may start a\n"
 	.string "challenge in the SUPER tier, where\l"
 	.string "the toughest TRAINERS await.$"
+
+@ Battle Tower Multis (phase 5): pick one of 12 partners. VAR_TEMP_9 = partner index, VAR_RESULT = FALSE if cancelled.
+MPFR_EventScript_TowerPickPartner::
+	msgbox MPFR_Text_TowerWhichPartner, MSGBOX_DEFAULT
+MPFR_EventScript_TowerPickPartnerMenu::
+	message MPFR_Text_TowerWhichPartner2
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, MPFR_Text_TowerPartner0, MPFR_Text_TowerPartner1, MPFR_Text_TowerPartner2, MPFR_Text_TowerPartner3, MPFR_Text_TowerPartner4, MPFR_Text_TowerPartner5, MPFR_Text_TowerPartner6, MPFR_Text_TowerPartner7, MPFR_Text_TowerPartner8, MPFR_Text_TowerPartner9, MPFR_Text_TowerPartner10, MPFR_Text_TowerPartner11
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, MPFR_EventScript_TowerPickPartnerCancel
+	copyvar VAR_TEMP_9, VAR_RESULT
+	copyvar VAR_0x8004, VAR_RESULT
+	callnative MpfrTowerBufferPartner
+	msgbox MPFR_Text_TowerTeamUpWith, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, MPFR_EventScript_TowerPickPartnerMenu
+	setvar VAR_RESULT, TRUE
+	return
+
+MPFR_EventScript_TowerPickPartnerCancel::
+	setvar VAR_RESULT, FALSE
+	return
+
+MPFR_Text_TowerWhichPartner:
+	.string "Your partner will be one of our\n"
+	.string "guest TRAINERS. Each brings two\l"
+	.string "POKéMON to fight alongside yours.$"
+
+MPFR_Text_TowerWhichPartner2:
+	.string "Who would you like to team up with?$"
+
+MPFR_Text_TowerTeamUpWith:
+	.string "{STR_VAR_1} will bring {STR_VAR_2}\n"
+	.string "and {STR_VAR_3}.\p"
+	.string "Team up with {STR_VAR_1}?$"
+
+MPFR_Text_TowerPartner0:
+	.string "OAK$"
+
+MPFR_Text_TowerPartner1:
+	.string "ELM$"
+
+MPFR_Text_TowerPartner2:
+	.string "BIRCH$"
+
+MPFR_Text_TowerPartner3:
+	.string "JESSIE$"
+
+MPFR_Text_TowerPartner4:
+	.string "JAMES$"
+
+MPFR_Text_TowerPartner5:
+	.string "BROCK$"
+
+MPFR_Text_TowerPartner6:
+	.string "MISTY$"
+
+MPFR_Text_TowerPartner7:
+	.string "LT. SURGE$"
+
+MPFR_Text_TowerPartner8:
+	.string "ERIKA$"
+
+MPFR_Text_TowerPartner9:
+	.string "KOGA$"
+
+MPFR_Text_TowerPartner10:
+	.string "SABRINA$"
+
+MPFR_Text_TowerPartner11:
+	.string "BLAINE$"

@@ -11,6 +11,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_MapScripts::
 	.byte 0
 
 BattleFrontier_BattleTowerMultiBattleRoom_OnTransition:
+	setflag FLAG_HIDE_BATTLE_TOWER_OPPONENT
 	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetObjGfx
 	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetLinkPlayerGfx
 	end
@@ -19,11 +20,11 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetObjGfx::
 	tower_setpartnergfx
 	checkplayergender
 	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetPlayerGfxFemale
-	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_BRENDAN_NORMAL
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_RED_NORMAL
 	return
 
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetPlayerGfxFemale::
-	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_MAY_NORMAL
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_GREEN_NORMAL
 	return
 
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetLinkPlayerGfx::
@@ -59,6 +60,8 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_EnterRoom::
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
 
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter::
+	callnative MpfrTowerMultiLegendNext
+	call_if_eq VAR_RESULT, TRUE, MPFR_EventScript_TowerMultiLegendAnnounce
 	tower_setopponent
 	addobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1
 	addobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2
@@ -498,3 +501,13 @@ gText_YourPartnerHasRetired::
 	.string "Your partner has retired.\p"
 	.string "Your BATTLE ROOM challenge\n"
 	.string "will be canceled.$"
+
+MPFR_EventScript_TowerMultiLegendAnnounce::
+	msgbox MPFR_Text_TowerMultiLegendAnnounce, MSGBOX_DEFAULT
+	closemessage
+	return
+
+MPFR_Text_TowerMultiLegendAnnounce:
+	.string "Attention, please!\p"
+	.string "The BATTLE LEGENDS RED and BLUE\n"
+	.string "have teamed up to face you!$"

@@ -35,8 +35,8 @@ BattleFrontier_BattleTowerElevator_EventScript_WarpToCorridor::
 	return
 
 BattleFrontier_BattleTowerElevator_EventScript_WarpToNextRoomMulti::
-	goto_if_unset FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER, BattleFrontier_BattleTowerElevator_EventScript_WarpToPartnerRoom
-	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR, 7, 2
+	@ MPFR: the partner is picked at the lobby counter; Multis use the Kanto corridor.
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_CORRIDOR, 8, 2
 	waitstate
 	return
 

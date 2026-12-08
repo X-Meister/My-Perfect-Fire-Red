@@ -550,7 +550,6 @@
     "BattleFrontier_OutsideEast",
     "BattleFrontier_BattleTowerMultiPartnerRoom",
     "BattleFrontier_BattleTowerMultiCorridor",
-    "BattleFrontier_BattleTowerMultiBattleRoom",
     "BattleFrontier_BattleDomeLobby",
     "BattleFrontier_BattleDomeCorridor",
     "BattleFrontier_BattleDomePreBattleRoom",
@@ -1162,6 +1161,7 @@
     "BattleFrontier_BattleTowerLobby",
     "BattleFrontier_BattleTowerElevator",
     "BattleFrontier_BattleTowerCorridor",
-    "BattleFrontier_BattleTowerBattleRoom"
+    "BattleFrontier_BattleTowerBattleRoom",
+    "BattleFrontier_BattleTowerMultiBattleRoom"
   ]
 }

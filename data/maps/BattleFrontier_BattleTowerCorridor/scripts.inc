@@ -30,6 +30,7 @@ BattleFrontier_BattleTowerCorridor_EventScript_WalkToFarDoor::
 
 BattleFrontier_BattleTowerCorridor_EventScript_WarpToBattleRoom::
 	setvar VAR_TEMP_0, 0
+	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_MULTIS, MPFR_EventScript_TowerWarpToMultiRoom
 	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_BATTLE_ROOM, 4, 8
 	waitstate
 	end
@@ -49,3 +50,8 @@ BattleFrontier_BattleTowerCorridor_Movement_AttendantWalkToDoor:
 	set_invisible
 	step_end
 
+
+MPFR_EventScript_TowerWarpToMultiRoom::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM, 4, 5
+	waitstate
+	end

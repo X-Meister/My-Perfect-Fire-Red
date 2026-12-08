@@ -1,4 +1,5 @@
 BattleFrontier_BattleTowerBattleRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MPFR_EventScript_TowerHideOpponents
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerBattleRoom_OnFrame
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerBattleRoom_OnWarp
 	.byte 0
@@ -594,3 +595,7 @@ MPFR_Text_TowerCynthiaWon:
 	.string "completely. I could feel it.\p"
 	.string "I'll be waiting for our next\n"
 	.string "battle. Keep climbing!$"
+
+MPFR_EventScript_TowerHideOpponents::
+	setflag FLAG_HIDE_BATTLE_TOWER_OPPONENT
+	end

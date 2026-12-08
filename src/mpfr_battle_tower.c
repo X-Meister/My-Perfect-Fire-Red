@@ -144,7 +144,7 @@ static const struct MpfrBossMon sMpfrCynthiaSuperMons[] =
 
 // Red & Blue Multi (phase 5, user-authored 2026-12-07). [0] = Normal, [1] = Super;
 // Red's 2 then Blue's 2.
-static const struct MpfrBossMon UNUSED sMpfrMultiLegendMons[2][4] =
+static const struct MpfrBossMon sMpfrMultiLegendMons[2][4] =
 {
     {
         {SPECIES_PIKACHU,   ITEM_LIGHT_BALL,   ABILITY_STATIC,      NATURE_JOLLY,   FALSE, {4, 252, 0, 252, 0, 0},   {MOVE_VOLT_TACKLE, MOVE_EXTREME_SPEED, MOVE_FAKE_OUT, MOVE_KNOCK_OFF}},
@@ -261,4 +261,147 @@ void MpfrCreateTowerLegendParty(s32 symbol, u32 level, u32 otId)
     }
     for (i = 0; i < partySize && i < count; i++)
         MpfrCreateBossMon(&gParties[B_TRAINER_OPPONENT_A][i], &mons[order[i]], level, otId);
+}
+
+// ---------------------------------------------------------------------------
+// Multi mode (phase 5, user 2026-12-07): the player picks one of 12 preset
+// partners at the Multis counter (teams user-authored, battle_partners.party).
+// Red & Blue team up as the Multi Battle Legends at battle 21 (Normal) and
+// 49 (Super, then every 28), using special trainer ids.
+// ---------------------------------------------------------------------------
+#include "frontier_util.h"
+#include "constants/battle_partner.h"
+#include "battle_setup.h"
+#define MPFR_MULTI_LEGEND_OTID 61226
+
+#define MPFR_PARTNER_COUNT (PARTNER_COUNT - PARTNER_MPFR_FIRST)
+
+static const u16 sMpfrPartnerGfx[MPFR_PARTNER_COUNT] =
+{
+    [PARTNER_MPFR_OAK - PARTNER_MPFR_FIRST]      = OBJ_EVENT_GFX_PROF_OAK,
+    [PARTNER_MPFR_ELM - PARTNER_MPFR_FIRST]      = OBJ_EVENT_GFX_SCIENTIST,
+    [PARTNER_MPFR_BIRCH - PARTNER_MPFR_FIRST]    = OBJ_EVENT_GFX_PROF_BIRCH,
+    [PARTNER_MPFR_JESSIE - PARTNER_MPFR_FIRST]   = OBJ_EVENT_GFX_ROCKET_F,
+    [PARTNER_MPFR_JAMES - PARTNER_MPFR_FIRST]    = OBJ_EVENT_GFX_ROCKET_M,
+    [PARTNER_MPFR_BROCK - PARTNER_MPFR_FIRST]    = OBJ_EVENT_GFX_BROCK,
+    [PARTNER_MPFR_MISTY - PARTNER_MPFR_FIRST]    = OBJ_EVENT_GFX_MISTY,
+    [PARTNER_MPFR_LT_SURGE - PARTNER_MPFR_FIRST] = OBJ_EVENT_GFX_LT_SURGE,
+    [PARTNER_MPFR_ERIKA - PARTNER_MPFR_FIRST]    = OBJ_EVENT_GFX_ERIKA,
+    [PARTNER_MPFR_KOGA - PARTNER_MPFR_FIRST]     = OBJ_EVENT_GFX_KOGA,
+    [PARTNER_MPFR_SABRINA - PARTNER_MPFR_FIRST]  = OBJ_EVENT_GFX_SABRINA,
+    [PARTNER_MPFR_BLAINE - PARTNER_MPFR_FIRST]   = OBJ_EVENT_GFX_BLAINE,
+};
+
+u16 MpfrTowerPartnerGfx(u16 trainerId)
+{
+    if (!MpfrIsFrontPicPresetPartner(trainerId))
+        return OBJ_EVENT_GFX_SCIENTIST;
+    return sMpfrPartnerGfx[trainerId - TRAINER_PARTNER(PARTNER_MPFR_FIRST)];
+}
+
+// Open level: partners battle at the same level as the opponents.
+void MpfrTowerScalePartnerParty(void)
+{
+    u32 i, level;
+
+    if (!MpfrIsFrontPicPresetPartner(gPartnerTrainerId))
+        return;
+    level = GetFrontierEnemyMonLevel(gSaveBlock2Ptr->frontier.lvlMode);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PARTNER][i];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+        u32 exp;
+
+        if (species == SPECIES_NONE)
+            continue;
+        exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+    }
+}
+
+// 0x8004 = partner index 0-11. gStringVar1 = name, 2/3 = their two Pokemon.
+void MpfrTowerBufferPartner(void)
+{
+    u32 idx = gSpecialVar_0x8004 % MPFR_PARTNER_COUNT;
+    const struct Trainer *partner = &gBattlePartners[DIFFICULTY_NORMAL][PARTNER_MPFR_FIRST + idx];
+
+    StringCopy(gStringVar1, partner->trainerName);
+    StringCopy(gStringVar2, GetSpeciesName(partner->party[0].species));
+    StringCopy(gStringVar3, GetSpeciesName(partner->party[1].species));
+}
+
+static u16 *MpfrTowerMultiStreakPtr(void)
+{
+    return &gSaveBlock2Ptr->frontier.towerWinStreaks[FRONTIER_MODE_MULTIS][gSaveBlock2Ptr->frontier.lvlMode];
+}
+
+// 0x8004 = partner index. Picks this round's 7 opponent pairs; Red & Blue take
+// the pair whose battle number is a Legend battle.
+void MpfrTowerSetMultiPartner(void)
+{
+    u32 k, j, id;
+    u32 streak = *MpfrTowerMultiStreakPtr();
+    u32 challengeNum = streak / FRONTIER_STAGES_PER_CHALLENGE;
+    u16 *ids = gSaveBlock2Ptr->frontier.trainerIds;
+
+    for (k = 0; k < FRONTIER_STAGES_PER_CHALLENGE * 2; k++)
+    {
+        do
+        {
+            id = GetRandomScaledFrontierTrainerId(challengeNum, k / 2);
+            for (j = 0; j < k; j++)
+                if (ids[j] == id)
+                    break;
+        } while (j != k);
+        ids[k] = id;
+    }
+    for (k = 0; k < FRONTIER_STAGES_PER_CHALLENGE; k++)
+    {
+        if (MpfrTowerLegendForBattle(streak + k + 1) >= 0)
+        {
+            ids[k * 2] = TRAINER_MPFR_LEGEND_RED;
+            ids[k * 2 + 1] = TRAINER_MPFR_LEGEND_BLUE;
+        }
+    }
+    ids[17] = TRAINER_PARTNER(PARTNER_MPFR_FIRST + gSpecialVar_0x8004 % MPFR_PARTNER_COUNT);
+    FlagSet(FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER);
+}
+
+// VAR_RESULT = TRUE when the next Multi battle is against Red & Blue.
+void MpfrTowerMultiLegendNext(void)
+{
+    gSpecialVar_Result = VarGet(VAR_FRONTIER_BATTLE_MODE) == FRONTIER_MODE_MULTIS
+                      && MpfrTowerLegendForBattle(*MpfrTowerMultiStreakPtr() + 1) >= 0;
+}
+
+bool32 MpfrIsMultiLegend(u16 trainerId)
+{
+    return trainerId == TRAINER_MPFR_LEGEND_RED || trainerId == TRAINER_MPFR_LEGEND_BLUE;
+}
+
+void MpfrMultiLegendText(u8 whichText, u16 trainerId)
+{
+    static const u8 *const sTexts[2][3] =
+    {
+        // Red: intro, player lost, player won
+        {COMPOUND_STRING("… … …"), COMPOUND_STRING("… … …"), COMPOUND_STRING("…!")},
+        // Blue
+        {COMPOUND_STRING("Red and I, on the same side?\nYou picked a bad day to get this far!"),
+         COMPOUND_STRING("Smell ya later!"),
+         COMPOUND_STRING("What?! Even with Red?!")},
+    };
+    StringCopy(gStringVar4, sTexts[trainerId == TRAINER_MPFR_LEGEND_BLUE][whichText % 3]);
+}
+
+void MpfrCreateMultiLegendParty(u16 trainerId, u32 trainer, u32 level)
+{
+    s32 tier = MpfrTowerLegendForBattle(*MpfrTowerMultiStreakPtr() + 1);
+    u32 i, base = trainerId == TRAINER_MPFR_LEGEND_BLUE ? 2 : 0;
+
+    if (tier < 0)
+        tier = 1;
+    for (i = 0; i < FRONTIER_MULTI_PARTY_SIZE; i++)
+        MpfrCreateBossMon(&gParties[trainer][i], &sMpfrMultiLegendMons[tier][base + i], level, MPFR_MULTI_LEGEND_OTID);
 }

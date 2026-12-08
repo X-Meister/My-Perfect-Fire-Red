@@ -246,6 +246,12 @@ static inline bool8 IsPartnerTrainerId(u16 trainerId)
     return FALSE;
 }
 
+// MPFR: Battle Tower Multi partners are preset partners drawn with their front pics, like Frontier partners.
+static inline bool32 MpfrIsFrontPicPresetPartner(u16 trainerId)
+{
+    return trainerId >= TRAINER_PARTNER(PARTNER_MPFR_FIRST) && trainerId < TRAINER_PARTNER(PARTNER_COUNT);
+}
+
 static inline bool32 IsSpecialTrainer(u16 trainerId)
 {
     if (trainerId == TRAINER_SECRET_BASE ||

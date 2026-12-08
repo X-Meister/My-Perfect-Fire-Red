@@ -1807,6 +1807,11 @@ u8 GetFrontierBrainStatus(void)
 
 void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
 {
+    if (MpfrIsMultiLegend(trainerId))
+    {
+        MpfrMultiLegendText(whichText, trainerId);
+        return;
+    }
     switch (whichText)
     {
     case FRONTIER_BEFORE_TEXT:
@@ -2817,6 +2822,8 @@ bool8 IsFrontierTrainerFemale(u16 trainerId)
     u8 facilityClass;
 
     SetFacilityPtrsGetLevel();
+    if (MpfrIsMultiLegend(trainerId))
+        return FALSE;
     if (trainerId == TRAINER_EREADER)
     {
     #if FREE_BATTLE_TOWER_E_READER == FALSE
@@ -2949,6 +2956,11 @@ void SetBattleFacilityTrainerGfxId(u16 trainerId, u8 tempVarId)
     u8 trainerObjectGfxId;
 
     SetFacilityPtrsGetLevel();
+    if (MpfrIsMultiLegend(trainerId))
+    {
+        VarSet(tempVarId == 1 ? VAR_OBJ_GFX_ID_1 : VAR_OBJ_GFX_ID_0, MpfrTowerLegendGfx(trainerId == TRAINER_MPFR_LEGEND_RED));
+        return;
+    }
 #if FREE_BATTLE_TOWER_E_READER == FALSE
     if (trainerId == TRAINER_EREADER)
     {
@@ -3098,6 +3110,8 @@ u16 GetBattleFacilityTrainerGfxId(u16 trainerId)
 u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 {
     SetFacilityPtrsGetLevel();
+    if (MpfrIsMultiLegend(trainerId))
+        return MpfrTowerLegendPic(trainerId == TRAINER_MPFR_LEGEND_RED);
 
 #if FREE_BATTLE_TOWER_E_READER == FALSE
     if (trainerId == TRAINER_EREADER)
@@ -3135,6 +3149,8 @@ enum TrainerClassID GetFrontierOpponentClass(u16 trainerId)
 {
     u8 trainerClass = 0;
     SetFacilityPtrsGetLevel();
+    if (MpfrIsMultiLegend(trainerId))
+        return TRAINER_CLASS_CHAMPION_FRLG;
 
 #if FREE_BATTLE_TOWER_E_READER == FALSE
     if (trainerId == TRAINER_EREADER)
@@ -3217,6 +3233,11 @@ void GetFrontierTrainerName(u8 *dst, u16 trainerId)
 {
     s32 i = 0;
     SetFacilityPtrsGetLevel();
+    if (MpfrIsMultiLegend(trainerId))
+    {
+        MpfrTowerLegendName(trainerId == TRAINER_MPFR_LEGEND_RED, dst);
+        return;
+    }
 
     if (trainerId == TRAINER_EREADER)
     {

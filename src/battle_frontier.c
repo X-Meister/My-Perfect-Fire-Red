@@ -95,6 +95,7 @@ static void DoFacilityTrainerBattleInternal(u8 facility)
             FillFrontierTrainersParties(FRONTIER_MULTI_PARTY_SIZE);
             gPartnerTrainerId = gSaveBlock2Ptr->frontier.trainerIds[17];
             FillPartnerParty(gPartnerTrainerId);
+            MpfrTowerScalePartnerParty();
             gBattleTypeFlags |= BATTLE_TYPE_DOUBLE | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS;
             break;
         case FRONTIER_MODE_LINK_MULTIS:
@@ -323,6 +324,11 @@ static void FillTrainerParty(u16 trainerId, enum BattleTrainer trainer, u8 monCo
     s32 i, j;
 
     struct FacilityMonGenerator generator = GetFacilityMonGenerator(trainerId);
+    if (MpfrIsMultiLegend(trainerId))
+    {
+        MpfrCreateMultiLegendParty(trainerId, trainer, generator.partyLevel);
+        return;
+    }
     if (trainerId < FRONTIER_TRAINERS_COUNT)
     {
         ;

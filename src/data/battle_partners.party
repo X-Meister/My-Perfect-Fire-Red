@@ -42,3 +42,351 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Protect
 - Solar Beam
 - Dragon Claw
+
+=== PARTNER_MPFR_OAK ===
+Name: OAK
+Class: Pkmn Prof Frlg
+Pic: Professor Oak Frlg
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Dragonite @ Lum Berry
+Ability: Multiscale
+Level: 50
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Extreme Speed
+- Ice Spinner
+- Fire Punch
+- Protect
+
+Tauros @ Life Orb
+Ability: Intimidate
+Level: 50
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Rock Slide
+- High Horsepower
+- Protect
+
+=== PARTNER_MPFR_ELM ===
+Name: ELM
+Class: Pkmn Prof Frlg
+Pic: Prof Elm Mpfr
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Meganium @ Sitrus Berry
+Ability: Leaf Guard
+Level: 50
+EVs: 252 HP / 156 Def / 100 SpD
+Calm Nature
+IVs: 0 Atk
+- Giga Drain
+- Helping Hand
+- Light Screen
+- Protect
+
+Typhlosion @ Choice Specs
+Ability: Flash Fire
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Eruption
+- Heat Wave
+- Focus Blast
+- Shadow Ball
+
+=== PARTNER_MPFR_BIRCH ===
+Name: BIRCH
+Class: Pkmn Prof Frlg
+Pic: Prof Birch Mpfr
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Swampert @ Leftovers
+Ability: Damp
+Level: 50
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Waterfall
+- High Horsepower
+- Ice Punch
+- Protect
+
+Blaziken @ Life Orb
+Ability: Speed Boost
+Level: 50
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Close Combat
+- Rock Slide
+- Protect
+
+=== PARTNER_MPFR_JESSIE ===
+Name: JESSIE
+Class: Team Rocket Frlg
+Pic: Jessie Frlg
+Gender: Female
+Music: Female
+AI: Smart Trainer
+
+Arbok @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Gunk Shot
+- Sucker Punch
+- Glare
+- Protect
+
+Wobbuffet @ Mental Herb
+Ability: Shadow Tag
+Level: 50
+EVs: 252 HP / 128 Def / 128 SpD
+Bold Nature
+- Counter
+- Mirror Coat
+- Encore
+- Safeguard
+
+=== PARTNER_MPFR_JAMES ===
+Name: JAMES
+Class: Team Rocket Frlg
+Pic: James Frlg
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Weezing @ Rocky Helmet
+Ability: Levitate
+Level: 50
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+IVs: 0 Atk
+- Sludge Bomb
+- Will-O-Wisp
+- Strength Sap
+- Protect
+
+Victreebel @ Focus Sash
+Ability: Chlorophyll
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Leaf Storm
+- Sludge Bomb
+- Sleep Powder
+- Protect
+
+=== PARTNER_MPFR_BROCK ===
+Name: BROCK
+Class: Leader Frlg
+Pic: Leader Brock Frlg
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Tyranitar @ Assault Vest
+Ability: Sand Stream
+Level: 50
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- Crunch
+- High Horsepower
+- Ice Punch
+
+Aerodactyl @ Focus Sash
+Ability: Unnerve
+Level: 50
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Tailwind
+- Wide Guard
+- Protect
+
+=== PARTNER_MPFR_MISTY ===
+Name: MISTY
+Class: Leader Frlg
+Pic: Leader Misty Frlg
+Gender: Female
+Music: Female
+AI: Smart Trainer
+
+Starmie @ Life Orb
+Ability: Analytic
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Hydro Pump
+- Psychic
+- Ice Beam
+- Protect
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Hurricane
+- Scald
+- Tailwind
+- Protect
+
+=== PARTNER_MPFR_LT_SURGE ===
+Name: LT. SURGE
+Class: Leader Frlg
+Pic: Leader Lt Surge Frlg
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Raichu @ Focus Sash
+Ability: Lightning Rod
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Fake Out
+- Thunderbolt
+- Volt Switch
+- Protect
+
+Electivire @ Expert Belt
+Ability: Motor Drive
+Level: 50
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wild Charge
+- Cross Chop
+- Ice Punch
+- Protect
+
+=== PARTNER_MPFR_ERIKA ===
+Name: ERIKA
+Class: Leader Frlg
+Pic: Leader Erika Frlg
+Gender: Female
+Music: Female
+AI: Smart Trainer
+
+Venusaur @ Life Orb
+Ability: Chlorophyll
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Giga Drain
+- Sludge Bomb
+- Weather Ball
+- Protect
+
+Ninetales @ Heat Rock
+Ability: Drought
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Heat Wave
+- Solar Beam
+- Will-O-Wisp
+- Protect
+
+=== PARTNER_MPFR_KOGA ===
+Name: KOGA
+Class: Leader Frlg
+Pic: Leader Koga Frlg
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Crobat @ Sitrus Berry
+Ability: Inner Focus
+Level: 50
+EVs: 252 HP / 4 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Super Fang
+- Tailwind
+- Taunt
+
+Muk-Alola @ Assault Vest
+Ability: Poison Touch
+Level: 50
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Poison Jab
+- Drain Punch
+- Shadow Sneak
+
+=== PARTNER_MPFR_SABRINA ===
+Name: SABRINA
+Class: Leader Frlg
+Pic: Leader Sabrina Frlg
+Gender: Female
+Music: Female
+AI: Smart Trainer
+
+Alakazam @ Focus Sash
+Ability: Inner Focus
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Protect
+
+Gardevoir @ Life Orb
+Ability: Trace
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Moonblast
+- Psyshock
+- Mystical Fire
+- Protect
+
+=== PARTNER_MPFR_BLAINE ===
+Name: BLAINE
+Class: Leader Frlg
+Pic: Leader Blaine Frlg
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Arcanine @ Sitrus Berry
+Ability: Intimidate
+Level: 50
+EVs: 252 HP / 4 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Extreme Speed
+- Snarl
+- Protect
+
+Magmortar @ Expert Belt
+Ability: Flame Body
+Level: 50
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Heat Wave
+- Fire Blast
+- Thunderbolt
+- Focus Blast

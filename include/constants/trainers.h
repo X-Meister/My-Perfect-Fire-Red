@@ -11,6 +11,8 @@
 #define TRAINER_EREADER                     (TRAINER_RECORD_MIXING_APPRENTICE + APPRENTICE_COUNT)
 #define TRAINER_FRONTIER_BRAIN              (TRAINER_EREADER + 1)
 #define TRAINER_PLAYER                      (TRAINER_EREADER + 2)
+#define TRAINER_MPFR_LEGEND_RED             (TRAINER_EREADER + 3) // MPFR: Tower Multi Battle Legends
+#define TRAINER_MPFR_LEGEND_BLUE            (TRAINER_EREADER + 4)
 //Above are used only in Battle Frontier and shouldn't interfere with regular trainers
 //Below could interfere with regular trainer if the trainer count get that high
 #define TRAINER_SECRET_BASE                 0xFF00

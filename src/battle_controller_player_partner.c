@@ -226,6 +226,12 @@ static void PlayerPartnerHandleDrawTrainerPic(enum BattlerId battler)
         xPos = 90;
         yPos = (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80;
     }
+    else if (MpfrIsFrontPicPresetPartner(gPartnerTrainerId))
+    {
+        trainerPicId = PlayerPartnerGetTrainerBackPicId(difficulty); // MPFR: a front pic id
+        xPos = 32;
+        yPos = 80;
+    }
     else if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
         trainerPicId = PlayerPartnerGetTrainerBackPicId(difficulty);
@@ -246,7 +252,7 @@ static void PlayerPartnerHandleDrawTrainerPic(enum BattlerId battler)
     }
 
     // Use back pic only if the partner Steven or is custom.
-    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
+    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE) && !MpfrIsFrontPicPresetPartner(gPartnerTrainerId))
         isFrontPic = FALSE;
     else
         isFrontPic = TRUE;
@@ -325,7 +331,9 @@ static void PlayerPartnerHandleIntroTrainerBallThrow(enum BattlerId battler)
     const u16 *trainerPal;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
-    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
+    if (MpfrIsFrontPicPresetPartner(gPartnerTrainerId))
+        trainerPal = GetTrainerFrontPicPalette(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
+    else if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
         trainerPal = GetTrainerBackPicPalette(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
     else if (IsAiVsAiBattle())
         trainerPal = GetTrainerFrontPicPalette(GetTrainerPicFromId(gPartnerTrainerId));

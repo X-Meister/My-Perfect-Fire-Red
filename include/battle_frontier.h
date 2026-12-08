@@ -40,5 +40,13 @@ enum TrainerPicID MpfrTowerLegendPic(s32 symbol);
 u16 MpfrTowerLegendGfx(s32 symbol);
 void MpfrTowerLegendName(s32 symbol, u8 *dst);
 void MpfrCreateTowerLegendParty(s32 symbol, u32 level, u32 otId);
+bool32 MpfrIsMultiLegend(u16 trainerId);
+void MpfrMultiLegendText(u8 whichText, u16 trainerId);
+void MpfrCreateMultiLegendParty(u16 trainerId, u32 trainer, u32 level);
+u16 MpfrTowerPartnerGfx(u16 trainerId);
+void MpfrTowerScalePartnerParty(void);
+void MpfrTowerBufferPartner(void);
+void MpfrTowerSetMultiPartner(void);
+void MpfrTowerMultiLegendNext(void);
 
 #endif // GUARD_BATTLE_FRONTIER_H
