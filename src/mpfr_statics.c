@@ -648,5 +648,13 @@ void MpfrApplyLegendIVs(struct Pokemon *mon)
     CalculateMonStats(mon);
 }
 
+// Starter (user 2026-12-08): 3 perfect IVs in its best stats, same pick as legends; nature stays random
+void MpfrStarterPerfectIVs(void)
+{
+    u32 count = CalculatePlayerPartyCount();
+    if (count > 0)
+        MpfrApplyLegendIVs(&gPlayerParty[count - 1]);
+}
+
 // MPFR TM51-100 flags sit at 0x7C0+ inside the trainer-flag range; keep trainers below that.
 STATIC_ASSERT(TRAINER_FLAGS_START + TRAINERS_COUNT_FRLG <= FLAG_MPFR_TM52_BALL, MpfrTmFlagsClearOfTrainers);
