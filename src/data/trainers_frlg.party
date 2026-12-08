@@ -5043,7 +5043,7 @@ AI: Check Bad Move / Try To Faint / Check Viability
 
 Dugtrio @ Focus Sash
 Ability: Arena Trap
-Level: 49
+Level: 48
 - Earthquake
 - Sucker Punch
 - Stone Edge
@@ -5051,7 +5051,7 @@ Level: 49
 
 Gliscor @ Toxic Orb
 Ability: Poison Heal
-Level: 50
+Level: 48
 - Earthquake
 - Knock Off
 - Swords Dance
@@ -5059,15 +5059,15 @@ Level: 50
 
 Mamoswine
 Ability: Thick Fat
-Level: 50
+Level: 49
 - Icicle Crash
 - Earthquake
 - Ice Shard
-- Stealth Rock
+- Knock Off
 
 Nidoqueen
 Ability: Sheer Force
-Level: 50
+Level: 49
 - Earth Power
 - Sludge Wave
 - Ice Beam
@@ -5075,7 +5075,7 @@ Level: 50
 
 Rhyperior
 Ability: Solid Rock
-Level: 51
+Level: 50
 - Stone Edge
 - Earthquake
 - Megahorn
@@ -5083,7 +5083,7 @@ Level: 51
 
 Nidoking @ Life Orb
 Ability: Sheer Force
-Level: 52
+Level: 50
 - Earth Power
 - Sludge Wave
 - Ice Beam
@@ -7081,7 +7081,7 @@ Ability: Sturdy
 Level: 14
 - Rock Tomb
 - Bind
-- Smack Down
+- Bulldoze
 - Screech
 
 === TRAINER_LEADER_MISTY ===
@@ -7116,7 +7116,7 @@ Level: 20
 - Water Pulse
 - Rapid Spin
 - Swift
-- Recover
+- Psybeam
 
 Starmie @ Sitrus Berry
 Ability: Analytic
@@ -7147,10 +7147,10 @@ Level: 23
 Magneton
 Ability: Sturdy
 Level: 24
-- Thunder Wave
 - Shock Wave
 - Mirror Shot
 - Supersonic
+- Volt Switch
 
 Electabuzz
 Ability: Static
@@ -7207,7 +7207,7 @@ Ability: Chlorophyll
 Level: 31
 - Leaf Blade
 - Sludge Bomb
-- Sleep Powder
+- Growth
 - Weather Ball
 
 Vileplume @ Miracle Seed
@@ -7216,7 +7216,7 @@ Level: 32
 - Giga Drain
 - Sludge Bomb
 - Moonblast
-- Stun Spore
+- Synthesis
 
 === TRAINER_LEADER_KOGA ===
 Name: KOGA
@@ -7257,7 +7257,7 @@ Ability: Poison Touch
 Level: 37
 - Knock Off
 - Poison Jab
-- Minimize
+- Drain Punch
 - Protect
 
 Weezing-Galar @ Black Sludge
@@ -7265,8 +7265,8 @@ Ability: Neutralizing Gas
 Level: 38
 - Strange Steam
 - Will-O-Wisp
+- Flamethrower
 - Destiny Bond
-- Toxic Spikes
 
 === TRAINER_LEADER_BLAINE ===
 Name: BLAINE
@@ -7304,7 +7304,7 @@ Level: 46
 
 Camerupt
 Ability: Solid Rock
-Level: 47
+Level: 46
 - Earth Power
 - Fire Blast
 - Stealth Rock
@@ -7312,7 +7312,7 @@ Level: 47
 
 Typhlosion-Hisui @ Choice Scarf
 Ability: Blaze
-Level: 47
+Level: 46
 - Eruption
 - Shadow Ball
 - Focus Blast
@@ -7320,11 +7320,11 @@ Level: 47
 
 Arcanine-Hisui @ Charcoal
 Ability: Rock Head
-Level: 48
+Level: 47
 - Head Smash
 - Flare Blitz
 - Extreme Speed
-- Wild Charge
+- High Horsepower
 
 === TRAINER_LEADER_SABRINA ===
 Name: SABRINA
@@ -7352,7 +7352,7 @@ Level: 41
 - Fire Punch
 - Nasty Plot
 
-Slowbro-Galar @ Quick Claw
+Slowbro-Galar @ Sitrus Berry
 Ability: Quick Draw
 Level: 41
 - Shell Side Arm
@@ -7360,20 +7360,20 @@ Level: 41
 - Flamethrower
 - Slack Off
 
-Wobbuffet @ Leftovers
+Wobbuffet @ Sitrus Berry
 Ability: Shadow Tag
 Level: 41
 - Counter
 - Mirror Coat
 - Encore
-- Destiny Bond
+- Safeguard
 
 Gardevoir
 Ability: Trace
 Level: 42
 - Moonblast
 - Psychic
-- Calm Mind
+- Thunderbolt
 - Mystical Fire
 
 Alakazam @ Twisted Spoon
@@ -14085,7 +14085,7 @@ Ability: Chlorophyll
 Level: 37
 - Leaf Blade
 - Sludge Bomb
-- Sleep Powder
+- Growth
 - Weather Ball
 
 Vileplume @ Miracle Seed
@@ -14094,7 +14094,7 @@ Level: 38
 - Giga Drain
 - Sludge Bomb
 - Moonblast
-- Stun Spore
+- Synthesis
 
 === TRAINER_LEADER_ERIKA_SLOT6 ===
 Name: ERIKA
@@ -14112,7 +14112,7 @@ Level: 41
 - Flamethrower
 - Solar Beam
 - Will-O-Wisp
-- Hypnosis
+- Nasty Plot
 
 Jumpluff
 Ability: Chlorophyll
@@ -14143,7 +14143,7 @@ Ability: Chlorophyll
 Level: 42
 - Leaf Blade
 - Sludge Bomb
-- Sleep Powder
+- Growth
 - Weather Ball
 
 Vileplume @ Miracle Seed
@@ -14152,7 +14152,7 @@ Level: 43
 - Giga Drain
 - Sludge Bomb
 - Moonblast
-- Stun Spore
+- Synthesis
 
 === TRAINER_LEADER_KOGA_SLOT6 ===
 Name: KOGA
@@ -14201,7 +14201,7 @@ Ability: Poison Touch
 Level: 42
 - Knock Off
 - Poison Jab
-- Minimize
+- Drain Punch
 - Protect
 
 Weezing-Galar @ Black Sludge
@@ -14209,8 +14209,8 @@ Ability: Neutralizing Gas
 Level: 43
 - Strange Steam
 - Will-O-Wisp
+- Flamethrower
 - Destiny Bond
-- Toxic Spikes
 
 === TRAINER_LEADER_SABRINA_SLOT5 ===
 Name: SABRINA
@@ -14238,7 +14238,7 @@ Level: 36
 - Fire Punch
 - Nasty Plot
 
-Slowbro-Galar @ Quick Claw
+Slowbro-Galar @ Sitrus Berry
 Ability: Quick Draw
 Level: 37
 - Shell Side Arm
@@ -14251,7 +14251,7 @@ Ability: Trace
 Level: 37
 - Moonblast
 - Psychic
-- Calm Mind
+- Thunderbolt
 - Mystical Fire
 
 Alakazam @ Twisted Spoon
