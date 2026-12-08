@@ -73,6 +73,10 @@ bool32 CanTerastallize(enum BattlerId battler)
     if (gBattleMons[battler].volatiles.transformed && GetBaseSpecies(gBattleMons[battler].species) == SPECIES_TERAPAGOS)
         return FALSE;
 
+    // MPFR: no Terastal in this game (same reason as CanDynamax).
+    if (!TESTING && !IsOnPlayerSide(battler))
+        return FALSE;
+
     if (!HasAnyBattleFlags(BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler))
         return FALSE;
 

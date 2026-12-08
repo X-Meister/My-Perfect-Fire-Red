@@ -75,6 +75,11 @@ bool32 CanDynamax(enum BattlerId battler)
     enum Species species = GetBattlerVisualSpecies(battler);
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
 
+    // MPFR: no Dynamax in this game. Frontier/Tower mons are built without the
+    // "block AI Dynamax" marker, so stop every non-player battler here.
+    if (!TESTING && !IsOnPlayerSide(battler))
+        return FALSE;
+
     if (!HasAnyBattleFlags(BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler))
         return FALSE;
 
