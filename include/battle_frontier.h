@@ -22,6 +22,8 @@ extern const struct BattleFrontierTrainer *gFacilityTrainers;
 extern const struct TrainerMon *gFacilityTrainerMons;
 extern const struct BattleFrontierTrainer gBattleFrontierTrainers[];
 extern const struct TrainerMon gBattleFrontierMons[];
+extern const struct TrainerMon gMpfrTowerMons[];               // MPFR Battle Tower pool (tools/mpfr_tower_pool.py)
+extern const u16 *const gMpfrTowerTrainerMonSets[];            // per frontier trainer id
 
 void DoFacilityTrainerBattle(struct ScriptContext *ctx);
 void FillFrontierTrainerParty(u8 monsCount);

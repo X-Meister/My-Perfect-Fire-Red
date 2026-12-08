@@ -1946,7 +1946,7 @@ struct FacilityMonGenerator GetFacilityMonGenerator(u16 trainerId)
     else if (generator.lvlMode < FRONTIER_LVL_MODE_COUNT)
     {
         generator.frontierTrainerList = gBattleFrontierTrainers;
-        generator.facilityMonList = gBattleFrontierMons;
+        generator.facilityMonList = (generator.facility == FRONTIER_FACILITY_TOWER) ? gMpfrTowerMons : gBattleFrontierMons; // MPFR
         if (generator.lvlMode == FRONTIER_LVL_50)
             partyLevel = FRONTIER_MAX_LEVEL_50;
         if (generator.lvlMode == FRONTIER_LVL_OPEN)
@@ -1989,7 +1989,7 @@ u8 SetTentPtrsGetLevel(void)
     else
     {
         gFacilityTrainers = gBattleFrontierTrainers;
-        gFacilityTrainerMons = gBattleFrontierMons;
+        gFacilityTrainerMons = (VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_TOWER) ? gMpfrTowerMons : gBattleFrontierMons; // MPFR
     }
 
     level = GetHighestLevelInPlayerParty();

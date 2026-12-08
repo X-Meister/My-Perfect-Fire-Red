@@ -280,6 +280,8 @@ u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
             flags = AI_FLAG_FIRST_BATTLE;
         else if (HasAnyBattleFlags(BATTLE_TYPE_FACTORY))
             flags = GetAiScriptsInBattleFactory();
+        else if (HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER)) // MPFR: Tower trainers use the smart AI
+            flags = AI_FLAG_SMART_TRAINER;
         else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))
             flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT;
         else

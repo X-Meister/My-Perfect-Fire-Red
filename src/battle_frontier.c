@@ -202,6 +202,8 @@ void PickRandomFacilityMons(struct FacilityMonGenerator *generator, u16 trainerI
     if (trainerId != 0xFFFF)
     {
         monSet = generator->frontierTrainerList[trainerId].monSet;
+        if (generator->facilityMonList == gMpfrTowerMons && trainerId < FRONTIER_TRAINERS_COUNT) // MPFR tower pool
+            monSet = gMpfrTowerTrainerMonSets[trainerId];
         for (bfMonCount = 0; monSet[bfMonCount] != 0xFFFF; bfMonCount++)
             ;
     }
@@ -262,7 +264,7 @@ void PickRandomFacilityMons(struct FacilityMonGenerator *generator, u16 trainerI
         }
         else
         {
-            if (generator->lvlMode == FRONTIER_MAX_LEVEL_50 && monId > FRONTIER_MONS_HIGH_TIER)
+            if (generator->facilityMonList == gBattleFrontierMons && generator->lvlMode == FRONTIER_MAX_LEVEL_50 && monId > FRONTIER_MONS_HIGH_TIER)
                 isMonValid = FALSE;
         }
         if (isMonValid)

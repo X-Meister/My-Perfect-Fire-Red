@@ -2309,7 +2309,19 @@ static void ResetSketchedMoves(void)
                 if (k == MAX_MON_MOVES)
                     SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][i], MOVE_SKETCH, j);
             }
-            SavePlayerPartyMon(gSaveBlock2Ptr->frontier.selectedPartyMons[i] - 1, &gParties[B_TRAINER_PLAYER][i]);
+            {
+                // MPFR: the Lv. 50 Tower scales entered mons to Lv. 50 for the challenge only.
+                // Keep the real EXP/level in the saved copy when writing the battled mon back.
+                struct Pokemon *saved = GetSavedPlayerPartyMon(monId);
+                u32 realExp = GetMonData(saved, MON_DATA_EXP);
+                SavePlayerPartyMon(monId, &gParties[B_TRAINER_PLAYER][i]);
+                if (VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_TOWER
+                 && gSaveBlock2Ptr->frontier.lvlMode == FRONTIER_LVL_50)
+                {
+                    SetMonData(saved, MON_DATA_EXP, &realExp);
+                    CalculateMonStats(saved);
+                }
+            }
         }
     }
 }
@@ -2795,6 +2807,10 @@ bool8 IsFrontierTrainerFemale(u16 trainerId)
 u8 GetFrontierTrainerFixedIvs(u16 trainerId)
 {
     u8 fixedIv;
+
+    // MPFR: competitive Tower. Normal rounds (trainers 0-139) use 24 IVs, Super rounds full 31.
+    if (VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_TOWER)
+        return (trainerId < FRONTIER_TRAINER_ERIK + 40) ? 24 : MAX_PER_STAT_IVS;
 
     if (trainerId <= FRONTIER_TRAINER_JILL)         // 0 - 99
         fixedIv = 3;

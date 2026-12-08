@@ -3,6 +3,14 @@
 #include "event_data.h"
 #include "pokemon.h"
 #include "constants/battle_frontier.h"
+#include "constants/battle_frontier_trainers.h"
+#include "constants/abilities.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "battle_frontier.h"
+#include "data.h"
+
+#include "data/mpfr_tower_mons.h"
 
 // Lv. 50 bracket uses modern flat rules (user 2026-12-07): every entered Pokemon,
 // higher or lower, battles at exactly Lv. 50. The real party is restored by
