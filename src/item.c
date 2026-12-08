@@ -161,28 +161,60 @@ void SetBagItemsPointers(void)
 
 // MPFR: the TM pocket moved to SaveBlock3 (100 TMs don't fit in SaveBlock1). Saves made before
 // that keep their TMs in the old pocket: move them over once, then clear the old one.
+// Any non-TM item found in either place (seen in 09j: Poke Balls in the TM pocket) is moved
+// to the pocket it belongs in, so affected saves repair themselves on load.
 void MpfrMigrateTmPocket(void)
 {
     struct ItemSlot *old = gSaveBlock1Ptr->bag.TMsHMs;
     struct ItemSlot *new = gSaveBlock3Ptr->mpfrTMsHMs;
+    u16 key = gSaveBlock2Ptr->encryptionKey;
     u32 i, j;
+    bool32 moved = FALSE;
+
     for (i = 0; i < BAG_TMHM_LEGACY_COUNT; i++)
     {
-        if (old[i].itemId == ITEM_NONE)
+        enum Item itemId = old[i].itemId;
+        u16 quantity = old[i].quantity ^ key;
+
+        if (itemId == ITEM_NONE)
             continue;
+        old[i].itemId = ITEM_NONE;
+        old[i].quantity = 0;
+        if (itemId >= ITEMS_COUNT)
+            continue;
+        if (GetItemPocket(itemId) != POCKET_TM_HM)
+        {
+            AddBagItem(itemId, quantity);
+            continue;
+        }
         for (j = 0; j < BAG_TMHM_COUNT; j++)
         {
-            if (new[j].itemId == old[i].itemId)
+            if (new[j].itemId == itemId)
                 break;
             if (new[j].itemId == ITEM_NONE)
             {
-                new[j] = old[i];
+                new[j].itemId = itemId;
+                new[j].quantity = quantity ^ key;
                 break;
             }
         }
-        old[i].itemId = ITEM_NONE;
-        old[i].quantity = 0;
     }
+
+    for (i = 0; i < BAG_TMHM_COUNT; i++)
+    {
+        enum Item itemId = new[i].itemId;
+        u16 quantity = new[i].quantity ^ key;
+
+        if (itemId == ITEM_NONE || (itemId < ITEMS_COUNT && GetItemPocket(itemId) == POCKET_TM_HM))
+            continue;
+        new[i].itemId = ITEM_NONE;
+        new[i].quantity = key; // encrypted 0
+        if (itemId < ITEMS_COUNT)
+            AddBagItem(itemId, quantity);
+        moved = TRUE;
+    }
+    if (moved)
+        CompactItemsInBagPocket(POCKET_TM_HM);
 }
 
 u8 *CopyItemName(enum Item itemId, u8 *dst)
