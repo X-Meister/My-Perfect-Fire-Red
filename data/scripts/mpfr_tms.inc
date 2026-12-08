@@ -372,3 +372,37 @@ MPFR_Text_TowerClosed:
 	.string "Challenges open to TRAINERS who\n"
 	.string "have defeated PROF. ROWAN.\p"
 	.string "We look forward to your return!$"
+
+@ Battle Tower Normal/Super tiers
+MPFR_EventScript_TowerAskSuper::
+	callnative MpfrTowerOfferSuper
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_TowerAskSuperEnd
+	msgbox MPFR_Text_TowerAskSuper, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MPFR_EventScript_TowerAskSuperEnd
+	callnative MpfrTowerStartSuper
+	msgbox MPFR_Text_TowerSuperStart, MSGBOX_DEFAULT
+MPFR_EventScript_TowerAskSuperEnd::
+	return
+
+MPFR_EventScript_TowerSuperUnlock::
+	callnative MpfrTowerCheckSuperUnlock
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_TowerAskSuperEnd
+	msgbox MPFR_Text_TowerSuperUnlocked, MSGBOX_DEFAULT
+	return
+
+MPFR_Text_TowerAskSuper:
+	.string "You have cleared the NORMAL tier\n"
+	.string "of this mode.\p"
+	.string "Would you like to begin in the\n"
+	.string "SUPER tier, from battle No. 22?$"
+
+MPFR_Text_TowerSuperStart:
+	.string "Understood! Your challenge begins\n"
+	.string "in the SUPER tier.$"
+
+MPFR_Text_TowerSuperUnlocked:
+	.string "Congratulations! You have cleared\n"
+	.string "the NORMAL tier of this mode.\p"
+	.string "From now on, you may start a\n"
+	.string "challenge in the SUPER tier, where\l"
+	.string "the toughest TRAINERS await.$"

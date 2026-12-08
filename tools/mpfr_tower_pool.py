@@ -76,7 +76,7 @@ def trainers():
 def tier_mix(i):
     if i < 100: return [('T1', 8), ('T2', 2)]
     if i < 160: return [('T1', 2), ('T2', 8)]
-    if i < 220: return [('T2', 4), ('T3', 6)]
+    if i < 220: return [('T2', 2), ('T3', 8)]  # SUPER tier starts at trainer 160
     if i < 260: return [('T3', 6), ('T4', 4)]
     return [('T3', 3), ('T4', 7)]
 def main():
