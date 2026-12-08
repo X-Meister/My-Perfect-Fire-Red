@@ -182,6 +182,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_PROF_ELM_MPFR,   // My Perfect Fire Red (art by vitorluiscolnago)
     TRAINER_PIC_PROF_BIRCH_MPFR, // My Perfect Fire Red (ripped by Rocket Seviper Shadow)
     TRAINER_PIC_PROF_ROWAN_MPFR, // My Perfect Fire Red (DP rip by Gridiron)
+    TRAINER_PIC_CYNTHIA_MPFR,    // My Perfect Fire Red (sprites by lichen)
     TRAINER_PIC_COUNT,
 };
 

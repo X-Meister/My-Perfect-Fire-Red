@@ -15,3 +15,6 @@
 - Professor Elm: "Professor Elm card" by vitorluiscolnago (DeviantArt); cut from the background and downscaled to 64x64 by MPFR
 - Professor Birch: ripped by Rocket Seviper Shadow (first frame of the intro sheet, used as-is)
 - Professor Rowan: Pokemon Diamond/Pearl intro sprite, ripped by Gridiron (The Spriters Resource; "no credit needed", listed anyway); suitcase removed and downscaled to 64x64 by MPFR
+
+## Cynthia (added 2026-12-07, supplied by the project owner)
+- Cynthia Gen 3-style battle sprite and overworld sprites: by lichen ("sprites by lichen, plz credit")

@@ -290,6 +290,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrAquaM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrAquaF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrMagmaM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrMagmaF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrCynthia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrJessie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrJames;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketM;
@@ -708,6 +709,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MPFR_AQUA_F] = &gObjectEventGraphicsInfo_MpfrAquaF,
     [OBJ_EVENT_GFX_MPFR_MAGMA_M] = &gObjectEventGraphicsInfo_MpfrMagmaM,
     [OBJ_EVENT_GFX_MPFR_MAGMA_F] = &gObjectEventGraphicsInfo_MpfrMagmaF,
+    [OBJ_EVENT_GFX_MPFR_CYNTHIA] = &gObjectEventGraphicsInfo_MpfrCynthia,
     [OBJ_EVENT_GFX_MPFR_JESSIE] = &gObjectEventGraphicsInfo_MpfrJessie,
     [OBJ_EVENT_GFX_MPFR_JAMES] = &gObjectEventGraphicsInfo_MpfrJames,
     [OBJ_EVENT_GFX_ROCKET_M]                 = &gObjectEventGraphicsInfo_RocketM,

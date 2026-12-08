@@ -448,6 +448,8 @@ const u32 gTrainerFrontPic_ProfElmMpfr[] = INCGFX_U32("graphics/trainers/front_p
 const u16 gTrainerPalette_ProfElmMpfr[] = INCGFX_U16("graphics/trainers/palettes/prof_elm_mpfr.pal", ".gbapal");
 const u32 gTrainerFrontPic_ProfBirchMpfr[] = INCGFX_U32("graphics/trainers/front_pics/prof_birch_mpfr.png", ".4bpp.smol");
 const u16 gTrainerPalette_ProfBirchMpfr[] = INCGFX_U16("graphics/trainers/palettes/prof_birch_mpfr.pal", ".gbapal");
+const u32 gTrainerFrontPic_CynthiaMpfr[] = INCGFX_U32("graphics/trainers/front_pics/cynthia_mpfr.png", ".4bpp.smol");
+const u16 gTrainerPalette_CynthiaMpfr[] = INCGFX_U16("graphics/trainers/palettes/cynthia_mpfr.pal", ".gbapal");
 // Professor Rowan: Diamond/Pearl intro sprite, ripped by Gridiron
 const u32 gTrainerFrontPic_ProfRowanMpfr[] = INCGFX_U32("graphics/trainers/front_pics/prof_rowan_mpfr.png", ".4bpp.smol");
 const u16 gTrainerPalette_ProfRowanMpfr[] = INCGFX_U16("graphics/trainers/palettes/prof_rowan_mpfr.pal", ".gbapal");
@@ -1218,6 +1220,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PROF_ROWAN_MPFR] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ProfRowanMpfr, gTrainerPalette_ProfRowanMpfr),
+    },
+    [TRAINER_PIC_CYNTHIA_MPFR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CynthiaMpfr, gTrainerPalette_CynthiaMpfr),
     },
     [TRAINER_PIC_PSYCHIC_F_FRLG] =
     {

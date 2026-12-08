@@ -191,14 +191,14 @@ s32 MpfrTowerLegendForBattle(u32 battleNo)
 enum TrainerPicID MpfrTowerLegendPic(s32 symbol)
 {
     if (MpfrTowerLegendIsCynthia())
-        return TRAINER_PIC_COOLTRAINER_F_FRLG; // placeholder until Cynthia art
+        return TRAINER_PIC_CYNTHIA_MPFR;
     return symbol == 0 ? TRAINER_PIC_CHAMPION_RIVAL_FRLG : TRAINER_PIC_RED;
 }
 
 u16 MpfrTowerLegendGfx(s32 symbol)
 {
     if (MpfrTowerLegendIsCynthia())
-        return OBJ_EVENT_GFX_COOLTRAINER_F; // placeholder until Cynthia art
+        return OBJ_EVENT_GFX_MPFR_CYNTHIA;
     return symbol == 0 ? OBJ_EVENT_GFX_BLUE : OBJ_EVENT_GFX_RED_NORMAL;
 }
 
