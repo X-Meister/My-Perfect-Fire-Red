@@ -34,6 +34,7 @@ void CreateFacilityMon(struct Pokemon *dst, struct FacilityMonGenerator *generat
 
 // MPFR Battle Legends (Tower Singles bosses)
 bool32 MpfrTowerUsesLegends(void);
+bool32 MpfrTowerLegendIsCynthia(void);
 s32 MpfrTowerLegendForBattle(u32 battleNo);
 enum TrainerPicID MpfrTowerLegendPic(s32 symbol);
 u16 MpfrTowerLegendGfx(s32 symbol);

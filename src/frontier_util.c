@@ -1753,6 +1753,17 @@ u8 GetFrontierBrainStatus(void)
     s32 winStreak = winStreakNoModifier + gFrontierBrainInfo[facility].streakAppearances[3];
     s32 symbolsCount;
 
+    if (MpfrTowerUsesLegends() && battleMode == FRONTIER_MODE_DOUBLES)
+    {
+        // MPFR: Cynthia (Doubles) uses her own scripts/flags, not the Tower symbols.
+        s32 legend = MpfrTowerLegendForBattle(winStreakNoModifier + 1);
+        if (legend == 0)
+            return FRONTIER_BRAIN_STREAK;
+        if (legend == 1)
+            return FRONTIER_BRAIN_STREAK_LONG;
+        return FRONTIER_BRAIN_NOT_READY;
+    }
+
     if (battleMode != FRONTIER_MODE_SINGLES)
         return FRONTIER_BRAIN_NOT_READY;
 
@@ -2626,7 +2637,7 @@ bool8 IsFrontierBrainFemale(void)
 {
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
     if (facility == FRONTIER_FACILITY_TOWER)
-        return FALSE;
+        return MpfrTowerLegendIsCynthia();
     return gFrontierBrainInfo[facility].isFemale;
 }
 
@@ -2769,6 +2780,13 @@ static void CopyFrontierBrainText(bool8 playerWonText)
     {
         facility = VarGet(VAR_FRONTIER_FACILITY);
         symbol = GetFronterBrainSymbol();
+    }
+
+    if (facility == FRONTIER_FACILITY_TOWER && MpfrTowerLegendIsCynthia())
+    {
+        StringCopy(gStringVar4, playerWonText ? COMPOUND_STRING("Brilliant! That was truly brilliant.")
+                                              : COMPOUND_STRING("A splendid battle. Come back stronger."));
+        return;
     }
 
     switch (playerWonText)

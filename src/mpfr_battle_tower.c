@@ -124,6 +124,44 @@ static const struct MpfrBossMon sMpfrRedMons[] =
     {SPECIES_SNORLAX,   ITEM_LEFTOVERS,    ABILITY_THICK_FAT, NATURE_CAREFUL, FALSE, {252, 0, 4, 0, 0, 252},   {MOVE_CURSE, MOVE_BODY_SLAM, MOVE_REST, MOVE_SLEEP_TALK}},
 };
 
+// Cynthia (Doubles): user-authored 2026-12-07. Normal = battle 21.
+static const struct MpfrBossMon sMpfrCynthiaNormalMons[] =
+{
+    {SPECIES_GARCHOMP,  ITEM_LIFE_ORB,     ABILITY_ROUGH_SKIN,   NATURE_JOLLY, FALSE, {4, 252, 0, 252, 0, 0},     {MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_PROTECT}},
+    {SPECIES_TOGEKISS,  ITEM_SITRUS_BERRY, ABILITY_SERENE_GRACE, NATURE_BOLD,  TRUE,  {252, 0, 156, 0, 0, 100},   {MOVE_AIR_SLASH, MOVE_DAZZLING_GLEAM, MOVE_FOLLOW_ME, MOVE_HELPING_HAND}},
+    {SPECIES_MILOTIC,   ITEM_LEFTOVERS,    ABILITY_COMPETITIVE,  NATURE_BOLD,  TRUE,  {252, 0, 156, 0, 100, 0},   {MOVE_SCALD, MOVE_ICE_BEAM, MOVE_RECOVER, MOVE_PROTECT}},
+    {SPECIES_LUCARIO,   ITEM_FOCUS_SASH,   ABILITY_INNER_FOCUS,  NATURE_JOLLY, FALSE, {4, 252, 0, 252, 0, 0},     {MOVE_CLOSE_COMBAT, MOVE_METEOR_MASH, MOVE_EXTREME_SPEED, MOVE_PROTECT}},
+};
+
+// Cynthia Super (battle 49): user-authored 2026-12-07.
+static const struct MpfrBossMon sMpfrCynthiaSuperMons[] =
+{
+    {SPECIES_GARCHOMP,  ITEM_GARCHOMPITE,  ABILITY_ROUGH_SKIN,   NATURE_JOLLY, FALSE, {4, 252, 0, 252, 0, 0},     {MOVE_EARTHQUAKE, MOVE_DRAGON_CLAW, MOVE_ROCK_SLIDE, MOVE_PROTECT}},
+    {SPECIES_TOGEKISS,  ITEM_SITRUS_BERRY, ABILITY_SERENE_GRACE, NATURE_BOLD,  TRUE,  {252, 0, 156, 0, 0, 100},   {MOVE_AIR_SLASH, MOVE_DAZZLING_GLEAM, MOVE_FOLLOW_ME, MOVE_HELPING_HAND}},
+    {SPECIES_LUCARIO,   ITEM_FOCUS_SASH,   ABILITY_INNER_FOCUS,  NATURE_JOLLY, FALSE, {4, 252, 0, 252, 0, 0},     {MOVE_CLOSE_COMBAT, MOVE_METEOR_MASH, MOVE_EXTREME_SPEED, MOVE_PROTECT}},
+    {SPECIES_MILOTIC,   ITEM_LEFTOVERS,    ABILITY_COMPETITIVE,  NATURE_BOLD,  TRUE,  {252, 0, 156, 0, 100, 0},   {MOVE_SCALD, MOVE_ICE_BEAM, MOVE_RECOVER, MOVE_PROTECT}},
+};
+
+// Red & Blue Multi (phase 5, user-authored 2026-12-07). [0] = Normal, [1] = Super;
+// Red's 2 then Blue's 2.
+static const struct MpfrBossMon UNUSED sMpfrMultiLegendMons[2][4] =
+{
+    {
+        {SPECIES_PIKACHU,   ITEM_LIGHT_BALL,   ABILITY_STATIC,      NATURE_JOLLY,   FALSE, {4, 252, 0, 252, 0, 0},   {MOVE_VOLT_TACKLE, MOVE_EXTREME_SPEED, MOVE_FAKE_OUT, MOVE_KNOCK_OFF}},
+        {SPECIES_SNORLAX,   ITEM_LEFTOVERS,    ABILITY_THICK_FAT,   NATURE_ADAMANT, FALSE, {252, 252, 0, 0, 0, 4},   {MOVE_BODY_SLAM, MOVE_HIGH_HORSEPOWER, MOVE_CRUNCH, MOVE_PROTECT}},
+        {SPECIES_GYARADOS,  ITEM_LUM_BERRY,    ABILITY_INTIMIDATE,  NATURE_JOLLY,   FALSE, {4, 252, 0, 252, 0, 0},   {MOVE_WATERFALL, MOVE_ICE_FANG, MOVE_TAUNT, MOVE_PROTECT}},
+        {SPECIES_ALAKAZAM,  ITEM_LIFE_ORB,     ABILITY_MAGIC_GUARD, NATURE_TIMID,   TRUE,  {0, 0, 4, 252, 252, 0},   {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_FOCUS_BLAST, MOVE_PROTECT}},
+    },
+    {
+        {SPECIES_PIKACHU,   ITEM_LIGHT_BALL,   ABILITY_STATIC,      NATURE_JOLLY,   FALSE, {4, 252, 0, 252, 0, 0},   {MOVE_VOLT_TACKLE, MOVE_EXTREME_SPEED, MOVE_FAKE_OUT, MOVE_KNOCK_OFF}},
+        {SPECIES_BLASTOISE, ITEM_WHITE_HERB,   ABILITY_TORRENT,     NATURE_MODEST,  TRUE,  {4, 0, 0, 252, 252, 0},   {MOVE_SHELL_SMASH, MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_PROTECT}},
+        {SPECIES_PIDGEOT,   ITEM_PIDGEOTITE,   ABILITY_KEEN_EYE,    NATURE_TIMID,   TRUE,  {0, 0, 4, 252, 252, 0},   {MOVE_HURRICANE, MOVE_HEAT_WAVE, MOVE_TAILWIND, MOVE_PROTECT}},
+        {SPECIES_RHYPERIOR, ITEM_WEAKNESS_POLICY, ABILITY_SOLID_ROCK, NATURE_ADAMANT, FALSE, {252, 252, 0, 0, 0, 4},  {MOVE_HIGH_HORSEPOWER, MOVE_ROCK_SLIDE, MOVE_ICE_PUNCH, MOVE_PROTECT}},
+    },
+};
+
+static const u8 sMpfrCynthiaName[] = _("CYNTHIA");
+
 static const u8 sMpfrRedName[] = _("RED");
 
 #define MPFR_BOSS_BLUE_BATTLE 21
@@ -133,6 +171,11 @@ static const u8 sMpfrRedName[] = _("RED");
 bool32 MpfrTowerUsesLegends(void)
 {
     return VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_TOWER;
+}
+
+bool32 MpfrTowerLegendIsCynthia(void)
+{
+    return VarGet(VAR_FRONTIER_BATTLE_MODE) == FRONTIER_MODE_DOUBLES;
 }
 
 // 0 = Blue, 1 = Red, -1 = no boss for this battle number (1-based).
@@ -147,17 +190,24 @@ s32 MpfrTowerLegendForBattle(u32 battleNo)
 
 enum TrainerPicID MpfrTowerLegendPic(s32 symbol)
 {
+    if (MpfrTowerLegendIsCynthia())
+        return TRAINER_PIC_COOLTRAINER_F_FRLG; // placeholder until Cynthia art
     return symbol == 0 ? TRAINER_PIC_CHAMPION_RIVAL_FRLG : TRAINER_PIC_RED;
 }
 
 u16 MpfrTowerLegendGfx(s32 symbol)
 {
+    if (MpfrTowerLegendIsCynthia())
+        return OBJ_EVENT_GFX_COOLTRAINER_F; // placeholder until Cynthia art
     return symbol == 0 ? OBJ_EVENT_GFX_BLUE : OBJ_EVENT_GFX_RED_NORMAL;
 }
 
 void MpfrTowerLegendName(s32 symbol, u8 *dst)
 {
-    StringCopyN(dst, symbol == 0 ? gSaveBlock1Ptr->rivalName : sMpfrRedName, PLAYER_NAME_LENGTH);
+    if (MpfrTowerLegendIsCynthia())
+        StringCopyN(dst, sMpfrCynthiaName, PLAYER_NAME_LENGTH);
+    else
+        StringCopyN(dst, symbol == 0 ? gSaveBlock1Ptr->rivalName : sMpfrRedName, PLAYER_NAME_LENGTH);
     dst[PLAYER_NAME_LENGTH] = EOS;
 }
 
@@ -190,17 +240,25 @@ void MpfrCreateTowerLegendParty(s32 symbol, u32 level, u32 otId)
 {
     const struct MpfrBossMon *mons = symbol == 0 ? sMpfrBlueMons : sMpfrRedMons;
     u32 count = symbol == 0 ? ARRAY_COUNT(sMpfrBlueMons) : ARRAY_COUNT(sMpfrRedMons);
+    u32 partySize = FRONTIER_PARTY_SIZE;
     u8 order[8];
+
+    if (MpfrTowerLegendIsCynthia())
+    {
+        mons = symbol == 0 ? sMpfrCynthiaNormalMons : sMpfrCynthiaSuperMons;
+        count = symbol == 0 ? ARRAY_COUNT(sMpfrCynthiaNormalMons) : ARRAY_COUNT(sMpfrCynthiaSuperMons);
+        partySize = FRONTIER_DOUBLES_PARTY_SIZE;
+    }
     u32 i;
 
     for (i = 0; i < count; i++)
         order[i] = i;
     // Fixed teams keep lead order; larger pools pick FRONTIER_PARTY_SIZE at random.
-    for (i = count - 1; count > FRONTIER_PARTY_SIZE && i > 0; i--)
+    for (i = count - 1; count > partySize && i > 0; i--)
     {
         u32 k = Random() % (i + 1);
         u8 t = order[i]; order[i] = order[k]; order[k] = t;
     }
-    for (i = 0; i < FRONTIER_PARTY_SIZE && i < count; i++)
+    for (i = 0; i < partySize && i < count; i++)
         MpfrCreateBossMon(&gParties[B_TRAINER_OPPONENT_A][i], &mons[order[i]], level, otId);
 }

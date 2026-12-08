@@ -240,6 +240,7 @@ BattleFrontier_BattleTowerBattleRoom_EventScript_BattleAnabel::
 	addobject LOCALID_TOWER_BATTLE_OPPONENT
 	applymovement LOCALID_TOWER_BATTLE_OPPONENT, BattleFrontier_BattleTowerBattleRoom_Movement_AnabelEnter
 	waitmovement 0
+	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES, MPFR_EventScript_TowerCynthia
 	switch VAR_TEMP_F
 	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelGoldIntro
 	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleTowerBattleRoom_EventScript_BattleAnabelSilver
@@ -545,3 +546,51 @@ BattleFrontier_BattleTowerBattleRoom_Text_WishICouldBattleYouAgain:
 	.string "RED: …\p"
 	.string "RED smiled and tipped his cap.$"
 
+
+@ MPFR: Cynthia, Doubles Battle Legend (battle 21 = Normal, 49+ = Super)
+MPFR_EventScript_TowerCynthia::
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_STREAK_LONG, MPFR_EventScript_TowerCynthiaSuper
+	goto_if_set FLAG_MPFR_TOWER_MET_CYNTHIA, MPFR_EventScript_TowerCynthiaBattle
+	msgbox MPFR_Text_TowerCynthiaIntro, MSGBOX_DEFAULT
+	setflag FLAG_MPFR_TOWER_MET_CYNTHIA
+	goto MPFR_EventScript_TowerCynthiaBattle
+
+MPFR_EventScript_TowerCynthiaSuper::
+	goto_if_set FLAG_MPFR_TOWER_MET_CYNTHIA_SUPER, MPFR_EventScript_TowerCynthiaBattle
+	msgbox MPFR_Text_TowerCynthiaSuperIntro, MSGBOX_DEFAULT
+	setflag FLAG_MPFR_TOWER_MET_CYNTHIA_SUPER
+MPFR_EventScript_TowerCynthiaBattle::
+	msgbox MPFR_Text_TowerCynthiaBegin, MSGBOX_DEFAULT
+	call BattleFrontier_BattleTowerBattleRoom_EventScript_DoTowerBattle
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, MPFR_EventScript_TowerCynthiaWon
+	goto BattleFrontier_BattleTower_EventScript_WarpToLobbyLost
+
+MPFR_EventScript_TowerCynthiaWon::
+	call BattleFrontier_EventScript_IncrementWinStreak
+	msgbox MPFR_Text_TowerCynthiaWon, MSGBOX_DEFAULT
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyWon
+
+MPFR_Text_TowerCynthiaIntro:
+	.string "CYNTHIA: Hello. I'm CYNTHIA.\n"
+	.string "I was the CHAMPION of SINNOH.\p"
+	.string "I came to KANTO to study its\n"
+	.string "myths, but word of the BATTLE TOWER\l"
+	.string "reached me, and so did word of you.\p"
+	.string "Twenty wins in a row, two POKéMON\n"
+	.string "at a time… I'd love to see how\l"
+	.string "your team works together.$"
+
+MPFR_Text_TowerCynthiaSuperIntro:
+	.string "CYNTHIA: So you climbed all the\n"
+	.string "way up here. I had a feeling.\p"
+	.string "This time I won't hold anything\n"
+	.string "back. Neither should you.$"
+
+MPFR_Text_TowerCynthiaBegin:
+	.string "CYNTHIA: Shall we begin?$"
+
+MPFR_Text_TowerCynthiaWon:
+	.string "CYNTHIA: Your POKéMON trust you\n"
+	.string "completely. I could feel it.\p"
+	.string "I'll be waiting for our next\n"
+	.string "battle. Keep climbing!$"
