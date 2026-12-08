@@ -298,10 +298,10 @@ ViridianCity_Text_ThatWasEducationalTakeThis::
 	.string "And here, take this, too.$"
 
 ViridianCity_Text_WatchThatToLearnBasics::
-	.string "If there's something you don't\n"
-	.string "understand, watch that.\p"
-	.string "It will teach you about the basics\n"
-	.string "of being a POKéMON TRAINER.$"
+	.string "That's a BOX LINK. With it, you\n"
+	.string "can reach your PC boxes anywhere.\p"
+	.string "Swap your POKéMON whenever you\n"
+	.string "like. No need to run to a PC!$"
 
 ViridianCity_Text_WeakenMonsFirstToCatch::
 	.string "Well, now, I've had my coffee, and\n"
@@ -318,18 +318,18 @@ ViridianCity_Text_HowsTeachyTVHelping::
 	.string "that's what I need to get going!\p"
 	.string "But I made it too strong.\n"
 	.string "It gave me a headache…\p"
-	.string "Incidentally, is my old TEACHY TV\n"
-	.string "helping you?$"
+	.string "Incidentally, is that BOX LINK\n"
+	.string "I gave you helping you?$"
 
 ViridianCity_Text_MyGrandsonOnTheShow::
 	.string "Wahaha!\n"
-	.string "It's my grandson on the show!\p"
-	.string "Since he's the one doing the\n"
-	.string "teaching, you're bound to learn.$"
+	.string "My grandson built that gadget!\p"
+	.string "Fill those boxes up, and he'll\n"
+	.string "be proud to hear it.$"
 
 ViridianCity_Text_TooBusyForTeachyTV::
-	.string "Hm… You're too busy to not even\n"
-	.string "have the time for TEACHY TV…\p"
+	.string "Hm… You haven't even tried the\n"
+	.string "BOX LINK yet?\p"
 	.string "Time is money, and neither should\n"
 	.string "be ill spent…$"
 

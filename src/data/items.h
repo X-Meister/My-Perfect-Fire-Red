@@ -14526,20 +14526,20 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_FameChecker,
     },
 
-    [ITEM_TEACHY_TV] =
+    [ITEM_TEACHY_TV] = // MPFR: repurposed as a portable PC (keeps the item id so old saves convert)
     {
-        .name = ITEM_NAME("Teachy TV"),
+        .name = ITEM_NAME("Box Link"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A TV set tuned to\n"
-            "an advice program\n"
-            "for Trainers."),
+            "Lets you access\n"
+            "your PC boxes\n"
+            "from anywhere."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_TeachyTV,
-        .iconPalette = gItemIconPalette_TeachyTV,
+        .fieldUseFunc = ItemUseOutOfBattle_PokemonBoxLink,
+        .iconPic = gItemIcon_PokemonBoxLink,
+        .iconPalette = gItemIconPalette_PokemonBoxLink,
     },
 
 // Story Key Items
