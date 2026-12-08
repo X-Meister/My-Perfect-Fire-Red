@@ -31,4 +31,13 @@ void FillFrontierTrainersParties(u8 monsCount);
 void PickRandomFacilityMons(struct FacilityMonGenerator *generator, u16 trainerId, u16 *dest);
 void CreateFacilityMon(struct Pokemon *dst, struct FacilityMonGenerator *generator, u16 monIndex);
 
+
+// MPFR Battle Legends (Tower Singles bosses)
+bool32 MpfrTowerUsesLegends(void);
+s32 MpfrTowerLegendForBattle(u32 battleNo);
+enum TrainerPicID MpfrTowerLegendPic(s32 symbol);
+u16 MpfrTowerLegendGfx(s32 symbol);
+void MpfrTowerLegendName(s32 symbol, u8 *dst);
+void MpfrCreateTowerLegendParty(s32 symbol, u32 level, u32 otId);
+
 #endif // GUARD_BATTLE_FRONTIER_H

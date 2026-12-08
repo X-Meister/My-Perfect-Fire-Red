@@ -84,3 +84,123 @@ void MpfrTowerCheckSuperUnlock(void)
         gSpecialVar_Result = TRUE;
     }
 }
+
+// ---------------------------------------------------------------------------
+// Battle Legends (Tower Singles bosses, user 2026-12-07): Blue at battle 21
+// (end of NORMAL tier), Red at battle 49 (Super) and every 28 battles after.
+// They reuse Emerald's Frontier Brain slot: silver symbol = Blue, gold = Red.
+// ---------------------------------------------------------------------------
+#include "random.h"
+#include "trainer_util.h"
+#include "string_util.h"
+#include "constants/characters.h"
+#include "constants/trainers.h"
+#include "constants/event_objects.h"
+
+struct MpfrBossMon
+{
+    u16 species;
+    u16 item;
+    u16 ability; // ABILITY_NONE = species default
+    u8 nature;
+    u8 zeroAtkIv;
+    u8 evs[NUM_STATS]; // HP, Atk, Def, Spe, SpA, SpD
+    u16 moves[MAX_MON_MOVES];
+};
+
+// Blue: user-authored 2026-12-07, fixed 3 in lead order (Singles).
+static const struct MpfrBossMon sMpfrBlueMons[] =
+{
+    {SPECIES_PIDGEOT,   ITEM_PIDGEOTITE,   ABILITY_NONE,        NATURE_TIMID,   TRUE,  {0, 0, 4, 252, 252, 0},   {MOVE_HURRICANE, MOVE_HEAT_WAVE, MOVE_U_TURN, MOVE_ROOST}},
+    {SPECIES_ALAKAZAM,  ITEM_LIFE_ORB,     ABILITY_MAGIC_GUARD, NATURE_TIMID,   TRUE,  {0, 0, 4, 252, 252, 0},   {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_FOCUS_BLAST, MOVE_NASTY_PLOT}},
+    {SPECIES_RHYPERIOR, ITEM_LEFTOVERS,    ABILITY_SOLID_ROCK,  NATURE_ADAMANT, FALSE, {252, 252, 0, 0, 0, 4},   {MOVE_STEALTH_ROCK, MOVE_EARTHQUAKE, MOVE_STONE_EDGE, MOVE_ICE_PUNCH}},
+};
+
+// Red: PLACEHOLDER until Jesus sends Red's Showdown paste.
+static const struct MpfrBossMon sMpfrRedMons[] =
+{
+    {SPECIES_PIKACHU,   ITEM_LIGHT_BALL,   ABILITY_LIGHTNING_ROD, NATURE_HASTY, FALSE, {0, 252, 0, 252, 4, 0},   {MOVE_VOLT_TACKLE, MOVE_SURF, MOVE_GRASS_KNOT, MOVE_FAKE_OUT}},
+    {SPECIES_CHARIZARD, ITEM_CHARIZARDITE_Y, ABILITY_NONE,      NATURE_TIMID,   TRUE,  {0, 0, 4, 252, 252, 0},   {MOVE_FLAMETHROWER, MOVE_SOLAR_BEAM, MOVE_FOCUS_BLAST, MOVE_ROOST}},
+    {SPECIES_SNORLAX,   ITEM_LEFTOVERS,    ABILITY_THICK_FAT,   NATURE_CAREFUL, FALSE, {252, 4, 0, 0, 0, 252},   {MOVE_BODY_SLAM, MOVE_CURSE, MOVE_REST, MOVE_SLEEP_TALK}},
+};
+
+static const u8 sMpfrRedName[] = _("RED");
+
+#define MPFR_BOSS_BLUE_BATTLE 21
+#define MPFR_BOSS_RED_BATTLE  49
+#define MPFR_BOSS_RED_REPEAT  28
+
+bool32 MpfrTowerUsesLegends(void)
+{
+    return VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_TOWER;
+}
+
+// 0 = Blue, 1 = Red, -1 = no boss for this battle number (1-based).
+s32 MpfrTowerLegendForBattle(u32 battleNo)
+{
+    if (battleNo == MPFR_BOSS_BLUE_BATTLE)
+        return 0;
+    if (battleNo >= MPFR_BOSS_RED_BATTLE && (battleNo - MPFR_BOSS_RED_BATTLE) % MPFR_BOSS_RED_REPEAT == 0)
+        return 1;
+    return -1;
+}
+
+enum TrainerPicID MpfrTowerLegendPic(s32 symbol)
+{
+    return symbol == 0 ? TRAINER_PIC_CHAMPION_RIVAL_FRLG : TRAINER_PIC_RED;
+}
+
+u16 MpfrTowerLegendGfx(s32 symbol)
+{
+    return symbol == 0 ? OBJ_EVENT_GFX_BLUE : OBJ_EVENT_GFX_RED_NORMAL;
+}
+
+void MpfrTowerLegendName(s32 symbol, u8 *dst)
+{
+    StringCopyN(dst, symbol == 0 ? gSaveBlock1Ptr->rivalName : sMpfrRedName, PLAYER_NAME_LENGTH);
+    dst[PLAYER_NAME_LENGTH] = EOS;
+}
+
+static void MpfrCreateBossMon(struct Pokemon *mon, const struct MpfrBossMon *b, u32 level, u32 otId)
+{
+    u32 j, iv, personality = GetMonPersonality(b->species, MON_GENDER_RANDOM, b->nature, RANDOM_UNOWN_LETTER);
+    u8 friendship = MAX_FRIENDSHIP;
+
+    CreateMonWithIVs(mon, b->species, level, personality, OTID_STRUCT_PRESET(otId), MAX_PER_STAT_IVS);
+    if (b->zeroAtkIv)
+    {
+        iv = 0;
+        SetMonData(mon, MON_DATA_ATK_IV, &iv);
+    }
+    SetMonData(mon, MON_DATA_HELD_ITEM, &b->item);
+    for (j = 0; j < NUM_STATS; j++)
+    {
+        u32 ev = b->evs[j];
+        SetMonData(mon, MON_DATA_HP_EV + j, &ev);
+    }
+    for (j = 0; j < MAX_MON_MOVES; j++)
+        SetMonMoveSlot(mon, b->moves[j], j);
+    if (b->ability != ABILITY_NONE)
+        SetCorrectAbilityNum(mon, b->species, b->ability);
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    CalculateMonStats(mon);
+}
+
+void MpfrCreateTowerLegendParty(s32 symbol, u32 level, u32 otId)
+{
+    const struct MpfrBossMon *mons = symbol == 0 ? sMpfrBlueMons : sMpfrRedMons;
+    u32 count = symbol == 0 ? ARRAY_COUNT(sMpfrBlueMons) : ARRAY_COUNT(sMpfrRedMons);
+    u8 order[8];
+    u32 i;
+
+    for (i = 0; i < count; i++)
+        order[i] = i;
+    // Fixed teams keep lead order; larger pools pick FRONTIER_PARTY_SIZE at random.
+    for (i = count - 1; count > FRONTIER_PARTY_SIZE && i > 0; i--)
+    {
+        u32 k = Random() % (i + 1);
+        u8 t = order[i]; order[i] = order[k]; order[k] = t;
+    }
+    for (i = 0; i < FRONTIER_PARTY_SIZE && i < count; i++)
+        MpfrCreateBossMon(&gParties[B_TRAINER_OPPONENT_A][i], &mons[order[i]], level, otId);
+}

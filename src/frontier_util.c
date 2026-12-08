@@ -100,16 +100,17 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
         .trainerId = TRAINER_ANABEL,
         .objEventGfx = OBJ_EVENT_GFX_ANABEL,
         .isFemale = TRUE,
+        // MPFR: Silver = Blue (battle 21), Gold = Red (battle 49, then every 28)
         .lostTexts = {
-            COMPOUND_STRING("Okay, I understand…"), //Silver
-            COMPOUND_STRING("Thank you…")           //Gold
+            COMPOUND_STRING("What?! Unbelievable!"), //Silver (Blue)
+            COMPOUND_STRING("…!")                    //Gold (Red)
         },
         .wonTexts = {
-            COMPOUND_STRING("It's very disappointing…"), //Silver
-            COMPOUND_STRING("I'm terribly sorry…")       //Gold
+            COMPOUND_STRING("Smell ya later!"), //Silver (Blue)
+            COMPOUND_STRING("… … …")           //Gold (Red)
         },
         .battledBit = {1 << 0, 1 << 1},
-        .streakAppearances = {35, 70, 35, 1},
+        .streakAppearances = {21, 49, 28, 1},
         .goldSymbolFlag = FLAG_SYS_TOWER_GOLD,
         .silverSymbolFlag = FLAG_SYS_TOWER_SILVER,
     },
@@ -1755,6 +1756,17 @@ u8 GetFrontierBrainStatus(void)
     if (battleMode != FRONTIER_MODE_SINGLES)
         return FRONTIER_BRAIN_NOT_READY;
 
+    if (MpfrTowerUsesLegends())
+    {
+        s32 legend = MpfrTowerLegendForBattle(winStreakNoModifier + 1);
+        symbolsCount = GetPlayerSymbolCountForFacility(facility);
+        if (legend == 0)
+            return symbolsCount == 0 ? FRONTIER_BRAIN_SILVER : FRONTIER_BRAIN_STREAK;
+        if (legend == 1)
+            return symbolsCount == 1 ? FRONTIER_BRAIN_GOLD : FRONTIER_BRAIN_STREAK_LONG;
+        return FRONTIER_BRAIN_NOT_READY;
+    }
+
     symbolsCount = GetPlayerSymbolCountForFacility(facility);
     switch (symbolsCount)
     {
@@ -2568,6 +2580,8 @@ enum TrainerPicID GetFrontierBrainTrainerPicIndex(void)
     else
         facility = VarGet(VAR_FRONTIER_FACILITY);
 
+    if (facility == FRONTIER_FACILITY_TOWER)
+        return MpfrTowerLegendPic(GetFronterBrainSymbol());
     return GetTrainerPicFromId(gFrontierBrainInfo[facility].trainerId);
 }
 
@@ -2580,6 +2594,8 @@ enum TrainerClassID GetFrontierBrainTrainerClass(void)
     else
         facility = VarGet(VAR_FRONTIER_FACILITY);
 
+    if (facility == FRONTIER_FACILITY_TOWER)
+        return TRAINER_CLASS_CHAMPION_FRLG;
     return GetTrainerClassFromId(gFrontierBrainInfo[facility].trainerId);
 }
 
@@ -2594,6 +2610,11 @@ void CopyFrontierBrainTrainerName(u8 *dst)
     else
         facility = VarGet(VAR_FRONTIER_FACILITY);
 
+    if (facility == FRONTIER_FACILITY_TOWER)
+    {
+        MpfrTowerLegendName(GetFronterBrainSymbol(), dst);
+        return;
+    }
     trainerName = GetTrainerNameFromId(gFrontierBrainInfo[facility].trainerId);
     for (i = 0; i < PLAYER_NAME_LENGTH; i++)
         dst[i] = trainerName[i];
@@ -2604,13 +2625,15 @@ void CopyFrontierBrainTrainerName(u8 *dst)
 bool8 IsFrontierBrainFemale(void)
 {
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
+    if (facility == FRONTIER_FACILITY_TOWER)
+        return FALSE;
     return gFrontierBrainInfo[facility].isFemale;
 }
 
 void SetFrontierBrainObjEventGfx_2(void)
 {
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
-    VarSet(VAR_OBJ_GFX_ID_0, gFrontierBrainInfo[facility].objEventGfx);
+    VarSet(VAR_OBJ_GFX_ID_0, facility == FRONTIER_FACILITY_TOWER ? MpfrTowerLegendGfx(GetFronterBrainSymbol()) : gFrontierBrainInfo[facility].objEventGfx);
 }
 
 #define FRONTIER_BRAIN_OTID 61226
@@ -2633,6 +2656,11 @@ void CreateFrontierBrainPokemon(void)
     ZeroEnemyPartyMons();
     monPartyId = 0;
     monLevel = SetFacilityPtrsGetLevel();
+    if (MpfrTowerUsesLegends())
+    {
+        MpfrCreateTowerLegendParty(symbol, monLevel, FRONTIER_BRAIN_OTID);
+        return;
+    }
     for (i = 0; i < FRONTIER_PARTY_SIZE; selectedMonBits >>= 1, i++)
     {
         if (!(selectedMonBits & 1))
@@ -2669,13 +2697,15 @@ enum Species GetFrontierBrainMonSpecies(u8 monId)
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
     s32 symbol = GetFronterBrainSymbol();
 
+    if (MpfrTowerUsesLegends())
+        return GetMonData(&gParties[B_TRAINER_OPPONENT_A][monId], MON_DATA_SPECIES);
     return sFrontierBrainsMons[facility][symbol][monId].species;
 }
 
 void SetFrontierBrainObjEventGfx(u8 facility)
 {
     TRAINER_BATTLE_PARAM.opponentA = TRAINER_FRONTIER_BRAIN;
-    VarSet(VAR_OBJ_GFX_ID_0, gFrontierBrainInfo[facility].objEventGfx);
+    VarSet(VAR_OBJ_GFX_ID_0, facility == FRONTIER_FACILITY_TOWER ? MpfrTowerLegendGfx(GetFronterBrainSymbol()) : gFrontierBrainInfo[facility].objEventGfx);
 }
 
 u16 GetFrontierBrainMonMove(u8 monId, enum MoveSlot moveSlotId)
@@ -2706,6 +2736,9 @@ s32 GetFronterBrainSymbol(void)
 {
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
     s32 symbol = GetPlayerSymbolCountForFacility(facility);
+
+    if (MpfrTowerUsesLegends())
+        return MpfrTowerLegendForBattle(GetCurrentFacilityWinStreak() + 1) == 1 ? 1 : 0;
 
     if (symbol == 2)
     {
