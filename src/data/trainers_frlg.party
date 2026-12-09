@@ -15517,7 +15517,7 @@ EVs: 252 HP / 252 Def / 4 SpD
 Bold Nature
 IVs: 0 Atk
 - Moonblast
-- Thunder Wave
+- Knock Off
 - Soft-Boiled
 - Stealth Rock
 
@@ -15590,10 +15590,10 @@ Timid Nature
 IVs: 0 Atk
 - Calm Mind
 - Scald
-- Substitute
-- Protect
+- Rest
+- Sleep Talk
 
-Celebi @ Life Orb
+Celebi @ Colbur Berry
 Ability: Natural Cure
 Level: 87
 EVs: 4 Def / 252 SpA / 252 Spe
@@ -15653,7 +15653,7 @@ Jolly Nature
 - Dragon Dance
 - Dragon Claw
 - Earthquake
-- Fire Blast
+- Dual Wingbeat
 
 Jirachi @ Choice Scarf
 Ability: Serene Grace
@@ -15665,7 +15665,7 @@ Jolly Nature
 - Trick
 - Healing Wish
 
-Deoxys @ Life Orb
+Deoxys-Attack @ Life Orb
 Ability: Pressure
 Level: 87
 EVs: 4 Atk / 252 SpA / 252 Spe
@@ -15724,7 +15724,7 @@ IVs: 0 Atk
 - Surf
 - Ice Beam
 - Stealth Rock
-- Roost
+- Flip Turn
 
 Torterra @ White Herb
 Ability: Overgrow
