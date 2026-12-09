@@ -251,7 +251,7 @@ VermilionCity_Gym_EventScript_Baily::
 	end
 
 VermilionCity_Gym_EventScript_Tucker::
-	trainerbattle_single TRAINER_GENTLEMAN_TUCKER, VermilionCity_Gym_Text_TuckerIntro, VermilionCity_Gym_Text_TuckerDefeat, VermilionCity_Gym_EventScript_DefeatedTucker
+	trainerbattle_double TRAINER_GENTLEMAN_TUCKER, VermilionCity_Gym_Text_TuckerIntro, VermilionCity_Gym_Text_TuckerDefeat, VermilionCity_Gym_Text_TuckerNotEnoughMons, VermilionCity_Gym_EventScript_DefeatedTucker
 	famechecker FAMECHECKER_LTSURGE, 3
 	msgbox VermilionCity_Gym_Text_TuckerPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -421,3 +421,6 @@ VermilionCity_Gym_Text_OnlyTrashLocksWereReset::
 	.string "Hey!\n"
 	.string "The electric locks were reset!$"
 
+VermilionCity_Gym_Text_TuckerNotEnoughMons::
+	.string "My POKéMON fight as a squad.\n"
+	.string "Come back with at least two!$"

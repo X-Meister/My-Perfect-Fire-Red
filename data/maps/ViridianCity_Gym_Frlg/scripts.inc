@@ -49,7 +49,7 @@ ViridianCity_Gym_EventScript_NoRoomForTM26::
 	end
 
 ViridianCity_Gym_EventScript_Jason::
-	trainerbattle_single TRAINER_TAMER_JASON, ViridianCity_Gym_Text_JasonIntro, ViridianCity_Gym_Text_JasonDefeat
+	trainerbattle_double TRAINER_TAMER_JASON, ViridianCity_Gym_Text_JasonIntro, ViridianCity_Gym_Text_JasonDefeat, ViridianCity_Gym_Text_JasonNotEnoughMons
 	msgbox ViridianCity_Gym_Text_JasonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -285,3 +285,6 @@ ViridianCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+ViridianCity_Gym_Text_JasonNotEnoughMons::
+	.string "My duet needs a partner.\n"
+	.string "Bring at least two POKéMON!$"

@@ -752,13 +752,22 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Bellsprout
-Level: 23
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 Weepinbell
-Level: 23
+Ability: Chlorophyll
+Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Vine Whip
+- Acid
+- Stun Spore
+- Wrap
+
+Lombre
+Level: 28
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bubble Beam
+- Mega Drain
+- Knock Off
+- Astonish
 
 === TRAINER_LASS_LISA ===
 Name: LISA
@@ -769,13 +778,21 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Oddish
-Level: 23
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 Gloom
-Level: 23
+Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Giga Drain
+- Acid
+- Toxic
+- Sleep Powder
+
+Roselia
+Level: 28
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Stun Spore
+- Mega Drain
+- Poison Sting
+- Toxic Spikes
 
 === TRAINER_SAILOR_EDMOND ===
 Name: EDMOND
@@ -905,13 +922,31 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Pikachu
+Chinchou
+Ability: Volt Absorb
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bubble Beam
+- Spark
+- Confuse Ray
+- Thunder Wave
+
+Geodude-Alola
+Ability: Galvanize
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Rock Throw
+- Thunder Punch
+- Tackle
+- Rock Polish
 
 Pikachu
-Level: 21
+Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Volt Switch
+- Quick Attack
+- Thunder Wave
+- Nasty Plot
 
 === TRAINER_CAMPER_LIAM ===
 Name: LIAM
@@ -922,18 +957,20 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
-Level: 10
+Geodude-Alola
+Ability: Sturdy
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Stealth Rock
+- Spark
 - Tackle
-- Defense Curl
+- Rock Polish
 
-Sandshrew
-Level: 11
+Nosepass
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Scratch
-- Defense Curl
-- Sand Attack
+- Rock Throw
+- Tackle
 
 === TRAINER_CAMPER_SHANE ===
 Name: SHANE
@@ -1046,9 +1083,22 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Goldeen
-Level: 19
+Lotad
+Ability: Swift Swim
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Rain Dance
+- Water Gun
+- Mega Drain
+- Astonish
+
+Goldeen
+Ability: Swift Swim
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Pulse
+- Horn Attack
+- Peck
 
 === TRAINER_PICNICKER_NANCY ===
 Name: NANCY
@@ -1224,13 +1274,22 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Bulbasaur
-Level: 24
+Shroomish
+Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Giga Drain
+- Headbutt
+- Leech Seed
+- Stun Spore
 
-Ivysaur
-Level: 24
+Breloom
+Ability: Effect Spore
+Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mega Drain
+- Force Palm
+- Headbutt
+- Toxic
 
 === TRAINER_PICNICKER_HANNAH ===
 Name: HANNAH
@@ -1510,17 +1569,23 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Vulpix
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Vulpix
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 Ninetales
-Level: 36
+Ability: Drought
+Level: 43
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Fire Blast
+- Extrasensory
+- Nasty Plot
+- Quick Attack
+
+Exeggutor
+Ability: Chlorophyll
+Level: 44
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Leaf Storm
+- Extrasensory
+- Stomp
+- Leech Seed
 
 === TRAINER_SUPER_NERD_AVERY ===
 Name: AVERY
@@ -1531,21 +1596,38 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Ponyta
-Level: 34
+Magcargo
+Level: 42
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Stealth Rock
+- Lava Plume
+- Ancient Power
+- Earth Power
 
-Charmander
-Level: 34
+Rapidash
+Level: 42
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flame Wheel
+- Megahorn
+- Agility
+- Poison Jab
 
-Vulpix
-Level: 34
+Camerupt
+Ability: Solid Rock
+Level: 43
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Lava Plume
+- Earth Power
+- Rock Slide
+- Yawn
 
-Growlithe
-Level: 34
+Magmar
+Level: 43
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Lava Plume
+- Confuse Ray
+- Smog
+- Fire Punch
 
 === TRAINER_SUPER_NERD_DEREK ===
 Name: DEREK
@@ -1556,9 +1638,23 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Rapidash
-Level: 41
+Arcanine
+Ability: Intimidate
+Level: 44
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flare Blitz
+- Play Rough
+- Agility
+- Extreme Speed
+
+Torkoal
+Ability: Drought
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flamethrower
+- Body Slam
+- Curse
+- Smog
 
 === TRAINER_SUPER_NERD_ZAC ===
 Name: ZAC
@@ -1569,13 +1665,23 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Growlithe
-Level: 37
+Torkoal
+Ability: Drought
+Level: 43
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flamethrower
+- Body Slam
+- Iron Defense
+- Smog
 
-Vulpix
-Level: 37
+Houndoom
+Ability: Flash Fire
+Level: 44
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bite
+- Incinerate
+- Thunder Fang
+- Nasty Plot
 
 === TRAINER_HIKER_MARCOS ===
 Name: MARCOS
@@ -2310,17 +2416,31 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Growlithe
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Vulpix
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 Ninetales
-Level: 36
+Ability: Drought
+Level: 42
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Fire Blast
+- Extrasensory
+- Nasty Plot
+- Quick Attack
+
+Magmar
+Level: 42
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Lava Plume
+- Confuse Ray
+- Smog
+- Fire Punch
+
+Houndoom
+Ability: Flash Fire
+Level: 43
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bite
+- Incinerate
+- Thunder Fang
+- Nasty Plot
 
 === TRAINER_BURGLAR_RAMON ===
 Name: RAMON
@@ -2331,9 +2451,23 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Ponyta
-Level: 41
+Rapidash
+Ability: Flash Fire
+Level: 44
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flame Wheel
+- Megahorn
+- Agility
+- Poison Jab
+
+Jumpluff
+Ability: Chlorophyll
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Giga Drain
+- Acrobatics
+- Tackle
+- U-turn
 
 === TRAINER_BURGLAR_DUSTY ===
 Name: DUSTY
@@ -2344,13 +2478,23 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Vulpix
-Level: 37
+Growlithe-Hisui
+Ability: Rock Head
+Level: 42
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flamethrower
+- Crunch
+- Fire Fang
+- Flame Wheel
 
-Growlithe
-Level: 37
+Flareon
+Ability: Flash Fire
+Level: 43
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Fire Fang
+- Covet
+- Bite
+- Smog
 
 === TRAINER_BURGLAR_ARNIE ===
 Name: ARNIE
@@ -2408,13 +2552,30 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Voltorb
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 Magnemite
-Level: 21
+Ability: Sturdy
+Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Spark
+- Thunder Wave
+- Tackle
+- Thunder Shock
+
+Voltorb-Hisui
+Level: 23
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Thunder Shock
+- Stun Spore
+- Tackle
+- Bullet Seed
+
+Electrike
+Level: 24
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Thunder Wave
+- Thunder Fang
+- Bite
+- Tackle
 
 === TRAINER_ENGINEER_BRAXTON ===
 Name: BRAXTON
@@ -2686,13 +2847,28 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Horsea
-Level: 16
+Wingull
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Gun
+- Wing Attack
+- Quick Attack
+
+Horsea
+Ability: Swift Swim
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Gun
+- Twister
 
 Shellder
-Level: 16
+Ability: Skill Link
+Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Gun
+- Tackle
+- Ice Shard
+- Whirlpool
 
 === TRAINER_SWIMMER_MALE_RICHARD ===
 Name: RICHARD
@@ -3244,21 +3420,32 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Oddish
-Level: 21
+Weepinbell
+Ability: Chlorophyll
+Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Vine Whip
+- Acid
+- Stun Spore
+- Wrap
 
-Bellsprout
-Level: 21
+Skiploom
+Ability: Chlorophyll
+Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mega Drain
+- Tackle
+- Leech Seed
+- Fairy Wind
 
-Oddish
-Level: 21
+Nuzleaf
+Ability: Chlorophyll
+Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Bellsprout
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Razor Leaf
+- Air Cutter
+- Growth
+- Tackle
 
 === TRAINER_BEAUTY_TAMIA ===
 Name: TAMIA
@@ -3269,13 +3456,23 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Bellsprout
-Level: 24
+Vulpix
+Ability: Drought
+Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Incinerate
+- Extrasensory
+- Will-O-Wisp
+- Quick Attack
 
-Bellsprout
-Level: 24
+Sunkern
+Ability: Solar Power
+Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Giga Drain
+- Tackle
+- Synthesis
+- Growth
 
 === TRAINER_BEAUTY_LORI ===
 Name: LORI
@@ -3286,9 +3483,22 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move
 
-Exeggcute
-Level: 24
+Exeggcute @ Sitrus Berry
+Ability: Harvest
+Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mega Drain
+- Confusion
+- Synthesis
+- Leech Seed
+
+Tangela
+Level: 29
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mega Drain
+- Ancient Power
+- Growth
+- Knock Off
 
 === TRAINER_BEAUTY_LOLA ===
 Name: LOLA
@@ -3532,20 +3742,37 @@ Double Battle: No
 AI: Check Bad Move
 
 Kadabra
-Level: 31
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Level: 38
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Psychic
+- Recover
+- Reflect
+- Psyshock
 
-Slowpoke
-Level: 31
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Girafarig
+Level: 38
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Stomp
+- Psybeam
+- Crunch
+- Agility
 
-Mr Mime
-Level: 31
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Mr. Mime
+Ability: Filter
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Reflect
+- Light Screen
+- Psybeam
+- Pound
 
-Kadabra
-Level: 31
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Kirlia
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Psychic
+- Draining Kiss
+- Calm Mind
+- Hypnosis
 
 === TRAINER_PSYCHIC_TYRON ===
 Name: TYRON
@@ -3556,13 +3783,22 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Mr Mime
-Level: 34
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Grumpig
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Psybeam
+- Power Gem
+- Confuse Ray
+- Zen Headbutt
 
-Kadabra
-Level: 34
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Medicham
+Ability: Pure Power
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- High Jump Kick
+- Zen Headbutt
+- Fire Punch
+- Calm Mind
 
 === TRAINER_PSYCHIC_CAMERON ===
 Name: CAMERON
@@ -3573,17 +3809,22 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Slowpoke
-Level: 33
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Slowpoke-Galar
+Level: 38
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Zen Headbutt
+- Headbutt
+- Slack Off
+- Surf
 
-Slowpoke
-Level: 33
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slowbro
-Level: 33
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Slowbro-Galar
+Ability: Regenerator
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Shell Side Arm
+- Zen Headbutt
+- Headbutt
+- Slack Off
 
 === TRAINER_PSYCHIC_PRESTON ===
 Name: PRESTON
@@ -3594,9 +3835,22 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Slowbro
-Level: 38
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Xatu
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Reflect
+- Air Slash
+- Confuse Ray
+- Tailwind
+
+Claydol
+Ability: Levitate
+Level: 41
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Light Screen
+- Earth Power
+- Extrasensory
+- Rock Tomb
 
 === TRAINER_ROCKER_RANDALL ===
 Name: RANDALL
@@ -3687,21 +3941,38 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Drowzee
-Level: 31
+Grimer-Alola
+Ability: Poison Touch
+Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Fang
+- Crunch
+- Pound
+- Toxic
 
-Drowzee
-Level: 31
+Koffing
+Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Will-O-Wisp
+- Sludge Bomb
+- Assurance
+- Tackle
 
-Kadabra
-Level: 31
+Ekans
+Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sludge Bomb
+- Bite
+- Glare
+- Wrap
 
-Drowzee
-Level: 31
+Gulpin
+Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sludge Bomb
+- Pound
+- Toxic
+- Encore
 
 === TRAINER_JUGGLER_SHAWN ===
 Name: SHAWN
@@ -3712,13 +3983,21 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Drowzee
+Golbat
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Fang
+- Air Cutter
+- Bite
+- Astonish
 
-Hypno
-Level: 34
+Tentacruel
+Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Toxic Spikes
+- Bubble Beam
+- Acid
+- Hex
 
 === TRAINER_JUGGLER_GREGORY ===
 Name: GREGORY
@@ -3787,9 +4066,22 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Hypno
-Level: 38
+Qwilfish
+Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Toxic Spikes
+- Brine
+- Poison Jab
+- Fell Stinger
+
+Weezing @ Black Sludge
+Ability: Levitate
+Level: 36
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sludge Bomb
+- Heat Wave
+- Assurance
+- Tackle
 
 === TRAINER_JUGGLER_NATE ===
 Name: NATE
@@ -3800,13 +4092,21 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Drowzee
+Venomoth
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sleep Powder
+- Bug Buzz
+- Air Slash
+- Psybeam
 
-Kadabra
-Level: 34
+Ariados
+Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sticky Web
+- Bug Bite
+- Sucker Punch
+- Agility
 
 === TRAINER_TAMER_PHIL ===
 Name: PHIL
@@ -3817,13 +4117,21 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Sandslash
-Level: 34
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Swalot
+Level: 35
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Yawn
+- Gunk Shot
+- Body Slam
+- Toxic
 
 Arbok
-Level: 34
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Level: 35
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Acid
+- Crunch
+- Glare
+- Fire Fang
 
 === TRAINER_TAMER_EDGAR ===
 Name: EDGAR
@@ -3835,16 +4143,29 @@ Double Battle: No
 AI: Check Bad Move
 
 Arbok
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Ability: Intimidate
+Level: 34
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Glare
+- Acid
+- Crunch
+- Fire Fang
 
-Sandslash
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Seviper
+Level: 34
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Jab
+- Bite
+- Glare
+- Lick
 
-Arbok
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Nidorino
+Level: 35
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Toxic Spikes
+- Peck
+- Double Kick
+- Poison Sting
 
 === TRAINER_TAMER_JASON ===
 Name: JASON
@@ -3852,12 +4173,26 @@ Class: Tamer Frlg
 Pic: Tamer Frlg
 Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
-Rhyhorn
-Level: 43
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Rhydon @ Eviolite
+Ability: Lightning Rod
+Level: 47
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Earthquake
+- Hammer Arm
+- Horn Attack
+- Rock Blast
+
+Mantine
+Ability: Water Absorb
+Level: 48
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Hydro Pump
+- Air Slash
+- Psybeam
+- Agility
 
 === TRAINER_TAMER_COLE ===
 Name: COLE
@@ -3868,13 +4203,23 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Arbok
-Level: 39
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Ursaring @ Flame Orb
+Ability: Guts
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Slash
+- Play Rough
+- Lick
+- Covet
 
 Tauros
-Level: 39
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Ability: Intimidate
+Level: 46
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Raging Bull
+- Zen Headbutt
+- Work Up
+- Assurance
 
 === TRAINER_TAMER_VINCENT ===
 Name: VINCENT
@@ -4365,13 +4710,23 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Machop @ Black Belt
-Level: 40
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hariyama
+Ability: Thick Fat
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Force Palm
+- Knock Off
+- Bulk Up
+- Brine
 
-Machoke @ Black Belt
-Level: 40
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hitmonchan
+Ability: Iron Fist
+Level: 46
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Close Combat
+- Thunder Punch
+- Agility
+- Ice Punch
 
 === TRAINER_BLACK_BELT_KIYO ===
 Name: KIYO
@@ -4382,9 +4737,22 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Machoke @ Black Belt
-Level: 43
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Machamp
+Ability: No Guard
+Level: 47
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Low Sweep
+- Strength
+- Bulk Up
+- Knock Off
+
+Hitmonlee
+Level: 47
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Close Combat
+- Mega Kick
+- Blaze Kick
+- Sucker Punch
 
 === TRAINER_BLACK_BELT_TAKASHI ===
 Name: TAKASHI
@@ -4395,17 +4763,30 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move
 
-Machoke @ Black Belt
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Machoke
+Level: 44
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Low Sweep
+- Strength
+- Bulk Up
+- Knock Off
 
-Machop @ Black Belt
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hitmontop
+Ability: Intimidate
+Level: 44
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Close Combat
+- Sucker Punch
+- Agility
+- Rapid Spin
 
-Machoke @ Black Belt
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Primeape
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Close Combat
+- Assurance
+- Rage Fist
+- Scratch
 
 === TRAINER_BLACK_BELT_DAISUKE ===
 Name: DAISUKE
@@ -5958,44 +6339,45 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Sandslash
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bulldoze
 - Slash
-- Swift
-- Sand Attack
 - Poison Sting
+- Crush Claw
 
-Sandslash
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slash
-- Swift
-- Sand Attack
-- Poison Sting
-
-Rhyhorn
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Take Down
-- Rock Blast
-- Fury Attack
-- Scary Face
-
-Nidorino
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Attack
+Donphan
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Earthquake
 - Horn Attack
-- Poison Sting
-- Double Kick
+- Knock Off
+- Thunder Fang
+
+Rhydon
+Level: 46
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Drill Run
+- Hammer Arm
+- Horn Attack
+- Rock Blast
+
+Marowak @ Thick Club
+Level: 46
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Stomping Tantrum
+- Headbutt
+- Bone Rush
+- False Swipe
 
 Nidoking
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thrash
-- Double Kick
-- Poison Sting
-- Focus Energy
+Ability: Sheer Force
+Level: 47
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Jab
+- Earth Power
+- Megahorn
+- Toxic
 
 === TRAINER_COOLTRAINER_GEORGE ===
 Name: GEORGE
@@ -6357,45 +6739,39 @@ Items: Hyper Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Sandslash
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slash
-- Swift
-- Sand Attack
-- Poison Sting
-
-Graveler
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Magnitude
-- Mud Sport
-- Defense Curl
-
-Onix
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Dragon Breath
-- Sandstorm
+Golem
+Ability: Sturdy
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Throw
-- Bind
+- Earthquake
+- Tackle
+- Stealth Rock
 
-Graveler
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Magnitude
-- Rollout
-- Defense Curl
+Dugtrio-Alola
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Earth Power
+- Iron Head
+- Night Slash
+- Tri Attack
 
-Marowak
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bonemerang
-- Headbutt
-- Leer
-- Growl
+Steelix
+Level: 46
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sand Tomb
+- Crunch
+- Stealth Rock
+- Rock Slide
+
+Clodsire
+Ability: Water Absorb
+Level: 46
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Jab
+- Mud Shot
+- Megahorn
+- Toxic
 
 === TRAINER_COOLTRAINER_WARREN ===
 Name: WARREN
@@ -6407,45 +6783,46 @@ Items: Hyper Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Marowak
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bonemerang
-- Headbutt
-- Leer
-- Growl
+Quagsire
+Ability: Unaware
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Aqua Tail
+- Mud Shot
+- Slam
+- Amnesia
 
-Marowak
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bonemerang
-- Headbutt
-- Leer
-- Growl
+Gligar
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Acrobatics
+- Crabhammer
+- U-turn
+- Slash
 
-Rhyhorn
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Take Down
-- Rock Blast
-- Fury Attack
-- Scary Face
+Whiscash
+Level: 45
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Aqua Tail
+- Earthquake
+- Zen Headbutt
+- Amnesia
 
-Nidorina
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Swipes
-- Bite
-- Poison Sting
-- Double Kick
+Flygon
+Level: 46
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Earthquake
+- Dragon Claw
+- Superpower
+- Dragon Dance
 
 Nidoqueen
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Body Slam
-- Bite
-- Poison Sting
-- Double Kick
+Level: 46
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sludge Wave
+- Earth Power
+- Superpower
+- Toxic
 
 === TRAINER_COOLTRAINER_MARY ===
 Name: MARY
@@ -6457,45 +6834,41 @@ Items: Super Potion
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Bellsprout
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Wrap
-- Stun Spore
-- Poison Powder
-- Growth
-
-Oddish
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Poison Powder
-- Stun Spore
-- Absorb
-- Sweet Scent
-
-Weepinbell
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Vine Whip
-- Stun Spore
-- Poison Powder
-- Growth
+Vulpix
+Ability: Drought
+Level: 28
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Incinerate
+- Extrasensory
+- Will-O-Wisp
+- Quick Attack
 
 Gloom
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Absorb
-- Stun Spore
-- Poison Powder
-- Sweet Scent
-
-Ivysaur
-Level: 22
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
+Ability: Chlorophyll
+Level: 29
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Giga Drain
+- Acid
+- Toxic
 - Sleep Powder
-- Vine Whip
+
+Skiploom
+Ability: Chlorophyll
+Level: 29
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mega Drain
+- Acrobatics
+- Tackle
 - Leech Seed
+
+Tropius
+Ability: Solar Power
+Level: 30
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Leaf Storm
+- Gust
+- Stomp
+- Growth
 
 === TRAINER_COOLTRAINER_CAROLINE ===
 Name: CAROLINE
@@ -7424,12 +7797,32 @@ Class: Gentleman Frlg
 Pic: Gentleman Frlg
 Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
-Pikachu
-Level: 23
+Plusle
+Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Helping Hand
+- Spark
+- Encore
+- Quick Attack
+
+Minun
+Level: 22
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Helping Hand
+- Spark
+- Encore
+- Quick Attack
+
+Pikachu @ Light Ball
+Level: 24
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Volt Switch
+- Quick Attack
+- Agility
+- Thunder Wave
 
 === TRAINER_GENTLEMAN_NORTON ===
 Name: NORTON
@@ -8263,13 +8656,21 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Gastly
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
 Haunter
-Level: 34
+Level: 38
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Hex
+- Sucker Punch
+- Curse
+- Confuse Ray
+
+Misdreavus
+Level: 39
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Perish Song
+- Hex
+- Psybeam
+- Pain Split
 
 === TRAINER_CHANNELER_STACY ===
 Name: STACY
@@ -8280,9 +8681,21 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Haunter
-Level: 38
+Banette
+Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Shadow Ball
+- Knock Off
+- Curse
+- Will-O-Wisp
+
+Dusclops
+Level: 40
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Will-O-Wisp
+- Hex
+- Fire Punch
+- Ice Punch
 
 === TRAINER_CHANNELER_TASHA ===
 Name: TASHA
@@ -8293,17 +8706,22 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Gastly
-Level: 33
+Sableye
+Ability: Prankster
+Level: 38
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Knock Off
+- Shadow Claw
+- Scratch
+- Shadow Sneak
 
-Gastly
-Level: 33
+Marowak-Alola
+Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Haunter
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flame Wheel
+- Shadow Bone
+- Stomping Tantrum
+- Will-O-Wisp
 
 === TRAINER_HIKER_JEREMY ===
 Name: JEREMY
