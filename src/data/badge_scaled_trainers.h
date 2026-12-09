@@ -4,9 +4,11 @@
 // holds when the battle starts (not counting this gym's own badge). That count
 // picks a "slot": 0 other badges = 1st gym, 3 other badges = 4th gym, etc.
 //
-// 1. Level scaling (default): every listed trainer's Pokemon get
-//    sGymAceLevelBySlot[slot] - sGymAceLevelBySlot[vanillaSlot] levels added.
-//    In the vanilla order the offset is 0, so nothing changes.
+// 1. Level scaling (default): the leader's Pokemon get
+//    sGymAceLevelBySlot[slot] - sGymAceLevelBySlot[vanillaSlot] levels added;
+//    gym trainers get the same when the gym comes later than vanilla, and are
+//    multiplied by slotAce / vanillaAce (rounded) when it comes earlier.
+//    In the vanilla order nothing changes.
 // 2. Team override (optional): set leaderTeams[slot] to another trainer ID from
 //    trainers_frlg.party to replace the leader's whole team for that slot. The
 //    leader keeps its own name, flags, rewards and dialogue; only the party is

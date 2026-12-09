@@ -76,7 +76,9 @@ void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId)
     if (isLeader && gym->leaderTeams[slot] != 0)
         return; // Hand-made team for this slot.
 
-    s32 offset = (s32)sGymAceLevelBySlot[slot] - (s32)sGymAceLevelBySlot[gym->vanillaSlot];
+    s32 slotAce = sGymAceLevelBySlot[slot];
+    s32 vanillaAce = sGymAceLevelBySlot[gym->vanillaSlot];
+    s32 offset = slotAce - vanillaAce;
     if (offset == 0)
         return;
 
@@ -85,7 +87,14 @@ void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId)
         enum Species species = GetMonData(&party[i], MON_DATA_SPECIES);
         if (species == SPECIES_NONE)
             continue;
-        s32 level = (s32)GetMonData(&party[i], MON_DATA_LEVEL) + offset;
+        s32 level = (s32)GetMonData(&party[i], MON_DATA_LEVEL);
+        // Leaders shift by the ace difference. Gym trainers do too when the gym comes later than
+        // usual, but scale in proportion to the ace when it comes earlier (user report 2026-12-08:
+        // the flat shift dropped Erika's Lv23 trainers to Lv5 as a first gym).
+        if (isLeader || offset > 0)
+            level += offset;
+        else
+            level = (level * slotAce + vanillaAce / 2) / vanillaAce;
         level = max(MIN_LEVEL, min(MAX_LEVEL, level));
         u32 exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
         SetMonData(&party[i], MON_DATA_EXP, &exp);
