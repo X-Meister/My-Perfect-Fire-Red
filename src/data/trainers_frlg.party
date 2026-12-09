@@ -7226,50 +7226,73 @@ Class: Elite Four Frlg
 Pic: Elite Four Lorelei Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Purple
 
-Dewgong
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Ice Beam
-- Surf
-- Hail
-- Safeguard
-
-Cloyster
-Level: 51
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Spikes
-- Protect
-- Hail
-- Dive
-
-Slowbro
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Ice Beam
-- Surf
-- Amnesia
-- Yawn
-
-Jynx
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
 Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Ice Punch
-- Double Slap
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Aurora Veil
+- Blizzard
+- Moonblast
+- Encore
+
+Cloyster @ White Herb
+Ability: Skill Link
+Level: 54
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Shell Smash
+- Icicle Spear
+- Rock Blast
+- Ice Shard
+
+Sandslash-Alola @ Life Orb
+Ability: Slush Rush
+Level: 55
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Swords Dance
+- Triple Axel
+- Iron Head
+- Earthquake
+
+Jynx @ Focus Sash
+Ability: Dry Skin
+Level: 55
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
 - Lovely Kiss
-- Attract
-
-Lapras @ Sitrus Berry
-Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Confuse Ray
 - Ice Beam
+- Psychic
+- Nasty Plot
+
+Walrein @ Leftovers
+Ability: Thick Fat
+Level: 55
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Blizzard
 - Surf
-- Body Slam
+- Yawn
+- Protect
+
+Lapras @ Assault Vest
+Ability: Water Absorb
+Level: 56
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Freeze-Dry
+- Hydro Pump
+- Thunderbolt
+- Ice Shard
 
 === TRAINER_ELITE_FOUR_BRUNO ===
 Name: BRUNO
@@ -7277,50 +7300,69 @@ Class: Elite Four Frlg
 Pic: Elite Four Bruno Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Green
 
-Onix
-Level: 51
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Hitmontop @ Sitrus Berry
+Ability: Intimidate
+Level: 56
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Fake Out
+- Close Combat
+- Sucker Punch
+- Rapid Spin
+
+Steelix @ Leftovers
+Ability: Sturdy
+Level: 56
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Stealth Rock
+- Heavy Slam
 - Earthquake
-- Rock Tomb
-- Iron Tail
 - Roar
 
-Hitmonchan
-Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Sky Uppercut
+Hitmonlee @ Choice Scarf
+Ability: Reckless
+Level: 57
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- High Jump Kick
+- Knock Off
+- Stone Edge
+- Poison Jab
+
+Sirfetch'd @ Leek
+Ability: Scrappy
+Level: 57
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Swords Dance
+- Close Combat
+- Brave Bird
+- Knock Off
+
+Hitmonchan @ Assault Vest
+Ability: Iron Fist
+Level: 57
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Drain Punch
+- Ice Punch
+- Thunder Punch
 - Mach Punch
-- Rock Tomb
-- Counter
 
-Hitmonlee
-Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Mega Kick
-- Foresight
-- Brick Break
-- Facade
-
-Onix
-Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Edge
-- Earthquake
-- Iron Tail
-- Sand Tomb
-
-Machamp @ Sitrus Berry
-Level: 56
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Cross Chop
-- Bulk Up
-- Scary Face
-- Rock Tomb
+Machamp @ Flame Orb
+Ability: Guts
+Level: 58
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Close Combat
+- Knock Off
+- Stone Edge
+- Bullet Punch
 
 === TRAINER_ELITE_FOUR_AGATHA ===
 Name: AGATHA
@@ -7328,50 +7370,72 @@ Class: Elite Four Frlg
 Pic: Elite Four Agatha Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Pink
 
-Gengar
-Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Punch
-- Confuse Ray
-- Toxic
-- Double Team
-
-Golbat
-Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Confuse Ray
-- Poison Fang
-- Air Cutter
-- Bite
-
-Haunter
-Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Hypnosis
-- Dream Eater
-- Curse
-- Mean Look
-
-Arbok
-Level: 56
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Sludge Bomb
-- Screech
-- Iron Tail
-- Bite
-
-Gengar @ Sitrus Berry
+Banette @ Focus Sash
+Ability: Cursed Body
 Level: 58
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Will-O-Wisp
+- Destiny Bond
+- Shadow Claw
+- Knock Off
+
+Marowak-Alola @ Thick Club
+Ability: Rock Head
+Level: 58
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Flare Blitz
+- Shadow Bone
+- Bonemerang
+- Swords Dance
+
+Cursola @ Eviolite
+Ability: Perish Body
+Level: 59
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Hex
+- Strength Sap
+- Will-O-Wisp
+- Earth Power
+
+Dusknoir @ Leftovers
+Ability: Frisk
+Level: 59
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Poltergeist
+- Ice Punch
+- Pain Split
+- Trick Room
+
+Mismagius @ Life Orb
+Ability: Levitate
+Level: 59
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Nasty Plot
 - Shadow Ball
-- Sludge Bomb
-- Hypnosis
-- Nightmare
+- Dazzling Gleam
+- Thunderbolt
+
+Gengar @ Black Sludge
+Ability: Cursed Body
+Level: 60
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Toxic Spikes
 
 === TRAINER_ELITE_FOUR_LANCE ===
 Name: LANCE
@@ -7379,50 +7443,70 @@ Class: Elite Four Frlg
 Pic: Elite Four Lance Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Blue
 
-Gyarados
-Level: 56
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Hyper Beam
-- Dragon Rage
-- Twister
-- Bite
-
-Dragonair
-Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Hyper Beam
-- Safeguard
-- Dragon Rage
-- Outrage
-
-Dragonair
-Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Hyper Beam
-- Safeguard
-- Thunder Wave
-- Outrage
-
-Aerodactyl
-Level: 58
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Hyper Beam
-- Ancient Power
-- Wing Attack
-- Scary Face
-
-Dragonite @ Sitrus Berry
+Gyarados @ Leftovers
+Ability: Intimidate
 Level: 60
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Hyper Beam
-- Safeguard
+EVs: 252 HP / 4 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Taunt
+
+Aerodactyl @ Focus Sash
+Ability: Unnerve
+Level: 60
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Stone Edge
+- Dual Wingbeat
+- Taunt
+
+Kingdra @ Choice Specs
+Ability: Sniper
+Level: 61
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Draco Meteor
+- Hydro Pump
+- Ice Beam
+- Flip Turn
+
+Flygon @ Choice Scarf
+Ability: Levitate
+Level: 61
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
 - Outrage
-- Wing Attack
+- U-turn
+- Fire Punch
+
+Salamence @ Life Orb
+Ability: Intimidate
+Level: 61
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Outrage
+- Earthquake
+- Fire Fang
+
+Dragonite @ Heavy-Duty Boots
+Ability: Multiscale
+Level: 62
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Fire Punch
 
 === TRAINER_LEADER_BROCK ===
 Name: BROCK
@@ -8292,59 +8376,73 @@ Class: Champion Frlg
 Pic: Champion Rival Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Feather Dance
-- Sand Attack
-- Whirlwind
-
-Alakazam
-Level: 57
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Future Sight
-- Recover
-- Reflect
-
-Rhydon
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Take Down
-- Earthquake
-- Rock Tomb
-- Scary Face
-
-Arcanine
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Extreme Speed
-- Flamethrower
-- Roar
-- Bite
-
-Exeggutor
-Level: 61
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Egg Bomb
-- Sleep Powder
-- Light Screen
-
-Blastoise @ Sitrus Berry
-Shiny: Yes
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
 Level: 63
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Rain Dance
-- Skull Bash
-- Bite
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Arcanine @ Life Orb
+Ability: Intimidate
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+Exeggutor @ Sitrus Berry
+Ability: Harvest
+Level: 65
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Psychic
+- Giga Drain
+- Sleep Powder
+- Leech Seed
+
+Blastoise @ Blastoisinite
+Ability: Torrent
+Shiny: Yes
+Level: 66
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Shell Smash
+- Water Pulse
+- Dark Pulse
+- Aura Sphere
 
 === TRAINER_CHAMPION_FIRST_BULBASAUR ===
 Name: TERRY
@@ -8352,59 +8450,72 @@ Class: Champion Frlg
 Pic: Champion Rival Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Feather Dance
-- Sand Attack
-- Whirlwind
-
-Alakazam
-Level: 57
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Future Sight
-- Recover
-- Reflect
-
-Rhydon
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Take Down
-- Earthquake
-- Rock Tomb
-- Scary Face
-
-Gyarados
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Dragon Rage
-- Bite
-- Thrash
-
-Arcanine
-Level: 61
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Extreme Speed
-- Flamethrower
-- Roar
-- Bite
-
-Venusaur @ Sitrus Berry
-Shiny: Yes
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
 Level: 63
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Solar Beam
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Gyarados @ Lum Berry
+Ability: Moxie
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Arcanine @ Life Orb
+Ability: Intimidate
+Level: 65
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+Venusaur @ Venusaurite
+Ability: Chlorophyll
+Shiny: Yes
+Level: 66
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Giga Drain
+- Sludge Bomb
+- Earth Power
 - Synthesis
-- Sunny Day
-- Growth
 
 === TRAINER_CHAMPION_FIRST_CHARMANDER ===
 Name: TERRY
@@ -8412,59 +8523,72 @@ Class: Champion Frlg
 Pic: Champion Rival Frlg
 Gender: Male
 Music: Serious
-Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Feather Dance
-- Sand Attack
-- Whirlwind
-
-Alakazam
-Level: 57
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Future Sight
-- Recover
-- Reflect
-
-Rhydon
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Take Down
-- Earthquake
-- Rock Tomb
-- Scary Face
-
-Exeggutor
-Level: 59
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Egg Bomb
-- Sleep Powder
-- Light Screen
-
-Gyarados
-Level: 61
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Dragon Rage
-- Bite
-- Thrash
-
-Charizard @ Sitrus Berry
-Shiny: Yes
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
 Level: 63
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Fire Blast
-- Aerial Ace
-- Slash
-- Fire Spin
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Exeggutor @ Sitrus Berry
+Ability: Harvest
+Level: 64
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Psychic
+- Giga Drain
+- Sleep Powder
+- Leech Seed
+
+Gyarados @ Lum Berry
+Ability: Moxie
+Level: 65
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Charizard @ Charizardite X
+Ability: Blaze
+Shiny: Yes
+Level: 66
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Flare Blitz
+- Dragon Claw
+- Earthquake
 
 === TRAINER_CHANNELER_PATRICIA ===
 Name: PATRICIA
@@ -15413,6 +15537,445 @@ Adamant Nature
 - Dragon Tail
 - Will-O-Wisp
 - Shadow Sneak
+
+=== TRAINER_CHAMPION_FIRST_TYPHLOSION ===
+Name: TERRY
+Class: Champion Frlg
+Pic: Champion Rival Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 63
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Exeggutor @ Sitrus Berry
+Ability: Harvest
+Level: 64
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Psychic
+- Giga Drain
+- Sleep Powder
+- Leech Seed
+
+Gyarados @ Lum Berry
+Ability: Moxie
+Level: 65
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Typhlosion @ Volcanic Core
+Ability: Flash Fire
+Shiny: Yes
+Level: 66
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Eruption
+- Fire Blast
+- Focus Blast
+- Shadow Ball
+
+=== TRAINER_CHAMPION_FIRST_MEGANIUM ===
+Name: TERRY
+Class: Champion Frlg
+Pic: Champion Rival Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 63
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Gyarados @ Lum Berry
+Ability: Moxie
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Arcanine @ Life Orb
+Ability: Intimidate
+Level: 65
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Shiny: Yes
+Level: 66
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Solar Beam
+- Weather Ball
+- Earth Power
+- Synthesis
+
+=== TRAINER_CHAMPION_FIRST_FERALIGATR ===
+Name: TERRY
+Class: Champion Frlg
+Pic: Champion Rival Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 63
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Arcanine @ Life Orb
+Ability: Intimidate
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+Exeggutor @ Sitrus Berry
+Ability: Harvest
+Level: 65
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Psychic
+- Giga Drain
+- Sleep Powder
+- Leech Seed
+
+Feraligatr @ Feraligite
+Ability: Sheer Force
+Shiny: Yes
+Level: 66
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Liquidation
+- Double-Edge
+- Crunch
+
+=== TRAINER_CHAMPION_FIRST_BLAZIKEN ===
+Name: TERRY
+Class: Champion Frlg
+Pic: Champion Rival Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 63
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Exeggutor @ Sitrus Berry
+Ability: Harvest
+Level: 64
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Psychic
+- Giga Drain
+- Sleep Powder
+- Leech Seed
+
+Gyarados @ Lum Berry
+Ability: Moxie
+Level: 65
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Blaziken @ Blazikenite
+Ability: Blaze
+Shiny: Yes
+Level: 66
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Protect
+- Flare Blitz
+- Close Combat
+- Knock Off
+
+=== TRAINER_CHAMPION_FIRST_SCEPTILE ===
+Name: TERRY
+Class: Champion Frlg
+Pic: Champion Rival Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 63
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Gyarados @ Lum Berry
+Ability: Moxie
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Arcanine @ Life Orb
+Ability: Intimidate
+Level: 65
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+Sceptile @ Sceptilite
+Ability: Overgrow
+Shiny: Yes
+Level: 66
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Leaf Storm
+- Dragon Pulse
+- Focus Blast
+- Earthquake
+
+=== TRAINER_CHAMPION_FIRST_SWAMPERT ===
+Name: TERRY
+Class: Champion Frlg
+Pic: Champion Rival Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 63
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- U-turn
+- Roost
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Rhyperior @ Assault Vest
+Ability: Solid Rock
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Arcanine @ Life Orb
+Ability: Intimidate
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+Exeggutor @ Sitrus Berry
+Ability: Harvest
+Level: 65
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+IVs: 0 Atk
+- Psychic
+- Giga Drain
+- Sleep Powder
+- Leech Seed
+
+Swampert @ Swampertite
+Ability: Torrent
+Shiny: Yes
+Level: 66
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Rain Dance
+- Waterfall
+- Earthquake
+- Ice Punch
 
 === TRAINER_LEADER_BROCK_REMATCH ===
 Name: BROCK

@@ -650,12 +650,18 @@
 #define TRAINER_PROF_ELM_SUPERBOSS                       644
 #define TRAINER_PROF_BIRCH_SUPERBOSS                     645
 #define TRAINER_PROF_ROWAN_FINAL_BOSS                    646
+#define TRAINER_CHAMPION_FIRST_TYPHLOSION               647
+#define TRAINER_CHAMPION_FIRST_MEGANIUM                 648
+#define TRAINER_CHAMPION_FIRST_FERALIGATR               649
+#define TRAINER_CHAMPION_FIRST_BLAZIKEN                 650
+#define TRAINER_CHAMPION_FIRST_SCEPTILE                 651
+#define TRAINER_CHAMPION_FIRST_SWAMPERT                 652
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      647
+#define TRAINERS_COUNT_FRLG                      653
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H
