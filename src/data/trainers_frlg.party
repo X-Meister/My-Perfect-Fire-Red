@@ -17983,16 +17983,6 @@ Music: Serious
 Double Battle: Yes
 AI: Smart Trainer / Ace Pokemon
 
-Tyranitar @ Tyranitarite
-Ability: Sand Stream
-Level: 74
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Dragon Dance
-- Rock Slide
-- Crunch
-- Protect
-
 Aerodactyl @ Covert Cloak
 Ability: Unnerve
 Level: 72
@@ -18041,6 +18031,16 @@ Adamant Nature
 - Rock Slide
 - High Horsepower
 - Ice Punch
+- Protect
+
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 74
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Rock Slide
+- Crunch
 - Protect
 
 === TRAINER_LEADER_MISTY_REMATCH ===
