@@ -520,10 +520,10 @@ MPFR_BerryMart5_Items:
 	end
 
 MPFR_Text_BerrySellerHello:
-	.string "I grow every kind of BERRY there is!\p"
+	.string "Welcome to the BERRY counter!\p"
 	.string "The more BADGES you earn, the more\n"
-	.string "of my rare ones I'll trust you with.$"
+	.string "rare BERRIES we can sell you.$"
 
 MPFR_Text_BerrySellerBye:
 	.string "Come back after your next BADGE.\n"
-	.string "I might have something new!$"
+	.string "We might have something new!$"
