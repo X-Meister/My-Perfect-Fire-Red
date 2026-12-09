@@ -5456,7 +5456,7 @@ Level: 49
 
 Rhyperior
 Ability: Solid Rock
-Level: 50
+Level: 49
 - Stone Edge
 - Earthquake
 - Megahorn
@@ -7360,8 +7360,8 @@ Level: 58
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
 - Close Combat
+- Facade
 - Knock Off
-- Stone Edge
 - Bullet Punch
 
 === TRAINER_ELITE_FOUR_AGATHA ===
@@ -7394,7 +7394,7 @@ Adamant Nature
 - Bonemerang
 - Swords Dance
 
-Cursola @ Eviolite
+Cursola @ Colbur Berry
 Ability: Perish Body
 Level: 59
 EVs: 252 HP / 252 SpA / 4 SpD
@@ -7623,7 +7623,7 @@ Level: 26
 - Thunderbolt
 - Grass Knot
 - Thunder Wave
-- Quick Attack
+- Volt Switch
 
 === TRAINER_LEADER_ERIKA ===
 Name: ERIKA
@@ -7635,6 +7635,14 @@ Items: Hyper Potion / Full Heal
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
+Vulpix
+Ability: Drought
+Level: 30
+- Flamethrower
+- Solar Beam
+- Will-O-Wisp
+- Quick Attack
+
 Jumpluff
 Ability: Chlorophyll
 Level: 30
@@ -7642,14 +7650,6 @@ Level: 30
 - Sleep Powder
 - Bullet Seed
 - Acrobatics
-
-Tangela
-Ability: Regenerator
-Level: 30
-- Giga Drain
-- Ancient Power
-- Stun Spore
-- Knock Off
 
 Sunflora
 Ability: Solar Power
@@ -15247,7 +15247,7 @@ Adamant Nature
 - Waterfall
 - Earthquake
 - Ice Punch
-- Rain Dance
+- Protect
 
 === TRAINER_PROF_OAK_SUPERBOSS ===
 Name: OAK
@@ -15902,7 +15902,7 @@ IVs: 0 Atk
 - Leaf Storm
 - Dragon Pulse
 - Focus Blast
-- Earthquake
+- Giga Drain
 
 === TRAINER_CHAMPION_FIRST_SWAMPERT ===
 Name: TERRY
@@ -15986,6 +15986,16 @@ Music: Serious
 Double Battle: Yes
 AI: Smart Trainer / Ace Pokemon
 
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 74
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Rock Slide
+- Crunch
+- Protect
+
 Aerodactyl @ Covert Cloak
 Ability: Unnerve
 Level: 72
@@ -16034,16 +16044,6 @@ Adamant Nature
 - Rock Slide
 - High Horsepower
 - Ice Punch
-- Protect
-
-Tyranitar @ Tyranitarite
-Ability: Sand Stream
-Level: 74
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Dragon Dance
-- Rock Slide
-- Crunch
 - Protect
 
 === TRAINER_LEADER_MISTY_REMATCH ===
@@ -16300,9 +16300,9 @@ Ability: Intimidate
 Level: 70
 EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
+- Toxic Spikes
 - Barb Barrage
 - Throat Chop
-- Taunt
 - Protect
 
 Muk-Alola @ Black Sludge
