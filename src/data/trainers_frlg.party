@@ -6509,55 +6509,32 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rapid Spin
 - Rain Dance
 
-=== TRAINER_COOLTRAINER_PAUL ===
-Name: PAUL
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
-Gender: Male
-Music: Serious
-Items: Full Restore
-Double Battle: No
+=== TRAINER_ROCKET_JESSIE_MT_MOON ===
+Name: JESSIE
+Class: Team Rocket Frlg
+Pic: Jessie Frlg
+Gender: Female
+Music: Dangerous
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Slowpoke
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Headbutt
-- Confusion
-- Water Gun
-- Disable
-
-Shellder
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Aurora Beam
-- Clamp
-- Supersonic
+Ekans
+Ability: Intimidate
+Level: 13
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Wrap
+- Poison Sting
+- Bite
 - Leer
 
-Kingler
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
-- Stomp
-- Mud Shot
-- Bubble
-
-Starmie
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Bubble Beam
-- Swift
-- Recover
-- Rapid Spin
-
-Golduck
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Confusion
+Meowth
+Ability: Pickup
+Level: 12
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Fake Out
 - Scratch
-- Screech
-- Disable
+- Bite
+- Growl
 
 === TRAINER_COOLTRAINER_ROLANDO ===
 Name: ROLANDO
@@ -6609,155 +6586,84 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Smokescreen
 - Scary Face
 
-=== TRAINER_COOLTRAINER_GILBERT ===
-Name: GILBERT
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
+=== TRAINER_ROCKET_JAMES_MT_MOON ===
+Name: JAMES
+Class: Team Rocket Frlg
+Pic: James Frlg
 Gender: Male
-Music: Serious
-Items: Hyper Potion
-Double Battle: No
+Music: Dangerous
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Wing Attack
-- Feather Dance
-- Whirlwind
-- Quick Attack
+Koffing
+Ability: Levitate
+Level: 13
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Tackle
+- Smog
+- Poison Gas
+- Smokescreen
 
-Fearow
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Drill Peck
-- Mirror Move
-- Pursuit
-- Leer
+Magikarp
+Ability: Swift Swim
+Level: 10
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Splash
+- Tackle
 
-Persian
-Level: 42
+=== TRAINER_ROCKET_JESSIE_HIDEOUT ===
+Name: JESSIE
+Class: Team Rocket Frlg
+Pic: Jessie Frlg
+Gender: Female
+Music: Dangerous
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Arbok
+Ability: Intimidate
+Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Pay Day
-- Faint Attack
+- Poison Fang
+- Bite
+- Glare
 - Screech
+
+Meowth
+Ability: Technician
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fake Out
 - Bite
-
-Lickitung
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slam
-- Disable
-- Wrap
-- Supersonic
-
-Tauros
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Attack
-- Scary Face
-- Swagger
-- Tail Whip
-
-=== TRAINER_COOLTRAINER_OWEN ===
-Name: OWEN
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
-Gender: Male
-Music: Serious
-Items: Hyper Potion
-Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
-
-Nidorino
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Scratch
-- Poison Sting
-- Double Kick
-- Bite
-
-Nidorina
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Attack
-- Poison Sting
-- Double Kick
-- Leer
-
-Raticate
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Super Fang
-- Pursuit
-- Scary Face
-- Quick Attack
-
-Sandslash
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Fury Swipes
-- Swift
-- Slash
-- Poison Sting
+- Pay Day
 
-Rhyhorn
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Scary Face
-- Stomp
-- Tail Whip
-
-=== TRAINER_COOLTRAINER_BERKE ===
-Name: BERKE
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
+=== TRAINER_ROCKET_JAMES_HIDEOUT ===
+Name: JAMES
+Class: Team Rocket Frlg
+Pic: James Frlg
 Gender: Male
-Music: Serious
-Items: Full Restore
-Double Battle: No
+Music: Dangerous
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Seel
-Level: 42
+Weezing
+Ability: Levitate
+Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Take Down
-- Aurora Beam
-- Icy Wind
-- Growl
+- Sludge
+- Clear Smog
+- Will-O-Wisp
+- Smokescreen
 
-Graveler
-Level: 42
+Weepinbell
+Ability: Chlorophyll
+Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Rock Blast
-- Magnitude
-- Rock Throw
-- Mud Sport
-
-Kingler
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
-- Stomp
-- Mud Shot
-- Bubble
-
-Onix
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slam
-- Sandstorm
-- Dragon Breath
-- Rock Throw
-
-Cloyster
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Spike Cannon
-- Aurora Beam
-- Supersonic
-- Protect
+- Razor Leaf
+- Sleep Powder
+- Poison Powder
+- Wrap
 
 === TRAINER_COOLTRAINER_YUJI ===
 Name: YUJI
@@ -7000,55 +6906,32 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Soft Boiled
 - Minimize
 
-=== TRAINER_COOLTRAINER_SHANNON ===
-Name: SHANNON
-Class: Cooltrainer Frlg
-Pic: Cooltrainer F Frlg
-Gender: Male
-Music: Serious
-Items: Full Restore
-Double Battle: No
+=== TRAINER_ROCKET_JESSIE_TOWER ===
+Name: JESSIE
+Class: Team Rocket Frlg
+Pic: Jessie Frlg
+Gender: Female
+Music: Dangerous
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Beedrill
-Level: 42
+Arbok
+Ability: Intimidate
+Level: 29
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Pin Missile
-- Twineedle
-- Agility
-- Pursuit
+- Poison Fang
+- Bite
+- Glare
+- Dig
 
-Butterfree
-Level: 42
+Wobbuffet
+Ability: Shadow Tag
+Level: 28
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Counter
+- Mirror Coat
 - Safeguard
-- Psybeam
-- Gust
-- Supersonic
-
-Parasect
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Spore
-- Leech Life
-- Slash
-- Growth
-
-Venonat
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Psybeam
-- Stun Spore
-- Leech Life
-- Disable
-
-Venomoth
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Psybeam
-- Gust
-- Supersonic
-- Leech Life
+- Destiny Bond
 
 === TRAINER_COOLTRAINER_NAOMI ===
 Name: NAOMI
@@ -7100,155 +6983,104 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Confuse Ray
 - Fire Spin
 
-=== TRAINER_COOLTRAINER_BROOKE ===
-Name: BROOKE
-Class: Cooltrainer Frlg
-Pic: Cooltrainer F Frlg
+=== TRAINER_ROCKET_JAMES_TOWER ===
+Name: JAMES
+Class: Team Rocket Frlg
+Pic: James Frlg
 Gender: Male
-Music: Serious
-Items: Full Restore
-Double Battle: No
+Music: Dangerous
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Tangela
-Level: 42
+Weezing
+Ability: Levitate
+Level: 29
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Slam
-- Bind
-- Mega Drain
-- Ingrain
+- Sludge
+- Will-O-Wisp
+- Haze
+- Smokescreen
 
-Gloom
-Level: 42
+Gyarados
+Ability: Intimidate
+Level: 28
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Acid
-- Moonlight
-- Sleep Powder
-- Stun Spore
-
-Vileplume
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Mega Drain
-- Acid
-- Stun Spore
-- Aromatherapy
-
-Ivysaur
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Sweet Scent
-- Growl
-- Leech Seed
-
-Venusaur
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Razor Leaf
-- Growth
-- Sleep Powder
-- Poison Powder
-
-=== TRAINER_COOLTRAINER_AUSTINA ===
-Name: AUSTINA
-Class: Cooltrainer Frlg
-Pic: Cooltrainer F Frlg
-Gender: Male
-Music: Serious
-Items: Full Restore
-Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
-
-Rhyhorn
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Drill
-- Rock Blast
-- Scary Face
-- Stomp
-
-Nidorina
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Double Kick
-- Fury Swipes
 - Bite
-- Flatter
-
-Nidoqueen
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Body Slam
-- Double Kick
-- Bite
-- Growl
-
-Nidorino
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Attack
-- Poison Sting
-- Focus Energy
+- Aqua Tail
+- Ice Fang
 - Leer
 
-Nidoking
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thrash
-- Double Kick
-- Poison Sting
-- Peck
-
-=== TRAINER_COOLTRAINER_JULIE ===
-Name: JULIE
-Class: Cooltrainer Frlg
-Pic: Cooltrainer F Frlg
-Gender: Male
-Music: Serious
-Items: Hyper Potion
-Double Battle: No
+=== TRAINER_ROCKET_JESSIE_SILPH ===
+Name: JESSIE
+Class: Team Rocket Frlg
+Pic: Jessie Frlg
+Gender: Female
+Music: Dangerous
+Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Persian
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Swipes
-- Bite
-- Screech
-- Faint Attack
+Seviper @ Black Sludge
+Ability: Shed Skin
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Poison Tail
+- Night Slash
+- Glare
+- Haze
 
-Ninetales
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Wobbuffet @ Sitrus Berry
+Ability: Shadow Tag
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Counter
+- Mirror Coat
+- Encore
+- Destiny Bond
+
+Arbok @ Poison Barb
+Ability: Intimidate
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Poison Fang
+- Crunch
+- Glare
+- Earthquake
+
+=== TRAINER_ROCKET_JAMES_SILPH ===
+Name: JAMES
+Class: Team Rocket Frlg
+Pic: James Frlg
+Gender: Male
+Music: Dangerous
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Victreebel @ Miracle Seed
+Ability: Chlorophyll
+Level: 36
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Leaf Blade
+- Sludge Bomb
+- Sleep Powder
+- Knock Off
+
+Gyarados @ Mystic Water
+Ability: Intimidate
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Dragon Dance
+
+Weezing @ Rocky Helmet
+Ability: Levitate
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Sludge Bomb
+- Will-O-Wisp
 - Flamethrower
-- Will O Wisp
-- Confuse Ray
-- Grudge
-
-Rapidash
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Fury Attack
-- Fire Spin
-- Take Down
-- Agility
-
-Pikachu
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thunderbolt
-- Thunder Wave
-- Double Team
-- Quick Attack
-
-Raichu
-Level: 42
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thunder
-- Thunder Wave
-- Slam
-- Double Team
+- Pain Split
 
 === TRAINER_ELITE_FOUR_LORELEI ===
 Name: LORELEI
@@ -7938,35 +7770,89 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Agility
 - Thunder Wave
 
-=== TRAINER_GENTLEMAN_NORTON ===
-Name: NORTON
-Class: Gentleman Frlg
-Pic: Gentleman Frlg
+=== TRAINER_ROCKET_JESSIE_INSPECTION ===
+Name: JESSIE
+Class: Team Rocket Frlg
+Pic: Jessie Frlg
+Gender: Female
+Music: Dangerous
+Double Battle: Yes
+AI: Smart Trainer
+
+Meowth @ Rocket Ball
+Ability: Technician
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fake Out
+- Feint
+- Bite
+- U-turn
+
+Seviper @ Black Sludge
+Ability: Infiltrator
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Poison Jab
+- Night Slash
+- Glare
+- Earthquake
+
+Arbok @ Sitrus Berry
+Ability: Intimidate
+Level: 61
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Gunk Shot
+- Sucker Punch
+- Glare
+- Protect
+
+=== TRAINER_ROCKET_JAMES_INSPECTION ===
+Name: JAMES
+Class: Team Rocket Frlg
+Pic: James Frlg
 Gender: Male
-Music: Serious
-Double Battle: No
-AI: Check Bad Move
+Music: Dangerous
+Double Battle: Yes
+AI: Smart Trainer
 
-Persian
-Level: 48
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Victreebel @ Life Orb
+Ability: Chlorophyll
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Leaf Storm
+- Sludge Bomb
+- Sleep Powder
+- Weather Ball
 
-=== TRAINER_GENTLEMAN_WALTER ===
-Name: WALTER
-Class: Gentleman Frlg
-Pic: Gentleman Frlg
-Gender: Male
-Music: Serious
-Double Battle: No
-AI: Check Bad Move
+Weezing @ Covert Cloak
+Ability: Levitate
+Level: 61
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Sludge Bomb
+- Will-O-Wisp
+- Fire Blast
+- Protect
 
-Growlithe
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Ponyta
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Gyarados @ Leftovers
+Ability: Intimidate
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Waterfall
+- Crunch
+- Protect
 
 === TRAINER_RIVAL_SS_ANNE_SQUIRTLE ===
 Name: TERRY
