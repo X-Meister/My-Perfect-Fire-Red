@@ -2,6 +2,7 @@ PokemonTower_7F_Frlg_MapScripts::
 	.byte 0
 
 PokemonTower_7F_EventScript_MrFuji::
+	goto_if_not_defeated TRAINER_ROCKET_JESSIE_TOWER, MPFR_EventScript_JJTower
 	lock
 	faceplayer
 	famechecker FAMECHECKER_MRFUJI, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005

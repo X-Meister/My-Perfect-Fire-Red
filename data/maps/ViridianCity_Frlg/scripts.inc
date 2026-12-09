@@ -1,6 +1,26 @@
 ViridianCity_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, ViridianCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, ViridianCity_OnFrame
 	.byte 0
+
+@ MPFR: Jessie & James "what now?" scene after Giovanni leaves the Gym
+ViridianCity_OnFrame::
+	map_script_2 VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 3, MPFR_EventScript_JJViridianScene
+	.2byte 0
+
+ViridianCity_EventScript_MpfrJJSetup::
+	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 1, ViridianCity_EventScript_MpfrJJTryPending
+	call_if_ne VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 3, ViridianCity_EventScript_MpfrJJHide
+	return
+
+ViridianCity_EventScript_MpfrJJTryPending::
+	goto_if_unset FLAG_BADGE08_GET, Common_EventScript_NopReturn
+	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 3
+	return
+
+ViridianCity_EventScript_MpfrJJHide::
+	setflag FLAG_TEMP_1
+	return
 
 ViridianCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_VIRIDIAN_CITY
@@ -8,6 +28,7 @@ ViridianCity_OnTransition::
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1, ViridianCity_EventScript_SetOldManStandingByRoad
 	call_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 2, ViridianCity_EventScript_SetOldManNormal
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 0, ViridianCity_EventScript_TryUnlockGym
+	call ViridianCity_EventScript_MpfrJJSetup
 	end
 
 ViridianCity_EventScript_SetOldManNormal::
@@ -81,7 +102,7 @@ ViridianCity_EventScript_Boy::
 ViridianCity_EventScript_OldMan::
 	lock
 	faceplayer
-	goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 1, ViridianCity_EventScript_OldManGymLeaderReturned
+	goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 1, ViridianCity_EventScript_OldManGymLeaderReturned
 	msgbox ViridianCity_Text_GymClosedWonderWhoLeaderIs
 	closemessage
 	applymovement LOCALID_VIRIDIAN_OLD_MAN, Common_Movement_FaceOriginalDirection
