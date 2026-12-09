@@ -277,7 +277,12 @@ ViridianCity_Text_ExplainCaterpieWeedle::
 	.string "CATERPIE has no poison,\n"
 	.string "but WEEDLE does.\p"
 	.string "Watch that your POKéMON aren't\n"
-	.string "stabbed by WEEDLE's POISON STING.$"
+	.string "stabbed by WEEDLE's POISON STING.\p"
+	.string "But lately I've spotted other\n"
+	.string "bug POKéMON in VIRIDIAN FOREST.\p"
+	.string "Ones I've never seen before in\n"
+	.string "my whole life!\p"
+	.string "Where did they all come from?$"
 
 ViridianCity_Text_GrandpaHasntHadCoffeeYet::
 	.string "Oh, Grandpa!\n"
