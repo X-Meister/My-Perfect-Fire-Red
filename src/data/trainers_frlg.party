@@ -1638,15 +1638,6 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move
 
-Arcanine
-Ability: Intimidate
-Level: 44
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Flare Blitz
-- Play Rough
-- Agility
-- Extreme Speed
-
 Torkoal
 Ability: Drought
 Level: 45
@@ -1655,6 +1646,15 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Body Slam
 - Curse
 - Smog
+
+Arcanine
+Ability: Intimidate
+Level: 44
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Flare Blitz
+- Play Rough
+- Agility
+- Extreme Speed
 
 === TRAINER_SUPER_NERD_ZAC ===
 Name: ZAC
@@ -4189,10 +4189,10 @@ Mantine
 Ability: Water Absorb
 Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Ice Beam
+- Agility
 - Hydro Pump
 - Air Slash
-- Psybeam
-- Agility
 
 === TRAINER_TAMER_COLE ===
 Name: COLE
@@ -4207,10 +4207,10 @@ Ursaring @ Flame Orb
 Ability: Guts
 Level: 45
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Slash
+- Facade
 - Play Rough
 - Lick
-- Covet
+- Slash
 
 Tauros
 Ability: Intimidate
@@ -7801,7 +7801,7 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Plusle
-Level: 22
+Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Helping Hand
 - Spark
@@ -7809,7 +7809,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 
 Minun
-Level: 22
+Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Helping Hand
 - Spark
