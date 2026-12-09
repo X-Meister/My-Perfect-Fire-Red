@@ -8380,57 +8380,57 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot @ Heavy-Duty Boots
-Ability: Big Pecks
+Swellow @ Flame Orb
+Ability: Guts
 Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+- Facade
 - Brave Bird
-- Double-Edge
 - U-turn
-- Roost
+- Quick Attack
 
-Alakazam @ Life Orb
-Ability: Magic Guard
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 63
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Psychic
-- Shadow Ball
-- Focus Blast
-- Dazzling Gleam
+- Moonblast
+- Thunderbolt
+- Trick
 
-Rhyperior @ Assault Vest
+Aggron @ Leftovers
+Ability: Sturdy
+Level: 64
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Stealth Rock
+- Heavy Slam
+- Earthquake
+- Roar
+
+Camerupt @ Leftovers
 Ability: Solid Rock
 Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Stone Edge
-- Earthquake
-- Megahorn
-- Ice Punch
-
-Arcanine @ Life Orb
-Ability: Intimidate
-Level: 64
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Flare Blitz
-- Extreme Speed
-- Wild Charge
-- Morning Sun
-
-Exeggutor @ Sitrus Berry
-Ability: Harvest
-Level: 65
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
 IVs: 0 Atk
-- Psychic
-- Giga Drain
-- Sleep Powder
-- Leech Seed
+- Earth Power
+- Flamethrower
+- Stealth Rock
+- Yawn
+
+Shiftry @ Life Orb
+Ability: Chlorophyll
+Level: 65
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Leaf Blade
+- Knock Off
+- Sucker Punch
+- Low Kick
 
 Blastoise @ Blastoisinite
 Ability: Torrent
@@ -8454,62 +8454,64 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot @ Heavy-Duty Boots
-Ability: Big Pecks
+Swellow @ Flame Orb
+Ability: Guts
 Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+- Facade
 - Brave Bird
-- Double-Edge
 - U-turn
-- Roost
+- Quick Attack
 
-Alakazam @ Life Orb
-Ability: Magic Guard
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 63
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Psychic
-- Shadow Ball
-- Focus Blast
-- Dazzling Gleam
+- Moonblast
+- Thunderbolt
+- Trick
 
-Rhyperior @ Assault Vest
+Aggron @ Leftovers
+Ability: Sturdy
+Level: 64
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Stealth Rock
+- Heavy Slam
+- Earthquake
+- Roar
+
+Camerupt @ Leftovers
 Ability: Solid Rock
 Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Stone Edge
-- Earthquake
-- Megahorn
-- Ice Punch
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Earth Power
+- Flamethrower
+- Stealth Rock
+- Yawn
 
-Gyarados @ Lum Berry
-Ability: Moxie
-Level: 64
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Dragon Dance
-- Waterfall
-- Earthquake
-- Ice Fang
-
-Arcanine @ Life Orb
-Ability: Intimidate
+Milotic @ Leftovers
+Ability: Marvel Scale
 Level: 65
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Flare Blitz
-- Extreme Speed
-- Wild Charge
-- Morning Sun
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Scald
+- Ice Beam
+- Recover
+- Haze
 
 Venusaur @ Venusaurite
 Ability: Chlorophyll
 Shiny: Yes
 Level: 66
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
 IVs: 0 Atk
 - Giga Drain
@@ -8527,57 +8529,57 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot @ Heavy-Duty Boots
-Ability: Big Pecks
+Swellow @ Flame Orb
+Ability: Guts
 Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+- Facade
 - Brave Bird
-- Double-Edge
 - U-turn
-- Roost
+- Quick Attack
 
-Alakazam @ Life Orb
-Ability: Magic Guard
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 63
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Psychic
-- Shadow Ball
-- Focus Blast
-- Dazzling Gleam
+- Moonblast
+- Thunderbolt
+- Trick
 
-Rhyperior @ Assault Vest
-Ability: Solid Rock
+Aggron @ Leftovers
+Ability: Sturdy
 Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Stone Edge
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Stealth Rock
+- Heavy Slam
 - Earthquake
-- Megahorn
-- Ice Punch
+- Roar
 
-Exeggutor @ Sitrus Berry
-Ability: Harvest
+Shiftry @ Life Orb
+Ability: Chlorophyll
 Level: 64
-EVs: 252 HP / 252 SpA / 4 SpD
-Modest Nature
-IVs: 0 Atk
-- Psychic
-- Giga Drain
-- Sleep Powder
-- Leech Seed
-
-Gyarados @ Lum Berry
-Ability: Moxie
-Level: 65
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
-- Dragon Dance
-- Waterfall
-- Earthquake
-- Ice Fang
+- Leaf Blade
+- Knock Off
+- Sucker Punch
+- Low Kick
+
+Milotic @ Leftovers
+Ability: Marvel Scale
+Level: 65
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Scald
+- Ice Beam
+- Recover
+- Haze
 
 Charizard @ Charizardite X
 Ability: Blaze
@@ -15554,9 +15556,9 @@ Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Brave Bird
-- Double-Edge
 - U-turn
 - Roost
+- Double-Edge
 
 Alakazam @ Life Orb
 Ability: Magic Guard
@@ -15572,7 +15574,7 @@ IVs: 0 Atk
 Rhyperior @ Assault Vest
 Ability: Solid Rock
 Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
+EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
 - Stone Edge
 - Earthquake
@@ -15582,7 +15584,7 @@ Adamant Nature
 Exeggutor @ Sitrus Berry
 Ability: Harvest
 Level: 64
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
 IVs: 0 Atk
 - Psychic
@@ -15591,7 +15593,7 @@ IVs: 0 Atk
 - Leech Seed
 
 Gyarados @ Lum Berry
-Ability: Moxie
+Ability: Intimidate
 Level: 65
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
@@ -15628,9 +15630,9 @@ Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Brave Bird
-- Double-Edge
 - U-turn
 - Roost
+- Double-Edge
 
 Alakazam @ Life Orb
 Ability: Magic Guard
@@ -15646,7 +15648,7 @@ IVs: 0 Atk
 Rhyperior @ Assault Vest
 Ability: Solid Rock
 Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
+EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
 - Stone Edge
 - Earthquake
@@ -15654,7 +15656,7 @@ Adamant Nature
 - Ice Punch
 
 Gyarados @ Lum Berry
-Ability: Moxie
+Ability: Intimidate
 Level: 64
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
@@ -15677,11 +15679,11 @@ Meganium @ Meganiumite
 Ability: Overgrow
 Shiny: Yes
 Level: 66
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
 IVs: 0 Atk
-- Solar Beam
-- Weather Ball
+- Giga Drain
+- Dazzling Gleam
 - Earth Power
 - Synthesis
 
@@ -15701,9 +15703,9 @@ Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Brave Bird
-- Double-Edge
 - U-turn
 - Roost
+- Double-Edge
 
 Alakazam @ Life Orb
 Ability: Magic Guard
@@ -15719,7 +15721,7 @@ IVs: 0 Atk
 Rhyperior @ Assault Vest
 Ability: Solid Rock
 Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
+EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
 - Stone Edge
 - Earthquake
@@ -15739,7 +15741,7 @@ Adamant Nature
 Exeggutor @ Sitrus Berry
 Ability: Harvest
 Level: 65
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
 IVs: 0 Atk
 - Psychic
@@ -15755,7 +15757,7 @@ EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Dragon Dance
 - Liquidation
-- Double-Edge
+- Ice Punch
 - Crunch
 
 === TRAINER_CHAMPION_FIRST_BLAZIKEN ===
@@ -15768,68 +15770,69 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot @ Heavy-Duty Boots
-Ability: Big Pecks
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
 Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Brave Bird
-- Double-Edge
 - U-turn
+- Taunt
 - Roost
 
-Alakazam @ Life Orb
-Ability: Magic Guard
+Espeon @ Life Orb
+Ability: Magic Bounce
 Level: 63
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Psychic
-- Shadow Ball
-- Focus Blast
 - Dazzling Gleam
+- Shadow Ball
+- Morning Sun
 
-Rhyperior @ Assault Vest
-Ability: Solid Rock
+Donphan @ Leftovers
+Ability: Sturdy
 Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Stone Edge
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Stealth Rock
 - Earthquake
-- Megahorn
-- Ice Punch
+- Knock Off
+- Rapid Spin
 
-Exeggutor @ Sitrus Berry
-Ability: Harvest
+Bellossom @ Leftovers
+Ability: Chlorophyll
 Level: 64
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
+- Giga Drain
+- Moonblast
+- Sleep Powder
+- Strength Sap
+
+Kingdra @ Choice Specs
+Ability: Sniper
+Level: 65
+EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
 IVs: 0 Atk
-- Psychic
-- Giga Drain
-- Sleep Powder
-- Leech Seed
-
-Gyarados @ Lum Berry
-Ability: Moxie
-Level: 65
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Dragon Dance
-- Waterfall
-- Earthquake
-- Ice Fang
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Dragon Pulse
 
 Blaziken @ Blazikenite
-Ability: Blaze
+Ability: Speed Boost
 Shiny: Yes
 Level: 66
 EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
 - Protect
+- Swords Dance
 - Flare Blitz
 - Close Combat
-- Knock Off
 
 === TRAINER_CHAMPION_FIRST_SCEPTILE ===
 Name: TERRY
@@ -15841,56 +15844,57 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot @ Heavy-Duty Boots
-Ability: Big Pecks
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
 Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Brave Bird
-- Double-Edge
 - U-turn
+- Taunt
 - Roost
 
-Alakazam @ Life Orb
-Ability: Magic Guard
+Espeon @ Life Orb
+Ability: Magic Bounce
 Level: 63
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Psychic
-- Shadow Ball
-- Focus Blast
 - Dazzling Gleam
+- Shadow Ball
+- Morning Sun
 
-Rhyperior @ Assault Vest
-Ability: Solid Rock
+Donphan @ Leftovers
+Ability: Sturdy
 Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Stone Edge
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Stealth Rock
 - Earthquake
-- Megahorn
-- Ice Punch
+- Knock Off
+- Rapid Spin
 
-Gyarados @ Lum Berry
-Ability: Moxie
+Houndoom @ Life Orb
+Ability: Flash Fire
 Level: 64
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Dragon Dance
-- Waterfall
-- Earthquake
-- Ice Fang
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Nasty Plot
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
 
-Arcanine @ Life Orb
-Ability: Intimidate
+Azumarill @ Sitrus Berry
+Ability: Huge Power
 Level: 65
 EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
-- Flare Blitz
-- Extreme Speed
-- Wild Charge
-- Morning Sun
+- Belly Drum
+- Aqua Jet
+- Play Rough
+- Liquidation
 
 Sceptile @ Sceptilite
 Ability: Overgrow
@@ -15901,7 +15905,7 @@ Timid Nature
 IVs: 0 Atk
 - Leaf Storm
 - Dragon Pulse
-- Focus Blast
+- Earth Power
 - Giga Drain
 
 === TRAINER_CHAMPION_FIRST_SWAMPERT ===
@@ -15914,57 +15918,58 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Pidgeot @ Heavy-Duty Boots
-Ability: Big Pecks
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
 Level: 63
 EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
 - Brave Bird
-- Double-Edge
 - U-turn
+- Taunt
 - Roost
 
-Alakazam @ Life Orb
-Ability: Magic Guard
+Espeon @ Life Orb
+Ability: Magic Bounce
 Level: 63
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 IVs: 0 Atk
 - Psychic
-- Shadow Ball
-- Focus Blast
 - Dazzling Gleam
-
-Rhyperior @ Assault Vest
-Ability: Solid Rock
-Level: 64
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Stone Edge
-- Earthquake
-- Megahorn
-- Ice Punch
-
-Arcanine @ Life Orb
-Ability: Intimidate
-Level: 64
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Flare Blitz
-- Extreme Speed
-- Wild Charge
+- Shadow Ball
 - Morning Sun
 
-Exeggutor @ Sitrus Berry
-Ability: Harvest
-Level: 65
-EVs: 252 HP / 252 SpA / 4 SpD
-Modest Nature
+Donphan @ Leftovers
+Ability: Sturdy
+Level: 64
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Stealth Rock
+- Earthquake
+- Knock Off
+- Rapid Spin
+
+Houndoom @ Life Orb
+Ability: Flash Fire
+Level: 64
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
 IVs: 0 Atk
-- Psychic
+- Nasty Plot
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+
+Bellossom @ Leftovers
+Ability: Chlorophyll
+Level: 65
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+IVs: 0 Atk
 - Giga Drain
+- Moonblast
 - Sleep Powder
-- Leech Seed
+- Strength Sap
 
 Swampert @ Swampertite
 Ability: Torrent
