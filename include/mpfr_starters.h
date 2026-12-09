@@ -15,5 +15,6 @@ enum MpfrStarterRegion
 
 u16 GetMpfrStarterSpecies(void);
 void RemapRivalStarterLineInParty(struct Pokemon *party, u16 trainerId);
+u16 MpfrGetRivalRegionPartyTrainerId(u16 trainerId);
 
 #endif // GUARD_MPFR_STARTERS_H

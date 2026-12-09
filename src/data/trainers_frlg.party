@@ -4822,8 +4822,10 @@ Squirtle
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Tail Whip
+- Water Gun
+- Bite
+- Withdraw
+- Rapid Spin
 
 === TRAINER_RIVAL_OAKS_LAB_BULBASAUR ===
 Name: TERRY
@@ -4838,8 +4840,10 @@ Bulbasaur
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Growl
+- Vine Whip
+- Leech Seed
+- Sleep Powder
+- Poison Powder
 
 === TRAINER_RIVAL_OAKS_LAB_CHARMANDER ===
 Name: TERRY
@@ -4854,7 +4858,9 @@ Charmander
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Ember
 - Scratch
+- Metal Claw
 - Growl
 
 === TRAINER_RIVAL_ROUTE22_EARLY_SQUIRTLE ===
@@ -4866,18 +4872,22 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgey
+Taillow
 Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Sand Attack
+- Wing Attack
+- Quick Attack
+- Focus Energy
+- Growl
 
 Squirtle
 Shiny: Yes
 Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Tail Whip
+- Water Gun
+- Bite
+- Withdraw
+- Rapid Spin
 
 === TRAINER_RIVAL_ROUTE22_EARLY_BULBASAUR ===
 Name: TERRY
@@ -4888,18 +4898,22 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgey
+Taillow
 Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Sand Attack
+- Wing Attack
+- Quick Attack
+- Focus Energy
+- Growl
 
 Bulbasaur
 Shiny: Yes
 Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Growl
+- Vine Whip
+- Leech Seed
+- Sleep Powder
+- Poison Powder
 
 === TRAINER_RIVAL_ROUTE22_EARLY_CHARMANDER ===
 Name: TERRY
@@ -4910,17 +4924,21 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgey
+Taillow
 Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Sand Attack
+- Wing Attack
+- Quick Attack
+- Focus Energy
+- Growl
 
 Charmander
 Shiny: Yes
 Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Ember
 - Scratch
+- Metal Claw
 - Growl
 
 === TRAINER_RIVAL_CERULEAN_SQUIRTLE ===
@@ -4932,34 +4950,38 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Taillow
 Level: 17
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Sand Attack
-- Gust
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
 - Quick Attack
+- Focus Energy
+- Growl
 
-Abra
+Ralts
 Level: 16
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Disarming Voice
+- Double Team
 - Teleport
 
-Rattata
+Aron
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Tail Whip
-- Quick Attack
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Metal Claw
+- Headbutt
+- Protect
 
-Squirtle
+Wartortle
 Shiny: Yes
 Level: 18
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Tackle
-- Tail Whip
-- Withdraw
-- Water Gun
+- Water Pulse
+- Bite
+- Rapid Spin
+- Protect
 
 === TRAINER_RIVAL_CERULEAN_BULBASAUR ===
 Name: TERRY
@@ -4970,33 +4992,37 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Taillow
 Level: 17
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Sand Attack
-- Gust
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
 - Quick Attack
+- Focus Energy
+- Growl
 
-Abra
+Ralts
 Level: 16
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Disarming Voice
+- Double Team
 - Teleport
 
-Rattata
+Aron
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Tail Whip
-- Quick Attack
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Metal Claw
+- Headbutt
+- Protect
 
-Bulbasaur
+Ivysaur
 Shiny: Yes
 Level: 18
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Razor Leaf
+- Sludge
 - Sleep Powder
-- Poison Powder
-- Vine Whip
 - Leech Seed
 
 === TRAINER_RIVAL_CERULEAN_CHARMANDER ===
@@ -5008,34 +5034,38 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Taillow
 Level: 17
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Sand Attack
-- Gust
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
 - Quick Attack
+- Focus Energy
+- Growl
 
-Abra
+Ralts
 Level: 16
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Disarming Voice
+- Double Team
 - Teleport
 
-Rattata
+Aron
 Level: 15
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Tackle
-- Tail Whip
-- Quick Attack
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Metal Claw
+- Headbutt
+- Protect
 
-Charmander
+Charmeleon
 Shiny: Yes
 Level: 18
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Metal Claw
-- Ember
-- Growl
-- Scratch
+- Flame Burst
+- Dragon Rage
+- Slash
+- Smokescreen
 
 === TRAINER_SCIENTIST_TED ===
 Name: TED
@@ -7947,22 +7977,38 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Taillow
 Level: 19
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Focus Energy
+- Growl
 
-Raticate
-Level: 16
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Kadabra
+Kirlia
 Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Draining Kiss
+- Calm Mind
+- Reflect
+
+Aron
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Metal Claw
+- Headbutt
+- Protect
 
 Wartortle
 Shiny: Yes
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Bite
+- Rapid Spin
+- Protect
 
 === TRAINER_RIVAL_SS_ANNE_BULBASAUR ===
 Name: TERRY
@@ -7973,22 +8019,38 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Taillow
 Level: 19
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Focus Energy
+- Growl
 
-Raticate
-Level: 16
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Kadabra
+Kirlia
 Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Draining Kiss
+- Calm Mind
+- Reflect
+
+Aron
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Metal Claw
+- Headbutt
+- Protect
 
 Ivysaur
 Shiny: Yes
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Razor Leaf
+- Sludge
+- Sleep Powder
+- Leech Seed
 
 === TRAINER_RIVAL_SS_ANNE_CHARMANDER ===
 Name: TERRY
@@ -7999,22 +8061,38 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Taillow
 Level: 19
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Focus Energy
+- Growl
 
-Raticate
-Level: 16
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Kadabra
+Kirlia
 Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Draining Kiss
+- Calm Mind
+- Reflect
+
+Aron
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Metal Claw
+- Headbutt
+- Protect
 
 Charmeleon
 Shiny: Yes
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Burst
+- Dragon Rage
+- Slash
+- Smokescreen
 
 === TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE ===
 Name: TERRY
@@ -8025,26 +8103,46 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Swellow
 Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Aerial Ace
+- Facade
+- U-turn
+- Quick Attack
 
-Growlithe
+Numel
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Burst
+- Magnitude
+- Focus Energy
+- Yawn
 
-Exeggcute
+Lairon
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Slide
+- Iron Head
+- Bulldoze
+- Protect
 
-Kadabra
+Kirlia
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Draining Kiss
+- Calm Mind
+- Reflect
 
 Wartortle
 Shiny: Yes
 Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Bite
+- Rapid Spin
+- Protect
 
 === TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR ===
 Name: TERRY
@@ -8055,26 +8153,46 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Swellow
 Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Aerial Ace
+- Facade
+- U-turn
+- Quick Attack
 
-Gyarados
+Numel
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Burst
+- Magnitude
+- Focus Energy
+- Yawn
 
-Growlithe
+Lairon
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Slide
+- Iron Head
+- Bulldoze
+- Protect
 
-Kadabra
+Kirlia
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Draining Kiss
+- Calm Mind
+- Reflect
 
 Ivysaur
 Shiny: Yes
 Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Razor Leaf
+- Sludge
+- Sleep Powder
+- Leech Seed
 
 === TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER ===
 Name: TERRY
@@ -8085,26 +8203,46 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeotto
+Swellow
 Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Aerial Ace
+- Facade
+- U-turn
+- Quick Attack
 
-Exeggcute
+Nuzleaf
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Razor Leaf
+- Feint Attack
+- Growth
+- Fake Out
 
-Gyarados
+Lairon
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Slide
+- Iron Head
+- Bulldoze
+- Protect
 
-Kadabra
+Kirlia
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Draining Kiss
+- Calm Mind
+- Reflect
 
 Charmeleon
 Shiny: Yes
 Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Burst
+- Dragon Rage
+- Slash
+- Smokescreen
 
 === TRAINER_RIVAL_SILPH_SQUIRTLE ===
 Name: TERRY
@@ -8115,26 +8253,50 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeot
+Swellow @ Flame Orb
+Ability: Guts
 Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Aerial Ace
+- Facade
+- U-turn
+- Quick Attack
 
-Growlithe
+Camerupt @ Leftovers
+Ability: Solid Rock
 Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earth Power
+- Flamethrower
+- Rock Slide
+- Yawn
 
-Exeggcute
+Lairon
 Level: 35
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Slide
+- Iron Head
+- Bulldoze
+- Protect
 
-Alakazam
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 35
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Moonblast
+- Thunderbolt
+- Calm Mind
 
-Blastoise
+Blastoise @ Blastoisinite
+Ability: Torrent
 Shiny: Yes
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Water Pulse
+- Dark Pulse
+- Aura Sphere
+- Shell Smash
 
 === TRAINER_RIVAL_SILPH_BULBASAUR ===
 Name: TERRY
@@ -8145,26 +8307,50 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeot
+Swellow @ Flame Orb
+Ability: Guts
 Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Aerial Ace
+- Facade
+- U-turn
+- Quick Attack
 
-Gyarados
+Camerupt @ Leftovers
+Ability: Solid Rock
 Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earth Power
+- Flamethrower
+- Rock Slide
+- Yawn
 
-Growlithe
+Lairon
 Level: 35
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Slide
+- Iron Head
+- Bulldoze
+- Protect
 
-Alakazam
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 35
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Moonblast
+- Thunderbolt
+- Calm Mind
 
-Venusaur
+Venusaur @ Venusaurite
+Ability: Chlorophyll
 Shiny: Yes
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Giga Drain
+- Sludge Bomb
+- Earth Power
+- Synthesis
 
 === TRAINER_RIVAL_SILPH_CHARMANDER ===
 Name: TERRY
@@ -8175,26 +8361,50 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeot
+Swellow @ Flame Orb
+Ability: Guts
 Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Aerial Ace
+- Facade
+- U-turn
+- Quick Attack
 
-Exeggcute
+Shiftry @ Life Orb
+Ability: Chlorophyll
 Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Leaf Blade
+- Knock Off
+- Sucker Punch
+- Low Kick
 
-Gyarados
+Lairon
 Level: 35
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Slide
+- Iron Head
+- Bulldoze
+- Protect
 
-Alakazam
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 35
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Moonblast
+- Thunderbolt
+- Calm Mind
 
-Charizard
+Charizard @ Charizardite X
+Ability: Blaze
 Shiny: Yes
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flamethrower
+- Dragon Claw
+- Air Slash
+- Roost
 
 === TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE ===
 Name: TERRY
@@ -8205,54 +8415,60 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeot
+Swellow @ Flame Orb
+Ability: Guts
 Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Feather Dance
-- Wing Attack
-- Gust
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Aerial Ace
+- Facade
+- U-turn
 - Quick Attack
 
-Rhyhorn
+Aggron @ Leftovers
+Ability: Sturdy
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Take Down
-- Horn Drill
-- Rock Blast
-- Fury Attack
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Heavy Slam
+- Earthquake
+- Rock Slide
+- Stealth Rock
 
-Growlithe
+Camerupt @ Leftovers
+Ability: Solid Rock
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Flame Wheel
-- Take Down
-- Leer
-- Agility
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earth Power
+- Flamethrower
+- Rock Slide
+- Yawn
 
-Exeggcute
+Shiftry @ Life Orb
+Ability: Chlorophyll
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Solar Beam
-- Sleep Powder
-- Poison Powder
-- Stun Spore
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Leaf Blade
+- Knock Off
+- Sucker Punch
+- Low Kick
 
-Alakazam
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Psychic
+- Moonblast
+- Thunderbolt
 - Calm Mind
-- Future Sight
-- Disable
 
-Blastoise
+Blastoise @ Blastoisinite
+Ability: Torrent
 Shiny: Yes
 Level: 53
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Water Gun
-- Rain Dance
-- Bite
-- Rapid Spin
+- Water Pulse
+- Dark Pulse
+- Aura Sphere
+- Shell Smash
 
 === TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR ===
 Name: TERRY
@@ -8263,53 +8479,59 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeot
+Swellow @ Flame Orb
+Ability: Guts
 Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Feather Dance
-- Wing Attack
-- Gust
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Aerial Ace
+- Facade
+- U-turn
 - Quick Attack
 
-Rhyhorn
+Aggron @ Leftovers
+Ability: Sturdy
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Take Down
-- Horn Drill
-- Rock Blast
-- Fury Attack
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Heavy Slam
+- Earthquake
+- Rock Slide
+- Stealth Rock
 
-Gyarados
+Camerupt @ Leftovers
+Ability: Solid Rock
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Hydro Pump
-- Twister
-- Leer
-- Rain Dance
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earth Power
+- Flamethrower
+- Rock Slide
+- Yawn
 
-Growlithe
+Milotic @ Leftovers
+Ability: Marvel Scale
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Flame Wheel
-- Take Down
-- Leer
-- Agility
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Scald
+- Ice Beam
+- Recover
+- Haze
 
-Alakazam
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Psychic
+- Moonblast
+- Thunderbolt
 - Calm Mind
-- Future Sight
-- Disable
 
-Venusaur
+Venusaur @ Venusaurite
+Ability: Chlorophyll
 Shiny: Yes
 Level: 53
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Razor Leaf
-- Sweet Scent
-- Growth
+- Giga Drain
+- Sludge Bomb
+- Earth Power
 - Synthesis
 
 === TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER ===
@@ -8321,54 +8543,60 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgeot
+Swellow @ Flame Orb
+Ability: Guts
 Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Feather Dance
-- Wing Attack
-- Gust
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Aerial Ace
+- Facade
+- U-turn
 - Quick Attack
 
-Rhyhorn
+Aggron @ Leftovers
+Ability: Sturdy
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Take Down
-- Horn Drill
-- Rock Blast
-- Fury Attack
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Heavy Slam
+- Earthquake
+- Rock Slide
+- Stealth Rock
 
-Exeggcute
+Shiftry @ Life Orb
+Ability: Chlorophyll
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Solar Beam
-- Sleep Powder
-- Poison Powder
-- Stun Spore
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Leaf Blade
+- Knock Off
+- Sucker Punch
+- Low Kick
 
-Gyarados
+Milotic @ Leftovers
+Ability: Marvel Scale
 Level: 45
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Hydro Pump
-- Twister
-- Leer
-- Rain Dance
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Scald
+- Ice Beam
+- Recover
+- Haze
 
-Alakazam
+Gardevoir @ Choice Scarf
+Ability: Trace
 Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Psychic
+- Moonblast
+- Thunderbolt
 - Calm Mind
-- Future Sight
-- Disable
 
-Charizard
+Charizard @ Charizardite X
+Ability: Blaze
 Shiny: Yes
 Level: 53
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Flamethrower
-- Wing Attack
-- Slash
-- Scary Face
+- Dragon Claw
+- Air Slash
+- Roost
 
 === TRAINER_CHAMPION_FIRST_SQUIRTLE ===
 Name: TERRY
@@ -8383,29 +8611,18 @@ Mugshot: Yellow
 Swellow @ Flame Orb
 Ability: Guts
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Facade
 - Brave Bird
 - U-turn
 - Quick Attack
 
-Gardevoir @ Choice Scarf
-Ability: Trace
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Moonblast
-- Thunderbolt
-- Trick
-
 Aggron @ Leftovers
 Ability: Sturdy
-Level: 64
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 63
 Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
 - Stealth Rock
 - Heavy Slam
 - Earthquake
@@ -8414,8 +8631,8 @@ Impish Nature
 Camerupt @ Leftovers
 Ability: Solid Rock
 Level: 64
-EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Earth Power
 - Flamethrower
@@ -8424,20 +8641,31 @@ IVs: 0 Atk
 
 Shiftry @ Life Orb
 Ability: Chlorophyll
-Level: 65
+Level: 64
+Adamant Nature
 EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
 - Leaf Blade
 - Knock Off
 - Sucker Punch
 - Low Kick
 
+Gardevoir @ Choice Scarf
+Ability: Trace
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Moonblast
+- Thunderbolt
+- Trick
+
 Blastoise @ Blastoisinite
 Ability: Torrent
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Shell Smash
 - Water Pulse
@@ -8457,29 +8685,18 @@ Mugshot: Yellow
 Swellow @ Flame Orb
 Ability: Guts
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Facade
 - Brave Bird
 - U-turn
 - Quick Attack
 
-Gardevoir @ Choice Scarf
-Ability: Trace
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Moonblast
-- Thunderbolt
-- Trick
-
 Aggron @ Leftovers
 Ability: Sturdy
-Level: 64
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 63
 Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
 - Stealth Rock
 - Heavy Slam
 - Earthquake
@@ -8488,8 +8705,8 @@ Impish Nature
 Camerupt @ Leftovers
 Ability: Solid Rock
 Level: 64
-EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Earth Power
 - Flamethrower
@@ -8498,21 +8715,32 @@ IVs: 0 Atk
 
 Milotic @ Leftovers
 Ability: Marvel Scale
-Level: 65
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 64
 Bold Nature
+EVs: 252 HP / 252 Def / 4 SpD
 IVs: 0 Atk
 - Scald
 - Ice Beam
 - Recover
 - Haze
 
+Gardevoir @ Choice Scarf
+Ability: Trace
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Moonblast
+- Thunderbolt
+- Trick
+
 Venusaur @ Venusaurite
 Ability: Chlorophyll
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Giga Drain
 - Sludge Bomb
@@ -8532,29 +8760,18 @@ Mugshot: Yellow
 Swellow @ Flame Orb
 Ability: Guts
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Facade
 - Brave Bird
 - U-turn
 - Quick Attack
 
-Gardevoir @ Choice Scarf
-Ability: Trace
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Moonblast
-- Thunderbolt
-- Trick
-
 Aggron @ Leftovers
 Ability: Sturdy
-Level: 64
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 63
 Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
 - Stealth Rock
 - Heavy Slam
 - Earthquake
@@ -8563,8 +8780,8 @@ Impish Nature
 Shiftry @ Life Orb
 Ability: Chlorophyll
 Level: 64
+Adamant Nature
 EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
 - Leaf Blade
 - Knock Off
 - Sucker Punch
@@ -8572,21 +8789,32 @@ Jolly Nature
 
 Milotic @ Leftovers
 Ability: Marvel Scale
-Level: 65
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 64
 Bold Nature
+EVs: 252 HP / 252 Def / 4 SpD
 IVs: 0 Atk
 - Scald
 - Ice Beam
 - Recover
 - Haze
 
+Gardevoir @ Choice Scarf
+Ability: Trace
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Moonblast
+- Thunderbolt
+- Trick
+
 Charizard @ Charizardite X
 Ability: Blaze
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Dragon Dance
 - Flare Blitz
 - Dragon Claw
@@ -15553,29 +15781,18 @@ Mugshot: Yellow
 Pidgeot @ Heavy-Duty Boots
 Ability: Big Pecks
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Brave Bird
+- Double-Edge
 - U-turn
 - Roost
-- Double-Edge
-
-Alakazam @ Life Orb
-Ability: Magic Guard
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Shadow Ball
-- Focus Blast
-- Dazzling Gleam
 
 Rhyperior @ Assault Vest
 Ability: Solid Rock
-Level: 64
-EVs: 4 HP / 252 Atk / 252 Spe
+Level: 63
 Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Stone Edge
 - Earthquake
 - Megahorn
@@ -15584,9 +15801,6 @@ Adamant Nature
 Exeggutor @ Sitrus Berry
 Ability: Harvest
 Level: 64
-EVs: 4 HP / 252 SpA / 252 Spe
-Modest Nature
-IVs: 0 Atk
 - Psychic
 - Giga Drain
 - Sleep Powder
@@ -15594,20 +15808,31 @@ IVs: 0 Atk
 
 Gyarados @ Lum Berry
 Ability: Intimidate
-Level: 65
+Level: 64
+Adamant Nature
 EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
 - Dragon Dance
 - Waterfall
 - Earthquake
 - Ice Fang
 
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
 Typhlosion @ Volcanic Core
 Ability: Flash Fire
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Eruption
 - Fire Blast
@@ -15627,29 +15852,18 @@ Mugshot: Yellow
 Pidgeot @ Heavy-Duty Boots
 Ability: Big Pecks
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Brave Bird
+- Double-Edge
 - U-turn
 - Roost
-- Double-Edge
-
-Alakazam @ Life Orb
-Ability: Magic Guard
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Shadow Ball
-- Focus Blast
-- Dazzling Gleam
 
 Rhyperior @ Assault Vest
 Ability: Solid Rock
-Level: 64
-EVs: 4 HP / 252 Atk / 252 Spe
+Level: 63
 Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Stone Edge
 - Earthquake
 - Megahorn
@@ -15658,29 +15872,40 @@ Adamant Nature
 Gyarados @ Lum Berry
 Ability: Intimidate
 Level: 64
+Adamant Nature
 EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
 - Dragon Dance
 - Waterfall
 - Earthquake
 - Ice Fang
 
-Arcanine @ Life Orb
+Arcanine
 Ability: Intimidate
-Level: 65
-EVs: 4 HP / 252 Atk / 252 Spe
+Level: 64
 Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Flare Blitz
 - Extreme Speed
 - Wild Charge
 - Morning Sun
 
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
 Meganium @ Meganiumite
 Ability: Overgrow
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Giga Drain
 - Dazzling Gleam
@@ -15700,39 +15925,28 @@ Mugshot: Yellow
 Pidgeot @ Heavy-Duty Boots
 Ability: Big Pecks
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Brave Bird
+- Double-Edge
 - U-turn
 - Roost
-- Double-Edge
-
-Alakazam @ Life Orb
-Ability: Magic Guard
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Shadow Ball
-- Focus Blast
-- Dazzling Gleam
 
 Rhyperior @ Assault Vest
 Ability: Solid Rock
-Level: 64
-EVs: 4 HP / 252 Atk / 252 Spe
+Level: 63
 Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Stone Edge
 - Earthquake
 - Megahorn
 - Ice Punch
 
-Arcanine @ Life Orb
+Arcanine
 Ability: Intimidate
 Level: 64
-EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Flare Blitz
 - Extreme Speed
 - Wild Charge
@@ -15740,21 +15954,29 @@ Adamant Nature
 
 Exeggutor @ Sitrus Berry
 Ability: Harvest
-Level: 65
-EVs: 4 HP / 252 SpA / 252 Spe
-Modest Nature
-IVs: 0 Atk
+Level: 64
 - Psychic
 - Giga Drain
 - Sleep Powder
 - Leech Seed
 
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
 Feraligatr @ Feraligite
 Ability: Sheer Force
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Dragon Dance
 - Liquidation
 - Ice Punch
@@ -15773,29 +15995,18 @@ Mugshot: Yellow
 Crobat @ Heavy-Duty Boots
 Ability: Inner Focus
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Brave Bird
 - U-turn
 - Taunt
 - Roost
 
-Espeon @ Life Orb
-Ability: Magic Bounce
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Dazzling Gleam
-- Shadow Ball
-- Morning Sun
-
 Donphan @ Leftovers
 Ability: Sturdy
-Level: 64
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 63
 Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
 - Stealth Rock
 - Earthquake
 - Knock Off
@@ -15804,8 +16015,8 @@ Impish Nature
 Bellossom @ Leftovers
 Ability: Chlorophyll
 Level: 64
-EVs: 252 HP / 252 Def / 4 SpD
 Bold Nature
+EVs: 252 HP / 252 Def / 4 SpD
 IVs: 0 Atk
 - Giga Drain
 - Moonblast
@@ -15814,21 +16025,32 @@ IVs: 0 Atk
 
 Kingdra @ Choice Specs
 Ability: Sniper
-Level: 65
-EVs: 4 HP / 252 SpA / 252 Spe
+Level: 64
 Modest Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Hydro Pump
 - Draco Meteor
 - Ice Beam
 - Dragon Pulse
 
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
 Blaziken @ Blazikenite
 Ability: Speed Boost
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Protect
 - Swords Dance
 - Flare Blitz
@@ -15847,29 +16069,18 @@ Mugshot: Yellow
 Crobat @ Heavy-Duty Boots
 Ability: Inner Focus
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Brave Bird
 - U-turn
 - Taunt
 - Roost
 
-Espeon @ Life Orb
-Ability: Magic Bounce
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Dazzling Gleam
-- Shadow Ball
-- Morning Sun
-
 Donphan @ Leftovers
 Ability: Sturdy
-Level: 64
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 63
 Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
 - Stealth Rock
 - Earthquake
 - Knock Off
@@ -15878,8 +16089,8 @@ Impish Nature
 Houndoom @ Life Orb
 Ability: Flash Fire
 Level: 64
-EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Nasty Plot
 - Flamethrower
@@ -15888,20 +16099,31 @@ IVs: 0 Atk
 
 Azumarill @ Sitrus Berry
 Ability: Huge Power
-Level: 65
-EVs: 4 HP / 252 Atk / 252 Spe
+Level: 64
 Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Belly Drum
 - Aqua Jet
 - Play Rough
 - Liquidation
 
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
 Sceptile @ Sceptilite
 Ability: Overgrow
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Leaf Storm
 - Dragon Pulse
@@ -15921,29 +16143,18 @@ Mugshot: Yellow
 Crobat @ Heavy-Duty Boots
 Ability: Inner Focus
 Level: 63
-EVs: 4 HP / 252 Atk / 252 Spe
 Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Brave Bird
 - U-turn
 - Taunt
 - Roost
 
-Espeon @ Life Orb
-Ability: Magic Bounce
-Level: 63
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-IVs: 0 Atk
-- Psychic
-- Dazzling Gleam
-- Shadow Ball
-- Morning Sun
-
 Donphan @ Leftovers
 Ability: Sturdy
-Level: 64
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 63
 Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
 - Stealth Rock
 - Earthquake
 - Knock Off
@@ -15952,8 +16163,8 @@ Impish Nature
 Houndoom @ Life Orb
 Ability: Flash Fire
 Level: 64
-EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
 IVs: 0 Atk
 - Nasty Plot
 - Flamethrower
@@ -15962,25 +16173,1806 @@ IVs: 0 Atk
 
 Bellossom @ Leftovers
 Ability: Chlorophyll
-Level: 65
-EVs: 252 HP / 252 Def / 4 SpD
+Level: 64
 Bold Nature
+EVs: 252 HP / 252 Def / 4 SpD
 IVs: 0 Atk
 - Giga Drain
 - Moonblast
 - Sleep Powder
 - Strength Sap
 
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 65
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 0 Atk
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
 Swampert @ Swampertite
 Ability: Torrent
 Shiny: Yes
 Level: 66
-EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
 - Rain Dance
 - Waterfall
 - Earthquake
 - Ice Punch
+
+=== TRAINER_RIVAL_ROUTE22_EARLY_TYPHLOSION ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgey
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+Cyndaquil
+Shiny: Yes
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Ember
+- Quick Attack
+- Smokescreen
+- Leer
+
+=== TRAINER_RIVAL_ROUTE22_EARLY_MEGANIUM ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgey
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+Chikorita
+Shiny: Yes
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Razor Leaf
+- Reflect
+- Poison Powder
+- Synthesis
+
+=== TRAINER_RIVAL_ROUTE22_EARLY_FERALIGATR ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgey
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+Totodile
+Shiny: Yes
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Water Gun
+- Bite
+- Scary Face
+- Ice Fang
+
+=== TRAINER_RIVAL_ROUTE22_EARLY_BLAZIKEN ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Torchic
+Shiny: Yes
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Ember
+- Peck
+- Sand Attack
+- Quick Attack
+
+=== TRAINER_RIVAL_ROUTE22_EARLY_SCEPTILE ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Treecko
+Shiny: Yes
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Absorb
+- Quick Attack
+- Leer
+- Pursuit
+
+=== TRAINER_RIVAL_ROUTE22_EARLY_SWAMPERT ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Mudkip
+Shiny: Yes
+Level: 9
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Water Gun
+- Mud-Slap
+- Tackle
+- Growl
+
+=== TRAINER_RIVAL_CERULEAN_TYPHLOSION ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgey
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+Abra
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Teleport
+- Kinesis
+- Disable
+
+Rhyhorn
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Quilava
+Shiny: Yes
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Wheel
+- Swift
+- Smokescreen
+- Quick Attack
+
+=== TRAINER_RIVAL_CERULEAN_MEGANIUM ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgey
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+Abra
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Teleport
+- Kinesis
+- Disable
+
+Rhyhorn
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Bayleef
+Shiny: Yes
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Razor Leaf
+- Reflect
+- Body Slam
+- Synthesis
+
+=== TRAINER_RIVAL_CERULEAN_FERALIGATR ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgey
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+Abra
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Teleport
+- Kinesis
+- Disable
+
+Rhyhorn
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Croconaw
+Shiny: Yes
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Bite
+- Ice Fang
+- Scary Face
+
+=== TRAINER_RIVAL_CERULEAN_BLAZIKEN ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Eevee
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Swift
+- Quick Attack
+- Bite
+- Baby-Doll Eyes
+
+Phanpy
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Combusken
+Shiny: Yes
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Charge
+- Double Kick
+- Peck
+- Bulk Up
+
+=== TRAINER_RIVAL_CERULEAN_SCEPTILE ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Eevee
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Swift
+- Quick Attack
+- Bite
+- Baby-Doll Eyes
+
+Phanpy
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Grovyle
+Shiny: Yes
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mega Drain
+- Quick Attack
+- Detect
+- Leaf Blade
+
+=== TRAINER_RIVAL_CERULEAN_SWAMPERT ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 17
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Eevee
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Swift
+- Quick Attack
+- Bite
+- Baby-Doll Eyes
+
+Phanpy
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Marshtomp
+Shiny: Yes
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Mud Shot
+- Rock Tomb
+- Protect
+
+=== TRAINER_RIVAL_SS_ANNE_TYPHLOSION ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 19
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Feather Dance
+
+Kadabra
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Reflect
+- Recover
+- Disable
+
+Rhyhorn
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Quilava
+Shiny: Yes
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Wheel
+- Swift
+- Smokescreen
+- Quick Attack
+
+=== TRAINER_RIVAL_SS_ANNE_MEGANIUM ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 19
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Feather Dance
+
+Kadabra
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Reflect
+- Recover
+- Disable
+
+Rhyhorn
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Bayleef
+Shiny: Yes
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Razor Leaf
+- Reflect
+- Body Slam
+- Synthesis
+
+=== TRAINER_RIVAL_SS_ANNE_FERALIGATR ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 19
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Feather Dance
+
+Kadabra
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Reflect
+- Recover
+- Disable
+
+Rhyhorn
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Croconaw
+Shiny: Yes
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Bite
+- Ice Fang
+- Scary Face
+
+=== TRAINER_RIVAL_SS_ANNE_BLAZIKEN ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 19
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Espeon
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Phanpy
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Combusken
+Shiny: Yes
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Charge
+- Double Kick
+- Peck
+- Bulk Up
+
+=== TRAINER_RIVAL_SS_ANNE_SCEPTILE ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 19
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Espeon
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Phanpy
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Grovyle
+Shiny: Yes
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mega Drain
+- Quick Attack
+- Detect
+- Leaf Blade
+
+=== TRAINER_RIVAL_SS_ANNE_SWAMPERT ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Zubat
+Level: 19
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Bite
+- Supersonic
+- Astonish
+
+Espeon
+Level: 18
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Phanpy
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Marshtomp
+Shiny: Yes
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Mud Shot
+- Rock Tomb
+- Protect
+
+=== TRAINER_RIVAL_POKEMON_TOWER_TYPHLOSION ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Feather Dance
+
+Exeggcute
+Level: 23
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Mega Drain
+- Sleep Powder
+- Leech Seed
+
+Rhyhorn
+Level: 22
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Kadabra
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Reflect
+- Recover
+- Disable
+
+Quilava
+Shiny: Yes
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Wheel
+- Swift
+- Smokescreen
+- Quick Attack
+
+=== TRAINER_RIVAL_POKEMON_TOWER_MEGANIUM ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Feather Dance
+
+Gyarados
+Level: 23
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Waterfall
+- Ice Fang
+- Crunch
+- Dragon Dance
+
+Rhyhorn
+Level: 22
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Kadabra
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Reflect
+- Recover
+- Disable
+
+Bayleef
+Shiny: Yes
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Razor Leaf
+- Reflect
+- Body Slam
+- Synthesis
+
+=== TRAINER_RIVAL_POKEMON_TOWER_FERALIGATR ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeotto
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Feather Dance
+
+Growlithe
+Level: 23
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Wheel
+- Bite
+- Reversal
+- Agility
+
+Rhyhorn
+Level: 22
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Kadabra
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psybeam
+- Reflect
+- Recover
+- Disable
+
+Croconaw
+Shiny: Yes
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Bite
+- Ice Fang
+- Scary Face
+
+=== TRAINER_RIVAL_POKEMON_TOWER_BLAZIKEN ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Golbat
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Air Cutter
+- Bite
+- Confuse Ray
+- U-turn
+
+Gloom
+Level: 23
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Giga Drain
+- Sleep Powder
+- Acid
+- Moonlight
+
+Phanpy
+Level: 22
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Espeon
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Combusken
+Shiny: Yes
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Charge
+- Double Kick
+- Peck
+- Bulk Up
+
+=== TRAINER_RIVAL_POKEMON_TOWER_SCEPTILE ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Golbat
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Air Cutter
+- Bite
+- Confuse Ray
+- U-turn
+
+Houndour
+Level: 23
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Burst
+- Bite
+- Smog
+- Roar
+
+Phanpy
+Level: 22
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Espeon
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Grovyle
+Shiny: Yes
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mega Drain
+- Quick Attack
+- Detect
+- Leaf Blade
+
+=== TRAINER_RIVAL_POKEMON_TOWER_SWAMPERT ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Golbat
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Air Cutter
+- Bite
+- Confuse Ray
+- U-turn
+
+Houndour
+Level: 23
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Flame Burst
+- Bite
+- Smog
+- Roar
+
+Phanpy
+Level: 22
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Bulldoze
+- Rollout
+- Knock Off
+- Defense Curl
+
+Espeon
+Level: 20
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Marshtomp
+Shiny: Yes
+Level: 25
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Water Pulse
+- Mud Shot
+- Rock Tomb
+- Protect
+
+=== TRAINER_RIVAL_SILPH_TYPHLOSION ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Brave Bird
+- U-turn
+- Roost
+- Double-Edge
+
+Exeggcute
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Confusion
+- Mega Drain
+- Sleep Powder
+- Leech Seed
+
+Rhyhorn
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Typhlosion @ Volcanic Core
+Ability: Flash Fire
+Shiny: Yes
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Eruption
+- Flamethrower
+- Focus Blast
+- Shadow Ball
+
+=== TRAINER_RIVAL_SILPH_MEGANIUM ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Brave Bird
+- U-turn
+- Roost
+- Double-Edge
+
+Gyarados @ Lum Berry
+Ability: Intimidate
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Ice Fang
+- Crunch
+- Dragon Dance
+
+Rhyhorn
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Shiny: Yes
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Giga Drain
+- Dazzling Gleam
+- Earth Power
+- Synthesis
+
+=== TRAINER_RIVAL_SILPH_FERALIGATR ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Brave Bird
+- U-turn
+- Roost
+- Double-Edge
+
+Growlithe
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flame Wheel
+- Bite
+- Reversal
+- Agility
+
+Rhyhorn
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Tomb
+- Bulldoze
+- Horn Attack
+- Scary Face
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Feraligatr @ Feraligite
+Ability: Sheer Force
+Shiny: Yes
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Liquidation
+- Ice Punch
+- Crunch
+- Dragon Dance
+
+=== TRAINER_RIVAL_SILPH_BLAZIKEN ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Brave Bird
+- U-turn
+- Taunt
+- Roost
+
+Bellossom @ Leftovers
+Ability: Chlorophyll
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Giga Drain
+- Moonblast
+- Sleep Powder
+- Strength Sap
+
+Donphan @ Leftovers
+Ability: Sturdy
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Knock Off
+- Rapid Spin
+- Stealth Rock
+
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Shiny: Yes
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flare Blitz
+- Close Combat
+- Protect
+- Swords Dance
+
+=== TRAINER_RIVAL_SILPH_SCEPTILE ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Brave Bird
+- U-turn
+- Taunt
+- Roost
+
+Houndoom @ Life Orb
+Ability: Flash Fire
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Donphan @ Leftovers
+Ability: Sturdy
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Knock Off
+- Rapid Spin
+- Stealth Rock
+
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Sceptile @ Sceptilite
+Ability: Overgrow
+Shiny: Yes
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Leaf Storm
+- Dragon Pulse
+- Earth Power
+- Giga Drain
+
+=== TRAINER_RIVAL_SILPH_SWAMPERT ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Brave Bird
+- U-turn
+- Taunt
+- Roost
+
+Houndoom @ Life Orb
+Ability: Flash Fire
+Level: 38
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Donphan @ Leftovers
+Ability: Sturdy
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Knock Off
+- Rapid Spin
+- Stealth Rock
+
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 35
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Swampert @ Swampertite
+Ability: Torrent
+Shiny: Yes
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Earthquake
+- Ice Punch
+- Rain Dance
+
+=== TRAINER_RIVAL_ROUTE22_LATE_TYPHLOSION ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- U-turn
+- Roost
+- Double-Edge
+
+Rhydon
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Drill Run
+- Rock Blast
+- Hammer Arm
+- Crunch
+
+Exeggcute
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Confusion
+- Mega Drain
+- Sleep Powder
+- Leech Seed
+
+Gyarados @ Lum Berry
+Ability: Intimidate
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Waterfall
+- Ice Fang
+- Crunch
+- Dragon Dance
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Typhlosion @ Volcanic Core
+Ability: Flash Fire
+Shiny: Yes
+Level: 53
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Eruption
+- Flamethrower
+- Focus Blast
+- Shadow Ball
+
+=== TRAINER_RIVAL_ROUTE22_LATE_MEGANIUM ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- U-turn
+- Roost
+- Double-Edge
+
+Rhydon
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Drill Run
+- Rock Blast
+- Hammer Arm
+- Crunch
+
+Gyarados @ Lum Berry
+Ability: Intimidate
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Waterfall
+- Ice Fang
+- Crunch
+- Dragon Dance
+
+Growlithe
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flame Wheel
+- Bite
+- Reversal
+- Agility
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Shiny: Yes
+Level: 53
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Giga Drain
+- Dazzling Gleam
+- Earth Power
+- Synthesis
+
+=== TRAINER_RIVAL_ROUTE22_LATE_FERALIGATR ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pidgeot @ Heavy-Duty Boots
+Ability: Big Pecks
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- U-turn
+- Roost
+- Double-Edge
+
+Rhydon
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Drill Run
+- Rock Blast
+- Hammer Arm
+- Crunch
+
+Growlithe
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flame Wheel
+- Bite
+- Reversal
+- Agility
+
+Exeggcute
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Confusion
+- Mega Drain
+- Sleep Powder
+- Leech Seed
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Dazzling Gleam
+
+Feraligatr @ Feraligite
+Ability: Sheer Force
+Shiny: Yes
+Level: 53
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Liquidation
+- Ice Punch
+- Crunch
+- Dragon Dance
+
+=== TRAINER_RIVAL_ROUTE22_LATE_BLAZIKEN ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- U-turn
+- Taunt
+- Roost
+
+Donphan @ Leftovers
+Ability: Sturdy
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earthquake
+- Knock Off
+- Rapid Spin
+- Stealth Rock
+
+Bellossom @ Leftovers
+Ability: Chlorophyll
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Giga Drain
+- Moonblast
+- Sleep Powder
+- Strength Sap
+
+Kingdra @ Choice Specs
+Ability: Sniper
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Dragon Pulse
+
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Shiny: Yes
+Level: 53
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flare Blitz
+- Close Combat
+- Protect
+- Swords Dance
+
+=== TRAINER_RIVAL_ROUTE22_LATE_SCEPTILE ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- U-turn
+- Taunt
+- Roost
+
+Donphan @ Leftovers
+Ability: Sturdy
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earthquake
+- Knock Off
+- Rapid Spin
+- Stealth Rock
+
+Houndoom @ Life Orb
+Ability: Flash Fire
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Azumarill @ Sitrus Berry
+Ability: Huge Power
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Liquidation
+- Play Rough
+- Aqua Jet
+- Belly Drum
+
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Sceptile @ Sceptilite
+Ability: Overgrow
+Shiny: Yes
+Level: 53
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Leaf Storm
+- Dragon Pulse
+- Earth Power
+- Giga Drain
+
+=== TRAINER_RIVAL_ROUTE22_LATE_SWAMPERT ===
+Name: TERRY
+Class: Rival Late Frlg
+Pic: Rival Late Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Crobat @ Heavy-Duty Boots
+Ability: Inner Focus
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- U-turn
+- Taunt
+- Roost
+
+Donphan @ Leftovers
+Ability: Sturdy
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earthquake
+- Knock Off
+- Rapid Spin
+- Stealth Rock
+
+Houndoom @ Life Orb
+Ability: Flash Fire
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Bellossom @ Leftovers
+Ability: Chlorophyll
+Level: 45
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Giga Drain
+- Moonblast
+- Sleep Powder
+- Strength Sap
+
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 47
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Swampert @ Swampertite
+Ability: Torrent
+Shiny: Yes
+Level: 53
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Waterfall
+- Earthquake
+- Ice Punch
+- Rain Dance
+
+=== TRAINER_RIVAL_OAKS_LAB_TYPHLOSION ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Cyndaquil
+Shiny: Yes
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Ember
+- Quick Attack
+- Smokescreen
+- Leer
+
+=== TRAINER_RIVAL_OAKS_LAB_MEGANIUM ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Chikorita
+Shiny: Yes
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Razor Leaf
+- Reflect
+- Poison Powder
+- Synthesis
+
+=== TRAINER_RIVAL_OAKS_LAB_FERALIGATR ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Totodile
+Shiny: Yes
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Gun
+- Bite
+- Scary Face
+- Ice Fang
+
+=== TRAINER_RIVAL_OAKS_LAB_BLAZIKEN ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Torchic
+Shiny: Yes
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Ember
+- Peck
+- Sand Attack
+- Quick Attack
+
+=== TRAINER_RIVAL_OAKS_LAB_SCEPTILE ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Treecko
+Shiny: Yes
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Absorb
+- Quick Attack
+- Leer
+- Pursuit
+
+=== TRAINER_RIVAL_OAKS_LAB_SWAMPERT ===
+Name: TERRY
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Mudkip
+Shiny: Yes
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Gun
+- Mud-Slap
+- Tackle
+- Growl
 
 === TRAINER_LEADER_BROCK_REMATCH ===
 Name: BROCK

@@ -656,12 +656,55 @@
 #define TRAINER_CHAMPION_FIRST_BLAZIKEN                 650
 #define TRAINER_CHAMPION_FIRST_SCEPTILE                 651
 #define TRAINER_CHAMPION_FIRST_SWAMPERT                 652
+#define TRAINER_RIVAL_ROUTE22_EARLY_TYPHLOSION           653
+#define TRAINER_RIVAL_ROUTE22_EARLY_MEGANIUM             654
+#define TRAINER_RIVAL_ROUTE22_EARLY_FERALIGATR           655
+#define TRAINER_RIVAL_ROUTE22_EARLY_BLAZIKEN             656
+#define TRAINER_RIVAL_ROUTE22_EARLY_SCEPTILE             657
+#define TRAINER_RIVAL_ROUTE22_EARLY_SWAMPERT             658
+#define TRAINER_RIVAL_CERULEAN_TYPHLOSION                659
+#define TRAINER_RIVAL_CERULEAN_MEGANIUM                  660
+#define TRAINER_RIVAL_CERULEAN_FERALIGATR                661
+#define TRAINER_RIVAL_CERULEAN_BLAZIKEN                  662
+#define TRAINER_RIVAL_CERULEAN_SCEPTILE                  663
+#define TRAINER_RIVAL_CERULEAN_SWAMPERT                  664
+#define TRAINER_RIVAL_SS_ANNE_TYPHLOSION                 665
+#define TRAINER_RIVAL_SS_ANNE_MEGANIUM                   666
+#define TRAINER_RIVAL_SS_ANNE_FERALIGATR                 667
+#define TRAINER_RIVAL_SS_ANNE_BLAZIKEN                   668
+#define TRAINER_RIVAL_SS_ANNE_SCEPTILE                   669
+#define TRAINER_RIVAL_SS_ANNE_SWAMPERT                   670
+#define TRAINER_RIVAL_POKEMON_TOWER_TYPHLOSION           671
+#define TRAINER_RIVAL_POKEMON_TOWER_MEGANIUM             672
+#define TRAINER_RIVAL_POKEMON_TOWER_FERALIGATR           673
+#define TRAINER_RIVAL_POKEMON_TOWER_BLAZIKEN             674
+#define TRAINER_RIVAL_POKEMON_TOWER_SCEPTILE             675
+#define TRAINER_RIVAL_POKEMON_TOWER_SWAMPERT             676
+#define TRAINER_RIVAL_SILPH_TYPHLOSION                   677
+#define TRAINER_RIVAL_SILPH_MEGANIUM                     678
+#define TRAINER_RIVAL_SILPH_FERALIGATR                   679
+#define TRAINER_RIVAL_SILPH_BLAZIKEN                     680
+#define TRAINER_RIVAL_SILPH_SCEPTILE                     681
+#define TRAINER_RIVAL_SILPH_SWAMPERT                     682
+#define TRAINER_RIVAL_ROUTE22_LATE_TYPHLOSION            683
+#define TRAINER_RIVAL_ROUTE22_LATE_MEGANIUM              684
+#define TRAINER_RIVAL_ROUTE22_LATE_FERALIGATR            685
+#define TRAINER_RIVAL_ROUTE22_LATE_BLAZIKEN              686
+#define TRAINER_RIVAL_ROUTE22_LATE_SCEPTILE              687
+#define TRAINER_RIVAL_ROUTE22_LATE_SWAMPERT              688
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT_FRLG can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_FRLG                      653
+#define TRAINER_RIVAL_OAKS_LAB_TYPHLOSION                689
+#define TRAINER_RIVAL_OAKS_LAB_MEGANIUM                  690
+#define TRAINER_RIVAL_OAKS_LAB_FERALIGATR                691
+#define TRAINER_RIVAL_OAKS_LAB_BLAZIKEN                  692
+#define TRAINER_RIVAL_OAKS_LAB_SCEPTILE                  693
+#define TRAINER_RIVAL_OAKS_LAB_SWAMPERT                  694
+
+#define TRAINERS_COUNT_FRLG                      695
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

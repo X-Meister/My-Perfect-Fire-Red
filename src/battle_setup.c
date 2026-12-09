@@ -2274,7 +2274,9 @@ static void CreateNPCTrainerPartyInternal(struct Pokemon *party, u16 trainerNum)
 // My Perfect Fire Red: gym leaders and gym trainers scale with badge count.
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
-    u16 partyTrainerNum = GetBadgeScaledLeaderPartyTrainerId(trainerNum);
+    u16 partyTrainerNum = MpfrGetRivalRegionPartyTrainerId(trainerNum);
+    if (partyTrainerNum == trainerNum)
+        partyTrainerNum = GetBadgeScaledLeaderPartyTrainerId(trainerNum);
     if (partyTrainerNum != trainerNum)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(partyTrainerNum));
