@@ -186,6 +186,36 @@
       "flag": "FLAG_MPFR_SCENE_OBJ_HIDE"
     },
     {
+      "local_id": "LOCALID_MPFR_PORT_TUSK",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GREAT_TUSK)",
+      "x": 23,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_MPFR_SCENE_OBJ_HIDE"
+    },
+    {
+      "local_id": "LOCALID_MPFR_PORT_TREADS",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(IRON_TREADS)",
+      "x": 23,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_MPFR_SCENE_OBJ_HIDE"
+    },
+    {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 14,

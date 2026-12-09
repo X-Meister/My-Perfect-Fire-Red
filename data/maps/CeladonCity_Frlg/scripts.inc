@@ -118,10 +118,12 @@ CeladonCity_Text_GameCornerIsBadForCitysImage::
 	.string "bad for our city's image.$"
 
 CeladonCity_Text_BlewItAllAtSlots::
-	.string "Moan…\n"
-	.string "I blew it all at the slots!\p"
-	.string "I knew I should have cashed in my\n"
-	.string "COINS for prizes!$"
+	.string "Did you feel that tremor last\n"
+	.string "night?\p"
+	.string "This morning there was a POKéMON\n"
+	.string "in the park I'd never seen before.\p"
+	.string "That's the third time now. A\n"
+	.string "tremor, then a new POKéMON…$"
 
 CeladonCity_Text_MyTrustedPalPoliwrath::
 	.string "This is my trusted pal, POLIWRATH.\p"

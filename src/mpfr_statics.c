@@ -1,6 +1,7 @@
 // My Perfect Fire Red: postgame static legendaries and Paradox Pokemon.
 // One static per map. Its object uses FLAG_MPFR_STATIC_HIDE, which is recomputed on every map load.
 #include "global.h"
+#include "script.h"
 #include "event_data.h"
 #include "pokemon.h"
 #include "pokedex.h"
@@ -192,6 +193,9 @@ void MpfrUpdateStaticVisibility(void)
     UpdateEventProfVisibility();
     UpdateWeatherTrioWeather();
     FlagSet(FLAG_MPFR_SCENE_OBJ_HIDE);
+    // Vermilion Paradox battles: never leave catching/running blocked (e.g. after a whiteout)
+    FlagClear(WE_FLAG_NO_CATCHING);
+    FlagClear(WE_FLAG_NO_RUNNING);
     // Back at Vermilion port after Rayquaza: the professors' Paradox scene runs (map ON_FRAME, stage 3)
     if (VarGet(VAR_MPFR_TRIO_STAGE) == 2 && IsStaticDoneBySpecies(SPECIES_RAYQUAZA)
      && (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) == MAPID(MAP_VERMILION_CITY))
@@ -358,6 +362,24 @@ void MpfrMaybeStarterEncounter(enum Species *species, u8 *level, bool32 surfing)
 // ---- Weather trio quest helpers ----
 // special: after a static battle. VAR_RESULT = 1: Jirachi caught, start the quest (Mt. Moon scene).
 // 2: second of Kyogre/Groudon caught, Birch sends you to Birth Island (VAR_0x8004 = Birch's local id). 0: nothing.
+// Story (user outline, "Learning from the Paradox Pokemon"): the professors react to each capture.
+static const struct { u16 species; const u8 *text; } sParadoxNotes[] =
+{
+    { SPECIES_GREAT_TUSK, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pOAK: The same GREAT TUSK from\nVERMILION! It's calm at last.\pOnce the shock of crossing over\nwore off, it settled right in.") },
+    { SPECIES_IRON_TREADS, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pELM: The IRON TREADS from the\nport! It made a home in DIGLETT's\lCAVE once it calmed down.\pBoth DONPHAN, side by side in\nour world. Still amazing!") },
+    { SPECIES_SCREAM_TAIL, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pELM: So much like JIGGLYPUFF,\nyet like no JIGGLYPUFF we know.\pAnd look, it wasn't changed after\nit got here. It already had this\lform before it crossed over!") },
+    { SPECIES_FLUTTER_MANE, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pELM: MISDREAVUS's shape, but\nwith power from a different\lhistory altogether.") },
+    { SPECIES_SANDY_SHOCKS, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pBIRCH: Sand and magnetism, like\nMAGNETON… if MAGNETON had grown\lup somewhere wild and ancient!") },
+    { SPECIES_ROARING_MOON, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pOAK: Those wings! It looks just\nlike a MEGA SALAMENCE…\pPerhaps the MEGA STONES and the\nbracelets were no separate\lmystery at all.\pThey may have been among the\nfirst things to cross over!") },
+    { SPECIES_IRON_BUNDLE, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pBIRCH: A machine shaped like\nDELIBIRD? No world we know of\lcould have built this.") },
+    { SPECIES_IRON_HANDS, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pBIRCH: It's like HARIYAMA, a\nHOENN POKéMON!\pSo this isn't only happening to\nKANTO and JOHTO POKéMON.") },
+    { SPECIES_IRON_THORNS, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pELM: TYRANITAR's shape, built\nfrom metal. Another familiar\lline in a radically new form.") },
+    { SPECIES_IRON_VALIANT, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pELM: GARDEVOIR and GALLADE…\nin one body!\pIn its world, evolution may not\nwork the way it does in ours!") },
+    { SPECIES_WALKING_WAKE, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pOAK: You have SUICUNE, and yet\nthis one exists as well.\pThey don't replace our history.\nIncompatible versions can live\lside by side!") },
+    { SPECIES_GOUGING_FIRE, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pBIRCH: ENTEI's counterpart! Two\nversions that can't share one\lhistory, both here, both real.") },
+    { SPECIES_RAGING_BOLT, COMPOUND_STRING("Your POKéDEX sent the data to\nPROF. OAK's LAB.\pELM: RAIKOU, and a RAIKOU that\nnever could have been. Our world\lholds them both now.") },
+};
+
 void MpfrPostStaticScene(void)
 {
     s32 i = FindCurrentStatic();
@@ -374,6 +396,51 @@ void MpfrPostStaticScene(void)
         gSpecialVar_Result = 2;
         gSpecialVar_0x8004 = (species == SPECIES_KYOGRE) ? LOCALID_MPFR_SEAFOAM_BIRCH : LOCALID_MPFR_RUBY_BIRCH;
     }
+    else
+    {
+        u32 j;
+        for (j = 0; j < ARRAY_COUNT(sParadoxNotes); j++)
+        {
+            if (sParadoxNotes[j].species == species)
+            {
+                StringExpandPlaceholders(gStringVar4, sParadoxNotes[j].text);
+                gSpecialVar_Result = 3;
+                break;
+            }
+        }
+    }
+}
+
+// Story: after catching a legendary beast (once the Paradox investigation has started), the
+// professors pick up the energy signature of its Paradox counterpart. Runs from the step hook.
+static const u8 sText_SignalSuicune[] = _("Your POKéDEX is buzzing!\nA message from PROF. ELM…\pELM: {PLAYER}! Since you caught\nSUICUNE, we've picked up an\lenergy signature just like it!\pIt's coming from OUTCAST ISLAND.\nCould it be SUICUNE's PARADOX?");
+static const u8 sText_SignalEntei[] = _("Your POKéDEX is buzzing!\nA message from PROF. BIRCH…\pBIRCH: {PLAYER}! Ever since you\ncaught ENTEI, our readings show\lan energy signature just like it!\pIt's deep in RUBY PATH on MT.\nEMBER. ENTEI's PARADOX, maybe?");
+static const u8 sText_SignalRaikou[] = _("Your POKéDEX is buzzing!\nA message from PROF. OAK…\pOAK: {PLAYER}! With RAIKOU\ncaught, we can read a signature\lthat matches it almost exactly!\pIt's inside TANOBY RUINS, in the\nSCUFIB CHAMBER. Go and see!");
+
+extern const u8 MPFR_EventScript_BeastSignal[];
+
+bool8 MpfrTryBeastSignalScript(void)
+{
+    static const struct { u16 species; u16 flag; const u8 *text; } sSignals[] =
+    {
+        { SPECIES_SUICUNE, FLAG_MPFR_SIGNAL_SUICUNE, sText_SignalSuicune },
+        { SPECIES_ENTEI,   FLAG_MPFR_SIGNAL_ENTEI,   sText_SignalEntei },
+        { SPECIES_RAIKOU,  FLAG_MPFR_SIGNAL_RAIKOU,  sText_SignalRaikou },
+    };
+    u32 i;
+    if (VarGet(VAR_MPFR_TRIO_STAGE) < MPFR_TRIO_STAGE_PARADOX)
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sSignals); i++)
+    {
+        if (!FlagGet(sSignals[i].flag) && IsCaught(sSignals[i].species))
+        {
+            FlagSet(sSignals[i].flag);
+            StringExpandPlaceholders(gStringVar4, sSignals[i].text);
+            ScriptContext_SetupScript(MPFR_EventScript_BeastSignal);
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 // special: before a static battle. VAR_RESULT = 1 Misty scene first, 2 Blaine scene first, 0 none.

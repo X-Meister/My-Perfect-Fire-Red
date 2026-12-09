@@ -33,6 +33,8 @@ RocketHideout_B4F_EventScript_Giovanni::
 	setflag FLAG_HIDE_CELADON_ROCKETS
 	famechecker FAMECHECKER_GIOVANNI, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	fadescreen FADE_FROM_BLACK
+	call MPFR_EventScript_TremorMedium @ My Perfect Fire Red story
+	msgbox RocketHideout_B4F_Text_MpfrTremor
 	release
 	end
 
@@ -120,6 +122,14 @@ RocketHideout_B4F_EventScript_RemoveBarrier::
 	setmetatile 18, 14, METATILE_SilphCo_HideoutFloor, 0
 	return
 
+RocketHideout_B4F_Text_MpfrTremor::
+	.string "The hideout is shaking!\p"
+	.string "… … … … … …\p"
+	.string "It stopped. Crates of strange\n"
+	.string "stones are rattling in the corner.\p"
+	.string "TEAM ROCKET has been collecting\n"
+	.string "them…$"
+
 RocketHideout_B4F_Text_GiovanniIntro::
 	.string "So! I must say, I am impressed you\n"
 	.string "got here.\p"
@@ -138,6 +148,11 @@ RocketHideout_B4F_Text_GiovanniDefeat::
 RocketHideout_B4F_Text_GiovanniPostBattle::
 	.string "I see that you raise POKéMON with\n"
 	.string "utmost care.\p"
+	.string "Rare POKéMON, strange stones…\n"
+	.string "Something unprecedented is\l"
+	.string "happening in KANTO.\p"
+	.string "Whoever controls what it brings\n"
+	.string "will hold enormous power.\p"
 	.string "A child like you would never\n"
 	.string "understand what I hope to achieve.\p"
 	.string "I shall step aside this time!\p"

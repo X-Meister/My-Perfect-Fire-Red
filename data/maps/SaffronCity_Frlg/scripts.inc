@@ -147,9 +147,11 @@ SaffronCity_Text_WatchWhereYoureWalking::
 	.string "Watch where you're walking!$"
 
 SaffronCity_Text_WeCanExploitMonsAroundWorld::
-	.string "With SILPH under control, we can\n"
-	.string "exploit POKéMON around the world!\p"
-	.string "We'll get stinking rich, yeahah!$"
+	.string "Rare POKéMON, strange stones…\n"
+	.string "Who cares where they come from?\p"
+	.string "With SILPH under control, we'll\n"
+	.string "grab them all and get stinking\l"
+	.string "rich, yeahah!$"
 
 SaffronCity_Text_YouBeatTeamRocket::
 	.string "You beat TEAM ROCKET all alone?\n"
@@ -163,7 +165,10 @@ SaffronCity_Text_PeopleComingBackToSaffron::
 	.string "People fled from here in droves\n"
 	.string "when those ROCKETS came.\p"
 	.string "They should be flocking back to\n"
-	.string "SAFFRON now.$"
+	.string "SAFFRON now.\p"
+	.string "If only those tremors would stop.\n"
+	.string "Every time the ground shakes,\l"
+	.string "new POKéMON turn up somewhere.$"
 
 SaffronCity_Text_FlewHereOnPidgeot::
 	.string "I flew here on my PIDGEOT when\n"

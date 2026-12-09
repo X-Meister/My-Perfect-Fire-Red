@@ -1153,6 +1153,9 @@ PalletTown_ProfessorOaksLab_EventScript_ChoseStarter::
 	removeobject VAR_LAST_TALKED
 	msgbox PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic
 	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainsShiny
+	closemessage
+	call MPFR_EventScript_TremorSmall @ My Perfect Fire Red story: the first tremor
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTremor
 	call EventScript_RestorePrevTextColor
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_PALLET_LADY_NOT_BLOCKING_SIGN
@@ -1698,6 +1701,20 @@ PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex::
 	.string "I think I'll try looking around\n"
 	.string "ONE ISLAND first…\p"
 	.string "Anyways, I'm outta here!$"
+
+@ My Perfect Fire Red story: a small tremor right after the starter is chosen (it didn't cause it).
+PalletTown_ProfessorOaksLab_Text_OakTremor::
+	.string "OAK: Hm? The ground shook a\n"
+	.string "little just now, didn't it?\p"
+	.string "Nothing to worry about. Small\n"
+	.string "tremors like that have been\l"
+	.string "happening all over KANTO lately.\p"
+	.string "Just like all the unfamiliar\n"
+	.string "POKéMON people keep spotting.\p"
+	.string "Nobody knows why yet. That's one\n"
+	.string "reason ELM and BIRCH are here.\p"
+	.string "But that's a puzzle for us old\n"
+	.string "men. Your journey starts now!$"
 
 @ My Perfect Fire Red: Oak explains shiny Pokémon when handing over the (shiny) starter.
 PalletTown_ProfessorOaksLab_Text_OakExplainsShiny::

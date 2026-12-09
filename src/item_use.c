@@ -1171,6 +1171,8 @@ bool32 CanThrowBall(void)
 static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Cannot throw a ball!\nThere are two Pokémon out there!\p");
 static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Cannot throw a ball!\nThere's no Pokémon in sight!\p");
 static const u8 sText_CantThrowPokeBall_Disabled[] = _("POKé BALLS cannot be used\nright now!\p");
+// MPFR story: the Vermilion Paradox Pokemon swat the Ball away (it is never used up)
+static const u8 sText_CantThrowPokeBall_KnockedAway[] = _("The POKéMON knocked the BALL\naway!\pIt's far too agitated to be\ncaught!\p");
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 {
@@ -1282,7 +1284,7 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             cannotUse = TRUE;
             break;
         case BALL_THROW_UNABLE_DISABLED_FLAG:
-            failStr = sText_CantThrowPokeBall_Disabled;
+            failStr = FlagGet(WE_FLAG_NO_CATCHING) ? sText_CantThrowPokeBall_KnockedAway : sText_CantThrowPokeBall_Disabled;
             cannotUse = TRUE;
             break;
         }

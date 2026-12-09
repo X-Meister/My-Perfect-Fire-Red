@@ -76,6 +76,8 @@ SilphCo_11F_EventScript_BattleGiovanni::
 	setvar VAR_MAP_SCENE_SILPH_CO_11F, 1
 	setflag FLAG_HIDE_SAFFRON_ROCKETS
 	clearflag FLAG_HIDE_SAFFRON_CIVILIANS
+	call MPFR_EventScript_TremorStrong @ My Perfect Fire Red story
+	msgbox SilphCo_11F_Text_MpfrTremor
 	releaseall
 	end
 
@@ -175,6 +177,12 @@ SilphCo_11F_Text_ThanksForRescuingUs::
 	.string "We, from the PRESIDENT down,\n"
 	.string "are indebted to you.$"
 
+SilphCo_11F_Text_MpfrTremor::
+	.string "The whole tower is swaying!\n"
+	.string "That was a strong tremor!\p"
+	.string "SECRETARY: Not again! They keep\n"
+	.string "getting stronger!$"
+
 SilphCo_11F_Text_GiovanniIntro::
 	.string "Ah, {PLAYER}!\n"
 	.string "So we meet again!\p"
@@ -191,6 +199,9 @@ SilphCo_11F_Text_GiovanniDefeat::
 SilphCo_11F_Text_GiovanniPostBattle::
 	.string "Blast it all!\n"
 	.string "You ruined our plans for SILPH!\p"
+	.string "With SILPH's research, every rare\n"
+	.string "POKéMON and stone appearing in\l"
+	.string "KANTO would have been mine!\p"
 	.string "But, TEAM ROCKET will never fall!\p"
 	.string "{PLAYER}! Never forget that all\n"
 	.string "POKéMON exist for TEAM ROCKET!\p"

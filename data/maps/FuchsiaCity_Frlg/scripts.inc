@@ -146,8 +146,9 @@ FuchsiaCity_Text_DidYouTrySafariGame::
 FuchsiaCity_Text_SafariZoneZooInFront::
 	.string "The SAFARI ZONE has a zoo in front\n"
 	.string "of the entrance.\p"
-	.string "Out back is the SAFARI GAME for\n"
-	.string "catching POKéMON.$"
+	.string "The WARDEN says new POKéMON keep\n"
+	.string "showing up out back, always right\l"
+	.string "after one of those tremors.$"
 
 FuchsiaCity_Text_WheresSara::
 	.string "ERIK: Where's SARA?\n"

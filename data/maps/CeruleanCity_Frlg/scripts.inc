@@ -431,8 +431,12 @@ CeruleanCity_Text_MakeRoomForThisCantRun::
 
 CeruleanCity_Text_TrainerLifeIsToughIsntIt::
 	.string "You're a TRAINER, too?\p"
-	.string "Collecting, battling…\n"
-	.string "It's a tough life, isn't it?$"
+	.string "Have you noticed? There are\n"
+	.string "POKéMON from JOHTO and HOENN\l"
+	.string "all over KANTO now.\p"
+	.string "And some familiar ones look off.\n"
+	.string "Different colors, even different\l"
+	.string "types! Weird, huh?$"
 
 CeruleanCity_Text_YouCanCutDownSmallTrees::
 	.string "Did you know that you can CUT down\n"

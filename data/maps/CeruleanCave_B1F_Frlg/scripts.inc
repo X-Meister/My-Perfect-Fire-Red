@@ -96,12 +96,16 @@ MPFR_EventScript_RowanDecline::
 MPFR_Text_RowanIntro::
 	.string "ROWAN: So you are {PLAYER}.\n"
 	.string "I am ROWAN, from the SINNOH region.\p"
-	.string "OAK, ELM and BIRCH all spoke of you.\n"
-	.string "I came to see for myself.\p"
-	.string "Beyond me sleeps a POKéMON born of\n"
-	.string "human ambition.\p"
-	.string "Show me that your bond with POKéMON\n"
-	.string "is stronger than that. Ready?$"
+	.string "OAK sent for ELM and BIRCH.\n"
+	.string "Nobody sent for me.\p"
+	.string "My POKéMON brought me here. They\n"
+	.string "sensed a strange energy around\l"
+	.string "this world, and I trusted them.\p"
+	.string "But since we arrived, they have\n"
+	.string "stopped caring about the energy.\p"
+	.string "They sensed an exceptionally\n"
+	.string "strong TRAINER. They want to test\l"
+	.string "themselves against you. Ready?$"
 
 MPFR_Text_RowanHeal::
 	.string "Then your POKéMON shall face me\n"
@@ -116,10 +120,19 @@ MPFR_Text_RowanDefeat::
 	.string "Truly splendid!$"
 
 MPFR_Text_RowanFarewell::
-	.string "ROWAN: OAK was right about you.\p"
-	.string "The world holds far more POKéMON than\n"
-	.string "any one region. Keep exploring,\l"
-	.string "{PLAYER}. I'll be watching.$"
+	.string "ROWAN: Hmm. Now I understand\n"
+	.string "their interest.\p"
+	.string "The strange energy brought us to\n"
+	.string "KANTO. Your strength gave us a\l"
+	.string "reason to stay.\p"
+	.string "One more thing, {PLAYER}. I was not\n"
+	.string "the only one who came.\p"
+	.string "Another TRAINER of rare skill\n"
+	.string "followed the same signs here.\p"
+	.string "I suspect research alone will not\n"
+	.string "satisfy her curiosity.\p"
+	.string "Sooner or later, she will want to\n"
+	.string "test KANTO's new CHAMPION herself.$"
 
 MPFR_Text_RowanDecline::
 	.string "ROWAN: Then go. Return when you are\n"

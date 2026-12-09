@@ -33,6 +33,7 @@ MPFR_EventScript_StaticMonGone:
 	special MpfrPostStaticScene
 	call_if_eq VAR_RESULT, 1, MPFR_EventScript_TrioIntroScene
 	call_if_eq VAR_RESULT, 2, MPFR_EventScript_BirchToBirthIsland
+	call_if_eq VAR_RESULT, 3, MPFR_EventScript_ParadoxNote
 	release
 	end
 
@@ -381,9 +382,52 @@ MPFR_EventScript_BirchToBirthIsland::
 	return
 
 @ Seafoam Islands B4F: Misty, Team Aqua, Kyogre
-@ Vermilion port, back from Birth Island: the professors confirm the Paradoxes (user design)
+@ Vermilion port, back from Birth Island: Great Tusk and Iron Treads cross over, then the
+@ professors' "Donphan theory" (user story outline, Act 5). Neither can be caught here
+@ (WE_FLAG_NO_CATCHING: balls are knocked away and never used up) and running is blocked.
+@ Both flee after the battle and later settle at their statics (Sevault Canyon, Diglett's Cave B1F).
 MPFR_EventScript_PortParadoxScene::
 	lockall
+	call MPFR_EventScript_PortQuake
+	msgbox MPFR_Text_PortQuake1
+	closemessage
+	setvar VAR_0x8004, LOCALID_MPFR_PORT_TUSK
+	call MPFR_EventScript_WalkIn
+	playmoncry SPECIES_GREAT_TUSK, CRY_MODE_ENCOUNTER
+	msgbox MPFR_Text_PortTuskAppears
+	waitmoncry
+	closemessage
+	setflag WE_FLAG_NO_CATCHING
+	setflag WE_FLAG_NO_RUNNING
+	setwildbattle SPECIES_GREAT_TUSK, 60
+	dowildbattle
+	clearflag WE_FLAG_NO_CATCHING
+	clearflag WE_FLAG_NO_RUNNING
+	msgbox MPFR_Text_PortTuskFlees
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_PORT_TUSK
+	fadescreen FADE_FROM_BLACK
+	call MPFR_EventScript_PortQuake
+	msgbox MPFR_Text_PortQuake2
+	closemessage
+	setvar VAR_0x8004, LOCALID_MPFR_PORT_TREADS
+	call MPFR_EventScript_WalkIn
+	playmoncry SPECIES_IRON_TREADS, CRY_MODE_ENCOUNTER
+	msgbox MPFR_Text_PortTreadsAppears
+	waitmoncry
+	closemessage
+	setflag WE_FLAG_NO_CATCHING
+	setflag WE_FLAG_NO_RUNNING
+	setwildbattle SPECIES_IRON_TREADS, 60
+	dowildbattle
+	clearflag WE_FLAG_NO_CATCHING
+	clearflag WE_FLAG_NO_RUNNING
+	msgbox MPFR_Text_PortTreadsFlees
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_PORT_TREADS
+	fadescreen FADE_FROM_BLACK
 	setvar VAR_0x8004, LOCALID_MPFR_PORT_BIRCH
 	call MPFR_EventScript_WalkIn
 	msgbox MPFR_Text_PortBirch1
@@ -396,11 +440,8 @@ MPFR_EventScript_PortParadoxScene::
 	call MPFR_EventScript_WalkIn
 	msgbox MPFR_Text_PortElm1
 	closemessage
-	call MPFR_EventScript_PortQuake
-	call MPFR_EventScript_PortQuake
-	msgbox MPFR_Text_PortQuake
+	msgbox MPFR_Text_PortTheory
 	closemessage
-	call MPFR_EventScript_PortQuake
 	msgbox MPFR_Text_PortConclusion
 	closemessage
 	setvar VAR_MPFR_TRIO_STAGE, 4
@@ -421,46 +462,90 @@ MPFR_EventScript_PortQuake:
 	waitstate
 	return
 
+MPFR_Text_PortQuake1:
+	.string "Whoa! The whole port is shaking!\n"
+	.string "This is the biggest tremor yet!\p"
+	.string "Something is coming!$"
+
+MPFR_Text_PortTuskAppears:
+	.string "A POKéMON unlike anything you've\n"
+	.string "ever seen!\p"
+	.string "It's confused and wild with rage!$"
+
+MPFR_Text_PortTuskFlees:
+	.string "The strange POKéMON staggered to\n"
+	.string "its feet…\p"
+	.string "And it fled before anyone could\n"
+	.string "stop it!$"
+
+MPFR_Text_PortQuake2:
+	.string "Another tremor!\n"
+	.string "Something else is coming through!$"
+
+MPFR_Text_PortTreadsAppears:
+	.string "A POKéMON made of metal!\n"
+	.string "It's just as agitated as the last!$"
+
+MPFR_Text_PortTreadsFlees:
+	.string "The metal POKéMON curled up and\n"
+	.string "rolled away at full speed!$"
+
 MPFR_Text_PortBirch1:
-	.string "BIRCH: {PLAYER}! You're back!\n"
-	.string "And RAYQUAZA is with you!\p"
-	.string "KYOGRE, GROUDON and RAYQUAZA\n"
-	.string "are calm at last.$"
+	.string "BIRCH: {PLAYER}! Are you all right?\n"
+	.string "We saw it all from the harbor!$"
 
 MPFR_Text_PortOak1:
-	.string "OAK: Well done, {PLAYER}!\p"
-	.string "But something still troubles me.\n"
-	.string "MEW, CELEBI, JIRACHI, the weather\l"
-	.string "trio, DEOXYS…\p"
-	.string "Why would so many of them all\n"
-	.string "appear in KANTO at once?$"
+	.string "OAK: Those two POKéMON…\n"
+	.string "Did you see their shapes?$"
 
 MPFR_Text_PortElm1:
-	.string "ELM: I've been asking myself the\n"
-	.string "same thing, OAK. Those strange\l"
-	.string "POKéMON people keep reporting…\p"
-	.string "They look like ones we know, but\n"
-	.string "ancient… or made of metal…$"
+	.string "ELM: I did. The tusks, the trunk,\n"
+	.string "that rolling body…\p"
+	.string "They both look unmistakably\n"
+	.string "like DONPHAN!$"
 
-MPFR_Text_PortQuake:
-	.string "Whoa! The whole port is shaking!\n"
-	.string "This is the biggest quake yet!$"
+MPFR_Text_PortTheory:
+	.string "BIRCH: But they're nothing alike!\n"
+	.string "One ancient and wild, the other\l"
+	.string "made of metal.\p"
+	.string "No habitat could shape a DONPHAN\n"
+	.string "into both. Adaptation can't\l"
+	.string "explain this.\p"
+	.string "OAK: Then perhaps we've been\n"
+	.string "asking the wrong question.\p"
+	.string "We assumed POKéMON were coming\n"
+	.string "to KANTO from other regions.\p"
+	.string "But maybe the question isn't\n"
+	.string "where they're coming from…\p"
+	.string "It's what world they come from.\p"
+	.string "ELM: Other worlds… overlapping\n"
+	.string "with ours?\p"
+	.string "OAK: Different worlds, or\n"
+	.string "realities, beginning to overlap.\p"
+	.string "Are they from the distant past?\n"
+	.string "The far future? We can't say.\p"
+	.string "But those two could never belong\n"
+	.string "to the same history as our\l"
+	.string "DONPHAN. And yet, here they are.\p"
+	.string "Familiar, yet impossible. They're\n"
+	.string "a paradox.\p"
+	.string "Until we know more, let's call\n"
+	.string "them PARADOX POKéMON.$"
 
 MPFR_Text_PortConclusion:
-	.string "BIRCH: That settles it.\n"
-	.string "The PARADOX POKéMON are real.\p"
-	.string "ELM: Creatures from the distant\n"
-	.string "past and the far future, pulled\l"
-	.string "into our time…\p"
-	.string "OAK: And the rift that let them\n"
-	.string "through is what drew all those\l"
-	.string "mythical and legendary POKéMON\l"
-	.string "here in the first place!\p"
-	.string "BIRCH: They'll be showing up all\n"
-	.string "over KANTO and the SEVII ISLANDS\l"
-	.string "now. Keep your eyes open!\p"
-	.string "OAK: {PLAYER}, before we go…\p"
-	.string "We three want to test your\n"
+	.string "BIRCH: If two came through, more\n"
+	.string "will follow. Reports will start\l"
+	.string "coming in from all over KANTO and\l"
+	.string "the SEVII ISLANDS.\p"
+	.string "OAK: {PLAYER}, find them and battle\n"
+	.string "them. Once they've calmed down,\l"
+	.string "you may even catch them.\p"
+	.string "Your POKéDEX will send the data\n"
+	.string "straight to my LAB.\p"
+	.string "ELM: Those two will turn up again\n"
+	.string "too, once they settle somewhere.\p"
+	.string "OAK: And {PLAYER}… when you're\n"
+	.string "ready, we three want to test your\l"
 	.string "abilities to the fullest.\p"
 	.string "We'll be waiting for you at my\n"
 	.string "LAB in PALLET TOWN!$"

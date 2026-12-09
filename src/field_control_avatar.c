@@ -684,6 +684,7 @@ static bool32 TrySetupDiveEmergeScript(void)
 }
 
 void MpfrUpdateItemRespawn(void);
+bool8 MpfrTryBeastSignalScript(void);
 
 bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
@@ -697,6 +698,8 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
     if (TryStartStepCountScript(metatileBehavior) == TRUE)
         return TRUE;
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior) && UpdateRepelCounter() == TRUE)
+        return TRUE;
+    if (MpfrTryBeastSignalScript()) // MPFR story: Paradox energy-signature call after catching a beast
         return TRUE;
     if (OnStep_DexNavSearch())
         return TRUE;

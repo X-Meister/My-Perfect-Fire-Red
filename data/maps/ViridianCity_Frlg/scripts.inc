@@ -265,10 +265,12 @@ ViridianCity_Text_GrandpaHasntHadCoffeeYet::
 	.string "He hasn't had his coffee yet.$"
 
 ViridianCity_Text_GoShoppingInPewterOccasionally::
-	.string "I go shopping in PEWTER CITY\n"
-	.string "occasionally.\p"
-	.string "I have to take the winding trail in\n"
-	.string "VIRIDIAN FOREST when I go.$"
+	.string "I take the trail through VIRIDIAN\n"
+	.string "FOREST to go shopping in PEWTER.\p"
+	.string "Lately I keep seeing POKéMON in\n"
+	.string "there that I don't recognize.\p"
+	.string "They must have migrated here\n"
+	.string "from somewhere far away.$"
 
 ViridianCity_Text_ThisIsPrivateProperty::
 	.string "I absolutely forbid you from\n"

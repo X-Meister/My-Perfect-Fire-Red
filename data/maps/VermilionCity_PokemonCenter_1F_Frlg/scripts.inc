@@ -24,6 +24,9 @@ VermilionCity_PokemonCenter_1F_EventScript_MegaAide::
 	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideIntro, MSGBOX_DEFAULT
 	giveitem ITEM_MEGA_RING
 	setflag FLAG_MPFR_RECEIVED_MEGA_RING
+	closemessage
+	call MPFR_EventScript_TremorMedium @ My Perfect Fire Red story: a stronger tremor
+	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideTremor, MSGBOX_DEFAULT
 	msgbox VermilionCity_PokemonCenter_1F_Text_MegaAideStarterStone, MSGBOX_DEFAULT
 	goto_if_eq VAR_MPFR_STARTER_REGION, 1, VermilionCity_PokemonCenter_1F_EventScript_MegaAideJohto
 	goto_if_eq VAR_MPFR_STARTER_REGION, 2, VermilionCity_PokemonCenter_1F_EventScript_MegaAideHoenn
@@ -193,6 +196,22 @@ VermilionCity_PokemonCenter_1F_Text_MegaAideIntro::
 	.string "It's a MEGA RING. Its KEY STONE\n"
 	.string "reacts to MEGA STONES held by\l"
 	.string "POKéMON you trust.$"
+
+VermilionCity_PokemonCenter_1F_Text_MegaAideTremor::
+	.string "Whoa! That tremor was stronger\n"
+	.string "than the usual ones…\p"
+	.string "To be honest, that's part of why\n"
+	.string "I'm here.\p"
+	.string "Bracelets like that MEGA RING and\n"
+	.string "strange stones have been turning\l"
+	.string "up all over the world lately.\p"
+	.string "We've learned that the bracelet\n"
+	.string "and certain stones can trigger\l"
+	.string "MEGA EVOLUTION.\p"
+	.string "But why they're suddenly\n"
+	.string "appearing, nobody knows.\p"
+	.string "POKéMON can migrate. Bracelets\n"
+	.string "and stones don't…$"
 
 VermilionCity_PokemonCenter_1F_Text_MegaAideStarterStone::
 	.string "The PROF. also asked me to give\n"
