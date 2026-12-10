@@ -211,3 +211,323 @@ MPFR_Text_JJViridian2::
 	.string "headquarters! It's brilliant!\p"
 	.string "JESSIE: Then it's settled.\n"
 	.string "Move in, boys!$"
+
+@ ================= Viridian Gym side story (postgame) =================
+@ VAR_MPFR_JJ_GYM_STAGE: 0 none, 1 first version, 2 rebuilding, 3 rebuilt, 4 recognized (rematch)
+@ VAR_MPFR_JJ_GYM_BEATEN: bitmask of the 8 gym trainers beaten this stage (special MpfrJJGymMarkBeaten)
+@ Gym trainer parties/AI are swapped in C (src/mpfr_jj_gym.c).
+
+MPFR_EventScript_JJGymOnTransition::
+	setflag FLAG_TEMP_5
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Common_EventScript_NopReturn
+	call_if_eq VAR_MPFR_JJ_GYM_STAGE, 0, MPFR_EventScript_JJGymIntroPending
+	call_if_eq VAR_MPFR_JJ_GYM_STAGE, 2, MPFR_EventScript_JJGymRebuiltPending
+	return
+
+MPFR_EventScript_JJGymIntroPending::
+	clearflag FLAG_TEMP_5
+	setvar VAR_TEMP_1, 1
+	return
+
+MPFR_EventScript_JJGymRebuiltPending::
+	setvar VAR_MPFR_JJ_GYM_STAGE, 3
+	setvar VAR_MPFR_JJ_GYM_BEATEN, 0
+	setvar VAR_TEMP_1, 2
+	return
+
+MPFR_EventScript_JJGymIntroScene::
+	lockall
+	setvar VAR_TEMP_1, 0
+	applymovement LOCALID_MPFR_LEAGUE_OFFICIAL, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox MPFR_Text_JJGymIntro
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_LEAGUE_OFFICIAL
+	setflag FLAG_TEMP_5
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_MPFR_JJ_GYM_STAGE, 1
+	setvar VAR_MPFR_JJ_GYM_BEATEN, 0
+	releaseall
+	end
+
+MPFR_EventScript_JJGymRebuiltScene::
+	lockall
+	setvar VAR_TEMP_1, 0
+	msgbox MPFR_Text_JJGymRebuilt
+	releaseall
+	end
+
+@ ---- gym trainers (talk to battle, repeatable) ----
+MPFR_EventScript_JJGymTakashi::
+	call MPFR_EventScript_JJGymTrainerIntro
+	trainerbattle_no_intro TRAINER_BLACK_BELT_TAKASHI, MPFR_Text_JJGymTrainerDefeat
+	setvar VAR_0x8004, 0
+	goto MPFR_EventScript_JJGymTrainerAfter
+
+MPFR_EventScript_JJGymYuji::
+	call MPFR_EventScript_JJGymTrainerIntro
+	trainerbattle_no_intro TRAINER_COOLTRAINER_YUJI, MPFR_Text_JJGymTrainerDefeat
+	setvar VAR_0x8004, 1
+	goto MPFR_EventScript_JJGymTrainerAfter
+
+MPFR_EventScript_JJGymAtsushi::
+	call MPFR_EventScript_JJGymTrainerIntro
+	trainerbattle_no_intro TRAINER_BLACK_BELT_ATSUSHI, MPFR_Text_JJGymTrainerDefeat
+	setvar VAR_0x8004, 2
+	goto MPFR_EventScript_JJGymTrainerAfter
+
+MPFR_EventScript_JJGymJason::
+	lock
+	faceplayer
+	getpartysize
+	goto_if_lt VAR_RESULT, 2, MPFR_EventScript_JJGymNeedTwo
+	release
+	call MPFR_EventScript_JJGymTrainerIntro
+	trainerbattle_no_intro TRAINER_TAMER_JASON, MPFR_Text_JJGymTrainerDefeat
+	setvar VAR_0x8004, 3
+	goto MPFR_EventScript_JJGymTrainerAfter
+
+MPFR_EventScript_JJGymCole::
+	call MPFR_EventScript_JJGymTrainerIntro
+	trainerbattle_no_intro TRAINER_TAMER_COLE, MPFR_Text_JJGymTrainerDefeat
+	setvar VAR_0x8004, 4
+	goto MPFR_EventScript_JJGymTrainerAfter
+
+MPFR_EventScript_JJGymKiyo::
+	call MPFR_EventScript_JJGymTrainerIntro
+	trainerbattle_no_intro TRAINER_BLACK_BELT_KIYO, MPFR_Text_JJGymTrainerDefeat
+	setvar VAR_0x8004, 5
+	goto MPFR_EventScript_JJGymTrainerAfter
+
+MPFR_EventScript_JJGymSamuel::
+	call MPFR_EventScript_JJGymTrainerIntro
+	trainerbattle_no_intro TRAINER_COOLTRAINER_SAMUEL, MPFR_Text_JJGymTrainerDefeat
+	setvar VAR_0x8004, 6
+	goto MPFR_EventScript_JJGymTrainerAfter
+
+MPFR_EventScript_JJGymWarren::
+	call MPFR_EventScript_JJGymTrainerIntro
+	trainerbattle_no_intro TRAINER_COOLTRAINER_WARREN, MPFR_Text_JJGymTrainerDefeat
+	setvar VAR_0x8004, 7
+	goto MPFR_EventScript_JJGymTrainerAfter
+
+MPFR_EventScript_JJGymTrainerIntro::
+	lock
+	faceplayer
+	call_if_lt VAR_MPFR_JJ_GYM_STAGE, 3, MPFR_EventScript_JJGymTrainerIntroV1
+	call_if_ge VAR_MPFR_JJ_GYM_STAGE, 3, MPFR_EventScript_JJGymTrainerIntroV2
+	closemessage
+	return
+
+MPFR_EventScript_JJGymTrainerIntroV1::
+	msgbox MPFR_Text_JJGymTrainerIntroV1
+	return
+
+MPFR_EventScript_JJGymTrainerIntroV2::
+	msgbox MPFR_Text_JJGymTrainerIntroV2
+	return
+
+MPFR_EventScript_JJGymTrainerAfter::
+	special MpfrJJGymMarkBeaten
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_JJGymTrainerAfterEnd
+	goto_if_eq VAR_MPFR_JJ_GYM_STAGE, 4, MPFR_EventScript_JJGymTrainerAfterEnd
+	msgbox MPFR_Text_JJGymAllBeaten
+MPFR_EventScript_JJGymTrainerAfterEnd::
+	release
+	end
+
+MPFR_EventScript_JJGymNeedTwo::
+	msgbox MPFR_Text_JJNeedTwo
+	release
+	end
+
+@ ---- Jessie & James before recognition ----
+MPFR_EventScript_JJGymTalk::
+	lock
+	faceplayer
+	goto_if_eq VAR_MPFR_JJ_GYM_STAGE, 2, MPFR_EventScript_JJGymTalkRebuilding
+	special MpfrJJGymAllBeaten
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_JJGymTalkTestFirst
+	goto_if_eq VAR_MPFR_JJ_GYM_STAGE, 3, MPFR_EventScript_JJGymInspection
+	@ stage 1, first version tested
+	msgbox MPFR_Text_JJGymRealization
+	setvar VAR_MPFR_JJ_GYM_STAGE, 2
+	setvar VAR_MPFR_JJ_GYM_BEATEN, 0
+	release
+	end
+
+MPFR_EventScript_JJGymTalkRebuilding::
+	msgbox MPFR_Text_JJGymRebuilding
+	release
+	end
+
+MPFR_EventScript_JJGymTalkTestFirst::
+	call_if_eq VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymTalkTestV1
+	call_if_eq VAR_MPFR_JJ_GYM_STAGE, 3, MPFR_EventScript_JJGymTalkTestV2
+	release
+	end
+
+MPFR_EventScript_JJGymTalkTestV1::
+	msgbox MPFR_Text_JJGymTestV1
+	return
+
+MPFR_EventScript_JJGymTalkTestV2::
+	msgbox MPFR_Text_JJGymTestV2
+	return
+
+MPFR_EventScript_JJGymInspection::
+	msgbox MPFR_Text_JJGymInspectionIntro
+	getpartysize
+	goto_if_lt VAR_RESULT, 2, MPFR_EventScript_JJGymNeedTwo
+	msgbox MPFR_Text_JJStoryMotto
+	closemessage
+	trainerbattle_two_trainers TRAINER_ROCKET_JESSIE_INSPECTION, MPFR_Text_JJInspectionJessieDefeat, TRAINER_ROCKET_JAMES_INSPECTION, MPFR_Text_JJInspectionJamesDefeat
+	msgbox MPFR_Text_JJGymAfterInspection
+	closemessage
+	setobjectxyperm LOCALID_MPFR_LEAGUE_OFFICIAL, 2, 4
+	clearflag FLAG_TEMP_5
+	addobject LOCALID_MPFR_LEAGUE_OFFICIAL
+	applymovement LOCALID_MPFR_LEAGUE_OFFICIAL, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox MPFR_Text_JJGymRecognition
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_MPFR_LEAGUE_OFFICIAL
+	setflag FLAG_TEMP_5
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_MPFR_JJ_GYM_STAGE, 4
+	msgbox MPFR_Text_JJGymAfterRecognition
+	release
+	end
+
+@ ---- texts ----
+MPFR_Text_JJGymIntro::
+	.string "LEAGUE OFFICIAL: Ah, the CHAMPION!\n"
+	.string "Perfect timing.\p"
+	.string "Two former TEAM ROCKET members moved\n"
+	.string "in and call themselves the new\l"
+	.string "VIRIDIAN GYM LEADERS.\p"
+	.string "The POKéMON LEAGUE does not recognize\n"
+	.string "them. Taking a building doesn't\l"
+	.string "make anyone a GYM LEADER.\p"
+	.string "A GYM must give challengers a real\n"
+	.string "test. If they can prove that,\l"
+	.string "the LEAGUE will reconsider.\p"
+	.string "Would you test their GYM for us?\n"
+	.string "Battle their trainers, then talk to\l"
+	.string "the two of them in the back.$"
+
+MPFR_Text_JJGymRebuilt::
+	.string "JESSIE: You're back, CHAMPION!\n"
+	.string "Behold our NEW VIRIDIAN GYM!\p"
+	.string "JAMES: We retrained every trainer\n"
+	.string "in our own style.\p"
+	.string "MEOWTH: Status, tricks and teamwork!\n"
+	.string "Go see for yourself!$"
+
+MPFR_Text_JJGymTrainerIntroV1::
+	.string "JESSIE and JAMES hired me for my\n"
+	.string "strongest POKéMON! Prepare to be\l"
+	.string "dazzled, CHAMPION!$"
+
+MPFR_Text_JJGymTrainerIntroV2::
+	.string "We trained the VIRIDIAN way now.\n"
+	.string "Status, disruption, teamwork!\p"
+	.string "Let's see how the CHAMPION\n"
+	.string "handles it!$"
+
+MPFR_Text_JJGymTrainerDefeat::
+	.string "That's the CHAMPION for you…$"
+
+MPFR_Text_JJGymAllBeaten::
+	.string "You've battled every trainer here.\n"
+	.string "JESSIE and JAMES are waiting for\l"
+	.string "you in the back.$"
+
+MPFR_Text_JJGymTestV1::
+	.string "JESSIE: Our trainers have the\n"
+	.string "strongest POKéMON money can buy!\l"
+	.string "Go on, beat them if you can!\p"
+	.string "JAMES: Please be honest about how\n"
+	.string "they do. We need to get this right.\p"
+	.string "MEOWTH: Free headquarters, here\n"
+	.string "we come!$"
+
+MPFR_Text_JJGymTestV2::
+	.string "JESSIE: Our new trainers first,\n"
+	.string "CHAMPION! Then we'll talk.$"
+
+MPFR_Text_JJGymRealization::
+	.string "JESSIE: Well? Our trainers are\n"
+	.string "amazing, aren't they?\p"
+	.string "…You beat every one of them?\n"
+	.string "Without even trying?\p"
+	.string "JAMES: Jessie… The BOSS's GYM was\n"
+	.string "never hard just because of his\l"
+	.string "POKéMON.\p"
+	.string "His trainers prepared challengers\n"
+	.string "for the way he battled.\p"
+	.string "Ours just… show off.\p"
+	.string "JESSIE: …Then we need our OWN game\n"
+	.string "plan! Not the BOSS's GROUND types!\p"
+	.string "MEOWTH: Status! Tricks! Teamin' up!\n"
+	.string "The stuff we're actually good at!\p"
+	.string "JAMES: We'll have to teach every\n"
+	.string "trainer here. Come back later,\l"
+	.string "CHAMPION!$"
+
+MPFR_Text_JJGymRebuilding::
+	.string "JAMES: We're still retraining\n"
+	.string "everyone. Come back another time!$"
+
+MPFR_Text_JJGymInspectionIntro::
+	.string "JESSIE: You beat our new trainers…\n"
+	.string "But the CHAMPION came in person!\p"
+	.string "This must be an official INSPECTION!\n"
+	.string "Our GYM is THAT important!\p"
+	.string "JAMES: Jessie, you're getting ahead\n"
+	.string "of yourself…\p"
+	.string "JESSIE: Then let's make it count!\n"
+	.string "The two of us, against you!$"
+
+MPFR_Text_JJInspectionJessieDefeat::
+	.string "JESSIE: No… not now…$"
+
+MPFR_Text_JJInspectionJamesDefeat::
+	.string "JAMES: That was our best…$"
+
+MPFR_Text_JJGymAfterInspection::
+	.string "JESSIE: We lost. The inspection\n"
+	.string "failed. It's over…\p"
+	.string "JAMES: No, Jessie. Think about it.\p"
+	.string "A GYM LEADER isn't supposed to beat\n"
+	.string "every challenger forever.\p"
+	.string "A GYM is supposed to TEST them.\n"
+	.string "And we just made the CHAMPION take\l"
+	.string "us seriously!\p"
+	.string "MEOWTH: Ya mean… we did it?$"
+
+MPFR_Text_JJGymRecognition::
+	.string "LEAGUE OFFICIAL: The LEAGUE has seen\n"
+	.string "enough.\p"
+	.string "You built a GYM with a philosophy,\n"
+	.string "trained its trainers, and gave the\l"
+	.string "CHAMPION a true test.\p"
+	.string "JESSIE and JAMES, you are recognized\n"
+	.string "as the joint LEADERS of the\l"
+	.string "VIRIDIAN GYM.\p"
+	.string "MEOWTH: And GYM management!\n"
+	.string "Don't forget GYM management!\p"
+	.string "LEAGUE OFFICIAL: Quite a change from\n"
+	.string "the GYM under GIOVANNI.\p"
+	.string "JESSIE: Don't compare us to him.\p"
+	.string "This isn't GIOVANNI's GYM.\n"
+	.string "It's OURS.\p"
+	.string "JAMES: …Ours. I like the sound\n"
+	.string "of that.$"
+
+MPFR_Text_JJGymAfterRecognition::
+	.string "JESSIE: Come back anytime, CHAMPION.\n"
+	.string "The VIRIDIAN GYM LEADERS will be\l"
+	.string "waiting!$"

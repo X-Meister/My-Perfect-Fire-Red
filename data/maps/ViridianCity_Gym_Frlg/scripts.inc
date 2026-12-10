@@ -1,10 +1,17 @@
 ViridianCity_Gym_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, ViridianCity_Gym_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, ViridianCity_Gym_OnFrame
 	.byte 0
+
+ViridianCity_Gym_OnFrame::
+	map_script_2 VAR_TEMP_1, 1, MPFR_EventScript_JJGymIntroScene
+	map_script_2 VAR_TEMP_1, 2, MPFR_EventScript_JJGymRebuiltScene
+	.2byte 0
 
 @ Jessie & James (FLAG_TEMP_4 objects) only appear after becoming Champion
 ViridianCity_Gym_OnTransition::
 	call_if_unset FLAG_SYS_GAME_CLEAR, ViridianCity_Gym_EventScript_HideJessieJames
+	call MPFR_EventScript_JJGymOnTransition
 	end
 
 ViridianCity_Gym_EventScript_HideJessieJames::
@@ -49,41 +56,49 @@ ViridianCity_Gym_EventScript_NoRoomForTM26::
 	end
 
 ViridianCity_Gym_EventScript_Jason::
+	goto_if_ge VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymJason
 	trainerbattle_double TRAINER_TAMER_JASON, ViridianCity_Gym_Text_JasonIntro, ViridianCity_Gym_Text_JasonDefeat, ViridianCity_Gym_Text_JasonNotEnoughMons
 	msgbox ViridianCity_Gym_Text_JasonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianCity_Gym_EventScript_Cole::
+	goto_if_ge VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymCole
 	trainerbattle_single TRAINER_TAMER_COLE, ViridianCity_Gym_Text_ColeIntro, ViridianCity_Gym_Text_ColeDefeat
 	msgbox ViridianCity_Gym_Text_ColePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianCity_Gym_EventScript_Atsushi::
+	goto_if_ge VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymAtsushi
 	trainerbattle_single TRAINER_BLACK_BELT_ATSUSHI, ViridianCity_Gym_Text_AtsushiIntro, ViridianCity_Gym_Text_AtsushiDefeat
 	msgbox ViridianCity_Gym_Text_AtsushiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianCity_Gym_EventScript_Kiyo::
+	goto_if_ge VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymKiyo
 	trainerbattle_single TRAINER_BLACK_BELT_KIYO, ViridianCity_Gym_Text_KiyoIntro, ViridianCity_Gym_Text_KiyoDefeat
 	msgbox ViridianCity_Gym_Text_KiyoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianCity_Gym_EventScript_Takashi::
+	goto_if_ge VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymTakashi
 	trainerbattle_single TRAINER_BLACK_BELT_TAKASHI, ViridianCity_Gym_Text_TakashiIntro, ViridianCity_Gym_Text_TakashiDefeat
 	msgbox ViridianCity_Gym_Text_TakashiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianCity_Gym_EventScript_Samuel::
+	goto_if_ge VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymSamuel
 	trainerbattle_single TRAINER_COOLTRAINER_SAMUEL, ViridianCity_Gym_Text_SamuelIntro, ViridianCity_Gym_Text_SamuelDefeat
 	msgbox ViridianCity_Gym_Text_SamuelPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianCity_Gym_EventScript_Yuji::
+	goto_if_ge VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymYuji
 	trainerbattle_single TRAINER_COOLTRAINER_YUJI, ViridianCity_Gym_Text_YujiIntro, ViridianCity_Gym_Text_YujiDefeat
 	msgbox ViridianCity_Gym_Text_YujiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianCity_Gym_EventScript_Warren::
+	goto_if_ge VAR_MPFR_JJ_GYM_STAGE, 1, MPFR_EventScript_JJGymWarren
 	trainerbattle_single TRAINER_COOLTRAINER_WARREN, ViridianCity_Gym_Text_WarrenIntro, ViridianCity_Gym_Text_WarrenDefeat
 	msgbox ViridianCity_Gym_Text_WarrenPostBattle, MSGBOX_AUTOCLOSE
 	end

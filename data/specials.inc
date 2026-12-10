@@ -655,4 +655,6 @@ gSpecials::
 	def_special CountPlayerBadges
 	def_special GetMpfrStarterSpecies
 	def_special MpfrStarterPerfectIVs
+	def_special MpfrJJGymMarkBeaten
+	def_special MpfrJJGymAllBeaten
 	def_special ShowVoltorbFlip

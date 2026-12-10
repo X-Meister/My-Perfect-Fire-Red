@@ -132,7 +132,9 @@
 #define VAR_0x4093                 0x4093
 #define VAR_FRONTIER_BATTLE_MODE   VAR_0x4093 // MPFR: Battle Tower mode (singles/doubles/multis)
 #define VAR_0x4094                 0x4094
+#define VAR_MPFR_JJ_GYM_STAGE      VAR_0x4094 // Viridian Gym side story: 0 none, 1 first version, 2 rebuilding, 3 rebuilt, 4 recognized
 #define VAR_0x4095                 0x4095
+#define VAR_MPFR_JJ_GYM_BEATEN     VAR_0x4095 // bitmask of the 8 gym trainers beaten this stage
 #define VAR_0x4096                 0x4096
 #define VAR_0x4097                 0x4097
 #define VAR_0x4098                 0x4098

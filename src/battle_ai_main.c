@@ -7,6 +7,7 @@
 #include "battle_ai_items.h"
 #include "battle_ai_switch.h"
 #include "battle_ai_main.h"
+#include "mpfr_jj_gym.h"
 #include "battle_ai_record.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
@@ -285,7 +286,10 @@ u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
         else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))
             flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT;
         else
-            flags = GetTrainerAIFlagsFromId(trainerId);
+        {
+            const struct Trainer *jjGym = MpfrJJGymPartyOverride(trainerId); // MPFR: Viridian Gym side story
+            flags = (jjGym != NULL) ? jjGym->aiFlags : GetTrainerAIFlagsFromId(trainerId);
+        }
     }
 
     if (IsDoubleBattle() && flags != 0)
