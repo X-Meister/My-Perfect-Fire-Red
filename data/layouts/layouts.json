@@ -4970,6 +4970,19 @@
       "layout_version": "frlg"
     },
     {
+      "id": "LAYOUT_MART_VIRIDIAN_FRLG",
+      "name": "MartViridian_Layout_FRLG",
+      "width": 11,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_Mart",
+      "border_filepath": "data/layouts/MartViridian_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/MartViridian_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
       "id": "LAYOUT_HOUSE3_FRLG",
       "name": "House3_FRLG_Layout",
       "width": 11,
