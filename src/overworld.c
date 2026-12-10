@@ -1,5 +1,6 @@
 #include "global.h"
 #include "overworld.h"
+#include "text_window.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -2130,6 +2131,14 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     MpfrMigrateTmPocket(); // MPFR: TM pocket moved to SaveBlock3
+    // MPFR: saves hit by the old SetBagItemsPointers migration bug can hold out-of-range
+    // options (a bad window frame draws garbled text boxes); put them back in range.
+    if (gSaveBlock2Ptr->optionsWindowFrameType >= WINDOW_FRAMES_COUNT)
+        gSaveBlock2Ptr->optionsWindowFrameType = 0;
+    if (gSaveBlock2Ptr->optionsButtonMode > OPTIONS_BUTTON_MODE_L_EQUALS_A)
+        gSaveBlock2Ptr->optionsButtonMode = OPTIONS_BUTTON_MODE_NORMAL;
+    if (gSaveBlock2Ptr->optionsTextSpeed > OPTIONS_TEXT_SPEED_INSTANT)
+        gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)

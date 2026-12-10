@@ -156,7 +156,12 @@ void SetBagItemsPointers(void)
     InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
     InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_COUNT, gSaveBlock3Ptr->mpfrTMsHMs);
     InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
-    MpfrMigrateTmPocket();
+    // MPFR: no MpfrMigrateTmPocket() here. This runs from SetSaveBlocksPointers while
+    // MoveSaveBlocks_ResetHeap has the real save data parked in gHeap and the new save block
+    // location still holds stale bytes; migrating then read garbage, and its AddBagItem
+    // calls allocated from gHeap, overwriting the parked SaveBlock2 (player name, options,
+    // Pokedex header) and putting stray items in the TM pocket. CB2_ContinueSavedGame
+    // runs the migration once the save is loaded.
 }
 
 // MPFR: the TM pocket moved to SaveBlock3 (100 TMs don't fit in SaveBlock1). Saves made before
