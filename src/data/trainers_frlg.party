@@ -6879,7 +6879,7 @@ Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Smog
-- Poison Gas
+- Clear Smog
 - Smokescreen
 
 Magikarp
@@ -6940,7 +6940,7 @@ Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Razor Leaf
 - Sleep Powder
-- Poison Powder
+- Protect
 - Wrap
 
 === TRAINER_COOLTRAINER_YUJI ===
@@ -7208,7 +7208,7 @@ Level: 28
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Counter
 - Mirror Coat
-- Safeguard
+- Encore
 - Destiny Bond
 
 === TRAINER_COOLTRAINER_NAOMI ===
@@ -7322,7 +7322,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Poison Fang
 - Crunch
 - Glare
-- Earthquake
+- Stomping Tantrum
 
 === TRAINER_ROCKET_JAMES_SILPH ===
 Name: JAMES
@@ -7340,7 +7340,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Leaf Blade
 - Sludge Bomb
 - Sleep Powder
-- Knock Off
+- Protect
 
 Gyarados @ Mystic Water
 Ability: Intimidate
@@ -8077,7 +8077,7 @@ Adamant Nature
 - Poison Jab
 - Night Slash
 - Glare
-- Earthquake
+- Stomping Tantrum
 
 Arbok @ Sitrus Berry
 Ability: Intimidate
@@ -8100,7 +8100,7 @@ Double Battle: Yes
 AI: Smart Trainer
 
 Victreebel @ Life Orb
-Ability: Chlorophyll
+Ability: Gluttony
 Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 4 HP / 252 SpA / 252 Spe
@@ -8108,7 +8108,7 @@ Modest Nature
 - Leaf Storm
 - Sludge Bomb
 - Sleep Powder
-- Weather Ball
+- Strength Sap
 
 Weezing @ Covert Cloak
 Ability: Levitate
@@ -18678,7 +18678,7 @@ AI: Smart Trainer / Ace Pokemon
 Meowth @ Rocket Ball
 Ability: Technician
 Level: 78
-EVs: 252 Atk / 4 SpA / 252 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
 - Fake Out
 - Feint
