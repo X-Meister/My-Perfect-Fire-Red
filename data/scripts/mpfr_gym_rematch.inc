@@ -155,6 +155,7 @@ MPFR_Text_BlaineRematchPost::
 
 @ Viridian Gym rematch: Jessie & James double battle (two opponents)
 MPFR_EventScript_JessieJames::
+	goto_if_lt VAR_MPFR_JJ_GYM_STAGE, 4, MPFR_EventScript_JJGymTalk
 	lock
 	faceplayer
 	msgbox MPFR_Text_JJIntro, MSGBOX_YESNO
@@ -179,8 +180,8 @@ MPFR_EventScript_JJNeedTwo::
 	end
 
 MPFR_Text_JJIntro::
-	.string "JESSIE: Well, well! The boss is gone,\n"
-	.string "so this GYM is ours now!\p"
+	.string "JESSIE: Welcome to the VIRIDIAN GYM!\n"
+	.string "Our GYM. Officially!\p"
 	.string "JAMES: Care to challenge the new\n"
 	.string "VIRIDIAN GYM LEADERS? Two on two!$"
 

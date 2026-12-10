@@ -1,0 +1,517 @@
+=== MPFR_JJGYM_V1_TAKASHI ===
+Name: TAKASHI
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Machamp
+Ability: Guts
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Low Sweep
+- Strength
+- Bulk Up
+- Knock Off
+
+Charizard
+Ability: Blaze
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Flamethrower
+- Air Slash
+- Dragon Claw
+- Slash
+
+=== MPFR_JJGYM_V1_YUJI ===
+Name: YUJI
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Gyarados
+Ability: Intimidate
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Aqua Tail
+- Hurricane
+- Crunch
+- Dragon Dance
+
+Arcanine
+Ability: Intimidate
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Play Rough
+- Agility
+- Extreme Speed
+
+=== MPFR_JJGYM_V1_ATSUSHI ===
+Name: ATSUSHI
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Hitmonlee
+Ability: Reckless
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Mega Kick
+- Blaze Kick
+- Sucker Punch
+
+Dragonite
+Ability: Inner Focus
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Rush
+- Wing Attack
+- Aqua Tail
+- Agility
+
+=== MPFR_JJGYM_V1_JASON ===
+Name: JASON
+Class: Tamer Frlg
+Pic: Tamer Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Nidoking
+Ability: Poison Point
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpA / 252 Spe
+Naive Nature
+- Poison Jab
+- Earth Power
+- Megahorn
+- Toxic
+
+Nidoqueen
+Ability: Poison Point
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Atk / 252 SpA
+Quiet Nature
+- Sludge Wave
+- Earth Power
+- Superpower
+- Toxic
+
+Rhydon
+Ability: Lightning Rod
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Earthquake
+- Stone Edge
+- Hammer Arm
+- Horn Attack
+
+=== MPFR_JJGYM_V1_COLE ===
+Name: COLE
+Class: Tamer Frlg
+Pic: Tamer Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Tauros
+Ability: Intimidate
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Raging Bull
+- Zen Headbutt
+- Work Up
+- Assurance
+
+Kangaskhan
+Ability: Scrappy
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Headbutt
+- Crunch
+- Stomp
+- Sucker Punch
+
+=== MPFR_JJGYM_V1_KIYO ===
+Name: KIYO
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Hariyama
+Ability: Thick Fat
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Close Combat
+- Knock Off
+- Bulk Up
+- Brine
+
+Aerodactyl
+Ability: Rock Head
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Stone Edge
+- Wing Attack
+- Crunch
+- Agility
+
+=== MPFR_JJGYM_V1_SAMUEL ===
+Name: SAMUEL
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Alakazam
+Ability: Synchronize
+Level: 57
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Psychic
+- Calm Mind
+- Recover
+- Reflect
+
+Snorlax
+Ability: Thick Fat
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Body Slam
+- High Horsepower
+- Amnesia
+- Hammer Arm
+
+=== MPFR_JJGYM_V1_WARREN ===
+Name: WARREN
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Salamence
+Ability: Intimidate
+Level: 57
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Claw
+- Dual Wingbeat
+- Crunch
+- Protect
+
+Metagross
+Ability: Clear Body
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Hammer Arm
+- Hone Claws
+
+=== MPFR_JJGYM_V2_TAKASHI ===
+Name: TAKASHI
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Sableye @ Leftovers
+Ability: Prankster
+Level: 63
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 128 Def / 128 SpD
+Careful Nature
+- Will-O-Wisp
+- Knock Off
+- Recover
+- Foul Play
+
+Muk @ Black Sludge
+Ability: Poison Touch
+Level: 63
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Protect
+
+=== MPFR_JJGYM_V2_YUJI ===
+Name: YUJI
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Murkrow @ Eviolite
+Ability: Prankster
+Level: 63
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Taunt
+- Foul Play
+- Thunder Wave
+- Roost
+
+Weezing @ Rocky Helmet
+Ability: Levitate
+Level: 64
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+IVs: 0 Atk
+- Sludge Bomb
+- Will-O-Wisp
+- Pain Split
+- Toxic Spikes
+
+=== MPFR_JJGYM_V2_ATSUSHI ===
+Name: ATSUSHI
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Breloom @ Focus Sash
+Ability: Technician
+Level: 63
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Spore
+- Mach Punch
+- Bullet Seed
+- Rock Tomb
+
+Hypno @ Leftovers
+Ability: Insomnia
+Level: 63
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Hypnosis
+- Psychic
+- Thunder Wave
+- Nasty Plot
+
+=== MPFR_JJGYM_V2_JASON ===
+Name: JASON
+Class: Tamer Frlg
+Pic: Tamer Frlg
+Gender: Male
+Music: Serious
+Double Battle: Yes
+AI: Smart Trainer
+
+Arbok @ Sitrus Berry
+Ability: Intimidate
+Level: 63
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Glare
+- Breaking Swipe
+- Gunk Shot
+- Protect
+
+Mr. Mime @ Light Clay
+Ability: Filter
+Level: 63
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Reflect
+- Light Screen
+- Fake Out
+- Psychic
+
+Persian @ Silk Scarf
+Ability: Technician
+Level: 64
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Fake Out
+- Double-Edge
+- Knock Off
+- Protect
+
+=== MPFR_JJGYM_V2_COLE ===
+Name: COLE
+Class: Tamer Frlg
+Pic: Tamer Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Ariados @ Focus Sash
+Ability: Insomnia
+Level: 63
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Sticky Web
+- Toxic Thread
+- Poison Jab
+- Sucker Punch
+
+Crobat @ Black Sludge
+Ability: Infiltrator
+Level: 64
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Atk / 252 Spe
+Jolly Nature
+- Taunt
+- Cross Poison
+- U-turn
+- Roost
+
+=== MPFR_JJGYM_V2_KIYO ===
+Name: KIYO
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Dusclops @ Eviolite
+Ability: Frisk
+Level: 63
+EVs: 252 HP / 128 Def / 128 SpD
+Sassy Nature
+IVs: 0 Atk / 0 Spe
+- Will-O-Wisp
+- Night Shade
+- Pain Split
+- Trick Room
+
+Hariyama @ Flame Orb
+Ability: Guts
+Level: 64
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+IVs: 0 Spe
+- Fake Out
+- Close Combat
+- Knock Off
+- Facade
+
+=== MPFR_JJGYM_V2_SAMUEL ===
+Name: SAMUEL
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Gengar @ Life Orb
+Ability: Cursed Body
+Level: 64
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Shadow Ball
+- Sludge Bomb
+- Hypnosis
+- Destiny Bond
+
+Jynx @ Focus Sash
+Ability: Dry Skin
+Level: 63
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Lovely Kiss
+- Ice Beam
+- Psychic
+- Nasty Plot
+
+=== MPFR_JJGYM_V2_WARREN ===
+Name: WARREN
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Smart Trainer
+
+Wobbuffet @ Sitrus Berry
+Ability: Shadow Tag
+Level: 64
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Counter
+- Mirror Coat
+- Encore
+- Destiny Bond
+
+Weavile @ Life Orb
+Ability: Pressure
+Level: 65
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Knock Off
+- Ice Shard
+- Triple Axel
+- Swords Dance

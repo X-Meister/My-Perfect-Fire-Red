@@ -6,6 +6,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "mpfr_jj_gym.h"
 #include "badge_scaled_trainers.h"
 #include "mpfr_starters.h"
 #include "battle_special.h"
@@ -2274,6 +2275,12 @@ static void CreateNPCTrainerPartyInternal(struct Pokemon *party, u16 trainerNum)
 // My Perfect Fire Red: gym leaders and gym trainers scale with badge count.
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    const struct Trainer *jjGym = MpfrJJGymPartyOverride(trainerNum);
+    if (jjGym != NULL)
+    {
+        CreateNPCTrainerPartyFromTrainer(party, jjGym);
+        return;
+    }
     u16 partyTrainerNum = MpfrGetRivalRegionPartyTrainerId(trainerNum);
     if (partyTrainerNum == trainerNum)
         partyTrainerNum = GetBadgeScaledLeaderPartyTrainerId(trainerNum);
