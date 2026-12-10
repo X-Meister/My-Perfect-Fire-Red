@@ -67,7 +67,7 @@ SSAnne_1F_Room2_EventScript_ItemTM31::
 	end
 
 SSAnne_2F_Room2_EventScript_ItemStardust::
-	finditem ITEM_STARDUST
+	finditem ITEM_DEEP_SEA_SCALE
 	end
 
 SSAnne_2F_Room4_EventScript_ItemXAttack::
@@ -95,7 +95,7 @@ Route9_EventScript_ItemTM40::
 	end
 
 RocketHideout_B1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_SHINY_STONE
 	end
 
 RocketHideout_B1F_EventScript_ItemHyperPotion::
@@ -139,7 +139,7 @@ RocketHideout_B4F_EventScript_ItemCalcium::
 	end
 
 PokemonTower_3F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_DUSK_STONE
 	end
 
 PokemonTower_4F_EventScript_ItemElixir::
@@ -147,7 +147,7 @@ PokemonTower_4F_EventScript_ItemElixir::
 	end
 
 PokemonTower_4F_EventScript_ItemAwakening::
-	finditem ITEM_AWAKENING
+	finditem ITEM_REAPER_CLOTH
 	end
 
 PokemonTower_4F_EventScript_ItemGreatBall::
@@ -215,7 +215,7 @@ SafariZone_West_EventScript_ItemGoldTeeth::
 	end
 
 SafariZone_West_EventScript_ItemMaxPotion::
-	finditem ITEM_MAX_POTION
+	finditem ITEM_OVAL_STONE
 	end
 
 SafariZone_West_EventScript_ItemMaxRevive::
@@ -235,7 +235,7 @@ SilphCo_4F_EventScript_ItemEscapeRope::
 	end
 
 SilphCo_4F_EventScript_ItemFullHeal::
-	finditem ITEM_FULL_HEAL
+	finditem ITEM_UPGRADE
 	end
 
 SilphCo_5F_EventScript_ItemProtein::
@@ -267,7 +267,7 @@ SilphCo_7F_EventScript_ItemTM08::
 	end
 
 SilphCo_10F_EventScript_ItemCarbos::
-	finditem ITEM_CARBOS
+	finditem ITEM_DUBIOUS_DISC
 	end
 
 SilphCo_10F_EventScript_ItemUltraBall::
@@ -279,7 +279,7 @@ SilphCo_10F_EventScript_ItemRareCandy::
 	end
 
 PowerPlant_EventScript_ItemMaxPotion::
-	finditem ITEM_MAX_POTION
+	finditem ITEM_ELECTIRIZER
 	end
 
 PowerPlant_EventScript_ItemTM17::
@@ -311,7 +311,7 @@ PokemonMansion_2F_EventScript_ItemCalcium::
 	end
 
 PokemonMansion_3F_EventScript_ItemMaxPotion::
-	finditem ITEM_MAX_POTION
+	finditem ITEM_MAGMARIZER
 	end
 
 PokemonMansion_3F_EventScript_ItemIron::
@@ -343,7 +343,7 @@ VictoryRoad_1F_EventScript_ItemTM02::
 	end
 
 VictoryRoad_2F_EventScript_ItemGuardSpec::
-	finditem ITEM_GUARD_SPEC
+	finditem ITEM_PROTECTOR
 	end
 
 VictoryRoad_2F_EventScript_ItemTM07::
@@ -431,7 +431,7 @@ Route9_EventScript_ItemBurnHeal::
 	end
 
 RockTunnel_1F_EventScript_ItemRepel::
-	finditem ITEM_REPEL
+	finditem ITEM_RAZOR_FANG
 	end
 
 RockTunnel_1F_EventScript_ItemPearl::
@@ -499,7 +499,7 @@ SafariZone_North_EventScript_ItemQuickClaw::
 	end
 
 SeafoamIslands_1F_EventScript_ItemIceHeal::
-	finditem ITEM_ICE_HEAL
+	finditem ITEM_RAZOR_CLAW
 	end
 
 SeafoamIslands_B1F_EventScript_ItemWaterStone::
@@ -511,11 +511,11 @@ SeafoamIslands_B1F_EventScript_ItemRevive::
 	end
 
 SeafoamIslands_B2F_EventScript_ItemBigPearl::
-	finditem ITEM_BIG_PEARL
+	finditem ITEM_DEEP_SEA_TOOTH
 	end
 
 SeafoamIslands_B4F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_DAWN_STONE
 	end
 
 FourIsland_EventScript_ItemStarPiece::
