@@ -13,15 +13,34 @@ Pic: Youngster Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Rattata
+Zigzagoon
+Ability: Pickup
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Tail Whip
+- Sand Attack
+- Headbutt
 
-Ekans
+Nidoran-M
+Ability: Poison Point
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Peck
+- Poison Sting
+- Focus Energy
+- Leer
+
+Sandshrew
+Ability: Sand Veil
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Poison Sting
+- Fury Cutter
+- Rollout
 
 === TRAINER_YOUNGSTER_CALVIN ===
 Name: CALVIN
@@ -30,11 +49,25 @@ Pic: Youngster Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Spearow
-Level: 14
+Ability: Keen Eye
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Peck
+- Assurance
+- Fury Attack
+- Leer
+
+Makuhita
+Ability: Thick Fat
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Arm Thrust
+- Fake Out
+- Sand Attack
 
 === TRAINER_YOUNGSTER_JOSH ===
 Name: JOSH
@@ -43,19 +76,34 @@ Pic: Youngster Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Rattata
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Rattata
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Zubat
-Level: 10
+Ability: Inner Focus
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Astonish
+- Absorb
+- Supersonic
+- Bite
+
+Zigzagoon
+Ability: Pickup
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Headbutt
+- Tail Whip
+- Sand Attack
+
+Sentret
+Ability: Run Away
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Quick Attack
+- Defense Curl
+- Fury Swipes
 
 === TRAINER_YOUNGSTER_TIMMY ===
 Name: TIMMY
@@ -226,15 +274,22 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Wurmple
+Ability: Shield Dust
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Poison Sting
+- String Shot
 
 Weedle
-Level: 6
+Ability: Shield Dust
+Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Caterpie
-Level: 6
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Sting
+- String Shot
 
 === TRAINER_BUG_CATCHER_DOUG ===
 Name: DOUG
@@ -243,19 +298,28 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Weedle
+Ability: Shield Dust
 Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Sting
+- String Shot
 
 Kakuna
-Level: 7
+Ability: Shed Skin
+Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Harden
 
-Weedle
+Wurmple
+Ability: Shield Dust
 Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Poison Sting
+- String Shot
 
 === TRAINER_BUG_CATCHER_SAMMY ===
 Name: SAMMY
@@ -264,11 +328,21 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Weedle
-Level: 9
+Metapod
+Ability: Shed Skin
+Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Harden
+
+Pineco
+Ability: Sturdy
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Bug Bite
+- Protect
 
 === TRAINER_BUG_CATCHER_COLTON ===
 Name: COLTON
@@ -277,19 +351,34 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Caterpie
-Level: 10
+Ledyba
+Ability: Swarm
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Swift
+- Supersonic
+- Light Screen
 
-Weedle
-Level: 10
+Spinarak
+Ability: Swarm
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Sting
+- Infestation
+- Absorb
+- String Shot
 
-Caterpie
-Level: 10
+Butterfree
+Ability: Compound Eyes
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Gust
+- Confusion
+- Sleep Powder
+- Struggle Bug
 
 === TRAINER_BUG_CATCHER_GREG ===
 Name: GREG
@@ -298,23 +387,31 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Weedle
-Level: 9
+Silcoon
+Ability: Shed Skin
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Harden
 
-Kakuna
-Level: 9
+Nincada
+Ability: Compound Eyes
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- False Swipe
+- Harden
+- Sand Attack
 
-Caterpie
-Level: 9
+Dustox
+Ability: Shield Dust
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Metapod
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bug Bite
+- Confusion
+- Gust
+- Poison Sting
 
 === TRAINER_BUG_CATCHER_JAMES ===
 Name: JAMES
@@ -323,15 +420,22 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Caterpie
-Level: 11
+Kakuna
+Ability: Shed Skin
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Harden
 
-Metapod
-Level: 11
+Beedrill
+Ability: Swarm
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bug Bite
+- Poison Sting
+- Fury Attack
+- Fury Cutter
 
 === TRAINER_BUG_CATCHER_KENT ===
 Name: KENT
@@ -340,15 +444,25 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Weedle
-Level: 11
+Nincada
+Ability: Compound Eyes
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- False Swipe
+- Harden
+- Sand Attack
 
-Kakuna
-Level: 11
+Paras
+Ability: Effect Spore
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Absorb
+- Stun Spore
+- Poison Powder
 
 === TRAINER_BUG_CATCHER_ROBBY ===
 Name: ROBBY
@@ -357,19 +471,31 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Caterpie
-Level: 10
+Paras
+Ability: Effect Spore
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Absorb
+- Stun Spore
+- Poison Powder
 
-Metapod
-Level: 10
+Kakuna
+Ability: Shed Skin
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Harden
 
-Caterpie
-Level: 10
+Beedrill
+Ability: Swarm
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bug Bite
+- Poison Sting
+- Fury Attack
+- Fury Cutter
 
 === TRAINER_BUG_CATCHER_CALE ===
 Name: CALE
@@ -475,15 +601,25 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgey
-Level: 9
+Taillow
+Ability: Guts
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Quick Attack
+- Peck
+- Focus Energy
+- Growl
 
-Pidgey
-Level: 9
+Hoothoot
+Ability: Insomnia
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Confusion
+- Peck
+- Echoed Voice
 
 === TRAINER_LASS_SALLY ===
 Name: SALLY
@@ -492,15 +628,25 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Rattata
-Level: 10
+Nidoran-F
+Ability: Poison Point
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Poison Sting
+- Tail Whip
+- Growl
 
-Nidoran F
-Level: 10
+Whismur
+Ability: Soundproof
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Pound
+- Astonish
+- Howl
+- Echoed Voice
 
 === TRAINER_LASS_ROBIN ===
 Name: ROBIN
@@ -509,11 +655,25 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Skitty
+Ability: Cute Charm
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Attract
+- Sing
+- Tail Whip
 
 Jigglypuff
-Level: 14
+Ability: Cute Charm
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Pound
+- Sing
+- Disarming Voice
+- Disable
 
 === TRAINER_LASS_CRISSY ===
 Name: CRISSY
@@ -543,15 +703,25 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Oddish
-Level: 11
+Budew
+Ability: Natural Cure
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mega Drain
+- Leech Seed
+- Poison Sting
+- Stun Spore
 
-Bellsprout
-Level: 11
+Shroomish
+Ability: Effect Spore
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mega Drain
+- Tackle
+- Leech Seed
+- Stun Spore
 
 === TRAINER_LASS_IRIS ===
 Name: IRIS
@@ -560,11 +730,25 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Skitty
+Ability: Cute Charm
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Sing
+- Attract
+- Tail Whip
 
 Clefairy
-Level: 14
+Ability: Cute Charm
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Pound
+- Disarming Voice
+- Encore
+- Sing
 
 === TRAINER_LASS_RELI ===
 Name: RELI
@@ -1450,15 +1634,25 @@ Pic: Super Nerd Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Magnemite
-Level: 11
+Lunatone
+Ability: Levitate
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Confusion
+- Rock Throw
+- Harden
+- Rock Polish
 
-Voltorb
-Level: 11
+Solrock
+Ability: Levitate
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Confusion
+- Rock Throw
+- Harden
+- Rock Polish
 
 === TRAINER_SUPER_NERD_MIGUEL ===
 Name: MIGUEL
@@ -1467,19 +1661,34 @@ Pic: Super Nerd Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
-
-Grimer
-Level: 12
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Voltorb
-Level: 12
+Ability: Soundproof
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Spark
+- Tackle
+- Screech
+- Charge
 
-Koffing
-Level: 12
+Magnemite
+Ability: Sturdy
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Thunder Shock
+- Thunder Wave
+- Tackle
+- Electro Ball
+
+Mawile
+Ability: Intimidate
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Fairy Wind
+- Bite
+- Astonish
+- Fake Tears
 
 === TRAINER_SUPER_NERD_AIDAN ===
 Name: AIDAN
@@ -1690,19 +1899,34 @@ Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Geodude
-Level: 10
+Ability: Sturdy
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bulldoze
+- Tackle
+- Rock Polish
+- Rollout
 
-Geodude
-Level: 10
+Aron
+Ability: Sturdy
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Metal Claw
+- Rock Tomb
+- Tackle
+- Roar
 
 Onix
-Level: 10
+Ability: Sturdy
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Rock Throw
+- Dragon Breath
+- Rock Polish
+- Tackle
 
 === TRAINER_HIKER_FRANKLIN ===
 Name: FRANKLIN
@@ -5507,15 +5731,25 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
-
-Rattata
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Zubat
-Level: 13
+Ability: Inner Focus
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Astonish
+- Bite
+- Supersonic
+- Absorb
+
+Rattata
+Ability: Guts
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Bite
+- Quick Attack
+- Focus Energy
 
 === TRAINER_TEAM_ROCKET_GRUNT_2 ===
 Name: GRUNT
@@ -5524,19 +5758,25 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Sandshrew
-Level: 11
+Ekans
+Ability: Intimidate
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bite
+- Glare
+- Poison Sting
+- Wrap
 
-Rattata
-Level: 11
+Koffing
+Ability: Levitate
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Smog
+- Clear Smog
+- Smokescreen
 
 === TRAINER_TEAM_ROCKET_GRUNT_3 ===
 Name: GRUNT
@@ -5545,15 +5785,34 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Poochyena
+Ability: Intimidate
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bite
+- Tackle
+- Sand Attack
+- Howl
 
 Zubat
-Level: 11
+Ability: Inner Focus
+Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Astonish
+- Bite
+- Supersonic
+- Absorb
 
-Ekans
-Level: 11
+Rattata
+Ability: Guts
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Bite
+- Quick Attack
+- Focus Energy
 
 === TRAINER_TEAM_ROCKET_GRUNT_4 ===
 Name: GRUNT
@@ -5562,15 +5821,34 @@ Pic: Rocket Grunt M Frlg
 Gender: Male
 Music: Dangerous
 Double Battle: No
-AI: Check Bad Move
-
-Rattata
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Sandshrew
+Ability: Sand Veil
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Poison Sting
+- Fury Cutter
+- Rollout
+
+Zubat
+Ability: Inner Focus
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Astonish
+- Bite
+- Supersonic
+- Absorb
+
+Raticate
+Ability: Guts
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bite
+- Quick Attack
+- Focus Energy
+- Hyper Fang
 
 === TRAINER_TEAM_ROCKET_GRUNT_5 ===
 Name: GRUNT
@@ -10028,15 +10306,24 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Caterpie
-Level: 7
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Caterpie
+Nincada
+Ability: Compound Eyes
 Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Harden
+- Sand Attack
+
+Shroomish
+Ability: Effect Spore
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Absorb
+- Leech Seed
+- Stun Spore
 
 === TRAINER_BUG_CATCHER_CHARLIE ===
 Name: CHARLIE
@@ -10045,19 +10332,33 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Metapod
-Level: 7
+Ledyba
+Ability: Swarm
+Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Supersonic
+- Swift
 
-Caterpie
-Level: 7
+Spinarak
+Ability: Swarm
+Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Sting
+- String Shot
+- Absorb
+- Infestation
 
-Metapod
-Level: 7
+Beautifly
+Ability: Swarm
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Gust
+- Absorb
+- Tackle
+- String Shot
 
 === TRAINER_TWINS_ELI_ANNE_2 ===
 Name: ELI & ANNE
