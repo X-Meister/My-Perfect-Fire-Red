@@ -75,6 +75,9 @@ enum WindowIds
 {
     WINDOW_INFO,
     WINDOW_REGISTERED,
+    WINDOW_MPFR_LABEL_TOP,    // MPFR: labels drawn over the header bars (fishing page + L hint)
+    WINDOW_MPFR_LABEL_MID,
+    WINDOW_MPFR_LABEL_BOT,
     WINDOW_COUNT,
 };
 
@@ -117,6 +120,7 @@ struct DexNavSearch
     u16 palBuffer[16];
 };
 
+#define MPFR_ROD_COLS 5
 struct DexNavGUI
 {
     MainCallback savedCallback;
@@ -131,7 +135,14 @@ struct DexNavGUI
     u8 potential;
     u8 typeIconSpriteIds[2];
     u8 starSpriteIds[3];
+    bool8 mpfrFishPage; // MPFR: L toggles the Old/Good/Super Rod page (info only)
+    enum Species mpfrRodSpecies[3][MPFR_ROD_COLS];
 };
+
+#define MPFR_ROD_OLD   0
+#define MPFR_ROD_GOOD  1
+#define MPFR_ROD_SUPER 2
+static const u8 sMpfrRodCols[3] = {2, 3, 5};
 
 // RAM
 
@@ -144,6 +155,9 @@ EWRAM_DATA enum Species gDexNavSpecies = SPECIES_NONE;
 //GUI
 static void Task_DexNavWaitFadeIn(u8 taskId);
 static void Task_DexNavMain(u8 taskId);
+static void MpfrDexNavPrintLabels(void);
+static void Task_MpfrDexNavTogglePage(u8 taskId);
+static void MpfrDexNavFishPageInput(void);
 static void DexNavGuiInit(MainCallback callback);
 static void PrintCurrentSpeciesInfo(void);
 // SEARCH
@@ -169,6 +183,7 @@ static void RevealHiddenMon(void);
 // gui image data
 static const u32 sDexNavGuiTiles[] = INCGFX_U32("graphics/dexnav/gui_tiles.png", ".4bpp.smol");
 static const u32 sDexNavGuiTilemap[] = INCGFX_U32("graphics/dexnav/gui_tilemap.bin", ".smolTM");
+static const u32 sDexNavGuiFishTilemap[] = INCGFX_U32("graphics/dexnav/gui_fish_tilemap.bin", ".smolTM"); // MPFR: header labels blanked
 static const u32 sDexNavGuiPal[] = INCGFX_U32("graphics/dexnav/gui.pal", ".gbapal");
 
 static const u32 sSelectionCursorGfx[] = INCGFX_U32("graphics/dexnav/cursor.png", ".4bpp.smol");
@@ -225,6 +240,9 @@ static const struct WindowTemplate sDexNavGuiWindowTemplates[] =
         .paletteNum = 15,
         .baseBlock = 200,
     },
+    [WINDOW_MPFR_LABEL_TOP] = {.bg = 0, .tilemapLeft = 1, .tilemapTop = 1, .width = 16, .height = 2, .paletteNum = 15, .baseBlock = 260},
+    [WINDOW_MPFR_LABEL_MID] = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 6, .width = 19, .height = 2, .paletteNum = 15, .baseBlock = 292},
+    [WINDOW_MPFR_LABEL_BOT] = {.bg = 0, .tilemapLeft = 4, .tilemapTop = 14, .width = 11, .height = 2, .paletteNum = 15, .baseBlock = 330},
     DUMMY_WIN_TEMPLATE
 };
 
@@ -811,6 +829,9 @@ static void SetUpDexNavSearch(void)
     DexNavGenerateMoveset(species, searchLevel, sDexNavSearchDataPtr->monLevel, &sDexNavSearchDataPtr->moves[0]);
     sDexNavSearchDataPtr->heldItem = DexNavGenerateHeldItem(species, searchLevel);
     sDexNavSearchDataPtr->abilityNum = DexNavGetAbilityNum(species, searchLevel);
+    // MPFR: DexNav hidden-only Pokemon always have their hidden ability (if the species has one)
+    if (sDexNavSearchDataPtr->isHiddenMon && GetSpeciesAbility(species, 2) != ABILITY_NONE)
+        sDexNavSearchDataPtr->abilityNum = 2;
     sDexNavSearchDataPtr->potential = DexNavGeneratePotential(searchLevel);
     DexNavProximityUpdate();
 
@@ -1616,7 +1637,7 @@ static bool8 DexNav_LoadGraphics(void)
     case 1:
         if (FreeTempTileDataBuffersIfPossible() != TRUE)
         {
-            DecompressDataWithHeaderWram(sDexNavGuiTilemap, sBg1TilemapBuffer);
+            DecompressDataWithHeaderWram(sDexNavUiDataPtr->mpfrFishPage ? sDexNavGuiFishTilemap : sDexNavGuiTilemap, sBg1TilemapBuffer);
             sDexNavUiDataPtr->state++;
         }
         break;
@@ -1790,7 +1811,7 @@ static bool8 CapturedAllHiddenMons(u32 headerId)
 static void DexNavLoadCapturedAllSymbols(void)
 {
     u32 headerId = GetCurrentMapWildMonHeaderId();
-    if (headerId == HEADER_NONE)
+    if (headerId == HEADER_NONE || sDexNavUiDataPtr->mpfrFishPage)
         return;
 
     LoadCompressedSpriteSheetUsingHeap(&sCapturedAllPokemonSpriteSheet);
@@ -1997,6 +2018,36 @@ static void DexNavLoadEncounterData(void)
         }
     }
 
+    // MPFR: rod species for the fishing page (FRLG slots: Old 0-1, Good 2-4, Super 5-9)
+    memset(sDexNavUiDataPtr->mpfrRodSpecies, 0, sizeof(sDexNavUiDataPtr->mpfrRodSpecies));
+    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_FISHING);
+    {
+        const struct WildPokemonInfo *fishingMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].fishingMonsInfo;
+        static const u8 rodFirstSlot[3] = {0, 2, 5};
+        u32 rod, j, k, count;
+
+        if (fishingMonsInfo != NULL && fishingMonsInfo->encounterRate != 0)
+        {
+            for (rod = 0; rod < 3; rod++)
+            {
+                count = 0;
+                for (j = 0; j < sMpfrRodCols[rod]; j++)
+                {
+                    species = fishingMonsInfo->wildPokemon[rodFirstSlot[rod] + j].species;
+                    if (species == SPECIES_NONE)
+                        continue;
+                    for (k = 0; k < count; k++)
+                    {
+                        if (sDexNavUiDataPtr->mpfrRodSpecies[rod][k] == species)
+                            break;
+                    }
+                    if (k == count)
+                        sDexNavUiDataPtr->mpfrRodSpecies[rod][count++] = species;
+                }
+            }
+        }
+    }
+
     // hidden mons
     if (hiddenMonsInfo != NULL) // no encounter rate check since 0 means land, 1 means water encounters
     {
@@ -2026,6 +2077,19 @@ static void DrawSpeciesIcons(void)
     enum Species species;
 
     LoadCompressedSpriteSheetUsingHeap(&sNoDataIconSpriteSheet);
+    if (sDexNavUiDataPtr->mpfrFishPage)
+    {
+        static const s16 rodX[3] = {ROW_WATER_ICON_X, ROW_LAND_ICON_X, ROW_LAND_ICON_X};
+        static const s16 rodY[3] = {ROW_WATER_ICON_Y, ROW_LAND_TOP_ICON_Y, ROW_LAND_BOT_ICON_Y};
+        u32 rod;
+
+        for (rod = 0; rod < 3; rod++)
+        {
+            for (i = 0; i < sMpfrRodCols[rod]; i++)
+                TryDrawIconInSlot(sDexNavUiDataPtr->mpfrRodSpecies[rod][i], rodX[rod] + 24 * i, rodY[rod]);
+        }
+        return;
+    }
     for (i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
     {
         species = sDexNavUiDataPtr->landSpecies[i];
@@ -2059,6 +2123,16 @@ static void DrawSpeciesIcons(void)
 static enum Species DexNavGetSpecies(void)
 {
     enum Species species;
+
+    if (sDexNavUiDataPtr->mpfrFishPage)
+    {
+        if (sDexNavUiDataPtr->cursorRow > ROW_LAND_BOT)
+            return SPECIES_NONE;
+        species = sDexNavUiDataPtr->mpfrRodSpecies[sDexNavUiDataPtr->cursorRow][sDexNavUiDataPtr->cursorCol];
+        if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
+            return SPECIES_NONE;
+        return species;
+    }
 
     switch (sDexNavUiDataPtr->cursorRow)
     {
@@ -2296,6 +2370,7 @@ static bool8 DexNav_DoGfxSetup(void)
         break;
     case 7:
         PrintSearchableSpecies(VarGet(DN_VAR_SPECIES) & DEXNAV_MASK_SPECIES);
+        MpfrDexNavPrintLabels();
         DexNavLoadEncounterData();
         gMain.state++;
         break;
@@ -2376,6 +2451,83 @@ static void Task_DexNavWaitFadeIn(u8 taskId)
         gTasks[taskId].func = Task_DexNavMain;
 }
 
+// MPFR: header labels. Normal page: L hint on the HIDDEN bar. Fishing page: rod names.
+static const u8 sText_MpfrHintFish[] = _("L: RODS");
+static const u8 sText_MpfrOldRod[] = _("OLD ROD");
+static const u8 sText_MpfrGoodSuperRod[] = _("GOOD ROD {UP_ARROW}   SUPER ROD {DOWN_ARROW}");
+static const u8 sText_MpfrHintBack[] = _("L: LAND / WATER");
+
+static void MpfrDexNavPrintLabel(u8 windowId, u8 x, const u8 *str)
+{
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(TEXT_COLOR_TRANSPARENT));
+    if (str != NULL)
+        AddTextPrinterParameterized3(windowId, FONT_SMALL, x, 2, sFontColor_White, TEXT_SKIP_DRAW, str);
+    PutWindowTilemap(windowId);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+
+static void MpfrDexNavPrintLabels(void)
+{
+    if (sDexNavUiDataPtr->mpfrFishPage)
+    {
+        MpfrDexNavPrintLabel(WINDOW_MPFR_LABEL_TOP, 4, sText_MpfrOldRod);
+        MpfrDexNavPrintLabel(WINDOW_MPFR_LABEL_MID, 4, sText_MpfrGoodSuperRod);
+        MpfrDexNavPrintLabel(WINDOW_MPFR_LABEL_BOT, 4, sText_MpfrHintBack);
+    }
+    else
+    {
+        MpfrDexNavPrintLabel(WINDOW_MPFR_LABEL_TOP, 72, sText_MpfrHintFish);
+        MpfrDexNavPrintLabel(WINDOW_MPFR_LABEL_MID, 0, NULL);
+        MpfrDexNavPrintLabel(WINDOW_MPFR_LABEL_BOT, 0, NULL);
+    }
+}
+
+static void MpfrDexNavFishPageInput(void)
+{
+    u8 row = sDexNavUiDataPtr->cursorRow;
+    u8 col = sDexNavUiDataPtr->cursorCol;
+
+    if (row > ROW_LAND_BOT)
+        row = ROW_LAND_TOP;
+    if (JOY_NEW(DPAD_UP))
+        row = (row == ROW_WATER) ? ROW_LAND_BOT : row - 1;
+    else if (JOY_NEW(DPAD_DOWN))
+        row = (row == ROW_LAND_BOT) ? ROW_WATER : row + 1;
+    else if (JOY_NEW(DPAD_LEFT))
+        col = (col == 0) ? sMpfrRodCols[row] - 1 : col - 1;
+    else if (JOY_NEW(DPAD_RIGHT))
+        col++;
+    else if (JOY_NEW(A_BUTTON | R_BUTTON))
+    {
+        // fished Pokemon can't be tracked: they never appear on the map
+        PlaySE(SE_FAILURE);
+        return;
+    }
+    else
+        return;
+
+    if (col >= sMpfrRodCols[row])
+        col = JOY_NEW(DPAD_RIGHT) ? 0 : sMpfrRodCols[row] - 1;
+    sDexNavUiDataPtr->cursorRow = row;
+    sDexNavUiDataPtr->cursorCol = col;
+    PlaySE(SE_RG_BAG_CURSOR);
+    UpdateCursorPosition();
+}
+
+static void Task_MpfrDexNavTogglePage(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+    DestroyTask(taskId);
+    FreeAllWindowBuffers();
+    Free(sBg1TilemapBuffer);
+    sBg1TilemapBuffer = NULL;
+    sDexNavUiDataPtr->mpfrFishPage ^= TRUE;
+    sDexNavUiDataPtr->state = 0;
+    gMain.state = 0;
+    SetMainCallback2(DexNav_RunSetup);
+}
+
 static void Task_DexNavMain(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -2383,6 +2535,19 @@ static void Task_DexNavMain(u8 taskId)
 
     if (IsSEPlaying())
         return;
+
+    if (JOY_NEW(L_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
+        task->func = Task_MpfrDexNavTogglePage;
+        return;
+    }
+    if (sDexNavUiDataPtr->mpfrFishPage && !JOY_NEW(B_BUTTON | SELECT_BUTTON))
+    {
+        MpfrDexNavFishPageInput();
+        return;
+    }
 
     if (JOY_NEW(B_BUTTON))
     {

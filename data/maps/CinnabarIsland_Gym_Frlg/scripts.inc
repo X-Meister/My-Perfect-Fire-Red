@@ -50,6 +50,7 @@ CinnabarIsland_Gym_EventScript_Blaine::
 	trainerbattle_single TRAINER_LEADER_BLAINE, CinnabarIsland_Gym_Text_BlaineIntro, CinnabarIsland_Gym_Text_BlaineDefeat, CinnabarIsland_Gym_EventScript_DefeatedBlaine, NO_MUSIC
 	goto_if_set FLAG_SYS_GAME_CLEAR, MPFR_EventScript_BlaineRematch
 	goto_if_unset FLAG_GOT_TM38_FROM_BLAINE, CinnabarIsland_Gym_EventScript_GiveTM38
+	goto_if_unset FLAG_MPFR_BLAINE_DEVICE_USED, MPFR_EventScript_BlaineDevice
 	msgbox CinnabarIsland_Gym_Text_BlainePostBattle
 	release
 	end
@@ -72,6 +73,7 @@ CinnabarIsland_Gym_EventScript_GiveTM38::
 	giveitem_msg CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine, ITEM_TM38
 	setflag FLAG_GOT_TM38_FROM_BLAINE
 	msgbox CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove
+	goto_if_unset FLAG_MPFR_BLAINE_DEVICE_USED, MPFR_EventScript_BlaineDevice
 	release
 	end
 

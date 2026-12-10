@@ -657,4 +657,6 @@ gSpecials::
 	def_special MpfrStarterPerfectIVs
 	def_special MpfrJJGymMarkBeaten
 	def_special MpfrJJGymAllBeaten
+	def_special MpfrBlaineDeviceCheck
+	def_special MpfrBlaineDeviceApply
 	def_special ShowVoltorbFlip
