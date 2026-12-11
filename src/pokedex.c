@@ -1181,7 +1181,11 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 
 static const struct SearchOptionText sDexModeOptions[] =
 {
+#if IS_FRLG // MPFR: the regional dex is Kanto's
+    [DEX_MODE_HOENN]    = {COMPOUND_STRING("KANTO region's POKéDEX"),   COMPOUND_STRING("KANTO DEX")},
+#else
     [DEX_MODE_HOENN]    = {COMPOUND_STRING("HOENN region's POKéDEX"),   COMPOUND_STRING("HOENN DEX")},
+#endif
     [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"), COMPOUND_STRING("NATIONAL DEX")},
     {},
 };

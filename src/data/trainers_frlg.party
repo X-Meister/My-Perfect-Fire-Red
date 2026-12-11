@@ -112,15 +112,34 @@ Pic: Youngster Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
-
-Sandshrew
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Ekans
+Ability: Intimidate
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Leer
+- Poison Tail
+- Wrap
+- Poison Sting
+
+Sandshrew
+Ability: Sand Veil
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Defense Curl
+- Rock Tomb
+- Scratch
+- Leech Life
+
+Taillow
+Ability: Guts
+Level: 14
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Quick Attack
+- Wing Attack
+- Focus Energy
+- Growl
 
 === TRAINER_YOUNGSTER_JOEY ===
 Name: JOEY
@@ -504,23 +523,43 @@ Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Caterpie
+Dustox
+Ability: Shield Dust
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Confusion
+- Tackle
+- Poison Sting
+- String Shot
 
-Weedle
+Ledyba
+Ability: Early Bird
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Supersonic
+- Swift
+- Tackle
+- Light Screen
 
-Metapod
+Spinarak
+Ability: Insomnia
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Twineedle
+- String Shot
+- Poison Sting
+- Leech Life
 
-Kakuna
+Nincada
+Ability: Compound Eyes
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sand Attack
+- Harden
+- Scratch
+- Leech Life
 
 === TRAINER_BUG_CATCHER_KEIGO ===
 Name: KEIGO
@@ -682,19 +721,34 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
-
-Paras
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Paras
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+AI: Check Bad Move / Try To Faint / Check Viability
 
 Parasect
+Ability: Dry Skin
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Spore
+- Leech Life
+- Giga Drain
+- Agility
+
+Breloom
+Ability: Effect Spore
+Level: 31
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mach Punch
+- Mega Drain
+- Stun Spore
+- Headbutt
+
+Gloom
+Ability: Stench
+Level: 31
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sleep Powder
+- Giga Drain
+- Acid
+- Synthesis
 
 === TRAINER_LASS_MIRIAM ===
 Name: MIRIAM
@@ -757,15 +811,34 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Nidoran M
+Nidorina
+Ability: Poison Point
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Double Kick
+- Poison Tail
+- Tackle
+- Growl
 
-Nidoran F
+Nidorino
+Ability: Poison Point
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Double Kick
+- Horn Attack
+- Poison Tail
+- Defense Curl
+
+Jigglypuff
+Ability: Cute Charm
+Level: 16
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sing
+- Pound
+- Disable
+- Defense Curl
 
 === TRAINER_LASS_ALI ===
 Name: ALI
@@ -774,19 +847,34 @@ Pic: Lass Frlg
 Gender: Male
 Music: Cute
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Pidgey
+Hoppip
+Ability: Chlorophyll
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Worry Seed
+- Confusion
+- Tackle
+- Synthesis
+
+Skitty
+Ability: Cute Charm
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Sing
+- Thunder Wave
+- Tackle
+- Growl
 
 Oddish
+Ability: Chlorophyll
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Bellsprout
-Level: 12
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Toxic
+- Absorb
+- Razor Leaf
+- Synthesis
 
 === TRAINER_LASS_HALEY ===
 Name: HALEY
@@ -1180,11 +1268,34 @@ Pic: Camper Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Makuhita
+Ability: Guts
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Fake Out
+- Arm Thrust
+- Vital Throw
+- Tackle
 
 Mankey
+Ability: Vital Spirit
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Karate Chop
+- Defense Curl
+- Scratch
+- Thief
+
+Vigoroth
+Ability: Vital Spirit
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Encore
+- Uproar
+- Scratch
+- Focus Energy
 
 === TRAINER_CAMPER_RICKY ===
 Name: RICKY

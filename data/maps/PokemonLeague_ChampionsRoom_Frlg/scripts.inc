@@ -490,7 +490,7 @@ MPFR_Text_BirchLatis::
 MPFR_Text_OakMansionInvite::
 	.string "OAK: Ho ho! Then I have a place\n"
 	.string "for you to visit, too.\p"
-	.string "Once I've upgraded your POKéDEX,\n"
+	.string "Once you've rested up at home,\n"
 	.string "meet me at the POKéMON MANSION on\l"
 	.string "CINNABAR ISLAND. Go to the bottom\l"
 	.string "floor, the old lab.$"

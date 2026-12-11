@@ -4,8 +4,7 @@ EventScript_SetDefeatedEliteFourFlagsVars::
 	clearflag FLAG_HIDE_POSTGAME_GOSSIPERS
 	call EventScript_ResetEliteFour
 	special Script_UpdateTrainerFanClubGameClear
-	specialvar VAR_RESULT, IsNationalPokedexEnabled
-	call_if_eq VAR_RESULT, FALSE, EventScript_SetReadyTryGiveNationalDexScene
+	call_if_lt VAR_MAP_SCENE_PALLET_TOWN_OAK, 3, EventScript_SetReadyTryGiveNationalDexScene @ MPFR: professors scene in Pallet Town, once
 	call EventScript_ResetLegendaries
 	return
 

@@ -677,9 +677,30 @@ static void LoadCurrentMapData(void)
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
 }
 
+// MPFR: a save keeps the layout id of the map it was made on. Adding a layout in the middle of
+// layouts.json (LAYOUT_MART_VIRIDIAN_FRLG, patch 09z) shifted later ids by one, so older saves
+// loaded a wrong layout on Continue (stuck in an all-water map). A map's alternate layouts
+// (setmaplayoutindex) share its size and tilesets, so anything else falls back to the default.
+static bool32 MpfrIsSavedLayoutValid(u16 savedId, const struct MapLayout *defaultLayout)
+{
+    const struct MapLayout *saved;
+    if (savedId == 0 || savedId > LAYOUT_MPFR_BATTLE_TOWER_BATTLE_ROOM)
+        return FALSE;
+    saved = GetMapLayout(savedId);
+    if (saved == NULL || defaultLayout == NULL)
+        return FALSE;
+    return saved->width == defaultLayout->width
+        && saved->height == defaultLayout->height
+        && saved->primaryTileset == defaultLayout->primaryTileset
+        && saved->secondaryTileset == defaultLayout->secondaryTileset;
+}
+
 static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    if (gSaveBlock1Ptr->mapLayoutId != gMapHeader.mapLayoutId
+     && !MpfrIsSavedLayoutValid(gSaveBlock1Ptr->mapLayoutId, GetMapLayout(gMapHeader.mapLayoutId)))
+        gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
 }
 

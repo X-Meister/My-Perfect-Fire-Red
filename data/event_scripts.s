@@ -1033,6 +1033,7 @@ gStdScripts_End::
 	.include "data/scripts/mpfr_gym_rematch.inc"
 	.include "data/scripts/mpfr_jessie_james.inc"
 	.include "data/scripts/mpfr_blaine_device.inc"
+	.include "data/scripts/mpfr_national_dex.inc"
 	.include "data/scripts/mpfr_mega_stones.inc"
 	.include "data/scripts/mpfr_statics.inc"
 	.include "data/scripts/mpfr_story.inc"

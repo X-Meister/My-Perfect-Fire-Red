@@ -17271,7 +17271,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -17311,7 +17311,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -17425,7 +17425,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -17465,7 +17465,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -17579,7 +17579,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -17619,7 +17619,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -17733,7 +17733,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -17773,7 +17773,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -17887,7 +17887,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -17927,7 +17927,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -18041,7 +18041,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -18081,7 +18081,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -18195,7 +18195,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -18235,7 +18235,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -18349,7 +18349,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -18389,7 +18389,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -18503,7 +18503,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -18543,7 +18543,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -18657,7 +18657,7 @@
               {
                 "min_level": 22,
                 "max_level": 30,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 26,
@@ -18697,7 +18697,7 @@
               {
                 "min_level": 29,
                 "max_level": 36,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 29,
@@ -30185,6 +30185,26 @@
                 "species": "SPECIES_MIME_JR"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 13,
+                "max_level": 16,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 13,
+                "max_level": 16,
+                "species": "SPECIES_NONE"
+              },
+              {
+                "min_level": 13,
+                "max_level": 16,
+                "species": "SPECIES_NONE"
+              }
+            ]
           }
         },
         {
@@ -30252,6 +30272,26 @@
                 "min_level": 13,
                 "max_level": 16,
                 "species": "SPECIES_MIME_JR"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 13,
+                "max_level": 16,
+                "species": "SPECIES_DUNSPARCE"
+              },
+              {
+                "min_level": 13,
+                "max_level": 16,
+                "species": "SPECIES_NONE"
+              },
+              {
+                "min_level": 13,
+                "max_level": 16,
+                "species": "SPECIES_NONE"
               }
             ]
           }
@@ -31315,7 +31355,7 @@
               {
                 "min_level": 13,
                 "max_level": 16,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_SANDSHREW"
               },
               {
                 "min_level": 11,
@@ -31330,7 +31370,7 @@
               {
                 "min_level": 13,
                 "max_level": 16,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_SANDSHREW"
               },
               {
                 "min_level": 14,
@@ -31469,7 +31509,7 @@
               {
                 "min_level": 13,
                 "max_level": 16,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_SANDSHREW"
               },
               {
                 "min_level": 11,
@@ -31484,7 +31524,7 @@
               {
                 "min_level": 13,
                 "max_level": 16,
-                "species": "SPECIES_POOCHYENA"
+                "species": "SPECIES_SANDSHREW"
               },
               {
                 "min_level": 14,

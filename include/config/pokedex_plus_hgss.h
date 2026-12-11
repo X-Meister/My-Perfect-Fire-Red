@@ -8,5 +8,7 @@
 #define HGSS_HIDE_UNOWNED_EVOLUTION_METHODS FALSE // If TRUE, hides evolution methods.
 #define HGSS_SORT_TMS_BY_NUM                FALSE // If TRUE, sorts the TMS in HGSS Dex by TM number, rather than alphabetically.
 #define HGSS_SHOW_EGG_MOVES_FOR_EVOS        FALSE // If TRUE, shows Egg Moves for evolved Pokémon too.
+#define HGSS_LEGACY_MOVE_ORDER              TRUE  // MPFR: Emerald Legacy order: Level-up, TM/HM by number, Tutor, Egg; "MOVE / TUTOR" and "EGG / MOVE" labels.
+#define HGSS_NUMERIC_STATS                  TRUE  // MPFR: catch rate, base friendship and hatch steps as numbers.
 
 #endif // GUARD_CONFIG_POKEDEX_PLUS_HGSS_H

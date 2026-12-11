@@ -72,6 +72,9 @@ static const u8 sText_Stats_EV_Plus3[] = _("{UP_ARROW_2}{UP_ARROW_2}{UP_ARROW_2}
 static const u8 sText_Stats_EvStr1Str2[] = _("{STR_VAR_1}{STR_VAR_2}");
 static const u8 sText_Stats_MoveSelectedMax[] = _("{STR_VAR_1} / {STR_VAR_2}");
 static const u8 sText_Stats_MoveLevel[] = _("LVL");
+static const u8 sText_Stats_MpfrMove[] = _("MOVE");
+static const u8 sText_Stats_MpfrTutor[] = _("TUTOR");
+static const u8 sText_Stats_MpfrEgg[] = _("EGG");
 static const u8 sText_Stats_Gender_0[] = _("♂");
 static const u8 sText_Stats_Gender_12_5[] = _("♀ 1/7 ♂"); //_("♀ 12.5 / 87.5 ♂");
 static const u8 sText_Stats_Gender_25[] = _("♀ 1/3 ♂");     //_("♀ 25 / 75 ♂");
@@ -2172,7 +2175,7 @@ static void PrintStatsScreen_DestroyMoveItemIcon(u8 taskId)
     DestroySprite(&gSprites[gTasks[taskId].data[3]]);       //Destroy item icon
 }
 
-static u32 CountSpeciesEggMoves(enum Species species)
+static inline u32 CountSpeciesEggMoves(enum Species species)
 {
     u32 numEggMoves = 0;
     const u16 *eggMoveLearnset = GetSpeciesEggMoves(species);
@@ -2182,6 +2185,97 @@ static u32 CountSpeciesEggMoves(enum Species species)
     return numEggMoves;
 }
 
+#if HGSS_LEGACY_MOVE_ORDER
+enum { MPFR_DEXMOVE_LEVEL, MPFR_DEXMOVE_TM, MPFR_DEXMOVE_TUTOR, MPFR_DEXMOVE_EGG };
+#define MPFR_DEX_MOVES_MAX 400
+struct MpfrDexMove { u16 move; u8 kind; u8 level; };
+static EWRAM_DATA struct MpfrDexMove sMpfrDexMoves[MPFR_DEX_MOVES_MAX] = {0};
+
+static enum Species MpfrDexEggMoveSpecies(enum Species species)
+{
+    if (!HGSS_SHOW_EGG_MOVES_FOR_EVOS)
+        return species;
+    while (GetSpeciesPreEvolution(species) != SPECIES_NONE)
+        species = GetSpeciesPreEvolution(species);
+    return species;
+}
+
+static void MpfrDexAddMove(u32 *n, u16 move, u8 kind, u8 level)
+{
+    if (*n >= MPFR_DEX_MOVES_MAX)
+        return;
+    sMpfrDexMoves[*n].move = move;
+    sMpfrDexMoves[*n].kind = kind;
+    sMpfrDexMoves[*n].level = level;
+    (*n)++;
+}
+
+static bool32 MpfrDexIsMachineMove(u16 move)
+{
+    for (u32 i = 0; i < NUM_ALL_MACHINES; i++)
+    {
+        if (move == GetTMHMMoveId(i + 1))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Level-up, then TM/HM by machine number, then tutor moves, then egg moves.
+static bool8 CalculateMoves(void)
+{
+    enum Species species = NationalPokedexNumToSpeciesForm(sPokedexListItem->dexNum);
+    u32 n = 0, i, j, numEggMoves, numLevelUpMoves, numTeachableMoves;
+
+    if (gSpeciesInfo[species].isMegaEvolution || gSpeciesInfo[species].isGigantamax)
+        species = GetFormSpeciesId(species, 0);
+
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+    for (i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        MpfrDexAddMove(&n, learnset[i].move, MPFR_DEXMOVE_LEVEL, learnset[i].level);
+    numLevelUpMoves = n;
+
+    const u16 *teachable = GetSpeciesTeachableLearnset(species);
+    for (j = 0; j < NUM_ALL_MACHINES; j++)
+    {
+        u16 machineMove = GetTMHMMoveId(j + 1);
+        if (machineMove == MOVE_NONE)
+            continue;
+        for (i = 0; teachable[i] != MOVE_UNAVAILABLE; i++)
+        {
+            if (teachable[i] == machineMove)
+            {
+                MpfrDexAddMove(&n, machineMove, MPFR_DEXMOVE_TM, 0);
+                break;
+            }
+        }
+    }
+    for (i = 0; teachable[i] != MOVE_UNAVAILABLE; i++)
+    {
+        if (!MpfrDexIsMachineMove(teachable[i]))
+            MpfrDexAddMove(&n, teachable[i], MPFR_DEXMOVE_TUTOR, 0);
+    }
+    numTeachableMoves = n - numLevelUpMoves;
+
+    const u16 *eggMoves = GetSpeciesEggMoves(MpfrDexEggMoveSpecies(species));
+    for (i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
+        MpfrDexAddMove(&n, eggMoves[i], MPFR_DEXMOVE_EGG, 0);
+    numEggMoves = n - numLevelUpMoves - numTeachableMoves;
+
+    sPokedexView->numEggMoves = numEggMoves;
+    sPokedexView->numLevelUpMoves = numLevelUpMoves;
+    sPokedexView->numTeachableMoves = numTeachableMoves;
+    sPokedexView->movesTotal = n;
+
+    return TRUE;
+}
+
+static enum Move GetSelectedMove(enum Species species, u32 selected)
+{
+    if (selected < sPokedexView->movesTotal)
+        return sMpfrDexMoves[selected].move;
+    return MOVE_NONE;
+}
+#else
 static bool8 CalculateMoves(void)
 {
     enum Species species = NationalPokedexNumToSpeciesForm(sPokedexListItem->dexNum);
@@ -2238,6 +2332,7 @@ static enum Move GetSelectedMove(enum Species species, u32 selected)
         return GetSpeciesTeachableLearnset(species)[selected];
     return MOVE_NONE; //It should never get here but it allows us to visually see errors
 }
+#endif // HGSS_LEGACY_MOVE_ORDER
 
 static void PrintStatsScreen_Moves_Top(u8 taskId)
 {
@@ -2255,6 +2350,44 @@ static void PrintStatsScreen_Moves_Top(u8 taskId)
     PrintStatsScreenTextSmallWhite(WIN_STATS_MOVES_TOP, gStringVar1, moves_x-1, moves_y+1);
 
     //Calculate and retrieve correct move from the arrays
+#if HGSS_LEGACY_MOVE_ORDER
+    if (selected >= sPokedexView->movesTotal)
+    {
+        StringCopy(gStringVar4, gText_CommunicationError);
+    }
+    else if (sMpfrDexMoves[selected].kind == MPFR_DEXMOVE_LEVEL)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, sMpfrDexMoves[selected].level, STR_CONV_MODE_LEFT_ALIGN, 3);
+        PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, sText_Stats_MoveLevel, moves_x + 113, moves_y + 3);
+        PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, gStringVar1, moves_x + 113, moves_y + 14);
+        item = ITEM_RARE_CANDY;
+    }
+    else if (sMpfrDexMoves[selected].kind == MPFR_DEXMOVE_TM)
+    {
+        for (u32 i = 0; i < NUM_ALL_MACHINES; i++)
+        {
+            if (move == GetTMHMMoveId(i + 1))
+            {
+                item = GetTMHMItemId(i + 1);
+                break;
+            }
+        }
+        CopyItemName(item, gStringVar1);
+        PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, gStringVar1, moves_x + 113, moves_y + 9);
+    }
+    else if (sMpfrDexMoves[selected].kind == MPFR_DEXMOVE_TUTOR)
+    {
+        PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, sText_Stats_MpfrMove, moves_x + 113, moves_y + 3);
+        PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, sText_Stats_MpfrTutor, moves_x + 113, moves_y + 14);
+        item = ITEM_TEACHY_TV;
+    }
+    else
+    {
+        PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, sText_Stats_MpfrEgg, moves_x + 113, moves_y + 3);
+        PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, sText_Stats_MpfrMove, moves_x + 113, moves_y + 14);
+        item = ITEM_LUCKY_EGG;
+    }
+#else
     if (selected < sPokedexView->numEggMoves)
     {
         PrintStatsScreenTextSmall(WIN_STATS_MOVES_TOP, gText_ThreeDashes, moves_x + 113, moves_y + 9);
@@ -2292,6 +2425,7 @@ static void PrintStatsScreen_Moves_Top(u8 taskId)
     {
         StringCopy(gStringVar4, gText_CommunicationError);
     }
+#endif
 
     //Move name
     StringCopy(gStringVar3, GetMoveName(move));
@@ -2695,7 +2829,13 @@ static void PrintStatsScreen_Left(u8 taskId)
 
         //Catch rate
         PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate, base_x, base_y + base_y_offset*base_i);
-        if (catchRate <= 10)
+        if (HGSS_NUMERIC_STATS)
+        {
+            ConvertIntToDecimalStringN(strEV, catchRate, STR_CONV_MODE_LEFT_ALIGN, 3);
+            align_x = GetStringRightAlignXOffset(0, strEV, total_x);
+            PrintStatsScreenTextSmall(WIN_STATS_LEFT, strEV, align_x, base_y + base_y_offset*base_i);
+        }
+        else if (catchRate <= 10)
             PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate_Legend, base_x + x_offset_column, base_y + base_y_offset*base_i);
         else if (catchRate <= 70)
             PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate_VeryHard, base_x + x_offset_column, base_y + base_y_offset*base_i);
@@ -2747,7 +2887,7 @@ static void PrintStatsScreen_Left(u8 taskId)
 
         //Friendship
         PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_Friendship, base_x, base_y + base_y_offset*base_i);
-        switch (sPokedexView->sPokemonStats.friendship)
+        switch (HGSS_NUMERIC_STATS ? 0xFFFF : sPokedexView->sPokemonStats.friendship)
         {
         case 35:
             StringCopy(strEV, sText_Stats_Friendship_BigAnger);
@@ -2765,7 +2905,7 @@ static void PrintStatsScreen_Left(u8 taskId)
             StringCopy(strEV, sText_Stats_Friendship_BigSmile);
             break;
         default:
-            ConvertIntToDecimalStringN(strEV, sPokedexView->sPokemonStats.friendship, STR_CONV_MODE_RIGHT_ALIGN, 3);
+            ConvertIntToDecimalStringN(strEV, sPokedexView->sPokemonStats.friendship, STR_CONV_MODE_LEFT_ALIGN, 3);
             break;
         }
         align_x = GetStringRightAlignXOffset(0, strEV, total_x);
@@ -2781,7 +2921,12 @@ static void PrintStatsScreen_Left(u8 taskId)
         else
         {
             PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_EggCycles, base_x, base_y + base_y_offset*base_i);
-            if (sPokedexView->sPokemonStats.eggCycles <= 10)
+            if (HGSS_NUMERIC_STATS)
+            {
+                ConvertIntToDecimalStringN(strEV, sPokedexView->sPokemonStats.eggCycles * 256, STR_CONV_MODE_LEFT_ALIGN, 5);
+                align_x = GetStringRightAlignXOffset(0, strEV, total_x);
+            }
+            else if (sPokedexView->sPokemonStats.eggCycles <= 10)
             {
                 StringCopy(strEV, sText_Stats_EggCycles_VeryFast);
                 align_x = 76;

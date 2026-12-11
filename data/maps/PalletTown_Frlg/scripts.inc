@@ -38,7 +38,9 @@ PalletTown_OnFrame::
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_OAK, 2, PalletTown_EventScript_OakRatingScene
 	.2byte 0
 
-@ Oak approaches player after exiting their house post Elite Four to check if they should receieve the National Dex
+@ MPFR (Pokedex plan, 2026-12-11): the National Dex is on from the start, so Oak's old rating scene
+@ becomes a professors scene. Plays once, the first time the player leaves home after the first Hall of Fame.
+@ Player stands at (6,8); Oak ends at (6,9), Elm at (7,8), Birch at (5,8).
 PalletTown_EventScript_OakRatingScene::
 	lockall
 	textcolor NPC_TEXT_COLOR_MALE
@@ -47,54 +49,140 @@ PalletTown_EventScript_OakRatingScene::
 	addobject LOCALID_PALLET_PROF_OAK
 	applymovement LOCALID_PALLET_PROF_OAK, PalletTown_Movement_OakWalkToPlayersDoor
 	waitmovement 0
-	goto_if_unset FLAG_WORLD_MAP_ONE_ISLAND, PalletTown_EventScript_NotBeenToOneIslandYet
-	msgbox PalletTown_Text_OakLetMeSeePokedex
-	setvar VAR_0x8004, 0
-	specialvar VAR_RESULT, GetFrlgPokedexCount
-	copyvar VAR_0x8008, VAR_0x8005
-	copyvar VAR_0x8009, VAR_0x8006
-	buffernumberstring STR_VAR_1, VAR_0x8008
-	buffernumberstring STR_VAR_2, VAR_0x8009
-	goto_if_lt VAR_0x8009, 60, PalletTown_EventScript_NotEnoughMonsForNationalDex
-	msgbox PalletTown_Text_CaughtXImpressiveFollowMe
+	msgbox PalletTown_Text_MpfrOakCongrats
 	closemessage
-	playbgm MUS_FOLLOW_ME, 0
-	applymovement LOCALID_PLAYER, PalletTown_Movement_PlayerWalkToLabFromHouse
-	applymovement LOCALID_PALLET_PROF_OAK, PalletTown_Movement_OakWalkToLabFromHouse
+	setobjectxyperm LOCALID_PALLET_MPFR_ELM, 14, 15
+	addobject LOCALID_PALLET_MPFR_ELM
+	setobjectxyperm LOCALID_PALLET_MPFR_BIRCH, 14, 14
+	addobject LOCALID_PALLET_MPFR_BIRCH
+	applymovement LOCALID_PALLET_MPFR_ELM, PalletTown_Movement_MpfrElmArrive
 	waitmovement 0
-	opendoor 16, 13
-	waitdooranim
-	applymovement LOCALID_PALLET_PROF_OAK, PalletTown_Movement_OakEnterLab
-	applymovement LOCALID_PLAYER, PalletTown_Movement_PlayerEnterLab
+	applymovement LOCALID_PALLET_MPFR_BIRCH, PalletTown_Movement_MpfrBirchArrive
 	waitmovement 0
-	closedoor 16, 13
-	waitdooranim
-	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7
-	setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 3
-	setflag FLAG_HIDE_OAK_IN_PALLET_TOWN
-	warp MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6, 12
-	waitstate
-	releaseall
-	end
-
-PalletTown_EventScript_EndOakRatingScene::
+	msgbox PalletTown_Text_MpfrElmCongrats
+	msgbox PalletTown_Text_MpfrBirchCongrats
+	msgbox PalletTown_Text_MpfrOakCelio
+	msgbox PalletTown_Text_MpfrProfsGoodbye
 	closemessage
+	applymovement LOCALID_PALLET_MPFR_ELM, PalletTown_Movement_MpfrElmLeave
+	waitmovement 0
+	removeobject LOCALID_PALLET_MPFR_ELM
+	applymovement LOCALID_PALLET_MPFR_BIRCH, PalletTown_Movement_MpfrBirchLeave
+	waitmovement 0
+	removeobject LOCALID_PALLET_MPFR_BIRCH
 	applymovement LOCALID_PALLET_PROF_OAK, PalletTown_Movement_OakExit
 	waitmovement 0
 	removeobject LOCALID_PALLET_PROF_OAK
+	setflag FLAG_HIDE_OAK_IN_PALLET_TOWN
 	setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 3
 	releaseall
 	end
 
-PalletTown_EventScript_NotEnoughMonsForNationalDex::
-	msgbox PalletTown_Text_CaughtXPuttingInHonestEffort
-	goto PalletTown_EventScript_EndOakRatingScene
-	end
+PalletTown_Movement_MpfrElmArrive::
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_in_place_faster_left
+	step_end
 
-PalletTown_EventScript_NotBeenToOneIslandYet::
-	msgbox PalletTown_Text_OakYouEnjoyingTraveling
-	goto PalletTown_EventScript_EndOakRatingScene
-	end
+PalletTown_Movement_MpfrBirchArrive::
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+PalletTown_Movement_MpfrElmLeave::
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+PalletTown_Movement_MpfrBirchLeave::
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+PalletTown_Text_MpfrOakCongrats::
+	.string "OAK: {PLAYER}! There you are!\p"
+	.string "The new POKéMON LEAGUE CHAMPION,\n"
+	.string "from our very own PALLET TOWN!\p"
+	.string "And your POKéDEX has been recording\n"
+	.string "POKéMON from every region since the\l"
+	.string "day I gave it to you. Splendid!\p"
+	.string "Oh! I'm not the only one who came\n"
+	.string "to congratulate you.$"
+
+PalletTown_Text_MpfrElmCongrats::
+	.string "ELM: Congratulations, {PLAYER}!\n"
+	.string "We came as soon as we heard!$"
+
+PalletTown_Text_MpfrBirchCongrats::
+	.string "BIRCH: Ha ha! A CHAMPION who\n"
+	.string "started in a lab, just like us.\p"
+	.string "We'll be waiting at the spots we\n"
+	.string "told you about. Don't keep us\l"
+	.string "waiting too long!$"
+
+PalletTown_Text_MpfrOakCelio::
+	.string "OAK: One more thing, {PLAYER}.\p"
+	.string "My friend CELIO on ONE ISLAND is\n"
+	.string "working on a network machine.\p"
+	.string "He could use the help of a\n"
+	.string "CHAMPION. Pay him a visit!\p"
+	.string "And I'll see you at the\n"
+	.string "POKéMON MANSION.$"
+
+PalletTown_Text_MpfrProfsGoodbye::
+	.string "ELM: See you soon, {PLAYER}!\p"
+	.string "BIRCH: Take care!$"
 
 PalletTown_Movement_OakWalkToPlayersDoor::
 	walk_left

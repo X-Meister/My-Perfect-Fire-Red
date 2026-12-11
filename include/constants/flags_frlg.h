@@ -86,6 +86,7 @@
 #define FLAG_MPFR_SIGNAL_ENTEI               0x7F0
 #define FLAG_MPFR_SIGNAL_RAIKOU              0x7F1
 #define FLAG_MPFR_BLAINE_DEVICE_USED         0x7F2 // Blaine's one-time hidden-ability device was used (Cinnabar Gym)
+#define FLAG_MPFR_GOT_CASTFORM               0x7F3 // Castform gift from the weather researcher (Cinnabar Lab Research Room)
 #define FLAG_MPFR_SCREAM_TAIL_DONE     FLAG_0x4F3 // Scream Tail static (Mt. Moon 1F) done; was the Celio gift flag
 #define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
 #define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest
