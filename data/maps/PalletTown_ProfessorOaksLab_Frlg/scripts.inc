@@ -674,6 +674,8 @@ PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese
 	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls, ITEM_POKE_BALL, 5
 	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainCatching
+	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedPokeRadar, ITEM_POKE_RADAR, 1, MUS_RG_OBTAIN_KEY_ITEM @ MPFR D66
+	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainPokeRadar
 	famechecker FAMECHECKER_OAK, 1
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps
@@ -2123,3 +2125,18 @@ MPFR_Text_ElmTrioSet::
 MPFR_Text_BirchTrioSet::
 	.string "BIRCH: There you go! My HOENN\n"
 	.string "POKéMON are in the POKé BALLS now!$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedPokeRadar::
+	.string "{PLAYER} received the\n"
+	.string "POKé RADAR from PROF. OAK!$"
+
+PalletTown_ProfessorOaksLab_Text_OakExplainPokeRadar::
+	.string "OAK: Some POKéMON hide and won't\n"
+	.string "come out on their own.\p"
+	.string "Use the POKé RADAR in grass, in\n"
+	.string "caves or on the water, and walk\l"
+	.string "into a patch that shakes.\p"
+	.string "Beat or catch the same POKéMON\n"
+	.string "again and again to build a chain.\p"
+	.string "A longer chain turns up rare\n"
+	.string "POKéMON, and stronger ones, too!$"

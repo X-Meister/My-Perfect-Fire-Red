@@ -231,13 +231,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
     }
 
-    if (input->tookStep && TryFindHiddenPokemon())
-        return TRUE;
 
     if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
-        return TRUE;
-
-    if (input->pressedRButton && TryStartDexNavSearch())
         return TRUE;
 
     if (input->input_field_1_2 && DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU)
@@ -701,7 +696,7 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
         return TRUE;
     if (MpfrTryBeastSignalScript()) // MPFR story: Paradox energy-signature call after catching a beast
         return TRUE;
-    if (OnStep_DexNavSearch())
+    if (MpfrRadarOnStep()) // MPFR D66: Poke Radar replaces the DexNav search
         return TRUE;
     return FALSE;
 }

@@ -1708,7 +1708,10 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
 void CB1_Overworld(void)
 {
     if (gMain.callback2 == CB2_Overworld)
+    {
+        MpfrRadarFieldUpdate(); // MPFR D66: re-shake Poke Radar patches after a chain battle
         DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
+    }
 }
 
 #define TINT_NIGHT Q_8_8(0.456) | Q_8_8(0.456) << 8 | Q_8_8(0.615) << 16
@@ -2155,6 +2158,9 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     MpfrMigrateTmPocket(); // MPFR: TM pocket moved to SaveBlock3
+    // MPFR D66: saves from before the Poke Radar get it with the Pokedex
+    if (FlagGet(FLAG_SYS_POKEDEX_GET) && !CheckBagHasItem(ITEM_POKE_RADAR, 1))
+        AddBagItem(ITEM_POKE_RADAR, 1);
     // MPFR: saves hit by the old SetBagItemsPointers migration bug can hold out-of-range
     // options (a bad window frame draws garbled text boxes); put them back in range.
     if (gSaveBlock2Ptr->optionsWindowFrameType >= WINDOW_FRAMES_COUNT)

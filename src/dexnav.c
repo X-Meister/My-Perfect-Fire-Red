@@ -12,6 +12,8 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
+#include "event_object_lock.h"
+#include "item_menu.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_message_box.h"
@@ -201,7 +203,7 @@ static const u32 sHiddenMonIconGfx[] = INCGFX_U32("graphics/dexnav/hidden.png", 
 // strings
 static const u8 sText_DexNav_NoInfo[] = _("--------");
 static const u8 sText_DexNav_CaptureToSee[] = _("Capture first!");
-static const u8 sText_DexNav_PressRToRegister[] = _("R TO REGISTER! SELECT: MAP"); // MPFR: map lives in the DexNav
+static const u8 sText_DexNav_PressRToRegister[] = _("SELECT: MAP  USE THE POKé RADAR!"); // MPFR D66: radar replaces the search
 static const u8 sText_DexNav_SearchForRegisteredSpecies[] = _("Search {STR_VAR_1}");
 static const u8 sText_DexNav_NotFoundHere[] = _("This Pokémon cannot be found here!");
 static const u8 sText_ThreeQmarks[] = _("???");
@@ -2653,7 +2655,7 @@ static void Task_DexNavMain(u8 taskId)
         PlaySE(SE_RG_BAG_CURSOR);
         UpdateCursorPosition();
     }
-    else if (JOY_NEW(R_BUTTON))
+    else if (FALSE && JOY_NEW(R_BUTTON)) // MPFR D66: no DexNav search; the Poke Radar replaces it
     {
         // check selection is valid. Play sound if invalid
         species = DexNavGetSpecies();
@@ -2672,7 +2674,7 @@ static void Task_DexNavMain(u8 taskId)
             PlaySE(SE_FAILURE);
         }
     }
-    else if (JOY_NEW(A_BUTTON))
+    else if (FALSE && JOY_NEW(A_BUTTON)) // MPFR D66: no DexNav search; the Poke Radar replaces it
     {
         species = DexNavGetSpecies();
         if (species == SPECIES_NONE)
@@ -2872,8 +2874,9 @@ u32 CalculateDexNavShinyRolls(void)
     u32 chainBonus, rndBonus;
     u8 chain = gSaveBlock3Ptr->dexNavChain;
 
-    chainBonus = (chain >= 100) ? 10 : (chain >= 50) ? 5 : 0;
-    rndBonus = (Random() % 100 < 4) ? 4 : 0;
+    // MPFR D66: Poke Radar chain, about 1/200 shiny at a 40 chain
+    chainBonus = min(chain, 40) / 2;
+    rndBonus = 0;
     return chainBonus + rndBonus;
 }
 
@@ -2887,6 +2890,7 @@ void TryIncrementSpeciesSearchLevel()
 
 void ResetDexNavSearch(void)
 {
+    MpfrRadarEnd(); // MPFR D66: leaving the map ends the Poke Radar
     gSaveBlock3Ptr->dexNavChain = 0;    //reset dex nav chaining on new map
     VarSet(DN_VAR_STEP_COUNTER, 0); //reset hidden Pokémon step counter
     if (FlagGet(DN_FLAG_SEARCHING))
@@ -2897,4 +2901,378 @@ void IncrementDexNavChain(void)
 {
     if (gSaveBlock3Ptr->dexNavChain < DEXNAV_CHAIN_MAX)
         gSaveBlock3Ptr->dexNavChain++;
+}
+
+/////////////////////////////////////////////
+//// MPFR D66: POKE RADAR (Gen 4 style)  ////
+/////////////////////////////////////////////
+// Replaces the DexNav sneak/search. Using the radar shakes up to 4 patches
+// (one per ring, 1-4 tiles away). Stepping into one starts a battle. Beating or
+// catching it keeps the chain and shakes new patches; a patch is more likely to
+// hold the same species the farther it is. The chain raises the odds of the
+// map's hidden-only Pokemon (they keep their hidden ability, D58), perfect IVs
+// and shiny rolls. Also works on cave floors and (while surfing) on water.
+
+#define RADAR_PATCHES        4
+#define RADAR_CHARGE_STEPS   50
+#define RADAR_HIDDEN_BASE    10  // % hidden-only Pokemon at chain 0
+#define RADAR_HIDDEN_PER     2   // + % per chain link
+#define RADAR_HIDDEN_MAX     40
+
+struct MpfrRadar
+{
+    bool8 active;
+    bool8 awaitingBattle;
+    u8 environment; // ENCOUNTER_TYPE_LAND / ENCOUNTER_TYPE_WATER
+    u8 numPatches;
+    s16 x[RADAR_PATCHES];
+    s16 y[RADAR_PATCHES];
+    u8 ring[RADAR_PATCHES];
+    u8 spriteId[RADAR_PATCHES];
+    u8 fldEffId[RADAR_PATCHES];
+    u16 chainSpecies;
+    bool8 chainHidden;
+};
+
+static EWRAM_DATA struct MpfrRadar sRadar = {0};
+
+static const u8 sText_RadarNeedsCharge[] = _("The POKé RADAR's battery needs\n{STR_VAR_1} more steps to charge.");
+static const u8 sText_RadarNothing[] = _("There's nowhere for POKéMON to\nhide around here…");
+static const u8 sText_RadarCantUse[] = _("The POKé RADAR can't be used here.");
+
+static void MpfrRadarStopPatches(void)
+{
+    u32 i;
+    for (i = 0; i < sRadar.numPatches; i++)
+    {
+        if (sRadar.spriteId[i] < MAX_SPRITES && gSprites[sRadar.spriteId[i]].inUse)
+            FieldEffectStop(&gSprites[sRadar.spriteId[i]], sRadar.fldEffId[i]);
+        sRadar.spriteId[i] = MAX_SPRITES;
+    }
+    sRadar.numPatches = 0;
+}
+
+void MpfrRadarEnd(void)
+{
+    if (sRadar.active)
+        MpfrRadarStopPatches();
+    sRadar.active = FALSE;
+    sRadar.awaitingBattle = FALSE;
+    sRadar.chainSpecies = SPECIES_NONE;
+    sRadar.chainHidden = FALSE;
+}
+
+static bool32 MpfrRadarTileValid(u32 environment, s16 x, s16 y)
+{
+    u32 i;
+    u8 behavior = MapGridGetMetatileBehaviorAt(x, y);
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    if (environment == ENCOUNTER_TYPE_WATER)
+    {
+        if (!MetatileBehavior_IsWaterWildEncounter(behavior))
+            return FALSE;
+    }
+    else
+    {
+        if (!MetatileBehavior_IsLandWildEncounter(behavior) || MapGridGetCollisionAt(x, y))
+            return FALSE;
+    }
+    if (IsElevationMismatchAt(player->currentElevation, x, y))
+        return FALSE;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].currentCoords.x == x && gObjectEvents[i].currentCoords.y == y)
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static u8 MpfrRadarFieldEffectFor(u32 environment, s16 x, s16 y)
+{
+    u8 behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (environment == ENCOUNTER_TYPE_WATER)
+        return FLDEFF_WATER_SURFACING;
+    if (MetatileBehavior_IsTallGrass(behavior))
+        return FLDEFF_SHAKING_GRASS;
+    if (MetatileBehavior_IsLongGrass(behavior))
+        return FLDEFF_SHAKING_LONG_GRASS;
+    if (MetatileBehavior_IsSandOrDeepSand(behavior))
+        return FLDEFF_SAND_HOLE;
+    return FLDEFF_CAVE_DUST; // cave floors, rough terrain
+}
+
+// Picks one tile per ring (Chebyshev distance 1-4) and shakes it.
+static bool32 MpfrRadarShake(void)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 px = player->currentCoords.x, py = player->currentCoords.y;
+    s16 cx[64], cy[64];
+    u32 ring, n, i;
+    s16 dx, dy;
+
+    MpfrRadarStopPatches();
+    for (ring = 1; ring <= RADAR_PATCHES; ring++)
+    {
+        n = 0;
+        for (dy = -(s16)ring; dy <= (s16)ring; dy++)
+        {
+            for (dx = -(s16)ring; dx <= (s16)ring; dx++)
+            {
+                if (max(abs(dx), abs(dy)) != (s32)ring || n >= ARRAY_COUNT(cx))
+                    continue;
+                if (MpfrRadarTileValid(sRadar.environment, px + dx, py + dy))
+                {
+                    cx[n] = px + dx;
+                    cy[n] = py + dy;
+                    n++;
+                }
+            }
+        }
+        if (n == 0)
+            continue;
+        i = Random() % n;
+        sRadar.x[sRadar.numPatches] = cx[i];
+        sRadar.y[sRadar.numPatches] = cy[i];
+        sRadar.ring[sRadar.numPatches] = ring;
+        sRadar.fldEffId[sRadar.numPatches] = MpfrRadarFieldEffectFor(sRadar.environment, cx[i], cy[i]);
+        gFieldEffectArguments[0] = cx[i];
+        gFieldEffectArguments[1] = cy[i];
+        gFieldEffectArguments[2] = 0xFF; // subpriority
+        gFieldEffectArguments[3] = 2;    // priority
+        sRadar.spriteId[sRadar.numPatches] = FieldEffectStart(sRadar.fldEffId[sRadar.numPatches]);
+        sRadar.numPatches++;
+    }
+    return sRadar.numPatches != 0;
+}
+
+static const struct WildPokemonInfo *MpfrRadarTable(u32 headerId, u32 environment, bool32 hidden)
+{
+    enum TimeOfDay time;
+    const struct WildPokemonInfo *info;
+
+    if (hidden)
+    {
+        time = GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN);
+        info = gWildMonHeaders[headerId].encounterTypes[time].hiddenMonsInfo;
+        // hidden list encounter rate: 1 = water list, 0 = land list
+        if (info == NULL || info->encounterRate != (environment == ENCOUNTER_TYPE_WATER ? 1 : 0))
+            return NULL;
+        return info;
+    }
+    if (environment == ENCOUNTER_TYPE_WATER)
+    {
+        time = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
+        return gWildMonHeaders[headerId].encounterTypes[time].waterMonsInfo;
+    }
+    time = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
+    return gWildMonHeaders[headerId].encounterTypes[time].landMonsInfo;
+}
+
+// level range of a species in a table; FALSE if not there
+static bool32 MpfrRadarLevelFor(const struct WildPokemonInfo *info, u32 slots, u16 species, u8 *level)
+{
+    u32 i;
+    u8 min = MAX_LEVEL, maxLv = 0;
+
+    if (info == NULL)
+        return FALSE;
+    for (i = 0; i < slots; i++)
+    {
+        if (info->wildPokemon[i].species == species)
+        {
+            min = min(min, info->wildPokemon[i].minLevel);
+            maxLv = max(maxLv, info->wildPokemon[i].maxLevel);
+        }
+    }
+    if (maxLv == 0)
+        return FALSE;
+    *level = min + Random() % (maxLv - min + 1);
+    return TRUE;
+}
+
+// Rolls the species for a patch. Returns FALSE if nothing can appear.
+static bool32 MpfrRadarRollMon(u32 ring, u16 *species, u8 *level, bool8 *isHidden)
+{
+    u32 headerId = GetCurrentMapWildMonHeaderId();
+    const struct WildPokemonInfo *table, *hidden;
+    u32 slots = (sRadar.environment == ENCOUNTER_TYPE_WATER) ? NUM_WATER_MONS_ENCOUNTER_SLOTS : NUM_LAND_MONS_ENCOUNTER_SLOTS;
+    u32 chain = gSaveBlock3Ptr->dexNavChain;
+    u32 hiddenChance, index;
+
+    if (headerId == HEADER_NONE)
+        return FALSE;
+    table = MpfrRadarTable(headerId, sRadar.environment, FALSE);
+    hidden = MpfrRadarTable(headerId, sRadar.environment, TRUE);
+
+    // keep the chain: farther patches are likelier to hold the same species (60/70/80/90%)
+    if (chain > 0 && sRadar.chainSpecies != SPECIES_NONE && Random() % 100 < 50 + 10 * ring)
+    {
+        if (sRadar.chainHidden && MpfrRadarLevelFor(hidden, NUM_HIDDEN_MONS_ENCOUNTER_SLOTS, sRadar.chainSpecies, level))
+        {
+            *species = sRadar.chainSpecies;
+            *isHidden = TRUE;
+            return TRUE;
+        }
+        if (!sRadar.chainHidden && MpfrRadarLevelFor(table, slots, sRadar.chainSpecies, level))
+        {
+            *species = sRadar.chainSpecies;
+            *isHidden = FALSE;
+            return TRUE;
+        }
+    }
+
+    hiddenChance = min(RADAR_HIDDEN_BASE + RADAR_HIDDEN_PER * chain, RADAR_HIDDEN_MAX);
+    if (hidden != NULL && Random() % 100 < hiddenChance)
+    {
+        index = ChooseHiddenMonIndex();
+        if (index != 0xFF && hidden->wildPokemon[index].species != SPECIES_NONE)
+        {
+            *species = hidden->wildPokemon[index].species;
+            *level = ChooseWildMonLevel(hidden->wildPokemon, index, WILD_AREA_HIDDEN);
+            *isHidden = TRUE;
+            return TRUE;
+        }
+    }
+    if (table == NULL)
+        return FALSE;
+    index = (sRadar.environment == ENCOUNTER_TYPE_WATER) ? ChooseWildMonIndex_Water() : ChooseWildMonIndex_Land();
+    *species = table->wildPokemon[index].species;
+    *level = ChooseWildMonLevel(table->wildPokemon, index, (sRadar.environment == ENCOUNTER_TYPE_WATER) ? WILD_AREA_WATER : WILD_AREA_LAND);
+    *isHidden = FALSE;
+    return *species != SPECIES_NONE;
+}
+
+static void MpfrRadarStartBattle(u32 ring)
+{
+    u16 species;
+    u8 level, abilityNum;
+    bool8 isHidden;
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    MpfrRadarStopPatches();
+    if (!MpfrRadarRollMon(ring, &species, &level, &isHidden))
+    {
+        MpfrRadarEnd();
+        return;
+    }
+    // a different species breaks the chain; this battle starts a new one
+    if (species != sRadar.chainSpecies || isHidden != sRadar.chainHidden)
+        gSaveBlock3Ptr->dexNavChain = 0;
+    sRadar.chainSpecies = species;
+    sRadar.chainHidden = isHidden;
+
+    gDexNavSpecies = species; // chain bookkeeping in battle_main + shiny rolls
+    CreateWildMon(species, level);
+    SetBoxMonPerfectIVs(&mon->box, min(gSaveBlock3Ptr->dexNavChain / 5, 3));
+    if (isHidden && GetSpeciesAbility(species, 2) != ABILITY_NONE)
+    {
+        abilityNum = 2; // D58: hidden-only Pokemon have their hidden ability
+        SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+    }
+    CalculateMonStats(mon);
+    sRadar.awaitingBattle = TRUE;
+    ScriptContext_SetupScript(EventScript_StartDexNavBattle);
+}
+
+// Called every step (field_control_avatar). TRUE = a radar battle started.
+bool32 MpfrRadarOnStep(void)
+{
+    u16 *charge = GetVarPointer(DN_VAR_STEP_COUNTER);
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 i;
+
+    if (charge != NULL && *charge < RADAR_CHARGE_STEPS)
+        (*charge)++;
+    if (!sRadar.active || sRadar.awaitingBattle)
+        return FALSE;
+    for (i = 0; i < sRadar.numPatches; i++)
+    {
+        if (player->currentCoords.x == sRadar.x[i] && player->currentCoords.y == sRadar.y[i])
+        {
+            MpfrRadarStartBattle(sRadar.ring[i]);
+            return sRadar.awaitingBattle;
+        }
+    }
+    // walking away from every patch (more than 6 tiles) ends the radar and the chain
+    for (i = 0; i < sRadar.numPatches; i++)
+    {
+        if (max(abs(player->currentCoords.x - sRadar.x[i]), abs(player->currentCoords.y - sRadar.y[i])) <= 6)
+            return FALSE;
+    }
+    MpfrRadarEnd();
+    gSaveBlock3Ptr->dexNavChain = 0;
+    return FALSE;
+}
+
+// Any battle that isn't a radar battle ends the radar.
+void MpfrRadarOnBattleStart(void)
+{
+    if (sRadar.active && !sRadar.awaitingBattle)
+    {
+        MpfrRadarEnd();
+        gSaveBlock3Ptr->dexNavChain = 0;
+    }
+}
+
+// Called from CB1_Overworld: after a radar battle, keep the chain going.
+void MpfrRadarFieldUpdate(void)
+{
+    if (!sRadar.active || !sRadar.awaitingBattle || ArePlayerFieldControlsLocked() || gPaletteFade.active)
+        return;
+    sRadar.awaitingBattle = FALSE;
+    sRadar.numPatches = 0; // sprites were freed by the battle
+    if (gSaveBlock3Ptr->dexNavChain == 0 || !MpfrRadarShake())
+        MpfrRadarEnd();
+}
+
+static void Task_MpfrRadarCloseMessage(u8 taskId)
+{
+    ClearDialogWindowAndFrame(0, TRUE);
+    DestroyTask(taskId);
+    ScriptUnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+}
+
+// Item use callback (from the bag after it closes, or from SELECT on the field)
+void MpfrRadarUseOnField(u8 taskId)
+{
+    u16 *charge = GetVarPointer(DN_VAR_STEP_COUNTER);
+    u32 env = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) ? ENCOUNTER_TYPE_WATER : ENCOUNTER_TYPE_LAND;
+
+    if (GetCurrentMapWildMonHeaderId() == HEADER_NONE || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_UNDERWATER))
+    {
+        DisplayItemMessageOnField(taskId, sText_RadarCantUse, Task_MpfrRadarCloseMessage);
+        return;
+    }
+    if (charge != NULL && *charge < RADAR_CHARGE_STEPS)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, RADAR_CHARGE_STEPS - *charge, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringExpandPlaceholders(gStringVar4, sText_RadarNeedsCharge);
+        DisplayItemMessageOnField(taskId, gStringVar4, Task_MpfrRadarCloseMessage);
+        return;
+    }
+    // a fresh use starts a new chain
+    MpfrRadarEnd();
+    gSaveBlock3Ptr->dexNavChain = 0;
+    sRadar.environment = env;
+    sRadar.active = TRUE;
+    if (!MpfrRadarShake())
+    {
+        sRadar.active = FALSE;
+        DisplayItemMessageOnField(taskId, sText_RadarNothing, Task_MpfrRadarCloseMessage);
+        return;
+    }
+    if (charge != NULL)
+        *charge = 0;
+    PlaySE(SE_DEX_SEARCH);
+    DestroyTask(taskId);
+    ScriptUnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+}
+
+bool32 MpfrRadarIsActive(void)
+{
+    return sRadar.active;
 }

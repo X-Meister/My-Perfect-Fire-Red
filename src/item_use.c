@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_use.h"
+#include "dexnav.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_stat_change.h"
@@ -756,6 +757,13 @@ static void Task_OpenRegisteredPokeblockCase(u8 taskId)
         OpenPokeblockCase(PBLOCK_CASE_FIELD, CB2_ReturnToField);
         DestroyTask(taskId);
     }
+}
+
+// MPFR D66: Poke Radar (Gen 4 style; code in src/dexnav.c)
+void ItemUseOutOfBattle_PokeRadar(u8 taskId)
+{
+    sItemUseOnFieldCB = MpfrRadarUseOnField;
+    SetUpItemUseOnFieldCallback(taskId);
 }
 
 void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId)

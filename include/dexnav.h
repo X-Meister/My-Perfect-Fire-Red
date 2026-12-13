@@ -81,4 +81,12 @@ bool32 OnStep_DexNavSearch(void);
 
 extern enum Species gDexNavSpecies;
 
+// MPFR D66: Poke Radar
+void MpfrRadarEnd(void);
+bool32 MpfrRadarOnStep(void);
+void MpfrRadarOnBattleStart(void);
+void MpfrRadarFieldUpdate(void);
+void MpfrRadarUseOnField(u8 taskId);
+bool32 MpfrRadarIsActive(void);
+
 #endif // GUARD_DEXNAV_H

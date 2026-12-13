@@ -6,6 +6,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "dexnav.h"
 #include "mpfr_jj_gym.h"
 #include "badge_scaled_trainers.h"
 #include "mpfr_starters.h"
@@ -281,6 +282,8 @@ static void Task_BattleStart(u8 taskId)
 static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
 {
     u8 taskId = CreateTask(Task_BattleStart, 1);
+
+    MpfrRadarOnBattleStart(); // MPFR D66: other battles end the Poke Radar chain
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
