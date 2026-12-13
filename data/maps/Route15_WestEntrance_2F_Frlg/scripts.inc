@@ -32,9 +32,9 @@ Route15_WestEntrance_2F_EventScript_Aide::
 	call Route15_WestEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
 	msgbox Route15_WestEntrance_2F_Text_GreatHereYouGo
-	checkitemspace ITEM_LUCKY_EGG @ MPFR: Exp. Share now comes from Daisy (user 2026-12-07)
+	checkitemspace ITEM_EXP_SHARE @ MPFR D62: Exp. Share back here at 50 caught (Daisy gives the Lucky Egg)
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
-	giveitem_msg Route15_WestEntrance_2F_Text_ReceivedItemFromAide, ITEM_LUCKY_EGG
+	giveitem_msg Route15_WestEntrance_2F_Text_ReceivedItemFromAide, ITEM_EXP_SHARE
 	setflag FLAG_GOT_EXP_SHARE_FROM_OAKS_AIDE
 	msgbox Route15_WestEntrance_2F_Text_ExplainExpShare
 	release
@@ -47,7 +47,7 @@ Route15_WestEntrance_2F_EventScript_AlreadyGotExpShare::
 
 Route15_WestEntrance_2F_EventScript_GetAideRequestInfo::
 	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
-	bufferitemname STR_VAR_2, ITEM_LUCKY_EGG
+	bufferitemname STR_VAR_2, ITEM_EXP_SHARE
 	return
 
 Route15_WestEntrance_2F_Text_GiveItemIfCaughtEnough::
@@ -73,10 +73,9 @@ Route15_WestEntrance_2F_Text_ReceivedItemFromAide::
 	.string "from the AIDE.$"
 
 Route15_WestEntrance_2F_Text_ExplainExpShare::
-	.string "A LUCKY EGG is an item to be held\n"
-	.string "by a POKéMON.\p"
-	.string "The POKéMON holding it will earn\n"
-	.string "extra EXP. Points in battle.$"
+	.string "Turn the EXP. SHARE on from your\n"
+	.string "BAG, and your whole team will earn\l"
+	.string "EXP. Points in battle.$"
 
 Route15_WestEntrance_2F_Text_LargeShiningBird::
 	.string "Let's see what the binoculars have\n"

@@ -107,6 +107,9 @@ PalletTown_ProfessorOaksLab_EventScript_NationalDexScene::
 	call EventScript_RestorePrevTextColor
 	special EnableNationalPokedex
 	msgbox PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex
+	@ MPFR D48: Oak gives the Shiny Charm here
+	msgbox MPFR_Text_OakShinyCharm
+	giveitem ITEM_SHINY_CHARM
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex
 	closemessage
 	playbgm MUS_RG_RIVAL_EXIT, 0
@@ -674,6 +677,8 @@ PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese
 	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls, ITEM_POKE_BALL, 5
 	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainCatching
+	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedPokeRadar, ITEM_POKE_RADAR, 1, MUS_RG_OBTAIN_KEY_ITEM @ MPFR D66
+	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainPokeRadar
 	famechecker FAMECHECKER_OAK, 1
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps
@@ -1685,6 +1690,11 @@ PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData::
 PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded::
 	.string "{PLAYER}'s POKéDEX was upgraded!$"
 
+MPFR_Text_OakShinyCharm:
+	.string "{PLAYER}, take this as well.\p"
+	.string "It's a SHINY CHARM. POKéMON with\n"
+	.string "rare colors will show up more often.$"
+
 PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex::
 	.string "Now, {PLAYER} and {RIVAL}!\p"
 	.string "This time, you really must work\n"
@@ -2123,3 +2133,18 @@ MPFR_Text_ElmTrioSet::
 MPFR_Text_BirchTrioSet::
 	.string "BIRCH: There you go! My HOENN\n"
 	.string "POKéMON are in the POKé BALLS now!$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedPokeRadar::
+	.string "{PLAYER} received the\n"
+	.string "POKé RADAR from PROF. OAK!$"
+
+PalletTown_ProfessorOaksLab_Text_OakExplainPokeRadar::
+	.string "OAK: Some POKéMON hide and won't\n"
+	.string "come out on their own.\p"
+	.string "Use the POKé RADAR in grass, in\n"
+	.string "caves or on the water, and walk\l"
+	.string "into a patch that shakes.\p"
+	.string "Beat or catch the same POKéMON\n"
+	.string "again and again to build a chain.\p"
+	.string "A longer chain turns up rare\n"
+	.string "POKéMON, and stronger ones, too!$"

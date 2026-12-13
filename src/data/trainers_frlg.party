@@ -511,14 +511,14 @@ Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Harden
 
-Nincada
-Ability: Compound Eyes
+Seedot
+Ability: Chlorophyll
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Scratch
-- False Swipe
+- Tackle
 - Harden
-- Sand Attack
+- Bide
+- Bullet Seed
 
 Dustox
 Ability: Shield Dust
@@ -562,14 +562,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Nincada
+Venonat
 Ability: Compound Eyes
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Scratch
-- False Swipe
-- Harden
-- Sand Attack
+- Tackle
+- Supersonic
+- Confusion
+- Poison Powder
 
 Paras
 Ability: Effect Spore
@@ -2232,7 +2232,7 @@ Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Confusion
 - Rock Throw
-- Harden
+- Hypnosis
 - Rock Polish
 
 Solrock
@@ -6908,7 +6908,7 @@ Gender: Male
 Music: Dangerous
 Items: Hyper Potion / Hyper Potion / Full Heal
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Check Viability
+AI: Check Bad Move / Try To Faint / Check Viability / Smart Switching / Smart Mon Choices
 
 Dugtrio @ Focus Sash
 Ability: Arena Trap
@@ -6926,13 +6926,13 @@ Level: 48
 - Swords Dance
 - Roost
 
-Mamoswine
-Ability: Thick Fat
+Kangaskhan @ Kangaskhanite
+Ability: Scrappy
 Level: 49
-- Icicle Crash
-- Earthquake
-- Ice Shard
-- Knock Off
+- Power-Up Punch
+- Double-Edge
+- Sucker Punch
+- Ice Punch
 
 Nidoqueen
 Ability: Sheer Force
@@ -7030,14 +7030,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sand Attack
 - Howl
 
-Zubat
-Ability: Inner Focus
+Numel
+Ability: Oblivious
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Astonish
-- Bite
-- Supersonic
-- Absorb
+- Ember
+- Tackle
+- Growl
+- Focus Energy
 
 Rattata
 Ability: Guts
@@ -7066,17 +7066,17 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Fury Cutter
 - Rollout
 
-Zubat
-Ability: Inner Focus
+Carvanha
+Ability: Rough Skin
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Astonish
 - Bite
-- Supersonic
-- Absorb
+- Leer
+- Aqua Jet
+- Focus Energy
 
-Raticate
-Ability: Guts
+Rattata-Alola
+Ability: Hustle
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Bite

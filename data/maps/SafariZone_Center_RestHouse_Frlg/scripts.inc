@@ -15,5 +15,12 @@ SafariZone_Center_Text_WhereDidErikGo::
 
 SafariZone_Center_Text_CatchingMonsAsGifts::
 	.string "I'm catching POKéMON to take home\n"
-	.string "as gifts.$"
+	.string "as gifts.\p"
+	.string "Here's my trick: throw BAIT first.\n"
+	.string "It eats for 3 turns and won't run.\p"
+	.string "If you want better odds, a ROCK\n"
+	.string "doubles them for 2 turns, but then\l"
+	.string "it might run.\p"
+	.string "Rare ones run a lot more, so\n"
+	.string "don't wait around with those!$"
 

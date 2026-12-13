@@ -177,6 +177,7 @@ CinnabarIsland_Gym_EventScript_GymGuy::
 	faceplayer
 	goto_if_set FLAG_DEFEATED_BLAINE, CinnabarIsland_Gym_EventScript_GymGuyPostVictory
 	msgbox CinnabarIsland_Gym_Text_GymGuyAdvice
+	msgbox MPFR_Text_GymTipBlaine @ MPFR D56
 	release
 	end
 

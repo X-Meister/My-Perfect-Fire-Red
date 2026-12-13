@@ -115,11 +115,7 @@ bool8 SafariZoneTakeStep(void)
     }
 
     DecrementFeederStepCounters();
-    if (--sSafariZoneStepCounter == 0)
-    {
-        ScriptContext_SetupScript(SafariZone_EventScript_TimesUp);
-        return TRUE;
-    }
+    // MPFR D39: no step limit; a visit ends only when the Safari Balls run out
     return FALSE;
 }
 

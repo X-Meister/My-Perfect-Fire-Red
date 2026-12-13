@@ -427,7 +427,10 @@ void Overworld_ResetStateAfterTeleport(void)
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     ResetSafariZoneFlag();
-    RunScriptImmediately(EventScript_ResetMrBriney);
+    // MPFR: FRLG has no Mr. Briney; VAR_BRINEY_LOCATION is 0 there, so the
+    // script's compare reads a NULL var pointer and the game hangs (Teleport freeze, D65).
+    if (!IS_FRLG)
+        RunScriptImmediately(EventScript_ResetMrBriney);
 }
 
 void Overworld_ResetStateAfterDigEscRope(void)
@@ -1705,7 +1708,10 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
 void CB1_Overworld(void)
 {
     if (gMain.callback2 == CB2_Overworld)
+    {
+        MpfrRadarFieldUpdate(); // MPFR D66: re-shake Poke Radar patches after a chain battle
         DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
+    }
 }
 
 #define TINT_NIGHT Q_8_8(0.456) | Q_8_8(0.456) << 8 | Q_8_8(0.615) << 16
@@ -2152,6 +2158,9 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     MpfrMigrateTmPocket(); // MPFR: TM pocket moved to SaveBlock3
+    // MPFR D66: saves from before the Poke Radar get it with the Pokedex
+    if (FlagGet(FLAG_SYS_POKEDEX_GET) && !CheckBagHasItem(ITEM_POKE_RADAR, 1))
+        AddBagItem(ITEM_POKE_RADAR, 1);
     // MPFR: saves hit by the old SetBagItemsPointers migration bug can hold out-of-range
     // options (a bad window frame draws garbled text boxes); put them back in range.
     if (gSaveBlock2Ptr->optionsWindowFrameType >= WINDOW_FRAMES_COUNT)

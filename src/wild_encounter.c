@@ -1,5 +1,6 @@
 #include "global.h"
 void MpfrMaybeStarterEncounter(enum Species *species, u8 *level, bool32 surfing);
+void MpfrMaybeWeatherEncounter(enum Species *species, bool32 surfing);
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -573,6 +574,8 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
 
     {
         enum Species species = wildMonInfo->wildPokemon[wildMonIndex].species;
+        if (area == WILD_AREA_LAND || area == WILD_AREA_WATER)
+            MpfrMaybeWeatherEncounter(&species, area == WILD_AREA_WATER); // MPFR D78
         MpfrMaybeStarterEncounter(&species, &level, area == WILD_AREA_WATER);
         CreateWildMon(species, level);
     }

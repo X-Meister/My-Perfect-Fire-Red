@@ -51,7 +51,7 @@ MtMoon_B2F_EventScript_MiguelGoPickFossil::
 	end
 
 @ My Perfect Fire Red: pick 1 of 4 fossils; Miguel's three friends split the rest.
-@ An aide outside Mt. Moon (Route 4) revives it at Lv 5.
+@ D68: the scientist (Miguel) revives one fossil at Lv 5 outside Mt. Moon (Route 4), then leaves for good.
 MtMoon_B2F_EventScript_DomeFossil::
 	lock
 	faceplayer
@@ -145,10 +145,9 @@ MtMoon_B2F_Text_WellSplitTheRest::
 	.string "split the other three!$"
 
 MtMoon_B2F_Text_AideOutsideRevives::
-	.string "Oh, and one of PROF. OAK's AIDES\n"
-	.string "is waiting just outside MT. MOON.\p"
-	.string "I hear the AIDE can bring\n"
-	.string "fossils back to life!$"
+	.string "My machine is set up just outside\n"
+	.string "MT. MOON. Meet me there, and I'll\l"
+	.string "try it on your fossil!$"
 
 MtMoon_B2F_Text_FossilFriendBefore::
 	.string "MIGUEL found these fossils first!\n"
@@ -180,9 +179,10 @@ MtMoon_B2F_EventScript_Grunt4::
 	end
 
 MtMoon_B2F_Text_MiguelIntro::
-	.string "Hey, stop!\p"
-	.string "We found these fossils!\n"
-	.string "They're all ours!$"
+	.string "Hey, stop! Careful where you step!\p"
+	.string "I'm testing a machine that could\n"
+	.string "bring ancient POKéMON back to life.\p"
+	.string "These fossils are perfect for it!$"
 
 MtMoon_B2F_Text_MiguelDefeat::
 	.string "Okay!\n"
@@ -197,8 +197,8 @@ MtMoon_B2F_Text_ThenThisFossilIsMine::
 	.string "Then this fossil is mine!$"
 
 MtMoon_B2F_Text_LabOnCinnabarRegeneratesFossils::
-	.string "PROF. OAK's AIDE outside MT. MOON\n"
-	.string "can bring your fossil back to life!$"
+	.string "Meet me outside MT. MOON!\n"
+	.string "My machine is waiting there.$"
 
 MtMoon_B2F_Text_Grunt1Intro::
 	.string "We, TEAM ROCKET, shall find the\n"

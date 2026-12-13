@@ -68,6 +68,7 @@ PewterCity_Gym_EventScript_GymGuyDontTakeMeToTop::
 
 PewterCity_Gym_EventScript_GymGuyAdvice::
 	msgbox PewterCity_Gym_Text_TryDifferentPartyOrders
+	msgbox MPFR_Text_GymTipBrock @ MPFR D56
 	release
 	end
 

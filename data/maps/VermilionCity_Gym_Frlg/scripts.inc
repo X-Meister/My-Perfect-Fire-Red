@@ -266,6 +266,7 @@ VermilionCity_Gym_EventScript_GymGuy::
 	faceplayer
 	goto_if_set FLAG_DEFEATED_LT_SURGE, VermilionCity_Gym_EventScript_GymGuyPostVictory
 	msgbox VermilionCity_Gym_Text_GymGuyAdvice
+	msgbox MPFR_Text_GymTipSurge @ MPFR D56
 	release
 	end
 

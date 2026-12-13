@@ -14,8 +14,10 @@ Route2_ViridianForest_NorthEntrance_EventScript_CooltrainerF::
 	end
 
 Route2_ViridianForest_NorthEntrance_Text_ManyMonsOnlyInForests::
-	.string "Many POKéMON live only in forests \n"
-	.string "and caves.\p"
+	.string "Lately I've started spotting\n"
+	.string "POKéMON I've never seen before!\p"
+	.string "Some of them only show up when\n"
+	.string "the grass starts shaking.\p"
 	.string "You need to be persistent and look\n"
 	.string "everywhere to get different kinds.$"
 

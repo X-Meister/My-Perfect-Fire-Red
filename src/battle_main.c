@@ -2840,7 +2840,7 @@ static void BattleStartClearSetData(void)
     gBattleStruct->safariGoNearCounter = 0;
     gBattleStruct->safariPkblThrowCounter = 0;
     gBattleStruct->safariCatchFactor = GetInitialSafariCatchFactor();
-    gBattleStruct->safariEscapeFactor = 3;
+    gBattleStruct->safariEscapeFactor = 0; // MPFR D44: now the "rock stopped its meal" marker
     gBattleStruct->wildVictorySong = 0;
     gBattleStruct->moneyMultiplier = 1;
 

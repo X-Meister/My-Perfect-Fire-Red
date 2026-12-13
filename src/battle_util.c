@@ -755,6 +755,9 @@ bool32 TryRunFromBattle(enum BattlerId battler)
     return effect;
 }
 
+bool32 MpfrSafariBlocksFlee(void);
+void HandleAction_WatchesCarefully(void);
+
 void HandleAction_Run(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
@@ -790,6 +793,10 @@ void HandleAction_Run(void)
                 gBattlescriptCurrInstr = BattleScript_PrintFailedToRunString;
                 gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
             }
+        }
+        else if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI) && MpfrSafariBlocksFlee())
+        {
+            HandleAction_WatchesCarefully(); // MPFR D44: eating, or just hit while eating: it stays
         }
         else
         {

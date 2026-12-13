@@ -51,6 +51,7 @@ Route5_PokemonDayCare_EventScript_OnlyOneAliveMonInParty::
 Route5_PokemonDayCare_EventScript_CheckOnMon::
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, GetNumLevelsGainedForRoute5DaycareMon
+	copyvar VAR_0x8009, VAR_RESULT @ MPFR D52: remember for the relearn offer
 	call_if_ne VAR_RESULT, 0, Route5_PokemonDayCare_EventScript_MonHasGrownByXLevels
 	call_if_eq VAR_RESULT, 0, Route5_PokemonDayCare_EventScript_NotEnoughTime
 	special GetCostToWithdrawRoute5DaycareMon
@@ -93,8 +94,42 @@ Route5_PokemonDayCare_EventScript_RetrieveMon::
 	msgbox Route5_PokemonDayCare_Text_PlayerGotMonBack
 	call EventScript_RestorePrevTextColor
 	waitmoncry
+	goto_if_ne VAR_0x8009, 0, MPFR_EventScript_Route5DaycareRelearn
 	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
+
+@ MPFR D52: after it gained levels, the Day-Care Man can help it remember a level-up move (free)
+MPFR_EventScript_Route5DaycareRelearn::
+	msgbox MPFR_Text_Route5DaycareRememberMove, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Route5_PokemonDayCare_EventScript_CloseMoneyBox
+	hidemoneybox
+	getpartysize
+	subvar VAR_RESULT, 1
+	copyvar VAR_0x8004, VAR_RESULT
+	setmoverelearnerstate MOVE_RELEARNER_LEVEL_UP_MOVES
+	special Special_HasMoveToRelearn
+	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_Route5DaycareNothingToRelearn
+	msgbox MPFR_Text_Route5DaycareWhichMove
+	special TeachMoveRelearnerMove
+	waitstate
+	release
+	end
+
+MPFR_EventScript_Route5DaycareNothingToRelearn::
+	msgbox MPFR_Text_Route5DaycareNothingToRelearn
+	release
+	end
+
+MPFR_Text_Route5DaycareRememberMove:
+	.string "Did it forget a move you liked?\n"
+	.string "I can help it remember.$"
+
+MPFR_Text_Route5DaycareWhichMove:
+	.string "Which move should it remember?$"
+
+MPFR_Text_Route5DaycareNothingToRelearn:
+	.string "Hm, it doesn't seem to have any\n"
+	.string "moves to remember.$"
 
 Route5_PokemonDayCare_EventScript_NoRoomInParty::
 	msgbox Route5_PokemonDayCare_Text_YouveGotNoRoomForIt

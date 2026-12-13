@@ -136,7 +136,9 @@
 #define VAR_0x4095                 0x4095
 #define VAR_MPFR_JJ_GYM_BEATEN     VAR_0x4095 // bitmask of the 8 gym trainers beaten this stage
 #define VAR_0x4096                 0x4096
+#define VAR_MPFR_WEATHER_STATE     VAR_0x4096 // D77 Paradox weather: bit 15 rolled, 2 bits per zone
 #define VAR_0x4097                 0x4097
+#define VAR_MPFR_WEATHER_STEPS     VAR_0x4097 // D77 Paradox weather: steps since last reroll
 #define VAR_0x4098                 0x4098
 #define VAR_0x4099                 0x4099
 #define VAR_0x409A                 0x409A

@@ -1,4 +1,4 @@
-.equ MAGIKARP_PRICE, 500
+.equ MAGIKARP_PRICE, 500 @ D7: the salesman now sells NINCADA (Ninjask + free Shedinja at Lv. 20)
 
 Route4_PokemonCenter_1F_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route4_PokemonCenter_1F_OnTransition
@@ -45,8 +45,8 @@ Route4_PokemonCenter_1F_EventScript_TryBuyMagikarp::
 	checkmoney MAGIKARP_PRICE
 	goto_if_eq VAR_RESULT, FALSE, Route4_PokemonCenter_1F_EventScript_NotEnoughMoney
 	textcolor NPC_TEXT_COLOR_NEUTRAL
-	setvar VAR_TEMP_1, SPECIES_MAGIKARP
-	givemon SPECIES_MAGIKARP, 5
+	setvar VAR_TEMP_1, SPECIES_NINCADA
+	givemon SPECIES_NINCADA, 5
 	goto_if_eq VAR_RESULT, 0, Route4_PokemonCenter_1F_EventScript_BuyMagikarpParty
 	goto_if_eq VAR_RESULT, 1, Route4_PokemonCenter_1F_EventScript_BuyMagikarpPC
 	goto_if_eq VAR_RESULT, 2, Route4_PokemonCenter_1F_EventScript_NoRoomForMagikarp
@@ -102,7 +102,7 @@ Route4_PokemonCenter_1F_EventScript_PayForMagikarp::
 	message Route4_PokemonCenter_1F_Text_PaidOutrageouslyForMagikarp
 	waitmessage
 	waitfanfare
-	bufferspeciesname STR_VAR_1, SPECIES_MAGIKARP
+	bufferspeciesname STR_VAR_1, SPECIES_NINCADA
 	return
 
 Route4_PokemonCenter_1F_EventScript_DeclineMagikarp::
@@ -162,19 +162,25 @@ Route4_PokemonCenter_1F_Text_LaddieBuyMagikarpForJust500::
 	.string "MAN: Hello there, laddie!\n"
 	.string "Have I got a deal just for you!\p"
 	.string "I'll let you have a secret POKéMON\n"
-	.string "- a MAGIKARP - for just ¥500!\p"
+	.string "- a NINCADA - for just ¥500!\p"
+	.string "Raise it to Lv. 20 with an open\n"
+	.string "slot and a spare POKé BALL, and\l"
+	.string "you'll see why it's a bargain!\p"
 	.string "So, you'll buy it, am I right?$"
 
 Route4_PokemonCenter_1F_Text_SweetieBuyMagikarpForJust500::
 	.string "MAN: Hello there, sweetie pie!\n"
 	.string "Have I got a deal just for you!\p"
 	.string "I'll let you have a secret POKéMON\n"
-	.string "- a MAGIKARP - for just ¥500!\p"
+	.string "- a NINCADA - for just ¥500!\p"
+	.string "Raise it to Lv. 20 with an open\n"
+	.string "slot and a spare POKé BALL, and\l"
+	.string "you'll see why it's a bargain!\p"
 	.string "So, you'll buy it, am I right?$"
 
 Route4_PokemonCenter_1F_Text_PaidOutrageouslyForMagikarp::
 	.string "{PLAYER} paid an outrageous ¥500\n"
-	.string "and bought the MAGIKARP…$"
+	.string "and bought the NINCADA…$"
 
 Route4_PokemonCenter_1F_Text_OnlyDoingThisAsFavorToYou::
 	.string "No? You say no? I'm only doing this\n"
@@ -200,3 +206,46 @@ Route4_PokemonCenter_1F_Text_ShouldStoreMonsUsingPC::
 Route4_PokemonCenter_1F_Text_ItsANewspaper::
 	.string "It's a newspaper.$"
 
+
+@ MPFR D71: the Escape Rope is a permanent key item, given once here (not sold, no item balls)
+Route4_PokemonCenter_1F_EventScript_EscapeRopeHiker::
+	lock
+	faceplayer
+	goto_if_set FLAG_MPFR_GOT_ESCAPE_ROPE, Route4_PokemonCenter_1F_EventScript_EscapeRopeHikerAfter
+	msgbox Route4_PokemonCenter_1F_Text_EscapeRopeHikerGive
+	checkitemspace ITEM_ESCAPE_ROPE
+	goto_if_eq VAR_RESULT, FALSE, Route4_PokemonCenter_1F_EventScript_EscapeRopeNoRoom
+	giveitem_msg Route4_PokemonCenter_1F_Text_ReceivedEscapeRope, ITEM_ESCAPE_ROPE, 1, MUS_RG_OBTAIN_KEY_ITEM
+	setflag FLAG_MPFR_GOT_ESCAPE_ROPE
+	msgbox Route4_PokemonCenter_1F_Text_EscapeRopeHikerAfter
+	release
+	end
+
+Route4_PokemonCenter_1F_EventScript_EscapeRopeHikerAfter::
+	msgbox Route4_PokemonCenter_1F_Text_EscapeRopeHikerAfter
+	release
+	end
+
+Route4_PokemonCenter_1F_EventScript_EscapeRopeNoRoom::
+	msgbox Route4_PokemonCenter_1F_Text_EscapeRopeNoRoom
+	release
+	end
+
+Route4_PokemonCenter_1F_Text_EscapeRopeHikerGive::
+	.string "MT. MOON is a real maze in there.\n"
+	.string "I got lost three times!\p"
+	.string "Here, take this. I don't need it\n"
+	.string "anymore.$"
+
+Route4_PokemonCenter_1F_Text_ReceivedEscapeRope::
+	.string "{PLAYER} received an\n"
+	.string "ESCAPE ROPE!$"
+
+Route4_PokemonCenter_1F_Text_EscapeRopeHikerAfter::
+	.string "That ESCAPE ROPE never wears out.\n"
+	.string "Use it to get out of any cave or\l"
+	.string "building, as often as you like!$"
+
+Route4_PokemonCenter_1F_Text_EscapeRopeNoRoom::
+	.string "Your BAG is full! Make some room,\n"
+	.string "and I'll give you something useful.$"

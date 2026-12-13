@@ -16210,9 +16210,12 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sMrMimeTeachableLearnset,
         .eggMoveLearnset = sMimeJrEggMoveLearnset,
         .evolutions = EVOLUTION(
-                            // My Perfect Fire Red: regional form at a themed place; the first matching entry wins.
+                            // My Perfect Fire Red D79: Galarian form when leveled in a snowy place; the first matching entry wins.
                             #if P_GALARIAN_FORMS
-                                {EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_IN_MAPSEC, MAPSEC_SAFFRON_CITY})},
+                                {EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_IN_MAPSEC, MAPSEC_SEAFOAM_ISLANDS})},
+                                {EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_IN_MAPSEC, MAPSEC_FOUR_ISLAND})},
+                                {EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_IN_MAPSEC, MAPSEC_ICEFALL_CAVE})},
+                                {EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_WEATHER, WEATHER_SNOW})},
                             #endif
                                 {EVO_LEVEL, 0, SPECIES_MR_MIME, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC})}),
     },

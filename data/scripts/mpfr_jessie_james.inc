@@ -10,7 +10,8 @@ MPFR_EventScript_JJMtMoon::
 	msgbox MPFR_Text_JJMtMoonPost
 	setvar VAR_0x8004, LOCALID_MPFR_JESSIE_MTMOON
 	setvar VAR_0x8005, LOCALID_MPFR_JAMES_MTMOON
-	call MPFR_EventScript_JJLeave
+	setvar VAR_0x8006, LOCALID_MPFR_MEOWTH_MTMOON
+	call MPFR_EventScript_JJLeaveWithMeowth
 	release
 	end
 
@@ -52,6 +53,16 @@ MPFR_EventScript_JJSilph::
 	call MPFR_EventScript_JJLeave
 	release
 	end
+
+@ D69: Mt. Moon Meowth is its own overworld object (VAR_0x8006)
+MPFR_EventScript_JJLeaveWithMeowth::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_0x8004
+	removeobject VAR_0x8005
+	removeobject VAR_0x8006
+	fadescreen FADE_FROM_BLACK
+	return
 
 @ VAR_0x8004 / VAR_0x8005 = local ids of Jessie / James
 MPFR_EventScript_JJLeave::

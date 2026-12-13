@@ -225,8 +225,8 @@ FuchsiaCity_SafariZone_Entrance_Text_PlayerReceived30SafariBalls::
 	.string "from the attendant.$"
 
 FuchsiaCity_SafariZone_Entrance_Text_CallYouOnPAWhenYouRunOut::
-	.string "We'll call you on the PA when you\n"
-	.string "run out of time or SAFARI BALLS.\p"
+	.string "There's no time limit. We'll call\n"
+	.string "you when your SAFARI BALLS run out.\p"
 	.string "Well, I'll wish you the best of\n"
 	.string "luck!$"
 
@@ -266,14 +266,17 @@ FuchsiaCity_SafariZone_Entrance_Text_ExplainSafariZone::
 	.string "catch them.\p"
 	.string "You can also throw BAIT or ROCKS\n"
 	.string "besides the SAFARI BALLS.\p"
-	.string "If you throw BAIT, the POKéMON\n"
-	.string "becomes less likely to flee, but\l"
-	.string "harder to catch.\p"
-	.string "If you throw ROCKS, the POKéMON\n"
-	.string "becomes more likely to flee, but\l"
-	.string "easier to catch.\p"
-	.string "When you run out of time or SAFARI\n"
-	.string "BALLS, it's game over for you!$"
+	.string "BAIT keeps a POKéMON eating for\n"
+	.string "3 turns. It won't run while it eats.\p"
+	.string "A ROCK makes it angry for 2 turns.\n"
+	.string "Angry POKéMON are twice as easy\l"
+	.string "to catch.\p"
+	.string "Hit one that's eating, and it stops\n"
+	.string "eating, but it won't run that turn.\p"
+	.string "Rare POKéMON run away more often\n"
+	.string "than common ones.\p"
+	.string "There's no time limit. When your\n"
+	.string "SAFARI BALLS run out, it's over!$"
 
 FuchsiaCity_SafariZone_Entrance_Text_SorryYoureARegularHere::
 	.string "Sorry, you're a regular here!$"

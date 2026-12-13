@@ -76,6 +76,7 @@ SaffronCity_Gym_EventScript_GymGuy::
 	faceplayer
 	goto_if_set FLAG_DEFEATED_SABRINA, SaffronCity_Gym_EventScript_GymGuyPostVictory
 	msgbox SaffronCity_Gym_Text_GymGuyAdvice
+	msgbox MPFR_Text_GymTipSabrina @ MPFR D56
 	release
 	end
 
