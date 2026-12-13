@@ -2509,6 +2509,7 @@ static void CreateAbnormalWeatherTask(void)
 #undef tDelay
 
 static enum OverworldWeather TranslateWeatherNum(enum OverworldWeather weather);
+u32 MpfrGetMapWeather(u8 mapGroup, u8 mapNum, u32 headerWeather);
 static void UpdateRainCounter(u8, u8);
 static u8 GetDynamicWeather(void);
 
@@ -2527,7 +2528,8 @@ u8 GetSavedWeather(void)
 void SetSavedWeatherFromCurrMapHeader(void)
 {
     enum OverworldWeather oldWeather = gSaveBlock1Ptr->weather;
-    gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
+    // MPFR D77: Paradox weather zones override the map header while the event runs
+    gSaveBlock1Ptr->weather = TranslateWeatherNum(MpfrGetMapWeather(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, gMapHeader.weather));
     UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
 

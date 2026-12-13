@@ -679,11 +679,13 @@ static bool32 TrySetupDiveEmergeScript(void)
 }
 
 void MpfrUpdateItemRespawn(void);
+void MpfrUpdateParadoxWeather(void);
 bool8 MpfrTryBeastSignalScript(void);
 
 bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
     MpfrUpdateItemRespawn(); // MPFR: every step counts toward item respawn
+    MpfrUpdateParadoxWeather(); // MPFR D77: Paradox weather rotation
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
