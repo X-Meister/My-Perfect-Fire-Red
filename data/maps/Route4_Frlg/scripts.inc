@@ -155,8 +155,42 @@ Route4_EventScript_FossilAideOffer::
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM
 	msgbox Route4_Text_FossilAideRevived
 	waitfanfare
+	msgbox Route4_Text_FossilScientistLeaves
+	closemessage
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_gt VAR_0x8004, 34, Route4_EventScript_FossilScientistWalkLeft
+	applymovement LOCALID_ROUTE4_FOSSIL_SCIENTIST, Route4_Movement_FossilScientistRight
+	waitmovement 0
+	goto Route4_EventScript_FossilScientistGone
+	end
+
+Route4_EventScript_FossilScientistWalkLeft::
+	applymovement LOCALID_ROUTE4_FOSSIL_SCIENTIST, Route4_Movement_FossilScientistLeft
+	waitmovement 0
+	goto Route4_EventScript_FossilScientistGone
+	end
+
+@ D68: one-time scientist; after one revival he leaves for Cinnabar for good
+Route4_EventScript_FossilScientistGone::
+	removeobject LOCALID_ROUTE4_FOSSIL_SCIENTIST
+	setflag FLAG_MPFR_HIDE_FOSSIL_SCIENTIST
 	release
 	end
+
+Route4_Movement_FossilScientistRight::
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+Route4_Movement_FossilScientistLeft::
+	walk_left
+	walk_left
+	walk_left
+	step_end
 
 Route4_EventScript_FossilAideDecline::
 	msgbox Route4_Text_FossilAideDecline
@@ -169,12 +203,12 @@ Route4_EventScript_FossilAideNoRoom::
 	end
 
 Route4_Text_FossilAideNoFossil::
-	.string "Hi! I'm one of PROF. OAK's AIDES.\p"
-	.string "I can bring POKéMON fossils back\n"
-	.string "to life. Bring me one any time!$"
+	.string "My machine is all set up!\p"
+	.string "Bring me a fossil, and I'll bring\n"
+	.string "the POKéMON back to life!$"
 
 Route4_Text_FossilAideOffer::
-	.string "Hi! I'm one of PROF. OAK's AIDES.\p"
+	.string "There you are! My machine is ready.\p"
 	.string "Oh! That's a {STR_VAR_1}!\n"
 	.string "Shall I bring {STR_VAR_2} back\l"
 	.string "to life for you?$"
@@ -185,6 +219,12 @@ Route4_Text_FossilAideRevived::
 Route4_Text_FossilAideDecline::
 	.string "Come back any time you change\n"
 	.string "your mind!$"
+
+Route4_Text_FossilScientistLeaves::
+	.string "It worked! My machine brought back\n"
+	.string "a POKéMON from the past!\p"
+	.string "I'm off to tell the lab on\n"
+	.string "CINNABAR ISLAND!$"
 
 Route4_Text_FossilAideNoRoom::
 	.string "Your party and boxes are full!\n"
