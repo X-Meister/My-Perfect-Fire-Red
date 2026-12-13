@@ -15,3 +15,17 @@ MPFR_EventScript_EnsureNationalDex::
 	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
 	special EnableNationalPokedex
 	return
+
+@ D48: the Shiny Charm replaces the National Dex upgrade after the Elite Four (professors scene in
+@ Pallet Town). Saves already past that scene get it from Oak (lab or Pokemon Mansion) once.
+MPFR_EventScript_OakGiveShinyCharm::
+	checkitem ITEM_SHINY_CHARM
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
+	msgbox MPFR_Text_OakShinyCharm
+	giveitem ITEM_SHINY_CHARM
+	return
+
+MPFR_EventScript_OakCatchUpShinyCharm::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Common_EventScript_NopReturn
+	goto_if_lt VAR_MAP_SCENE_PALLET_TOWN_OAK, 3, Common_EventScript_NopReturn
+	goto MPFR_EventScript_OakGiveShinyCharm

@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-13 (patch build-2026-12-13c: Draft 1 batches 1-3).
+Last updated: 2026-12-13 (patch build-2026-12-13d: Draft 1 batches 1-3).
 
 ## Base rules and mechanics
 
@@ -22,7 +22,7 @@ Last updated: 2026-12-13 (patch build-2026-12-13c: Draft 1 batches 1-3).
 | Trainer IVs by section (0/10/20/31), smart AI for Aces, leaders, E4, rematches | `src/data/trainers_frlg.party` |
 | Rocket Ball (Light Ball for every Meowth form), Volcanic Core (Typhlosion SpA x1.5, Spe x1.2) | `src/data/items.h` |
 | Premier Ball catch rate 1.25x (D64) | `src/battle_script_commands.c` |
-| Shiny odds 1/4096 (D49); Shiny Charm from Oak with the first Pokedex (D48; older saves get it the next time they talk to Oak) | `include/constants/pokemon.h`, Oak's Lab script |
+| Shiny odds 1/4096 (D49); Shiny Charm from Oak in the professors scene after the first Hall of Fame, in place of the National Dex upgrade (D48; saves already past that scene get it from Oak in his lab or the Pokemon Mansion) | `include/constants/pokemon.h`, Oak's Lab script |
 | Stone/item evolutions keep the previous form's level-up moves at the same levels; duplicates keep the earliest level (D53; 53 learnsets) | `tools/mpfr_item_evo_learnsets.py`, `src/data/pokemon/level_up_learnsets/gen_9.h` |
 | Stantler learns Psyshield Bash at 32 and evolves into Wyrdeer when it levels up knowing it (D37) | `gen_9.h`, `gen_2_families.h` |
 

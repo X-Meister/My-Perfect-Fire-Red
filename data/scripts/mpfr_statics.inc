@@ -41,6 +41,7 @@ MPFR_EventScript_StaticMonGone:
 MPFR_EventScript_MansionOak::
 	lock
 	faceplayer
+	call MPFR_EventScript_OakCatchUpShinyCharm
 	msgbox MPFR_Text_MansionOakIntro
 	closemessage
 	applymovement LOCALID_MPFR_MANSION_OAK, Common_Movement_WalkInPlaceFasterLeft
