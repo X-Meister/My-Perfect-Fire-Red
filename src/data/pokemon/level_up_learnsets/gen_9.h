@@ -6574,10 +6574,10 @@ static const struct LevelUpMove sStantlerLevelUpLearnset[] = {
     LEVEL_UP_MOVE(10, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(13, MOVE_STOMP),
     LEVEL_UP_MOVE(16, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE(18, MOVE_PSYSHIELD_BASH), // MPFR: lets Stantler reach Wyrdeer
     LEVEL_UP_MOVE(21, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(23, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(27, MOVE_CALM_MIND),
+    LEVEL_UP_MOVE(32, MOVE_PSYSHIELD_BASH), // MPFR D37: learning it lets Stantler evolve into Wyrdeer (like Girafarig's Twin Beam)
     LEVEL_UP_MOVE(32, MOVE_ROLE_PLAY),
     LEVEL_UP_MOVE(37, MOVE_ZEN_HEADBUTT),
     LEVEL_UP_MOVE(49, MOVE_IMPRISON),

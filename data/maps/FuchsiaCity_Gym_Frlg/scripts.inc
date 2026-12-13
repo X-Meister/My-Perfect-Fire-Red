@@ -70,6 +70,7 @@ FuchsiaCity_Gym_EventScript_GymGuy::
 	faceplayer
 	goto_if_set FLAG_DEFEATED_KOGA, FuchsiaCity_Gym_EventScript_GymGuyPostVictory
 	msgbox FuchsiaCity_Gym_Text_GymGuyAdvice
+	msgbox MPFR_Text_GymTipKoga @ MPFR D56
 	release
 	end
 

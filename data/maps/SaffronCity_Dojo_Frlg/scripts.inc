@@ -54,6 +54,30 @@ SaffronCity_Dojo_EventScript_HitmonchanBall::
 	release
 	end
 
+@ MPFR D46: Hitmontop joins the gift choice
+SaffronCity_Dojo_EventScript_HitmontopBall::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_AlreadyGotHitmon
+	showmonpic SPECIES_HITMONTOP, 10, 3
+	setvar VAR_TEMP_1, SPECIES_HITMONTOP
+	applymovement LOCALID_KARATE_MASTER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox MPFR_Text_YouWantHitmontop, MSGBOX_YESNO
+	call EventScript_RestorePrevTextColor
+	goto_if_eq VAR_RESULT, YES, SaffronCity_Dojo_EventScript_GiveHitmon
+	hidemonpic
+	release
+	end
+
+@ MPFR D46: once one is taken, the other two leave as well
+SaffronCity_Dojo_EventScript_RemoveAllHitmons::
+	removeobject LOCALID_DOJO_HITMONLEE
+	removeobject LOCALID_DOJO_HITMONCHAN
+	removeobject LOCALID_DOJO_HITMONTOP
+	return
+
 SaffronCity_Dojo_EventScript_GiveHitmon::
 	hidemonpic
 	givemon VAR_TEMP_1, 25
@@ -64,7 +88,7 @@ SaffronCity_Dojo_EventScript_GiveHitmon::
 	end
 
 SaffronCity_Dojo_EventScript_ReceivedHitmonParty::
-	removeobject VAR_LAST_TALKED
+	call SaffronCity_Dojo_EventScript_RemoveAllHitmons
 	bufferspeciesname STR_VAR_1, VAR_TEMP_1
 	playfanfare MUS_LEVEL_UP
 	message SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster
@@ -79,7 +103,7 @@ SaffronCity_Dojo_EventScript_ReceivedHitmonParty::
 	end
 
 SaffronCity_Dojo_EventScript_ReceivedHitmonPC::
-	removeobject VAR_LAST_TALKED
+	call SaffronCity_Dojo_EventScript_RemoveAllHitmons
 	bufferspeciesname STR_VAR_1, VAR_TEMP_1
 	playfanfare MUS_LEVEL_UP
 	message SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster
@@ -230,6 +254,10 @@ SaffronCity_Dojo_Text_YouWantHitmonlee::
 SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster::
 	.string "{PLAYER} received the {STR_VAR_1}\n"
 	.string "from the KARATE MASTER.$"
+
+MPFR_Text_YouWantHitmontop:
+	.string "You want the spinning\n"
+	.string "HITMONTOP?$"
 
 SaffronCity_Dojo_Text_YouWantHitmonchan::
 	.string "You want the piston-punching\n"

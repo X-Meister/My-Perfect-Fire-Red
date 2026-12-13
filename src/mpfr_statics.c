@@ -1,5 +1,6 @@
 // My Perfect Fire Red: postgame static legendaries and Paradox Pokemon.
-// One static per map. Its object uses FLAG_MPFR_STATIC_HIDE, which is recomputed on every map load.
+// One static per map, except Seafoam B4F (Kyogre + Galarian Articuno, picked by local id). Objects use
+// FLAG_MPFR_STATIC_HIDE (or the entry's own hide flag), recomputed on every map load.
 #include "global.h"
 #include "script.h"
 #include "event_data.h"
@@ -37,6 +38,8 @@ struct MpfrStatic
     u16 require2;
     u16 requireFlag;  // event flag that must be set first (0 = none)
     u8 requireStage;  // VAR_MPFR_TRIO_STAGE must be at least this
+    u8 localId;       // only for maps with two statics: the object this entry belongs to (0 = any)
+    u16 hideFlag;     // its own hide flag (0 = FLAG_MPFR_STATIC_HIDE)
 };
 
 #define MPFR_TRIO_STAGE_PARADOX 4
@@ -53,12 +56,14 @@ static const struct MpfrStatic sMpfrStatics[] =
     { MAPID(MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER),    SPECIES_REGIROCK,    65, FALSE, 0, 0 },
     { MAPID(MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK),          SPECIES_REGICE,         65, FALSE, 0, 0 },
     { MAPID(MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER), SPECIES_REGISTEEL,   65, FALSE, 0, 0 },
-    { MAPID(MAP_SEAFOAM_ISLANDS_B4F),                    SPECIES_KYOGRE,         70, FALSE, 0, 0, 0, 1 },
+    { MAPID(MAP_SEAFOAM_ISLANDS_B4F),                    SPECIES_KYOGRE,         70, FALSE, 0, 0, 0, 1, LOCALID_MPFR_STATIC_KYOGRE },
     { MAPID(MAP_MT_EMBER_RUBY_PATH_B5F),                 SPECIES_GROUDON,        70, FALSE, 0, 0, 0, 1 },
     { MAPID(MAP_BIRTH_ISLAND_EXTERIOR_FRLG),          SPECIES_RAYQUAZA,       70, FALSE, SPECIES_KYOGRE, SPECIES_GROUDON, FLAG_MPFR_TRIO_DEOXYS_DONE },
-    { MAPID(MAP_SIX_ISLAND_DOTTED_HOLE_B4F),             SPECIES_ARTICUNO_GALAR, 65, FALSE, 0, 0 },
-    { MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE),   SPECIES_ZAPDOS_GALAR,   65, FALSE, 0, 0 },
-    { MAPID(MAP_FIVE_ISLAND_LOST_CAVE_ROOM14),           SPECIES_MOLTRES_GALAR,  65, FALSE, 0, 0 },
+    // D47: Galarian birds take the Kanto bird's spot once that bird is caught (entry order kept for save flags)
+    { MAPID(MAP_SEAFOAM_ISLANDS_B4F),                    SPECIES_ARTICUNO_GALAR, 65, FALSE, SPECIES_ARTICUNO, 0, 0, 0,
+      LOCALID_MPFR_STATIC_ARTICUNO_GALAR, FLAG_MPFR_HIDE_ARTICUNO_GALAR },
+    { MAPID(MAP_POWER_PLANT),                            SPECIES_ZAPDOS_GALAR,   65, FALSE, SPECIES_ZAPDOS, 0 },
+    { MAPID(MAP_MT_EMBER_SUMMIT),                        SPECIES_MOLTRES_GALAR,  65, FALSE, SPECIES_MOLTRES, 0 },
     // Paradox Pokemon (legendary ones need their regular form caught)
     { MAPID(MAP_SIX_ISLAND_OUTCAST_ISLAND),              SPECIES_WALKING_WAKE,   60, TRUE, SPECIES_SUICUNE, 0 },
     { MAPID(MAP_MT_EMBER_RUBY_PATH_B2F),                 SPECIES_GOUGING_FIRE,   60, TRUE, SPECIES_ENTEI, 0 },
@@ -83,14 +88,30 @@ static bool32 IsCaught(u16 species)
     return GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT);
 }
 
+static u16 CurrentMapId(void)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+}
+
+// The static talked to (on maps with two statics, picked by the object's local id).
 static s32 FindCurrentStatic(void)
 {
-    u16 id = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u16 id = CurrentMapId();
     u32 i;
     for (i = 0; i < ARRAY_COUNT(sMpfrStatics); i++)
-        if (sMpfrStatics[i].mapId == id)
-            return i;
+    {
+        if (sMpfrStatics[i].mapId != id)
+            continue;
+        if (sMpfrStatics[i].localId != 0 && sMpfrStatics[i].localId != gSpecialVar_LastTalked)
+            continue;
+        return i;
+    }
     return -1;
+}
+
+static u16 StaticHideFlag(u32 i)
+{
+    return sMpfrStatics[i].hideFlag != 0 ? sMpfrStatics[i].hideFlag : FLAG_MPFR_STATIC_HIDE;
 }
 
 static u16 StaticDoneFlag(u32 i)
@@ -189,7 +210,7 @@ static void UpdateWeatherTrioWeather(void)
 
 void MpfrUpdateStaticVisibility(void)
 {
-    s32 i = FindCurrentStatic();
+    u32 i;
     UpdateEventProfVisibility();
     UpdateWeatherTrioWeather();
     FlagSet(FLAG_MPFR_SCENE_OBJ_HIDE);
@@ -203,10 +224,11 @@ void MpfrUpdateStaticVisibility(void)
     if (FlagGet(FLAG_MPFR_RAYQUAZA_LOANED)
      && (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) != MAPID(MAP_BIRTH_ISLAND_EXTERIOR_FRLG))
         MpfrReturnLoan(); // e.g. whited out during the Deoxys battle
-    if (i >= 0 && IsStaticAvailable(i))
-        FlagClear(FLAG_MPFR_STATIC_HIDE);
-    else
-        FlagSet(FLAG_MPFR_STATIC_HIDE);
+    FlagSet(FLAG_MPFR_STATIC_HIDE);
+    FlagSet(FLAG_MPFR_HIDE_ARTICUNO_GALAR);
+    for (i = 0; i < ARRAY_COUNT(sMpfrStatics); i++)
+        if (sMpfrStatics[i].mapId == CurrentMapId() && IsStaticAvailable(i))
+            FlagClear(StaticHideFlag(i));
 }
 
 // special: VAR_0x8004 = species of this map's static, wild mon prepared. VAR_RESULT = FALSE if none.
@@ -233,8 +255,8 @@ void MpfrMarkStaticDone(void)
         FlagSet(StaticDoneFlag(i));
         if (gBattleOutcome == B_OUTCOME_CAUGHT && i < MPFR_STATIC_FLAG_SLOTS)
             FlagSet(FLAG_MPFR_STATIC_CAUGHT_START + i);
+        FlagSet(StaticHideFlag(i));
     }
-    FlagSet(FLAG_MPFR_STATIC_HIDE);
 }
 
 // special: Hall of Fame. Anything knocked out (not caught) comes back.

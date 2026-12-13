@@ -107,6 +107,9 @@ PalletTown_ProfessorOaksLab_EventScript_NationalDexScene::
 	call EventScript_RestorePrevTextColor
 	special EnableNationalPokedex
 	msgbox PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex
+	@ MPFR D48: Oak gives the Shiny Charm here
+	msgbox MPFR_Text_OakShinyCharm
+	giveitem ITEM_SHINY_CHARM
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex
 	closemessage
 	playbgm MUS_RG_RIVAL_EXIT, 0
@@ -1686,6 +1689,11 @@ PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData::
 
 PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded::
 	.string "{PLAYER}'s POKéDEX was upgraded!$"
+
+MPFR_Text_OakShinyCharm:
+	.string "{PLAYER}, take this as well.\p"
+	.string "It's a SHINY CHARM. POKéMON with\n"
+	.string "rare colors will show up more often.$"
 
 PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex::
 	.string "Now, {PLAYER} and {RIVAL}!\p"

@@ -64,6 +64,13 @@ static const u8 sPkblToEscapeFactor[][3] = {
         [B_MSG_MON_IGNORED]    = 0
     }
 };
+// MPFR D44 Safari tuning (tune after playtest)
+#define MPFR_SAFARI_BAIT_TURNS 3
+#define MPFR_SAFARI_ROCK_TURNS 2
+#define MPFR_SAFARI_FLEE_COMMON 4
+#define MPFR_SAFARI_FLEE_RARE 12
+#define MPFR_SAFARI_RARE_CATCH_RATE 45
+
 static const u8 sGoNearCounterToCatchFactor[] = {4, 3, 2, 1};
 static const u8 sGoNearCounterToEscapeFactor[] = {4, 4, 4, 4};
 
@@ -78,6 +85,7 @@ void HandleAction_WatchesCarefully(void)
     gBattle_BG0_Y = 0;
 
     gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_MON_WATCHING;
+    gBattleStruct->safariEscapeFactor = 0; // MPFR D44: "rock stopped its meal" lasts one turn
     if (GetSafariActions() == SAFARI_ACTIONS_FRLG)
     {
         if (gBattleStruct->safariRockThrowCounter > 0)
@@ -176,15 +184,10 @@ void HandleAction_ThrowBait(void)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
 
-    gBattleStruct->safariBaitThrowCounter += Random() % 5 + 2;
-    if (gBattleStruct->safariBaitThrowCounter > 6)
-        gBattleStruct->safariBaitThrowCounter = 6;
-
+    // MPFR D44: eats for exactly MPFR_SAFARI_BAIT_TURNS turns, can't run meanwhile, catch odds unchanged
+    gBattleStruct->safariBaitThrowCounter = MPFR_SAFARI_BAIT_TURNS + 1; // +1: this turn's reaction counts down once
     gBattleStruct->safariRockThrowCounter = 0;
-    gBattleStruct->safariCatchFactor >>= 1;
-
-    if (gBattleStruct->safariCatchFactor <= 2)
-        gBattleStruct->safariCatchFactor = 3;
+    gBattleStruct->safariCatchFactor = GetInitialSafariCatchFactor();
 
     gBattlescriptCurrInstr = gBattlescriptsForSafariActions[5];
 
@@ -198,12 +201,13 @@ void HandleAction_ThrowRock(void)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
 
-    gBattleStruct->safariRockThrowCounter += Random() % 5 + 2;
-    if (gBattleStruct->safariRockThrowCounter > 6)
-        gBattleStruct->safariRockThrowCounter = 6;
-
+    // MPFR D44: angry for exactly MPFR_SAFARI_ROCK_TURNS turns with double catch odds.
+    // Hitting a Pokemon that is eating stops its meal, but it doesn't run that turn.
+    if (gBattleStruct->safariBaitThrowCounter > 0)
+        gBattleStruct->safariEscapeFactor = 1;
+    gBattleStruct->safariRockThrowCounter = MPFR_SAFARI_ROCK_TURNS + 1;
     gBattleStruct->safariBaitThrowCounter = 0;
-    gBattleStruct->safariCatchFactor <<= 1;
+    gBattleStruct->safariCatchFactor = GetInitialSafariCatchFactor() * 2;
 
     if (gBattleStruct->safariCatchFactor > 20)
         gBattleStruct->safariCatchFactor = 20;
@@ -220,6 +224,20 @@ void HandleAction_SafariZoneRun(void)
     PlaySE(SE_FLEE);
     gCurrentTurnActionNumber = gBattlersCount;
     gBattleOutcome = B_OUTCOME_RAN;
+}
+
+// MPFR D44: can the Safari Pokemon run this turn? (checked when its run action happens,
+// so bait or a rock thrown earlier in the same turn counts)
+bool32 MpfrSafariBlocksFlee(void)
+{
+    return gBattleStruct->safariBaitThrowCounter > 1 || gBattleStruct->safariEscapeFactor != 0; // 1 = last bite, already done
+}
+
+// MPFR D44: chance (percent) that a Safari Pokemon tries to run each turn. Rare = base catch rate 45 or lower.
+u32 MpfrSafariFleePercent(void)
+{
+    u32 species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+    return gSpeciesInfo[species].catchRate <= MPFR_SAFARI_RARE_CATCH_RATE ? MPFR_SAFARI_FLEE_RARE : MPFR_SAFARI_FLEE_COMMON;
 }
 
 #undef safariBaitThrowCounter
