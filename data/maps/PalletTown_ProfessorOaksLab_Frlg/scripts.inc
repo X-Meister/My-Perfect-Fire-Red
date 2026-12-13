@@ -678,9 +678,6 @@ PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
 	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainCatching
 	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedPokeRadar, ITEM_POKE_RADAR, 1, MUS_RG_OBTAIN_KEY_ITEM @ MPFR D66
 	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainPokeRadar
-	@ MPFR D48 (Pokedex plan batch 3): Shiny Charm comes with the first Pokedex
-	msgbox MPFR_Text_OakShinyCharm
-	giveitem ITEM_SHINY_CHARM
 	famechecker FAMECHECKER_OAK, 1
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps
@@ -1692,9 +1689,10 @@ PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData::
 PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded::
 	.string "{PLAYER}'s POKéDEX was upgraded!$"
 
-MPFR_Text_OakShinyCharm:
-	.string "{PLAYER}, take this as well.\p"
-	.string "It's a SHINY CHARM. POKéMON with\n"
+MPFR_Text_OakShinyCharm::
+	.string "OAK: {PLAYER}, your POKéDEX already\n"
+	.string "covers every region, so instead…\p"
+	.string "Take this SHINY CHARM. POKéMON with\n"
 	.string "rare colors will show up more often.$"
 
 PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex::
@@ -1782,15 +1780,6 @@ PalletTown_ProfessorOaksLab_Text_OakTrioHoenn::
 @ Elm and Birch visit Oak's lab; Oak, Elm, Birch fight back to back (heal between), one time only.
 @ Losing keeps progress: the next talk starts at the first professor not yet beaten.
 @ Elm and Birch stay in the lab from the start of the game until the postgame gauntlet is done (user 2026-12-07).
-@ MPFR: saves that got the Pokedex before the Shiny Charm moved there get it from Oak once
-MPFR_EventScript_OakCatchUpShinyCharm::
-	goto_if_unset FLAG_SYS_POKEDEX_GET, MPFR_EventScript_ProfsReturn
-	checkitem ITEM_SHINY_CHARM
-	goto_if_eq VAR_RESULT, TRUE, MPFR_EventScript_ProfsReturn
-	msgbox MPFR_Text_OakShinyCharm
-	giveitem ITEM_SHINY_CHARM
-	return
-
 MPFR_EventScript_SetVisitingProfsVisibility::
 	setflag FLAG_MPFR_HIDE_VISITING_PROFS
 	setflag FLAG_MPFR_HIDE_LAB_ELM

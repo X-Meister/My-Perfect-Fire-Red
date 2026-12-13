@@ -61,6 +61,8 @@ PalletTown_EventScript_OakRatingScene::
 	waitmovement 0
 	msgbox PalletTown_Text_MpfrElmCongrats
 	msgbox PalletTown_Text_MpfrBirchCongrats
+	call MPFR_EventScript_OakGiveShinyCharm @ D48: replaces the National Dex upgrade
+	textcolor NPC_TEXT_COLOR_MALE
 	msgbox PalletTown_Text_MpfrOakCelio
 	msgbox PalletTown_Text_MpfrProfsGoodbye
 	closemessage
