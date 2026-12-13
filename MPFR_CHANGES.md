@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-13 (patch build-2026-12-13a, PR #3).
+Last updated: 2026-12-13 (patch build-2026-12-13b, PR #3: Draft 1 batches 1 and 2).
 
 ## Base rules and mechanics
 
@@ -22,12 +22,18 @@ Last updated: 2026-12-13 (patch build-2026-12-13a, PR #3).
 | Trainer IVs by section (0/10/20/31), smart AI for Aces, leaders, E4, rematches | `src/data/trainers_frlg.party` |
 | Rocket Ball (Light Ball for every Meowth form), Volcanic Core (Typhlosion SpA x1.5, Spe x1.2) | `src/data/items.h` |
 | Premier Ball catch rate 1.25x (D64) | `src/battle_script_commands.c` |
+| Shiny odds 1/4096 (D49); Shiny Charm from Oak when he hands over the National Dex upgrade (D48) | `include/constants/pokemon.h`, Oak's Lab script |
+| Stone/item evolutions keep the previous form's level-up moves at the same levels; duplicates keep the earliest level (D53; 53 learnsets) | `tools/mpfr_item_evo_learnsets.py`, `src/data/pokemon/level_up_learnsets/gen_9.h` |
+| Stantler learns Psyshield Bash at 32 and evolves into Wyrdeer when it levels up knowing it (D37) | `gen_9.h`, `gen_2_families.h` |
 
 ## Quality of life
 
 - HM-free field moves: badge + any party Pokemon that could learn the move.
 - Running Shoes from Mom at the start. Lucky Egg from Daisy (D62); Exp. Share (key-item on/off toggle) from the Route 15 gate aide at 50 species (D63).
 - Town Map lives in the DexNav screen (SELECT), with Fly from the map.
+- SELECT holds 4 registered key items (D55): Register asks for slot 1-4; with one item SELECT uses it, with more SELECT opens a list (A uses, B closes). Slot 1 is the old registered item, so old saves keep it. `src/mpfr_select_menu.c`.
+- Route 5 Day Care: when you pick up a Pokemon that gained levels, the man offers a free move relearn (D52). `data/scripts/day_care_frlg.inc`.
+- Gym guides add a type tip page for each leader (D56; Celadon has no guide). `data/scripts/mpfr_gym_tips.inc`.
 - Items go to the PC when the bag is full; fast nurse heal; faster text; no battle intro slide; bike at top speed; always-bite fishing.
 - Summary-screen move relearner (level-up, egg, TM, tutor), unlocked by Oak's Aide in the Celadon Pokemon Center after 40 species caught.
 - IV/EV pages, reusable TMs, TM01-TM100 (TM pocket in SaveBlock3 with old-save migration), Gen 9 TM swaps, modernized move tutors (Hex tutor in Lavender for Hisuian Typhlosion).
@@ -79,6 +85,7 @@ Last updated: 2026-12-13 (patch build-2026-12-13a, PR #3).
 | Yellow Legacy-style badge scaling for Surge, Erika, Koga, Sabrina, Blaine (level shift or slot team) | `src/badge_scaled_trainers.c`, `src/data/badge_scaled_trainers.h` |
 | Gym leader rematches after Champion: competitive double battles | `data/scripts/mpfr_gym_rematch.inc` |
 | Elite Four and Champion: competitive first-run teams; rematch teams (singles) | `src/data/trainers_frlg.party` |
+| Giovanni's Gym ace is Mega Kangaskhan (D51) | `src/data/trainers_frlg.party` |
 | Battle Tower replaces Trainer Tower on Seven Island: set pool, Normal/Super tiers, Battle Legends (Blue, Red, Cynthia), Multis with 12 preset partners | `src/mpfr_battle_tower.c`, `firered-hack/tower/tower_pool.txt` (project files) |
 
 ## Wild Pokemon, items and places
@@ -89,6 +96,10 @@ Last updated: 2026-12-13 (patch build-2026-12-13a, PR #3).
 - Regional evolutions in themed places: Alolan Raichu/Exeggutor on Cinnabar, Alolan Marowak in Pokemon Tower, Galarian Weezing in Pokemon Mansion, Galarian Mr. Mime when Mime Jr. knowing Mimic levels up in a snowy place (Seafoam, Four Island, Icefall Cave, or snow weather) (D79), Hisuian Typhlosion = Quilava knowing Hex at Lv36.
 - Galarica Cuff and Wreath: Fuchsia fishing brother gift and Celadon 4F shop (D79). Mega Stones in themed spots plus a postgame salesman (`data/scripts/mpfr_mega_stones.inc`).
 - In-game trades give postgame-only Pokemon (`src/data/trade.h`).
+- Fighting Dojo: Hitmonlee, Hitmonchan and Hitmontop stand on the floor; take one and the others leave (D46).
+- Galarian birds moved: Articuno in Seafoam B4F, Zapdos in the Power Plant, Moltres on Mt. Ember's summit, each after catching its Kanto form (D47). `src/mpfr_statics.c`.
+- Safari Zone (D39, D44): no step limit, only Safari Balls; bait keeps the Pokemon from fleeing for a few turns, rocks raise the catch rate (and stop fleeing while it is still eating), rare Pokemon (catch rate 45 or lower) flee more. `src/battle_safari.c`, `src/safari_zone.c`.
+- Viridian Forest north gate youngster talks about shaking grass (D57).
 - Snubbull/Granbull learn Fire/Ice/Thunder Fang by level (D63).
 
 ## Fixes
