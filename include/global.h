@@ -316,6 +316,7 @@ struct SaveBlock3
     u8 itemFlags[ITEM_FLAGS_COUNT]; // MPFR: moved to the end so older saves keep their layout
 #endif
     u32 mpfrHeldMon[20]; // MPFR: struct BoxPokemon (80 bytes);: the party Pokemon Birch holds while Rayquaza is on loan (Birth Island)
+    u16 mpfrRegisteredItems[3]; // MPFR D55: SELECT slots 2-4 (slot 1 = SaveBlock1 registeredItem)
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

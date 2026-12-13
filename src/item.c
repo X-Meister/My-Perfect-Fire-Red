@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item.h"
+#include "mpfr_select_menu.h"
 #include "berry.h"
 #include "pokeball.h"
 #include "string_util.h"
@@ -574,15 +575,7 @@ void CompactPCItems(void)
 
 void SwapRegisteredBike(void)
 {
-    switch (gSaveBlock1Ptr->registeredItem)
-    {
-    case ITEM_MACH_BIKE:
-        gSaveBlock1Ptr->registeredItem = ITEM_ACRO_BIKE;
-        break;
-    case ITEM_ACRO_BIKE:
-        gSaveBlock1Ptr->registeredItem = ITEM_MACH_BIKE;
-        break;
-    }
+    MpfrSwapRegisteredBikes(); // MPFR D55: all 4 SELECT slots
 }
 
 void CompactItemsInBagPocket(enum Pocket pocketId)

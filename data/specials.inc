@@ -315,6 +315,8 @@ gSpecials::
 	def_special MpfrReleaseRoamers
 	def_special MpfrSetupStaticBattle
 	def_special MpfrGuidePushPeople
+	def_special MpfrSelectMenuPush
+	def_special MpfrSelectMenuUse
 	def_special MpfrGuideShowPerson
 	def_special MpfrGuidePushPlaces
 	def_special MpfrGuidePushTrainers

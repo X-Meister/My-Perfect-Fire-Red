@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_menu.h"
+#include "mpfr_select_menu.h"
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_pyramid.h"
@@ -92,6 +93,10 @@ enum {
     ACTION_BY_TYPE,
     ACTION_BY_AMOUNT,
     ACTION_BY_INDEX,
+    ACTION_MPFR_SLOT_1, // MPFR D55: pick a SELECT slot
+    ACTION_MPFR_SLOT_2,
+    ACTION_MPFR_SLOT_3,
+    ACTION_MPFR_SLOT_4,
     ACTION_DUMMY,
 };
 
@@ -200,6 +205,10 @@ static void ItemMenu_Toss(u8);
 static void ItemMenu_Register(u8);
 static void ItemMenu_Give(u8);
 static void ItemMenu_Cancel(u8);
+static void ItemMenu_MpfrRegisterSlot1(u8);
+static void ItemMenu_MpfrRegisterSlot2(u8);
+static void ItemMenu_MpfrRegisterSlot3(u8);
+static void ItemMenu_MpfrRegisterSlot4(u8);
 static void ItemMenu_UseInBattle(u8);
 static void ItemMenu_CheckTag(u8);
 static void ItemMenu_Show(u8);
@@ -308,7 +317,16 @@ static const struct MenuAction sItemMenuActions[] = {
     [ACTION_BY_TYPE]           = {COMPOUND_STRING("Type"),      {ItemMenu_SortByType}},
     [ACTION_BY_AMOUNT]         = {COMPOUND_STRING("Amount"),    {ItemMenu_SortByAmount}},
     [ACTION_BY_INDEX]          = {COMPOUND_STRING("Index"),     {ItemMenu_SortByIndex}},
+    [ACTION_MPFR_SLOT_1]       = {COMPOUND_STRING("SLOT 1"),    {ItemMenu_MpfrRegisterSlot1}},
+    [ACTION_MPFR_SLOT_2]       = {COMPOUND_STRING("SLOT 2"),    {ItemMenu_MpfrRegisterSlot2}},
+    [ACTION_MPFR_SLOT_3]       = {COMPOUND_STRING("SLOT 3"),    {ItemMenu_MpfrRegisterSlot3}},
+    [ACTION_MPFR_SLOT_4]       = {COMPOUND_STRING("SLOT 4"),    {ItemMenu_MpfrRegisterSlot4}},
     [ACTION_DUMMY]             = {gText_EmptyString2, {NULL}}
+};
+
+static const u8 sContextMenuItems_MpfrRegisterSlots[] = {
+    ACTION_MPFR_SLOT_1, ACTION_MPFR_SLOT_2,
+    ACTION_MPFR_SLOT_3, ACTION_MPFR_SLOT_4
 };
 
 // these are all 2D arrays with a width of 2 but are represented as 1D arrays
@@ -1024,7 +1042,7 @@ static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
         else
         {
             // Print registered icon
-            if (gSaveBlock1Ptr->registeredItem != ITEM_NONE && gSaveBlock1Ptr->registeredItem == itemSlot.itemId)
+            if (MpfrIsItemRegistered(itemSlot.itemId))
                 BlitBitmapToWindow(windowId, sRegisteredSelect_Gfx, 96, y - 1, 24, 16);
         }
     }
@@ -1708,7 +1726,7 @@ static void OpenContextMenu(u8 taskId)
                 gBagMenu->contextMenuItemsPtr = gBagMenu->contextMenuItemsBuffer;
                 gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_KeyItemsPocket);
                 memcpy(&gBagMenu->contextMenuItemsBuffer, &sContextMenuItems_KeyItemsPocket, sizeof(sContextMenuItems_KeyItemsPocket));
-                if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
+                if (MpfrIsItemRegistered(gSpecialVar_ItemId))
                     gBagMenu->contextMenuItemsBuffer[1] = ACTION_DESELECT;
                 if (gSpecialVar_ItemId == ITEM_MACH_BIKE || gSpecialVar_ItemId == ITEM_ACRO_BIKE || gSpecialVar_ItemId == ITEM_BICYCLE)
                 {
@@ -2020,22 +2038,50 @@ static void Task_RemoveItemFromBag(u8 taskId)
     }
 }
 
-static void ItemMenu_Register(u8 taskId)
+static void ItemMenu_MpfrRefreshAfterRegister(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u16 *scrollPos = &gBagPosition.scrollPosition[gBagPosition.pocket];
     u16 *cursorPos = &gBagPosition.cursorPosition[gBagPosition.pocket];
 
-    if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
-        gSaveBlock1Ptr->registeredItem = ITEM_NONE;
-    else
-        gSaveBlock1Ptr->registeredItem = gSpecialVar_ItemId;
     DestroyListMenuTask(tListTaskId, scrollPos, cursorPos);
     LoadBagItemListBuffers(gBagPosition.pocket);
     tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, *scrollPos, *cursorPos);
     ScheduleBgCopyTilemapToVram(0);
     ItemMenu_Cancel(taskId);
 }
+
+// MPFR D55: Register asks which of the 4 SELECT slots to use; Deselect clears the item's slot.
+static void ItemMenu_Register(u8 taskId)
+{
+    s8 slot = MpfrFindRegisteredSlot(gSpecialVar_ItemId);
+
+    if (slot >= 0)
+    {
+        MpfrSetRegisteredItem(slot, ITEM_NONE);
+        ItemMenu_MpfrRefreshAfterRegister(taskId);
+        return;
+    }
+    RemoveContextWindow();
+    gBagMenu->contextMenuItemsPtr = sContextMenuItems_MpfrRegisterSlots;
+    gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_MpfrRegisterSlots);
+    FillWindowPixelBuffer(WIN_DESCRIPTION, PIXEL_FILL(0));
+    BagMenu_Print(WIN_DESCRIPTION, FONT_NORMAL, COMPOUND_STRING("Put it in which\nSELECT slot?"), 3, 1, 0, 0, 0, COLORID_NORMAL);
+    PrintContextMenuItemGrid(BagMenu_AddWindow(ITEMWIN_2x2), 2, 2);
+    ScheduleBgCopyTilemapToVram(0);
+    gTasks[taskId].func = Task_ItemContext_MultipleRows;
+}
+
+static void ItemMenu_MpfrRegisterSlot(u8 taskId, u8 slot)
+{
+    MpfrSetRegisteredItem(slot, gSpecialVar_ItemId);
+    ItemMenu_MpfrRefreshAfterRegister(taskId);
+}
+
+static void ItemMenu_MpfrRegisterSlot1(u8 taskId) { ItemMenu_MpfrRegisterSlot(taskId, 0); }
+static void ItemMenu_MpfrRegisterSlot2(u8 taskId) { ItemMenu_MpfrRegisterSlot(taskId, 1); }
+static void ItemMenu_MpfrRegisterSlot3(u8 taskId) { ItemMenu_MpfrRegisterSlot(taskId, 2); }
+static void ItemMenu_MpfrRegisterSlot4(u8 taskId) { ItemMenu_MpfrRegisterSlot(taskId, 3); }
 
 static void ItemMenu_Give(u8 taskId)
 {
@@ -2159,30 +2205,13 @@ static void Task_ItemContext_GiveToPC(u8 taskId)
 
 bool8 UseRegisteredKeyItemOnField(void)
 {
-    u8 taskId;
-
     if (InUnionRoom() == TRUE || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InBattlePike() || InMultiPartnerRoom() == TRUE)
         return FALSE;
     HideMapNamePopUpWindow();
     ChangeBgY_ScreenOff(0, 0, BG_COORD_SET);
-    if (gSaveBlock1Ptr->registeredItem != ITEM_NONE)
-    {
-        if (CheckBagHasItem(gSaveBlock1Ptr->registeredItem, 1) == TRUE)
-        {
-            LockPlayerFieldControls();
-            FreezeObjectEvents();
-            PlayerFreeze();
-            StopPlayerAvatar();
-            gSpecialVar_ItemId = gSaveBlock1Ptr->registeredItem;
-            taskId = CreateTask(GetItemFieldFunc(gSaveBlock1Ptr->registeredItem), 8);
-            gTasks[taskId].tUsingRegisteredKeyItem = TRUE;
-            return TRUE;
-        }
-        else
-        {
-            gSaveBlock1Ptr->registeredItem = ITEM_NONE;
-        }
-    }
+    // MPFR D55: one registered item is used directly, more open the SELECT list
+    if (MpfrUseRegisteredItemsOnField())
+        return TRUE;
     ScriptContext_SetupScript(EventScript_SelectWithoutRegisteredItem);
     return TRUE;
 }

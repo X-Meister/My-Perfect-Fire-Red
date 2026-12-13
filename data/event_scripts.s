@@ -1040,6 +1040,7 @@ gStdScripts_End::
 	.include "data/scripts/mpfr_tms.inc"
 	.include "data/scripts/mpfr_hidden_items.inc"
 	.include "data/scripts/mpfr_trainer_guide.inc"
+	.include "data/scripts/mpfr_select_menu.inc"
 	.include "data/scripts/mpfr_gym_tips.inc"
 	.include "data/scripts/cable_club_frlg.inc"
 	.include "data/scripts/trainer_card_frlg.inc"
