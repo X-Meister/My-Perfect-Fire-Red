@@ -303,21 +303,21 @@ void MpfrSetDeoxysForm(void)
 }
 
 // ---- Postgame starters as rare wild encounters ----
-// Grass trio: Pattern Bush grass. Fire trio: Sevault Canyon Entrance grass. Water trio: Water Path surfing.
+// Grass trio + Cyndaquil (D79, for Hisuian Typhlosion): Pattern Bush grass. Fire trio: Sevault Canyon Entrance grass. Water trio: Water Path surfing.
 // Each basic starter 3% (water 2%), each final evolution 1% (user's rule). Finals are at least Lv 45.
 struct MpfrStarterArea
 {
     u16 mapId;
     bool8 surf;
     u8 basePercent;
-    u16 base[3];
+    u16 base[4]; // a 4th base is optional (SPECIES_NONE = unused)
     u16 final[3];
 };
 
 static const struct MpfrStarterArea sMpfrStarterAreas[] =
 {
     { MAPID(MAP_SIX_ISLAND_PATTERN_BUSH), FALSE, 3,
-      { SPECIES_BULBASAUR, SPECIES_CHIKORITA, SPECIES_TREECKO }, { SPECIES_VENUSAUR, SPECIES_MEGANIUM, SPECIES_SCEPTILE } },
+      { SPECIES_BULBASAUR, SPECIES_CHIKORITA, SPECIES_TREECKO, SPECIES_CYNDAQUIL }, { SPECIES_VENUSAUR, SPECIES_MEGANIUM, SPECIES_SCEPTILE } },
     { MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE), FALSE, 3,
       { SPECIES_CHARMANDER, SPECIES_CYNDAQUIL, SPECIES_TORCHIC }, { SPECIES_CHARIZARD, SPECIES_TYPHLOSION, SPECIES_BLAZIKEN } },
     { MAPID(MAP_SIX_ISLAND_WATER_PATH), TRUE, 2,
@@ -334,8 +334,10 @@ void MpfrMaybeStarterEncounter(enum Species *species, u8 *level, bool32 surfing)
         if (a->mapId != id || a->surf != surfing)
             continue;
         roll = Random() % 100;
-        for (j = 0; j < 3; j++)
+        for (j = 0; j < ARRAY_COUNT(a->base); j++)
         {
+            if (a->base[j] == SPECIES_NONE)
+                continue;
             if (roll < a->basePercent)
             {
                 *species = a->base[j];
