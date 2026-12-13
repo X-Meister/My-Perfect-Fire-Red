@@ -1,0 +1,104 @@
+# Paradox Kanto (My Perfect Fire Red): change list
+
+A FireRed hack built on pokeemerald-expansion 1.18 (`make firered RELEASE=1`).
+This file lists what the hack changes compared to vanilla FireRed, grouped by area,
+with the files to read for details. Decision numbers (D1-D81) refer to the planning
+files kept outside the repo (`firered-hack/confirmed/` in the project files).
+Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
+
+Last updated: 2026-12-13 (patch build-2026-12-13a, PR #3).
+
+## Base rules and mechanics
+
+| Change | Where |
+|---|---|
+| Gen 9 battle mechanics (GEN_LATEST), Mega Evolution incl. Z-A Megas, Primal Reversion; no Z-Moves, Dynamax or Tera | `include/config/` |
+| Pokemon pool: Gen 1-3, their Gen 4/6 cross-evolutions and babies, all regional forms and evolutions, Paradox forms of Gen 1-3 species; Cynthia's Gen 4 families and some Gen 8/9 cross-evos for the Battle Tower | `include/config/species_enabled.h` |
+| One balanced (Legacy-level) difficulty | |
+| No trade evolutions (Kadabra/Haunter Lv42, Machoke/Graveler Lv38, trade items become use items) | species info |
+| No day/night; time-based evolutions changed (Espeon = Sun Stone, Umbreon = Moon Stone); 14 evolution items sold at Celadon 4F plus one free copy each in themed spots | species info, `data/maps/CeladonCity_DepartmentStore_4F_Frlg` |
+| Babies use their evolution's learnsets | species info |
+| 5% wild hidden abilities; Gen 6+ breeding inheritance | `src/wild_encounter.c` |
+| Trainer IVs by section (0/10/20/31), smart AI for Aces, leaders, E4, rematches | `src/data/trainers_frlg.party` |
+| Rocket Ball (Light Ball for every Meowth form), Volcanic Core (Typhlosion SpA x1.5, Spe x1.2) | `src/data/items.h` |
+| Premier Ball catch rate 1.25x (D64) | `src/battle_script_commands.c` |
+
+## Quality of life
+
+- HM-free field moves: badge + any party Pokemon that could learn the move.
+- Running Shoes from Mom at the start. Lucky Egg from Daisy (D62); Exp. Share (key-item on/off toggle) from the Route 15 gate aide at 50 species (D63).
+- Town Map lives in the DexNav screen (SELECT), with Fly from the map.
+- Items go to the PC when the bag is full; fast nurse heal; faster text; no battle intro slide; bike at top speed; always-bite fishing.
+- Summary-screen move relearner (level-up, egg, TM, tutor), unlocked by Oak's Aide in the Celadon Pokemon Center after 40 species caught.
+- IV/EV pages, reusable TMs, TM01-TM100 (TM pocket in SaveBlock3 with old-save migration), Gen 9 TM swaps, modernized move tutors (Hex tutor in Lavender for Hisuian Typhlosion).
+- Teachy TV is a portable PC (Box Link). Itemfinder removed: hidden items are visible item balls that respawn every 2000 steps.
+- Escape Rope is a permanent key item from the hiker in the Route 4 Pokemon Center; removed from shops and item balls (D71).
+- Nature Mints at Celadon 5F; Ability Capsule/Patch at Indigo Plateau postgame; Hyper Trainer in One Island PC; Infinite Repel and Exp. Candies from the postgame aide.
+- Followers on (classic ball throw kept).
+- Game Corner: HGSS-style flip-panel game replaces slots; prizes include Dratini, Bagon, Larvitar, Beldum, Porygon.
+- Rods Yellow Legacy-style: Old Rod in Viridian Mart, Good Rod in Vermilion.
+
+## Poke Radar (D66) and hidden Pokemon (D75)
+
+- Oak gives the Poke Radar with the Poke Balls (old saves get it on load). The DexNav screen stays as a map/info page; its search is off.
+- After 50 steps of charge, using the radar shakes one patch per ring (1-4 tiles). Stepping on a patch starts a battle; winning reshakes and continues the chain. Farther patches are likelier to keep the chained species.
+- Chain bonuses: hidden-list odds 10% + 2% per link (max 40%), perfect IVs = chain / 5 (max 3), extra shiny rolls = chain / 2 (max 20). Another battle or walking 6+ tiles away ends the chain.
+- Every land place has 3 hidden Pokemon (list in the D75 planning file); hidden-only Pokemon have their hidden ability.
+- Code: bottom of `src/dexnav.c` (`MpfrRadar*`); hidden lists in `src/data/wild_encounters.json` (`hidden_mons`, encounter_rate 1 = water list).
+
+## Starters, rival, story
+
+- Elm and Birch are in Oak's Lab; Oak's question picks the Kanto, Johto or Hoenn trio. Starters (player and rival) are shiny with 3 perfect IVs.
+- Rival has nine full team progressions (per starter); Johto/Hoenn versions use separate trainer IDs picked in code.
+- Story (world-merging, tremors, Paradox reveal): `data/scripts/mpfr_story.inc`, `src/mpfr_statics.c`. Vermilion port: Great Tusk and Iron Treads story battles, "Donphan theory".
+- Jessie & James arc: double battles at Mt. Moon B2F (Meowth stands with them, D69), Rocket Hideout, Pokemon Tower, Silph Co.; postgame Viridian Gym side story and rematch. `data/scripts/mpfr_jessie_james.inc`, `src/mpfr_jj_gym.c`.
+- Weather trio quest, mythical events, 24 postgame statics (legendaries + Paradoxes, 3 perfect IVs), roaming Johto dogs and Latis, postgame starters in Pattern Bush / Sevault Canyon Entrance / Water Path.
+- Professor superbosses (Oak, Elm, Birch) after a Champion rematch; Professor Rowan final boss in Cerulean Cave.
+
+## Paradox weather (D77, D78)
+
+- From the first Hall of Fame until both Paradox Donphans (Great Tusk, Iron Treads) are defeated or caught. Then it ends for good.
+- Rotating weather, rerolled region-wide every 500 steps: Route 10 thunder 50 / rain 25 / clear 25; Routes 12-13 rain 50 / downpour 20 / clear 30; Route 20 downpour 40 / rain 30 / clear 30; Route 3 snow 50 / clear 50.
+- While the weather is up, weather-only Pokemon take 20% of the table: Route 3 Snorunt / Alolan Sandshrew / Swinub; Route 10 (thunder) Electrike / Mareep; Routes 12-13 Lotad / Wingull; Route 20 (downpour, surfing) Mantine / Pelipper.
+- Permanent weather: harsh sun on Kindle Road, Mt. Ember outside, Cinnabar; snow on Four Island; sandstorm on Route 23 and Sevault Canyon + Entrance. Overworld weather carries into battle.
+- Code: `src/mpfr_weather.c`; map weather in each `map.json`.
+
+## Trainer Guide (D70)
+
+- The Fame Checker is now the Trainer Guide (key item, usable from the field or SELECT).
+- Leaders & Rival: gym leaders, Elite Four (rematch teams once champion) and the rival, once met or beaten. Shows main type, team with current levels (badge scaling included for leaders) and the types that counter them.
+- Beaten Trainers: every beaten story trainer by place, with Pokemon and levels (ROM levels).
+- Code: `src/mpfr_trainer_guide.c`, `data/scripts/mpfr_trainer_guide.inc`. Place table `src/data/mpfr_trainer_guide.h` is generated by `tools/mpfr_trainer_guide.py`; rerun after adding or moving trainers.
+
+## Trainers, gyms, League
+
+| Change | Where |
+|---|---|
+| All route/dungeon trainers redrafted by section (Section 1 + Draft 1 swaps D80) | `src/data/trainers_frlg.party` |
+| Gym leaders and 41 gym trainers rebuilt (themed teams, items, strategy moves) | same |
+| Yellow Legacy-style badge scaling for Surge, Erika, Koga, Sabrina, Blaine (level shift or slot team) | `src/badge_scaled_trainers.c`, `src/data/badge_scaled_trainers.h` |
+| Gym leader rematches after Champion: competitive double battles | `data/scripts/mpfr_gym_rematch.inc` |
+| Elite Four and Champion: competitive first-run teams; rematch teams (singles) | `src/data/trainers_frlg.party` |
+| Battle Tower replaces Trainer Tower on Seven Island: set pool, Normal/Super tiers, Battle Legends (Blue, Red, Cynthia), Multis with 12 preset partners | `src/mpfr_battle_tower.c`, `firered-hack/tower/tower_pool.txt` (project files) |
+
+## Wild Pokemon, items and places
+
+- LGPE-style placement: every Gen 1-3 Pokemon catchable; babies early, evolutions later; section-by-section tables (D1-D81). `src/data/wild_encounters.json`.
+- Feebas on every Old Rod (evolves Lv20). Mt. Moon: choose 1 of 4 fossils; fossils rest on the floor (D74); Route 4 scientist revives one at Lv5 and leaves for Cinnabar (D68).
+- Nincada salesman in the Route 4 Pokemon Center (D7).
+- Regional evolutions in themed places: Alolan Raichu/Exeggutor on Cinnabar, Alolan Marowak in Pokemon Tower, Galarian Weezing in Pokemon Mansion, Galarian Mr. Mime when Mime Jr. knowing Mimic levels up in a snowy place (Seafoam, Four Island, Icefall Cave, or snow weather) (D79), Hisuian Typhlosion = Quilava knowing Hex at Lv36.
+- Galarica Cuff and Wreath: Fuchsia fishing brother gift and Celadon 4F shop (D79). Mega Stones in themed spots plus a postgame salesman (`data/scripts/mpfr_mega_stones.inc`).
+- In-game trades give postgame-only Pokemon (`src/data/trade.h`).
+- Snubbull/Granbull learn Fire/Ice/Thunder Fang by level (D63).
+
+## Fixes
+
+- Teleport froze on FRLG (Mr. Briney reset script on a null var) (D65).
+- Save corruption when save blocks move; non-TM items in the TM pocket repaired on load; old saves loading a wrong layout.
+- AI never Dynamaxes or Terastallizes.
+
+## Not done yet
+
+- D73 title screen art (waits on artwork); ROM title is PARADOXKANTO (D72).
+- D76 (Draft 2): hidden-ability-by-chance rework.
+- Routes 16-18 grass drop choice is still open.
