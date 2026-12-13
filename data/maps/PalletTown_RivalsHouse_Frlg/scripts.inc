@@ -128,7 +128,7 @@ PalletTown_RivalsHouse_EventScript_PleaseGiveMonsRest::
 PalletTown_RivalsHouse_EventScript_GiveTownMap::
 	msgbox PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp
 	closemessage
-	checkitemspace ITEM_EXP_SHARE @ MPFR: map lives in the DexNav; Daisy gives the Exp. Share (user 2026-12-07)
+	checkitemspace ITEM_LUCKY_EGG @ MPFR D62: Daisy gives a Lucky Egg; the Exp. Share moved to the Route 15 aide
 	goto_if_eq VAR_RESULT, FALSE, PalletTown_RivalsHouse_EventScript_NoRoomForTownMap
 	applymovement LOCALID_DAISY, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
@@ -137,7 +137,7 @@ PalletTown_RivalsHouse_EventScript_GiveTownMap::
 	applymovement LOCALID_DAISY, Common_Movement_FacePlayer
 	waitmovement 0
 	delay 12
-	giveitem_msg PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy, ITEM_EXP_SHARE, 1, MUS_RG_OBTAIN_KEY_ITEM
+	giveitem_msg PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy, ITEM_LUCKY_EGG, 1
 	release
 	end
 
@@ -182,7 +182,7 @@ PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp::
 	.string "Here, this will help you.$"
 
 PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy::
-	.string "{PLAYER} received an EXP. SHARE\n"
+	.string "{PLAYER} received a LUCKY EGG\n"
 	.string "from DAISY.$"
 
 PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
@@ -190,8 +190,8 @@ PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
 	.string "your BAG.$"
 
 PalletTown_RivalsHouse_Text_ExplainTownMap::
-	.string "Turn the EXP. SHARE on from your\n"
-	.string "BAG, and your whole team gets EXP.\p"
+	.string "Let a POKéMON hold the LUCKY EGG,\n"
+	.string "and it earns extra EXP. in battle.\p"
 	.string "And if you want a map, press SELECT\n"
 	.string "in the DEXNAV!$"
 

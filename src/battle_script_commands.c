@@ -5544,6 +5544,9 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
     case BALL_ULTRA:
         ball->multiplier = 200;
         break;
+    case BALL_PREMIER: // MPFR D64: Premier Ball catches at 1.25x
+        ball->multiplier = 125;
+        break;
     case BALL_MASTER:
         ball->guaranteedCapture = TRUE;
         break;

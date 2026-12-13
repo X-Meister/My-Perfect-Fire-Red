@@ -6,7 +6,8 @@ MAP_VERSION  ?= emerald
 
 ifeq (firered, $(or $(BUILD), $(MAKECMDGOALS)))
     GAME_VERSION    := FIRERED
-    TITLE           := POKEMON FIRE
+    # MPFR D72: game title "Paradox Kanto" (header holds 12 chars)
+    TITLE           := PARADOXKANTO
     GAME_CODE       := BPRE
     BUILD_NAME      := firered
     MAP_VERSION     := firered
