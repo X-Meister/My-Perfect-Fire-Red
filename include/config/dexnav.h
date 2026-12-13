@@ -7,7 +7,7 @@
 // Flag/var defines
 #define DN_FLAG_SEARCHING             0x21 // Searching for mon
 #define DN_FLAG_DEXNAV_GET            FLAG_SYS_POKEDEX_GET // DexNav shows in start menu
-#define DN_FLAG_DETECTOR_MODE         0x22 // Allow player to find hidden mons
+#define DN_FLAG_DETECTOR_MODE         FLAG_SYS_POKEDEX_GET // MPFR D54: Detector Mode comes with the Pokedex (was flag 0x22, never set)
 #define DN_VAR_SPECIES                0x408C // Registered DexNav species
 #define DN_VAR_STEP_COUNTER           0x408D // Steps for finding hidden Pokémon
 
