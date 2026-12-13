@@ -766,6 +766,21 @@ void ItemUseOutOfBattle_PokeRadar(u8 taskId)
     SetUpItemUseOnFieldCallback(taskId);
 }
 
+// MPFR D70: the Fame Checker opens the Trainer Guide on the field.
+extern const u8 MPFR_EventScript_TrainerGuide[];
+
+static void Task_OpenTrainerGuide(u8 taskId)
+{
+    ScriptContext_SetupScript(MPFR_EventScript_TrainerGuide);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_TrainerGuide(u8 taskId)
+{
+    sItemUseOnFieldCB = Task_OpenTrainerGuide;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId)
 {
     sItemUseOnFieldCB = Task_AccessPokemonBoxLink;

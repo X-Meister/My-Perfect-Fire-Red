@@ -243,6 +243,9 @@
 #define FLAG_HIDE_MISC_KANTO_ROCKETS                       0x0AD
 #define FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS 0x0AE
 
+// MPFR D70: Trainer Guide "met" flags, FLAG_MPFR_GUIDE_MET_START + FAMECHECKER_* (0x0B0-0x0BF)
+#define FLAG_MPFR_GUIDE_MET_START 0x0B0
+
 // Unused?
 #define FLAG_0x0AF               0x0AF
 #define FLAG_0x0B0               0x0B0

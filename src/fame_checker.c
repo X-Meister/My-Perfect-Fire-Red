@@ -1227,6 +1227,9 @@ void SetFlavorTextFlagFromSpecialVars(void)
 
 void UpdatePickStateFromSpecialVar8005(void)
 {
+    // MPFR D70: the Trainer Guide only needs "met" (16 unused flags, no Fame Checker save data)
+    if (gSpecialVar_0x8004 < NUM_FAMECHECKER_PERSONS && gSpecialVar_0x8005 == FCPICKSTATE_COLORED)
+        FlagSet(FLAG_MPFR_GUIDE_MET_START + gSpecialVar_0x8004);
     // if (gSpecialVar_0x8004 < NUM_FAMECHECKER_PERSONS && gSpecialVar_0x8005 < 3)
     // {
     //     if (gSpecialVar_0x8005 == FCPICKSTATE_NO_DRAW)

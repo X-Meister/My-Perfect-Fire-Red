@@ -65,6 +65,19 @@ u16 GetBadgeScaledLeaderPartyTrainerId(u16 trainerId)
     return team != 0 ? team : trainerId;
 }
 
+// Trainer Guide (D70): the level shift a leader's own team gets right now (0 for hand-made slot teams).
+s32 GetBadgeScaledLeaderLevelOffset(u16 trainerId)
+{
+    bool32 isLeader;
+    const struct BadgeScaledGym *gym = FindGym(trainerId, &isLeader);
+    if (gym == NULL || !isLeader)
+        return 0;
+    u32 slot = GetGymSlot(gym);
+    if (gym->leaderTeams[slot] != 0)
+        return 0;
+    return sGymAceLevelBySlot[slot] - sGymAceLevelBySlot[gym->vanillaSlot];
+}
+
 void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId)
 {
     bool32 isLeader;
@@ -106,6 +119,11 @@ void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId)
 u16 GetBadgeScaledLeaderPartyTrainerId(u16 trainerId)
 {
     return trainerId;
+}
+
+s32 GetBadgeScaledLeaderLevelOffset(u16 trainerId)
+{
+    return 0;
 }
 
 void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId)

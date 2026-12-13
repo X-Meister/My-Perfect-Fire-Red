@@ -314,6 +314,11 @@ gSpecials::
 	def_special InitRoamer
 	def_special MpfrReleaseRoamers
 	def_special MpfrSetupStaticBattle
+	def_special MpfrGuidePushPeople
+	def_special MpfrGuideShowPerson
+	def_special MpfrGuidePushPlaces
+	def_special MpfrGuidePushTrainers
+	def_special MpfrGuideShowTrainer
 	def_special MpfrMarkStaticDone
 	def_special MpfrResetStaticLegends
 	def_special MpfrHasPartyDeoxys
