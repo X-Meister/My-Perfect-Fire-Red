@@ -427,7 +427,10 @@ void Overworld_ResetStateAfterTeleport(void)
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     ResetSafariZoneFlag();
-    RunScriptImmediately(EventScript_ResetMrBriney);
+    // MPFR: FRLG has no Mr. Briney; VAR_BRINEY_LOCATION is 0 there, so the
+    // script's compare reads a NULL var pointer and the game hangs (Teleport freeze, D65).
+    if (!IS_FRLG)
+        RunScriptImmediately(EventScript_ResetMrBriney);
 }
 
 void Overworld_ResetStateAfterDigEscRope(void)
