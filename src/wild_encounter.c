@@ -1,4 +1,5 @@
 #include "global.h"
+#include "berry.h"
 void MpfrMaybeStarterEncounter(enum Species *species, u8 *level, bool32 surfing);
 void MpfrMaybeWeatherEncounter(enum Species *species, bool32 surfing);
 #include "battle_setup.h"
@@ -1094,6 +1095,10 @@ void MpfrUpdateItemRespawn(void)
     {
         for (u32 i = 0; i < ARRAY_COUNT(sMpfrRespawnItemFlags); i++)
             FlagClear(sMpfrRespawnItemFlags[i]);
+#ifdef VAR_MPFR_PEWTER_GARDEN
+        if (VarGet(VAR_MPFR_PEWTER_GARDEN) != 0)
+            MpfrPewterGardenRegrow(); // MPFR playtest: Pewter berry garden regrows too
+#endif
         steps = 0;
     }
     VarSet(VAR_MPFR_ITEM_RESPAWN_STEPS, steps);

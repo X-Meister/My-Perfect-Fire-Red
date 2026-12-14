@@ -678,35 +678,36 @@ static const union AnimCmd sAnim_RunEast[] =
     ANIMCMD_JUMP(0),
 };
 
+// MPFR playtest (Draft 2): 6 frames per step (4+2) to match the faster player run speed
 static const union AnimCmd sAnim_RunSouthFrlg[] = {
-    ANIMCMD_FRAME(9, 5),
-    ANIMCMD_FRAME(10, 3),
-    ANIMCMD_FRAME(9, 5),
-    ANIMCMD_FRAME(11, 3),
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_FRAME(10, 2),
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_FRAME(11, 2),
     ANIMCMD_JUMP(0),
 };
 
 static const union AnimCmd sAnim_RunNorthFrlg[] = {
-    ANIMCMD_FRAME(12, 5),
-    ANIMCMD_FRAME(13, 3),
-    ANIMCMD_FRAME(12, 5),
-    ANIMCMD_FRAME(14, 3),
+    ANIMCMD_FRAME(12, 4),
+    ANIMCMD_FRAME(13, 2),
+    ANIMCMD_FRAME(12, 4),
+    ANIMCMD_FRAME(14, 2),
     ANIMCMD_JUMP(0),
 };
 
 static const union AnimCmd sAnim_RunWestFrlg[] = {
-    ANIMCMD_FRAME(15, 5),
-    ANIMCMD_FRAME(16, 3),
-    ANIMCMD_FRAME(15, 5),
-    ANIMCMD_FRAME(17, 3),
+    ANIMCMD_FRAME(15, 4),
+    ANIMCMD_FRAME(16, 2),
+    ANIMCMD_FRAME(15, 4),
+    ANIMCMD_FRAME(17, 2),
     ANIMCMD_JUMP(0),
 };
 
 static const union AnimCmd sAnim_RunEastFrlg[] = {
-    ANIMCMD_FRAME(15, 5, .hFlip = TRUE),
-    ANIMCMD_FRAME(16, 3, .hFlip = TRUE),
-    ANIMCMD_FRAME(15, 5, .hFlip = TRUE),
-    ANIMCMD_FRAME(17, 3, .hFlip = TRUE),
+    ANIMCMD_FRAME(15, 4, .hFlip = TRUE),
+    ANIMCMD_FRAME(16, 2, .hFlip = TRUE),
+    ANIMCMD_FRAME(15, 4, .hFlip = TRUE),
+    ANIMCMD_FRAME(17, 2, .hFlip = TRUE),
     ANIMCMD_JUMP(0),
 };
 

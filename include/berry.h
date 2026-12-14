@@ -256,4 +256,7 @@ extern const u16 gBerryPalette_Maranga[];
 
 extern const struct Berry gBerries[];
 
+void MpfrPewterGardenRegrow(void);
+void MpfrPewterGardenInit(void);
+
 #endif // GUARD_BERRY_H

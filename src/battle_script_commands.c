@@ -7077,6 +7077,39 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
     }
 }
 
+// MPFR playtest (Draft 2): Trainer Guide estimate of the EXP `mon` would get for defeating a
+// `species` at `level` on its own, with the same multipliers as Cmd_getexp/ApplyExperienceMultipliers
+u32 MpfrGuideEstimateExp(struct Pokemon *mon, u16 species, u8 level)
+{
+    u64 value = gSpeciesInfo[species].expYield * level;
+    enum HoldEffect holdEffect = GetMonHoldEffect(mon);
+
+    if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
+        value /= 5;
+    else
+        value /= 7;
+    if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7)
+        value = (value * 150) / 100;
+    if (IsTradedMon(mon))
+        value = (value * 150) / 100;
+    if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
+        value = (value * 150) / 100;
+    if (GetConfig(B_UNEVOLVED_EXP_MULTIPLIER) >= GEN_6 && IsMonPastEvolutionLevel(mon))
+        value = (value * 4915) / 4096;
+    if (GetConfig(B_AFFECTION_MECHANICS) == TRUE && GetMonAffectionHearts(mon) >= AFFECTION_FOUR_HEARTS)
+        value = (value * 4915) / 4096;
+    if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
+        value = (value * 150) / 100;
+    if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
+    {
+        u8 getterLevel = GetMonData(mon, MON_DATA_LEVEL);
+        value *= sExperienceScalingFactors[(level * 2) + 10];
+        value /= sExperienceScalingFactors[level + getterLevel + 10];
+        value += 1;
+    }
+    return value;
+}
+
 void BS_ItemRestoreHP(void)
 {
     NATIVE_ARGS(const u8 *alreadyMaxHpInstr, const u8 *restoreBattlerInstr);

@@ -934,7 +934,7 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         if (ObjectMovingOnRockStairs(&gObjectEvents[gPlayerAvatar.objectEventId], direction))
             PlayerWalkSlowStairs(direction);
         else
-            PlayerWalkNormal(direction);
+            PlayerWalkFast(direction); // MPFR playtest (Draft 2): walking at the old running speed
     }
 }
 

@@ -6222,10 +6222,6 @@ Squirtle
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Water Gun
-- Bite
-- Withdraw
-- Rapid Spin
 
 === TRAINER_RIVAL_OAKS_LAB_BULBASAUR ===
 Name: TERRY
@@ -6240,10 +6236,6 @@ Bulbasaur
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Vine Whip
-- Leech Seed
-- Sleep Powder
-- Poison Powder
 
 === TRAINER_RIVAL_OAKS_LAB_CHARMANDER ===
 Name: TERRY
@@ -6258,10 +6250,6 @@ Charmander
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Ember
-- Scratch
-- Metal Claw
-- Growl
 
 === TRAINER_RIVAL_ROUTE22_EARLY_SQUIRTLE ===
 Name: TERRY
@@ -20664,10 +20652,6 @@ Cyndaquil
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Ember
-- Quick Attack
-- Smokescreen
-- Leer
 
 === TRAINER_RIVAL_OAKS_LAB_MEGANIUM ===
 Name: TERRY
@@ -20682,10 +20666,6 @@ Chikorita
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Razor Leaf
-- Reflect
-- Poison Powder
-- Synthesis
 
 === TRAINER_RIVAL_OAKS_LAB_FERALIGATR ===
 Name: TERRY
@@ -20700,10 +20680,6 @@ Totodile
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Water Gun
-- Bite
-- Scary Face
-- Ice Fang
 
 === TRAINER_RIVAL_OAKS_LAB_BLAZIKEN ===
 Name: TERRY
@@ -20718,10 +20694,6 @@ Torchic
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Ember
-- Peck
-- Sand Attack
-- Quick Attack
 
 === TRAINER_RIVAL_OAKS_LAB_SCEPTILE ===
 Name: TERRY
@@ -20736,10 +20708,6 @@ Treecko
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Absorb
-- Quick Attack
-- Leer
-- Pursuit
 
 === TRAINER_RIVAL_OAKS_LAB_SWAMPERT ===
 Name: TERRY
@@ -20754,10 +20722,6 @@ Mudkip
 Shiny: Yes
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Water Gun
-- Mud-Slap
-- Tackle
-- Growl
 
 === TRAINER_LEADER_BROCK_REMATCH ===
 Name: BROCK

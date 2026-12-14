@@ -5973,15 +5973,16 @@ static const struct LevelUpMove sGliscorLevelUpLearnset[] = {
 
 #if P_FAMILY_SNUBBULL
 static const struct LevelUpMove sSnubbullLevelUpLearnset[] = {
+    // MPFR playtest (Draft 2): cleaned up; moves spread out, Fairy STAB at 10 (Claude's pick, Jesus may revise)
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE( 1, MOVE_CHARM),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG), // MPFR D63: fangs spread out (Ice 24, Thunder 28)
+    LEVEL_UP_MOVE( 4, MOVE_CHARM),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
+    LEVEL_UP_MOVE(10, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(13, MOVE_LICK),
+    LEVEL_UP_MOVE(16, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(19, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(22, MOVE_FIRE_FANG),
     LEVEL_UP_MOVE(24, MOVE_ICE_FANG),
     LEVEL_UP_MOVE(25, MOVE_ROAR),
     LEVEL_UP_MOVE(28, MOVE_THUNDER_FANG),
@@ -5993,19 +5994,20 @@ static const struct LevelUpMove sSnubbullLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sGranbullLevelUpLearnset[] = {
+    // MPFR playtest (Draft 2): cleaned up; moves spread out, Fairy STAB at 10 (Claude's pick, Jesus may revise)
     LEVEL_UP_MOVE( 1, MOVE_OUTRAGE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_TAIL_WHIP),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
-    LEVEL_UP_MOVE( 1, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE( 1, MOVE_FIRE_FANG),
-    LEVEL_UP_MOVE( 1, MOVE_CHARM),
+    LEVEL_UP_MOVE( 4, MOVE_CHARM),
     LEVEL_UP_MOVE( 7, MOVE_BITE),
+    LEVEL_UP_MOVE(10, MOVE_DISARMING_VOICE),
     LEVEL_UP_MOVE(13, MOVE_LICK),
+    LEVEL_UP_MOVE(16, MOVE_SCARY_FACE),
     LEVEL_UP_MOVE(19, MOVE_HEADBUTT),
-    LEVEL_UP_MOVE(24, MOVE_ICE_FANG), // MPFR D63
+    LEVEL_UP_MOVE(22, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(24, MOVE_ICE_FANG),
     LEVEL_UP_MOVE(27, MOVE_ROAR),
-    LEVEL_UP_MOVE(28, MOVE_THUNDER_FANG), // MPFR D63
+    LEVEL_UP_MOVE(28, MOVE_THUNDER_FANG),
     LEVEL_UP_MOVE(35, MOVE_LAST_RESORT),
     LEVEL_UP_MOVE(43, MOVE_PLAY_ROUGH),
     LEVEL_UP_MOVE(51, MOVE_PAYBACK),

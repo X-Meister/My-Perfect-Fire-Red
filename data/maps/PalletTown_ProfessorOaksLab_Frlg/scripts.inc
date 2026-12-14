@@ -207,7 +207,7 @@ PalletTown_ProfessorOaksLab_ChooseStarterScene::
 	setobjectxyperm LOCALID_OAKS_LAB_PROF_OAK, 6, 3
 	setobjectmovementtype LOCALID_OAKS_LAB_PROF_OAK, MOVEMENT_TYPE_FACE_DOWN
 	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
-	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerEnter
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerEnterStarterScene
 	waitmovement 0
 	applymovement LOCALID_OAKS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
@@ -250,6 +250,18 @@ PalletTown_ProfessorOaksLab_Movement_OakEnter::
 
 PalletTown_ProfessorOaksLab_Movement_PlayerEnter::
 	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+@ MPFR playtest: player and rival stop one tile lower than vanilla so the tiles under
+@ Elm, Oak and Birch (5-7, 4) stay free for walking up to each professor
+PalletTown_ProfessorOaksLab_Movement_PlayerEnterStarterScene::
 	walk_up
 	walk_up
 	walk_up
@@ -673,6 +685,13 @@ PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
 	special EnableNationalPokedex @ MPFR: National Dex from the start
 	special SetUnlockedPokedexFlags
 	setvar VAR_MAP_SCENE_POKEMON_CENTER_TEALA, 1
+	textcolor NPC_TEXT_COLOR_MALE
+	applymovement LOCALID_OAKS_LAB_PROF_ELM, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox MPFR_Text_ElmUpgradedPokedex
+	applymovement LOCALID_OAKS_LAB_PROF_BIRCH, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox MPFR_Text_BirchUpgradedPokedex
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese
 	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls, ITEM_POKE_BALL, 5
 	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainCatching
@@ -1229,7 +1248,6 @@ PalletTown_ProfessorOaksLab_EventScript_ReadyEndSignLadyScene::
 
 PalletTown_ProfessorOaksLab_Movement_RivalWalksToCharmander::
 	walk_down
-	walk_down
 	walk_right
 	walk_right
 	walk_right
@@ -1239,7 +1257,6 @@ PalletTown_ProfessorOaksLab_Movement_RivalWalksToCharmander::
 	step_end
 
 PalletTown_ProfessorOaksLab_Movement_RivalWalksToSquirtle::
-	walk_down
 	walk_right
 	walk_right
 	walk_right
@@ -1248,7 +1265,6 @@ PalletTown_ProfessorOaksLab_Movement_RivalWalksToSquirtle::
 	step_end
 
 PalletTown_ProfessorOaksLab_Movement_RivalWalksToBulbasaur::
-	walk_down
 	walk_right
 	walk_right
 	walk_right
@@ -1413,8 +1429,8 @@ PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps::
 PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap::
 	.string "{PLAYER}, I hate to say it, but you\n"
 	.string "won't be necessary for this.\p"
-	.string "I know! My sis has an EXP. SHARE\n"
-	.string "that trains your whole team!\p"
+	.string "I know! My sis has a LUCKY EGG\n"
+	.string "that makes a POKéMON grow faster!\p"
 	.string "I'll tell her not to give it to you,\n"
 	.string "{PLAYER}! Hahaha!\p"
 	.string "Don't bother coming around to\n"
@@ -2148,3 +2164,15 @@ PalletTown_ProfessorOaksLab_Text_OakExplainPokeRadar::
 	.string "again and again to build a chain.\p"
 	.string "A longer chain turns up rare\n"
 	.string "POKéMON, and stronger ones, too!$"
+
+@ MPFR playtest (Draft 2): Elm and Birch upgraded the Pokedex for their regions
+MPFR_Text_ElmUpgradedPokedex::
+	.string "ELM: Oh, and before you go!\p"
+	.string "I upgraded those POKéDEX units so\n"
+	.string "they also record POKéMON from JOHTO.$"
+
+MPFR_Text_BirchUpgradedPokedex::
+	.string "BIRCH: And I added the data for\n"
+	.string "HOENN's POKéMON, too!\p"
+	.string "Whatever you find out there,\n"
+	.string "your POKéDEX will know it!$"

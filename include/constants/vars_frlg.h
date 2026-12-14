@@ -140,6 +140,7 @@
 #define VAR_0x4097                 0x4097
 #define VAR_MPFR_WEATHER_STEPS     VAR_0x4097 // D77 Paradox weather: steps since last reroll
 #define VAR_0x4098                 0x4098
+#define VAR_MPFR_PEWTER_GARDEN     VAR_0x4098 // MPFR playtest: 1 once the Pewter berry garden was planted
 #define VAR_0x4099                 0x4099
 #define VAR_0x409A                 0x409A
 #define VAR_0x409B                 0x409B

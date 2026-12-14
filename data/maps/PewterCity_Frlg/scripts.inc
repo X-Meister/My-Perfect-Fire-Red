@@ -5,6 +5,7 @@ PewterCity_Frlg_MapScripts::
 PewterCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_PEWTER_CITY
 	setvar VAR_MAP_SCENE_PEWTER_CITY_MUSEUM_1F, 0
+	special MpfrPewterGardenInit @ MPFR playtest: berry garden
 	end
 
 @ Impossible to speak to this NPC from a facing dir != DIR_EAST normally, so they arent checked
@@ -902,7 +903,9 @@ PewterCity_Text_ThatsRightItsHardWork::
 
 PewterCity_Text_SprayingRepelToKeepWildMonsOut::
 	.string "I'm spraying REPEL to keep wild\n"
-	.string "POKéMON out of my garden!$"
+	.string "POKéMON away from my BERRIES!\p"
+	.string "Go ahead and pick some. They\n"
+	.string "grow back after a while.$"
 
 PewterCity_Text_BrocksLookingForChallengersFollowMe::
 	.string "You're a TRAINER, right?\p"

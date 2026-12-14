@@ -22,6 +22,10 @@
 #include "constants/opponents.h"
 #include "constants/region_map_sections.h"
 #include "constants/vars.h"
+#include "constants/items.h"
+#include "item.h"
+
+u32 MpfrGuideEstimateExp(struct Pokemon *mon, u16 species, u8 level);
 
 struct MpfrGuideTrainer
 {
@@ -360,6 +364,45 @@ void MpfrGuidePushTrainers(void)
     gSpecialVar_Result = count;
 }
 
+// MPFR playtest (Draft 2): prize money (same formula as the battle; Amulet Coin doubles it)
+// and the EXP the current lead would get for beating the whole team alone.
+static u8 *AppendPrizeAndExp(u8 *s, u16 trainer)
+{
+    const struct Trainer *data = GetTrainerStructFromId(trainer);
+    struct Pokemon *lead = NULL;
+    u32 i, money, exp = 0, classMoney;
+
+    classMoney = gTrainerClasses[data->trainerClass].money ?: 5;
+    money = 4 * data->party[data->partySize - 1].lvl * classMoney;
+    if (data->battleType == TRAINER_BATTLE_TYPE_DOUBLES)
+        money *= 2;
+    if (GetItemHoldEffect(GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM)) == HOLD_EFFECT_DOUBLE_PRIZE)
+        money *= 2; // the lead's Amulet Coin
+    *s++ = CHAR_PROMPT_CLEAR;
+    s = StringCopy(s, COMPOUND_STRING("Prize money: ¥"));
+    s = ConvertIntToDecimalStringN(s, money, STR_CONV_MODE_LEFT_ALIGN, 7);
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+        {
+            lead = &gPlayerParty[i];
+            break;
+        }
+    }
+    if (lead == NULL)
+        return s;
+    for (i = 0; i < data->partySize; i++)
+        exp += MpfrGuideEstimateExp(lead, data->party[i].species, data->party[i].lvl);
+    *s++ = CHAR_NEWLINE;
+    s = StringCopy(s, COMPOUND_STRING("EXP for "));
+    s = StringCopy(s, GetSpeciesName(GetMonData(lead, MON_DATA_SPECIES)));
+    s = StringCopy(s, COMPOUND_STRING(": "));
+    s = ConvertIntToDecimalStringN(s, exp, STR_CONV_MODE_LEFT_ALIGN, 7);
+    return s;
+}
+
 // special: VAR_0x8004 = trainer list index -> gStringVar4
 void MpfrGuideShowTrainer(void)
 {
@@ -377,5 +420,6 @@ void MpfrGuideShowTrainer(void)
     *s++ = CHAR_SPACE;
     s = StringCopy(s, GetGuideTrainerName(trainer));
     s = AppendParty(s, trainer, 0, &lines);
+    s = AppendPrizeAndExp(s, trainer);
     *s = EOS;
 }
