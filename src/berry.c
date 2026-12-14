@@ -3154,8 +3154,10 @@ void MpfrPewterGardenRegrow(void)
 // special, Pewter City on transition
 void MpfrPewterGardenInit(void)
 {
+#ifdef VAR_MPFR_PEWTER_GARDEN // FRLG vars only
     if (VarGet(VAR_MPFR_PEWTER_GARDEN) != 0)
         return;
     MpfrPewterGardenRegrow();
     VarSet(VAR_MPFR_PEWTER_GARDEN, 1);
+#endif
 }
