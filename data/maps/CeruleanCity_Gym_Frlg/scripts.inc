@@ -84,8 +84,9 @@ CeruleanCity_Gym_Text_MistyIntro::
 	.string "with WATER-type POKéMON!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 CeruleanCity_Gym_Text_ExplainTM03::
-	.string "TM03 teaches WATER PULSE.\p"
-	.string "Use it on an aquatic POKéMON!$"
+	.string "TM03 teaches ROAR.\p"
+	.string "It blows the foe away, so it can't\n"
+	.string "stay in and set up on you!$"
 
 CeruleanCity_Gym_Text_ExplainCascadeBadge::
 	.string "The CASCADEBADGE makes all\n"

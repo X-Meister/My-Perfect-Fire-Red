@@ -12323,14 +12323,14 @@ const struct ItemInfo gItemsInfo[] =
 
 // TMs/HMs. They don't have a set flingPower, as that's handled by GetFlingPowerFromItemId.
 
-    [ITEM_TM_FOCUS_PUNCH] =
+    [ITEM_TM_GIGA_IMPACT] =
     {
         .name = ITEM_NAME("TM01"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Powerful, but fails\n"
-            "if the user is\n"
-            "hit by the foe."),
+            "A powerful charge,\n"
+            "but the user must\n"
+            "rest next turn."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12351,14 +12351,14 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_WATER_PULSE] =
+    [ITEM_TM_ROAR] =
     {
         .name = ITEM_NAME("TM03"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Generates an\n"
-            "ultrasonic wave\n"
-            "that may confuse."),
+            "Blows the foe away\n"
+            "to end a wild\n"
+            "battle or switch."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12407,14 +12407,14 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_SNOWSCAPE] =
+    [ITEM_TM_BODY_PRESS] =
     {
         .name = ITEM_NAME("TM07"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Summons snow that\n"
-            "boosts the Defense\n"
-            "of Ice types."),
+            "Slams the foe.\n"
+            "Damage is based on\n"
+            "the user's Defense."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -12986,14 +12986,14 @@ const struct ItemInfo gItemsInfo[] =
     },
 
 
-    [ITEM_TM_THIEF] =
+    [ITEM_TM_FOUL_PLAY] =
     {
         .name = ITEM_NAME("TM46"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "While attacking,\n"
-            "it steals the\n"
-            "foe's held item."),
+            "Uses the foe's\n"
+            "Attack stat to\n"
+            "calculate damage."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13015,14 +13015,14 @@ const struct ItemInfo gItemsInfo[] =
     },
 
 
-    [ITEM_TM_SKILL_SWAP] =
+    [ITEM_TM_POWER_GEM] =
     {
         .name = ITEM_NAME("TM48"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Switches Abilities\n"
-            "with the foe on the\n"
-            "turn this is used."),
+            "Attacks with rays\n"
+            "of light that\n"
+            "sparkle like gems."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13072,14 +13072,14 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_SWIFT] =
+    [ITEM_TM_HAZE] =
     {
         .name = ITEM_NAME("TM52"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Sprays star-shaped\n"
-            "rays that never\n"
-            "miss."),
+            "Creates a black\n"
+            "haze that resets\n"
+            "all stat changes."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13100,56 +13100,56 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_LOW_KICK] =
+    [ITEM_TM_POLTERGEIST] =
     {
         .name = ITEM_NAME("TM54"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "A kick that does\n"
-            "more damage to\n"
-            "heavier foes."),
+            "Attacks with the\n"
+            "foe's held item.\n"
+            "Fails if none."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_FIRE_FANG] =
+    [ITEM_TM_YAWN] =
     {
         .name = ITEM_NAME("TM55"),
         .price = 2000,
         .description = COMPOUND_STRING(
-            "A fiery bite. May\n"
-            "burn the foe or\n"
-            "make it flinch."),
+            "Lulls the foe into\n"
+            "yawning. It falls\n"
+            "asleep next turn."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_THUNDER_FANG] =
+    [ITEM_TM_TRAILBLAZE] =
     {
         .name = ITEM_NAME("TM56"),
         .price = 2000,
         .description = COMPOUND_STRING(
-            "An electric bite.\n"
-            "May paralyze or\n"
-            "make the foe flinch."),
+            "Leaps out to\n"
+            "attack and raises\n"
+            "the user's Speed."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_ICE_FANG] =
+    [ITEM_TM_SNARL] =
     {
         .name = ITEM_NAME("TM57"),
         .price = 2000,
         .description = COMPOUND_STRING(
-            "An icy bite. May\n"
-            "freeze the foe or\n"
-            "make it flinch."),
+            "Yells and rants at\n"
+            "the foe, lowering\n"
+            "its Sp. Atk."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13184,42 +13184,42 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_ENDURE] =
+    [ITEM_TM_ROOST] =
     {
         .name = ITEM_NAME("TM60"),
         .price = 2000,
         .description = COMPOUND_STRING(
-            "Endures any attack\n"
-            "with at least 1 HP\n"
-            "for one turn."),
+            "Lands to rest,\n"
+            "restoring half of\n"
+            "the user's max HP."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_CHILLING_WATER] =
+    [ITEM_TM_BUG_BUZZ] =
     {
         .name = ITEM_NAME("TM61"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Showers the foe\n"
-            "with cold water.\n"
-            "Lowers its Attack."),
+            "A damaging sound\n"
+            "wave. May lower\n"
+            "the foe's Sp. Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_CHARGE_BEAM] =
+    [ITEM_TM_DEFOG] =
     {
         .name = ITEM_NAME("TM62"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Fires electricity.\n"
-            "May raise the\n"
-            "user's Sp. Atk."),
+            "Clears hazards and\n"
+            "screens. Lowers\n"
+            "foe's evasiveness."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13366,40 +13366,42 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_FIRE_PUNCH] =
+    [ITEM_TM_FLARE_BLITZ] =
     {
         .name = ITEM_NAME("TM73"),
         .price = 5000,
         .description = COMPOUND_STRING(
-            "A fiery punch that\n"
-            "may burn the foe."),
+            "A fiery charge that\n"
+            "may burn. The user\n"
+            "also takes damage."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_THUNDER_PUNCH] =
+    [ITEM_TM_CHARM] =
     {
         .name = ITEM_NAME("TM74"),
         .price = 5000,
         .description = COMPOUND_STRING(
-            "An electric punch\n"
-            "that may paralyze\n"
-            "the foe."),
+            "Charms the foe\n"
+            "and sharply lowers\n"
+            "its Attack."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_ICE_PUNCH] =
+    [ITEM_TM_AVALANCHE] =
     {
         .name = ITEM_NAME("TM75"),
         .price = 5000,
         .description = COMPOUND_STRING(
-            "An icy punch that\n"
-            "may freeze the foe."),
+            "An icy attack that\n"
+            "doubles if the user\n"
+            "was hit first."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13630,14 +13632,14 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_HEAT_WAVE] =
+    [ITEM_TM_MOONBLAST] =
     {
         .name = ITEM_NAME("TM92"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Blows hot air at\n"
-            "all foes. May burn\n"
-            "them."),
+            "Borrows the moon's\n"
+            "power. May lower\n"
+            "the foe's Sp. Atk."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,

@@ -32,6 +32,22 @@
     ],
   "extraTutors":
     [
-      
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_WATER_PULSE",
+      "MOVE_SNOWSCAPE",
+      "MOVE_THIEF",
+      "MOVE_SKILL_SWAP",
+      "MOVE_SWIFT",
+      "MOVE_LOW_KICK",
+      "MOVE_FIRE_FANG",
+      "MOVE_THUNDER_FANG",
+      "MOVE_ICE_FANG",
+      "MOVE_ENDURE",
+      "MOVE_CHILLING_WATER",
+      "MOVE_CHARGE_BEAM",
+      "MOVE_FIRE_PUNCH",
+      "MOVE_THUNDER_PUNCH",
+      "MOVE_ICE_PUNCH",
+      "MOVE_HEAT_WAVE"
     ]
 }

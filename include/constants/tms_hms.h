@@ -2,13 +2,13 @@
 #define GUARD_CONSTANTS_TMS_HMS_H
 
 #define FOREACH_TM(F) \
-    F(FOCUS_PUNCH) \
+    F(GIGA_IMPACT) \
     F(DRAGON_CLAW) \
-    F(WATER_PULSE) \
+    F(ROAR) \
     F(CALM_MIND) \
     F(FLIP_TURN) \
     F(TOXIC) \
-    F(SNOWSCAPE) \
+    F(BODY_PRESS) \
     F(BULK_UP) \
     F(BULLET_SEED) \
     F(U_TURN) \
@@ -47,23 +47,23 @@
     F(SEED_BOMB) \
     F(REST) \
     F(SWORDS_DANCE) \
-    F(THIEF) \
+    F(FOUL_PLAY) \
     F(FLASH_CANNON) \
-    F(SKILL_SWAP) \
+    F(POWER_GEM) \
     F(NASTY_PLOT) \
     F(OVERHEAT) \
     F(THUNDER_WAVE) \
-    F(SWIFT) \
+    F(HAZE) \
     F(ICY_WIND) \
-    F(LOW_KICK) \
-    F(FIRE_FANG) \
-    F(THUNDER_FANG) \
-    F(ICE_FANG) \
+    F(POLTERGEIST) \
+    F(YAWN) \
+    F(TRAILBLAZE) \
+    F(SNARL) \
     F(BULLDOZE) \
     F(ACROBATICS) \
-    F(ENDURE) \
-    F(CHILLING_WATER) \
-    F(CHARGE_BEAM) \
+    F(ROOST) \
+    F(BUG_BUZZ) \
+    F(DEFOG) \
     F(HEX) \
     F(AGILITY) \
     F(SUBSTITUTE) \
@@ -74,9 +74,9 @@
     F(ENERGY_BALL) \
     F(AIR_SLASH) \
     F(SHADOW_CLAW) \
-    F(FIRE_PUNCH) \
-    F(THUNDER_PUNCH) \
-    F(ICE_PUNCH) \
+    F(FLARE_BLITZ) \
+    F(CHARM) \
+    F(AVALANCHE) \
     F(POISON_JAB) \
     F(X_SCISSOR) \
     F(PSYSHOCK) \
@@ -93,7 +93,7 @@
     F(STONE_EDGE) \
     F(PLAY_ROUGH) \
     F(EARTH_POWER) \
-    F(HEAT_WAVE) \
+    F(MOONBLAST) \
     F(HURRICANE) \
     F(DRAGON_PULSE) \
     F(FOCUS_BLAST) \
