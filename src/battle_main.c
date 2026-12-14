@@ -1745,6 +1745,26 @@ void BattleMainCB2(void)
     UpdatePaletteFade();
     RunTasks();
 
+    // MPFR playtest (Draft 2): battles run at double speed (logic, animations, text) by doing
+    // a second pass each frame. Button presses only count in the first pass, so nothing is
+    // confirmed twice. Not for link/recorded battles, which must stay in step.
+    if (gMain.callback1 == BattleMainCB1 && gMain.callback2 == BattleMainCB2
+     && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED))
+    {
+        u16 newKeys = gMain.newKeys, newAndRepeatedKeys = gMain.newAndRepeatedKeys;
+
+        gMain.newKeys = 0;
+        gMain.newAndRepeatedKeys = 0;
+        BattleMainCB1();
+        AnimateSprites();
+        BuildOamBuffer();
+        RunTextPrinters();
+        UpdatePaletteFade();
+        RunTasks();
+        gMain.newKeys = newKeys;
+        gMain.newAndRepeatedKeys = newAndRepeatedKeys;
+    }
+
     if (JOY_HELD(B_BUTTON) && HasAnyBattleFlags(BATTLE_TYPE_RECORDED) && RecordedBattle_CanStopPlayback())
     {
         // Player pressed B during recorded battle playback, end battle

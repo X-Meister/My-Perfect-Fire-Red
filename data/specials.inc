@@ -667,3 +667,4 @@ gSpecials::
 	def_special MpfrBlaineDeviceCheck
 	def_special MpfrBlaineDeviceApply
 	def_special ShowVoltorbFlip
+	def_special MpfrPewterGardenInit

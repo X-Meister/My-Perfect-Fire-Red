@@ -3121,3 +3121,41 @@ static void AddTreeBonus(struct BerryTree *tree, u8 bonus)
 
     tree->berryYield = min(bonus + tree->berryYield, GetBerryInfo(tree->berry)->maxYield);
 }
+
+// MPFR playtest (Draft 2): Pewter City berry garden. FRLG has no clock, so these trees don't
+// grow over time: they are planted ripe the first time the player enters Pewter, and any
+// picked (or replanted) tree is ripe again when the former hidden items respawn (every
+// 2000 steps, MpfrUpdateItemRespawn).
+static const u8 sMpfrPewterGardenBerries[BERRY_TREE_MPFR_PEWTER_COUNT] =
+{
+    BERRY_ID_ORAN,
+    BERRY_ID_SITRUS,
+    BERRY_ID_CHERI,
+    BERRY_ID_CHESTO,
+    BERRY_ID_PECHA,
+    BERRY_ID_RAWST,
+    BERRY_ID_ASPEAR,
+    BERRY_ID_PERSIM,
+};
+
+void MpfrPewterGardenRegrow(void)
+{
+    for (u32 i = 0; i < BERRY_TREE_MPFR_PEWTER_COUNT; i++)
+    {
+        u8 id = BERRY_TREE_MPFR_PEWTER_FIRST + i;
+        if (GetBerryTypeByBerryTreeId(id) != sMpfrPewterGardenBerries[i] || GetStageByBerryTreeId(id) != BERRY_STAGE_BERRIES)
+        {
+            gSaveBlock1Ptr->berryTrees[id] = gBlankBerryTree;
+            PlantBerryTree(id, sMpfrPewterGardenBerries[i], BERRY_STAGE_BERRIES, FALSE);
+        }
+    }
+}
+
+// special, Pewter City on transition
+void MpfrPewterGardenInit(void)
+{
+    if (VarGet(VAR_MPFR_PEWTER_GARDEN) != 0)
+        return;
+    MpfrPewterGardenRegrow();
+    VarSet(VAR_MPFR_PEWTER_GARDEN, 1);
+}

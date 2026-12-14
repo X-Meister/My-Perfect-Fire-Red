@@ -2916,7 +2916,7 @@ void IncrementDexNavChain(void)
 #define RADAR_PATCHES        4
 #define RADAR_CHARGE_STEPS   50
 #define RADAR_HIDDEN_BASE    10  // % hidden-only Pokemon at chain 0
-#define RADAR_HIDDEN_PER     2   // + % per chain link
+#define RADAR_HIDDEN_PER     4   // + % per chain link (playtest: 38% at chain 7, cap 40% at 8)
 #define RADAR_HIDDEN_MAX     40
 
 struct MpfrRadar
@@ -3229,6 +3229,9 @@ void MpfrRadarFieldUpdate(void)
 
 static void Task_MpfrRadarCloseMessage(u8 taskId)
 {
+    // keep the message up until the player presses A or B (playtest: it vanished at once)
+    if (!JOY_NEW(A_BUTTON | B_BUTTON))
+        return;
     ClearDialogWindowAndFrame(0, TRUE);
     DestroyTask(taskId);
     ScriptUnfreezeObjectEvents();
