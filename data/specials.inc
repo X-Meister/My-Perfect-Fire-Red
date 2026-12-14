@@ -668,3 +668,6 @@ gSpecials::
 	def_special MpfrBlaineDeviceApply
 	def_special ShowVoltorbFlip
 	def_special MpfrPewterGardenInit
+	def_special MpfrPCTutorSelect
+	def_special MpfrPCTutorCanPay
+	def_special MpfrPCTutorPay

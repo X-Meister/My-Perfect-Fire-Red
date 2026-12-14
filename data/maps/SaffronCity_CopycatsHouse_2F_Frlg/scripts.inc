@@ -20,8 +20,7 @@ SaffronCity_CopycatsHouse_2F_EventScript_Doll::
 SaffronCity_CopycatsHouse_2F_EventScript_Copycat::
 	lock
 	faceplayer
-	checkitem ITEM_POKE_DOLL
-	goto_if_eq VAR_RESULT, TRUE, EventScript_MimicTutor
+	@ MPFR playtest (Draft 2): MIMIC is taught by the POKéMON CENTER tutors now
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, SaffronCity_CopycatsHouse_2F_EventScript_MimicPlayerMale
 	call_if_eq VAR_RESULT, FEMALE, SaffronCity_CopycatsHouse_2F_EventScript_MimicPlayerFemale
