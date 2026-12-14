@@ -671,3 +671,4 @@ gSpecials::
 	def_special MpfrPCTutorSelect
 	def_special MpfrPCTutorCanPay
 	def_special MpfrPCTutorPay
+	def_special MpfrSetTremorMagnitude

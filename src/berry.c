@@ -2767,6 +2767,9 @@ void ObjectEventInteractionGetBerryTreeData(void)
         gSpecialVar_0x8004 = BERRY_STAGE_SPARKLING;
     else
         gSpecialVar_0x8004 = GetStageByBerryTreeId(id);
+    // MPFR: picked Pewter garden spots can't be replanted; they regrow on their own
+    if (gSpecialVar_0x8004 == BERRY_STAGE_NO_BERRY && MpfrIsPewterGardenTree(id))
+        gSpecialVar_0x8004 = MPFR_BERRY_STAGE_GARDEN_RESTING;
     gSpecialVar_0x8005 = GetNumStagesWateredByBerryTreeId(id);
     gSpecialVar_0x8006 = GetBerryCountByBerryTreeId(id);
     CopyItemNameHandlePlural(BerryTypeToItemId(berry), gStringVar1, gSpecialVar_0x8006);
@@ -3124,18 +3127,24 @@ static void AddTreeBonus(struct BerryTree *tree, u8 bonus)
 
 // MPFR playtest (Draft 2): Pewter City berry garden. FRLG has no clock, so these trees don't
 // grow over time: they are planted ripe the first time the player enters Pewter, and any
-// picked (or replanted) tree is ripe again when the former hidden items respawn (every
-// 2000 steps, MpfrUpdateItemRespawn).
+// picked tree is ripe again with the same berry on every second item respawn (2 x 2000 steps,
+// MpfrUpdateItemRespawn). Garden spots can't be replanted (BerryTreeScript).
+// VAR_MPFR_PEWTER_GARDEN: 0 not planted, 1 old 8-tree layout, 2/3 current layout (3 = regrow
+// on the next respawn).
 static const u8 sMpfrPewterGardenBerries[BERRY_TREE_MPFR_PEWTER_COUNT] =
 {
-    BERRY_ID_ORAN,
-    BERRY_ID_SITRUS,
     BERRY_ID_CHERI,
     BERRY_ID_CHESTO,
     BERRY_ID_PECHA,
     BERRY_ID_RAWST,
     BERRY_ID_ASPEAR,
     BERRY_ID_PERSIM,
+    BERRY_ID_ORAN,
+    BERRY_ID_SITRUS,
+    BERRY_ID_ORAN,
+    BERRY_ID_ORAN,
+    BERRY_ID_SITRUS,
+    BERRY_ID_ORAN,
 };
 
 void MpfrPewterGardenRegrow(void)
@@ -3151,13 +3160,35 @@ void MpfrPewterGardenRegrow(void)
     }
 }
 
+// called on each item respawn: the garden regrows every second time
+void MpfrPewterGardenOnRespawn(void)
+{
+#ifdef VAR_MPFR_PEWTER_GARDEN // FRLG vars only
+    u16 state = VarGet(VAR_MPFR_PEWTER_GARDEN);
+    if (state == 3)
+    {
+        MpfrPewterGardenRegrow();
+        VarSet(VAR_MPFR_PEWTER_GARDEN, 2);
+    }
+    else if (state == 2)
+    {
+        VarSet(VAR_MPFR_PEWTER_GARDEN, 3);
+    }
+#endif
+}
+
+bool8 MpfrIsPewterGardenTree(u8 id)
+{
+    return id >= BERRY_TREE_MPFR_PEWTER_FIRST && id < BERRY_TREE_MPFR_PEWTER_FIRST + BERRY_TREE_MPFR_PEWTER_COUNT;
+}
+
 // special, Pewter City on transition
 void MpfrPewterGardenInit(void)
 {
 #ifdef VAR_MPFR_PEWTER_GARDEN // FRLG vars only
-    if (VarGet(VAR_MPFR_PEWTER_GARDEN) != 0)
+    if (VarGet(VAR_MPFR_PEWTER_GARDEN) >= 2)
         return;
     MpfrPewterGardenRegrow();
-    VarSet(VAR_MPFR_PEWTER_GARDEN, 1);
+    VarSet(VAR_MPFR_PEWTER_GARDEN, 2);
 #endif
 }

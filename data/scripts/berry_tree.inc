@@ -10,7 +10,17 @@ BerryTreeScript::
 	case BERRY_STAGE_BUDDING, BerryTree_EventScript_CheckBerryStageBudding
 	case BERRY_STAGE_FLOWERING, BerryTree_EventScript_CheckBerryStage4
 	case BERRY_STAGE_BERRIES, BerryTree_EventScript_CheckBerryFullyGrown
+	case MPFR_BERRY_STAGE_GARDEN_RESTING, BerryTree_EventScript_MpfrGardenResting
 	end
+
+BerryTree_EventScript_MpfrGardenResting::
+	msgbox BerryTree_Text_MpfrGardenResting, MSGBOX_SIGN
+	end
+
+BerryTree_Text_MpfrGardenResting:
+	.string "The soil is resting.\p"
+	.string "The same BERRIES should grow back\n"
+	.string "here after a long walk.$"
 
 BerryTree_EventScript_Sparkling::
 	lockall

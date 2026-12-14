@@ -258,5 +258,7 @@ extern const struct Berry gBerries[];
 
 void MpfrPewterGardenRegrow(void);
 void MpfrPewterGardenInit(void);
+void MpfrPewterGardenOnRespawn(void);
+bool8 MpfrIsPewterGardenTree(u8 id);
 
 #endif // GUARD_BERRY_H

@@ -1,32 +1,29 @@
 @ My Perfect Fire Red: story beats from the user's outline (tremors, Paradox notes, beast signals)
 
-@ Tremors escalate through the game: small (Oak's Lab), medium (Mega Ring, Rocket Hideout),
-@ strong (Silph Co.), and the biggest at the Vermilion Paradox scene (MPFR_EventScript_PortQuake).
-MPFR_EventScript_TremorSmall::
-	setvar VAR_0x8004, 0  @ vertical pan
-	setvar VAR_0x8005, 2  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 4  @ shake delay
+@ Tremors escalate through the game like Magnitude 1-10 (playtest session 3):
+@ Oak's Lab 1, each gym leader after their win (Brock 2 ... Blaine 8, Giovanni 9),
+@ first Champion win 9, the Vermilion Paradox scene 10 (MPFR_EventScript_PortQuake).
+@ Story tremors (Mega Ring aide, Rocket Hideout, Silph Co.) match the last gym beaten.
+@ VAR_0x8008 = magnitude, 0 = by badges (badges + 1, max 9).
+MPFR_EventScript_Tremor::
+	special MpfrSetTremorMagnitude
 	special ShakeCamera
 	waitstate
 	return
+
+MPFR_EventScript_TremorSmall::
+	setvar VAR_0x8008, 1
+	goto MPFR_EventScript_Tremor
 
 MPFR_EventScript_TremorMedium::
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 3
-	setvar VAR_0x8006, 14
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
-	return
-
 MPFR_EventScript_TremorStrong::
-	setvar VAR_0x8004, 3
-	setvar VAR_0x8005, 4
-	setvar VAR_0x8006, 18
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
+	setvar VAR_0x8008, 0
+	goto MPFR_EventScript_Tremor
+
+@ After a gym leader's TM speech, first win only: VAR_0x8008 = magnitude, VAR_0x8009 unused
+MPFR_EventScript_GymTremor::
+	closemessage
+	call MPFR_EventScript_Tremor
 	return
 
 @ Shown after catching a Paradox static (text prepared by MpfrPostStaticScene)

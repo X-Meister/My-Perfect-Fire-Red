@@ -47,6 +47,9 @@ Route16_House_Text_ReceivedHM02FromGirl::
 Route16_House_Text_ExplainHM02::
 	.string "HM02 is FLY.\n"
 	.string "It's a wonderfully convenient move.\p"
+	.string "With the THUNDERBADGE, a POKéMON\n"
+	.string "that could learn FLY doesn't even\l"
+	.string "need to know it.\p"
 	.string "Please, put it to good use.$"
 
 Route16_House_Text_DontHaveAnyRoomForThis::

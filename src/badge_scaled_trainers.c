@@ -130,3 +130,33 @@ void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId)
 {
 }
 #endif
+
+// MPFR playtest (session 3): story tremors scaled like Magnitude 1-10.
+// Oak's Lab 1, Brock 2 ... Blaine 8, Giovanni 9, first Champion win 9, Vermilion port 10.
+static const u8 sMpfrTremors[10][4] =
+{   // vertical pan, horizontal pan, shakes, delay
+    {0, 2,  8, 4}, // 1
+    {1, 2, 10, 4}, // 2
+    {1, 3, 12, 3}, // 3
+    {2, 3, 14, 3}, // 4
+    {2, 3, 16, 3}, // 5
+    {2, 4, 18, 3}, // 6
+    {3, 4, 18, 3}, // 7
+    {3, 4, 20, 3}, // 8
+    {4, 4, 22, 3}, // 9
+    {4, 4, 24, 3}, // 10
+};
+
+// special: VAR_0x8008 = magnitude (0 = one more than the badge count, max 9) -> ShakeCamera args
+void MpfrSetTremorMagnitude(void)
+{
+    u32 magnitude = gSpecialVar_0x8008;
+
+    if (magnitude == 0)
+        magnitude = min(CountPlayerBadges() + 1, 9);
+    magnitude = min(max(magnitude, 1), 10);
+    gSpecialVar_0x8004 = sMpfrTremors[magnitude - 1][0];
+    gSpecialVar_0x8005 = sMpfrTremors[magnitude - 1][1];
+    gSpecialVar_0x8006 = sMpfrTremors[magnitude - 1][2];
+    gSpecialVar_0x8007 = sMpfrTremors[magnitude - 1][3];
+}
