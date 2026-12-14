@@ -26,6 +26,9 @@ CeruleanCity_Gym_EventScript_GiveTM03::
 	giveitem_msg CeruleanCity_Gym_Text_ReceivedTM03FromMisty, ITEM_TM03
 	setflag FLAG_GOT_TM03_FROM_MISTY
 	msgbox CeruleanCity_Gym_Text_ExplainTM03
+	setvar VAR_0x8008, 3
+	call MPFR_EventScript_GymTremor
+	msgbox CeruleanCity_Gym_Text_MpfrMistyTremor
 	release
 	end
 
@@ -93,6 +96,9 @@ CeruleanCity_Gym_Text_ExplainCascadeBadge::
 	.string "anytime, even out of battle.\p"
 	.string "You can CUT down small trees to\n"
 	.string "open new pathways.\p"
+	.string "Your POKéMON don't even have to\n"
+	.string "learn it. One in your party that\l"
+	.string "could learn CUT is enough.\p"
 	.string "You can also have my favorite TM.$"
 
 CeruleanCity_Gym_Text_ReceivedTM03FromMisty::
@@ -163,3 +169,9 @@ CeruleanCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+CeruleanCity_Gym_Text_MpfrMistyTremor::
+	.string "MISTY: Huh?! The pool is sloshing\n"
+	.string "over the edges!\p"
+	.string "Another tremor…\n"
+	.string "They keep getting stronger, don't\l"
+	.string "they?$"

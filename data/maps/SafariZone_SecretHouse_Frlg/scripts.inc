@@ -45,6 +45,9 @@ SafariZone_SecretHouse_Text_ExplainSurf::
 	.string "across water using it.\p"
 	.string "And, this HM isn't disposable, so\n"
 	.string "you can use it over and over.\p"
+	.string "With the SOULBADGE, a POKéMON that\n"
+	.string "could learn SURF can ferry you\l"
+	.string "without learning it!\p"
 	.string "You're super lucky for winning this\n"
 	.string "fabulous prize!$"
 

@@ -1095,10 +1095,7 @@ void MpfrUpdateItemRespawn(void)
     {
         for (u32 i = 0; i < ARRAY_COUNT(sMpfrRespawnItemFlags); i++)
             FlagClear(sMpfrRespawnItemFlags[i]);
-#ifdef VAR_MPFR_PEWTER_GARDEN
-        if (VarGet(VAR_MPFR_PEWTER_GARDEN) != 0)
-            MpfrPewterGardenRegrow(); // MPFR playtest: Pewter berry garden regrows too
-#endif
+        MpfrPewterGardenOnRespawn(); // MPFR playtest: Pewter berry garden regrows every second respawn
         steps = 0;
     }
     VarSet(VAR_MPFR_ITEM_RESPAWN_STEPS, steps);

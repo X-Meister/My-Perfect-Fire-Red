@@ -12683,7 +12683,7 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_CLEFFA"
               },
               {
                 "min_level": 10,
@@ -12698,12 +12698,12 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_LUNATONE"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_BONSLY"
               },
               {
                 "min_level": 10,
@@ -12772,7 +12772,7 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_CLEFFA"
               },
               {
                 "min_level": 10,
@@ -12787,12 +12787,12 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_LUNATONE"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_BONSLY"
               },
               {
                 "min_level": 10,
@@ -12861,7 +12861,7 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_CLEFFA"
               },
               {
                 "min_level": 10,
@@ -12876,12 +12876,12 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_LUNATONE"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_BONSLY"
               },
               {
                 "min_level": 10,
@@ -12950,7 +12950,7 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_CLEFFA"
               },
               {
                 "min_level": 10,
@@ -12965,12 +12965,12 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_LUNATONE"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_BONSLY"
               },
               {
                 "min_level": 10,
@@ -13039,7 +13039,7 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_CLEFFA"
               },
               {
                 "min_level": 10,
@@ -13054,12 +13054,12 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_LUNATONE"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_BONSLY"
               },
               {
                 "min_level": 10,
@@ -13128,7 +13128,7 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_CLEFFA"
               },
               {
                 "min_level": 10,
@@ -13143,12 +13143,12 @@
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_LUNATONE"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 10,
                 "max_level": 12,
-                "species": "SPECIES_SOLROCK"
+                "species": "SPECIES_BONSLY"
               },
               {
                 "min_level": 10,
@@ -17655,7 +17655,7 @@
               {
                 "min_level": 14,
                 "max_level": 16,
-                "species": "SPECIES_MAWILE"
+                "species": "SPECIES_SOLROCK"
               },
               {
                 "min_level": 14,
@@ -17668,9 +17668,9 @@
                 "species": "SPECIES_MEDITITE"
               },
               {
-                "min_level": 13,
-                "max_level": 15,
-                "species": "SPECIES_ONIX"
+                "min_level": 14,
+                "max_level": 16,
+                "species": "SPECIES_LUNATONE"
               },
               {
                 "min_level": 15,
@@ -17774,7 +17774,7 @@
               {
                 "min_level": 14,
                 "max_level": 16,
-                "species": "SPECIES_MAWILE"
+                "species": "SPECIES_SOLROCK"
               },
               {
                 "min_level": 14,
@@ -17787,9 +17787,9 @@
                 "species": "SPECIES_MEDITITE"
               },
               {
-                "min_level": 13,
-                "max_level": 15,
-                "species": "SPECIES_ONIX"
+                "min_level": 14,
+                "max_level": 16,
+                "species": "SPECIES_LUNATONE"
               },
               {
                 "min_level": 15,
@@ -17893,7 +17893,7 @@
               {
                 "min_level": 14,
                 "max_level": 16,
-                "species": "SPECIES_MAWILE"
+                "species": "SPECIES_SOLROCK"
               },
               {
                 "min_level": 14,
@@ -17906,9 +17906,9 @@
                 "species": "SPECIES_MEDITITE"
               },
               {
-                "min_level": 13,
-                "max_level": 15,
-                "species": "SPECIES_ONIX"
+                "min_level": 14,
+                "max_level": 16,
+                "species": "SPECIES_LUNATONE"
               },
               {
                 "min_level": 15,
@@ -18012,7 +18012,7 @@
               {
                 "min_level": 14,
                 "max_level": 16,
-                "species": "SPECIES_MAWILE"
+                "species": "SPECIES_SOLROCK"
               },
               {
                 "min_level": 14,
@@ -18025,9 +18025,9 @@
                 "species": "SPECIES_MEDITITE"
               },
               {
-                "min_level": 13,
-                "max_level": 15,
-                "species": "SPECIES_ONIX"
+                "min_level": 14,
+                "max_level": 16,
+                "species": "SPECIES_LUNATONE"
               },
               {
                 "min_level": 15,

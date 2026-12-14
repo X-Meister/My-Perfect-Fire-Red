@@ -29,6 +29,9 @@ PewterCity_Gym_EventScript_GiveTM39::
 	giveitem_msg PewterCity_Gym_Text_ReceivedTM39FromBrock, ITEM_TM39
 	setflag FLAG_GOT_TM39_FROM_BROCK
 	msgbox PewterCity_Gym_Text_ExplainTM39
+	setvar VAR_0x8008, 2
+	call MPFR_EventScript_GymTremor
+	msgbox PewterCity_Gym_Text_MpfrBrockTremor
 	release
 	end
 
@@ -110,10 +113,11 @@ PewterCity_Gym_Text_BrockDefeat::
 	.string "from BROCK!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}\p"
 	.string "{FONT_MALE}Just having the BOULDERBADGE makes\n"
 	.string "your POKéMON more powerful.\p"
-	.string "It also enables the use of the\n"
-	.string "move FLASH outside of battle.\p"
-	.string "Of course, a POKéMON must know the\n"
-	.string "move FLASH to use it.$"
+	.string "It also lets you use FLASH outside\n"
+	.string "of battle to light up dark caves.\p"
+	.string "Your POKéMON don't even have to\n"
+	.string "learn it. One in your party that\l"
+	.string "could learn FLASH is enough.$"
 
 PewterCity_Gym_Text_TakeThisWithYou::
 	.string "Wait!\n"
@@ -128,9 +132,9 @@ PewterCity_Gym_Text_ExplainTM39::
 	.string "technique for POKéMON.\p"
 	.string "Using a TM teaches the move it\n"
 	.string "contains to a POKéMON.\p"
-	.string "A TM is good for only one use.\p"
-	.string "So, when you use one, pick the\n"
-	.string "POKéMON carefully.\p"
+	.string "A TM is never used up, so you can\n"
+	.string "teach it to as many POKéMON as\l"
+	.string "you like.\p"
 	.string "Anyways…\n"
 	.string "TM39 contains ROCK TOMB.\p"
 	.string "It hurls boulders at the foe and\n"
@@ -209,3 +213,9 @@ PewterCity_Gym_EventScript_SkipRunningShoesAide::
 	setflag FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
 	return
 
+PewterCity_Gym_Text_MpfrBrockTremor::
+	.string "BROCK: Whoa!\n"
+	.string "Did the ground just shake?\p"
+	.string "That was no rockslide…\n"
+	.string "Something is stirring deep under\l"
+	.string "the mountains around PEWTER.$"

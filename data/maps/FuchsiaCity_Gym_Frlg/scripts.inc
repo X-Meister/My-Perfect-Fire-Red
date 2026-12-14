@@ -26,6 +26,9 @@ FuchsiaCity_Gym_EventScript_GiveTM06::
 	giveitem_msg FuchsiaCity_Gym_Text_ReceivedTM06FromKoga, ITEM_TM06
 	setflag FLAG_GOT_TM06_FROM_KOGA
 	msgbox FuchsiaCity_Gym_Text_KogaExplainTM06
+	setvar VAR_0x8008, 6
+	call MPFR_EventScript_GymTremor
+	msgbox FuchsiaCity_Gym_Text_MpfrKogaTremor
 	release
 	end
 
@@ -122,6 +125,9 @@ FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
 	.string "the DEFENSE of your POKéMON rises.\p"
 	.string "It also lets you SURF outside of\n"
 	.string "battle.\p"
+	.string "Your POKéMON don't even have to\n"
+	.string "learn it. One in your party that\l"
+	.string "could learn SURF is enough.\p"
 	.string "Ah!\n"
 	.string "Take this, too!$"
 
@@ -247,3 +253,8 @@ FuchsiaCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+FuchsiaCity_Gym_Text_MpfrKogaTremor::
+	.string "KOGA: Hmph!\n"
+	.string "That was no ninja trick.\p"
+	.string "The earth itself grows restless.\n"
+	.string "Stay alert, child.$"

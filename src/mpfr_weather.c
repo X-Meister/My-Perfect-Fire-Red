@@ -1,5 +1,5 @@
 // My Perfect Fire Red D77/D78: Paradox weather event.
-// Starts at the first Hall of Fame (FLAG_SYS_GAME_CLEAR) and ends for good once both
+// Starts with the Boulder Badge (playtest session 3; was the first Hall of Fame) and ends for good once both
 // Paradox Donphans (Great Tusk and Iron Treads) are done (defeated or caught).
 // While it runs, four zones get rotating weather, rerolled region-wide every
 // MPFR_WEATHER_STEPS steps, and weather-only Pokemon take 20% of their wild table.
@@ -83,7 +83,8 @@ static s32 GetZoneForMap(u8 mapGroup, u8 mapNum)
 
 bool32 MpfrParadoxWeatherActive(void)
 {
-    if (!FlagGet(FLAG_SYS_GAME_CLEAR) || FlagGet(FLAG_MPFR_PARADOX_WEATHER_OVER))
+    // MPFR playtest (session 3): starts once the Boulder Badge is won (was the Hall of Fame)
+    if (!FlagGet(FLAG_BADGE01_GET) || FlagGet(FLAG_MPFR_PARADOX_WEATHER_OVER))
         return FALSE;
     // knocked-out statics come back at the Hall of Fame, so remember the end with its own flag
     if (IsStaticDoneBySpecies(SPECIES_GREAT_TUSK) && IsStaticDoneBySpecies(SPECIES_IRON_TREADS))

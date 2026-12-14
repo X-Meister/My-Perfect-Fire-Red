@@ -73,6 +73,9 @@ CinnabarIsland_Gym_EventScript_GiveTM38::
 	giveitem_msg CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine, ITEM_TM38
 	setflag FLAG_GOT_TM38_FROM_BLAINE
 	msgbox CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove
+	setvar VAR_0x8008, 8
+	call MPFR_EventScript_GymTremor
+	msgbox CinnabarIsland_Gym_Text_MpfrBlaineTremor
 	goto_if_unset FLAG_MPFR_BLAINE_DEVICE_USED, MPFR_EventScript_BlaineDevice
 	release
 	end
@@ -903,3 +906,8 @@ CinnabarIsland_Gym_Text_SorryBadCall::
 	.string "Sorry!\n"
 	.string "Bad call!$"
 
+CinnabarIsland_Gym_Text_MpfrBlaineTremor::
+	.string "BLAINE: Hah! Was that the volcano?\p"
+	.string "No… That quake came from somewhere\n"
+	.string "far deeper.\p"
+	.string "Even I can't read this one!$"

@@ -47,6 +47,9 @@ ViridianCity_Gym_EventScript_GiveTM26::
 	giveitem_msg ViridianCity_Gym_Text_ReceivedTM26FromGiovanni, ITEM_TM26
 	setflag FLAG_GOT_TM26_FROM_GIOVANNI
 	msgbox ViridianCity_Gym_Text_ExplainTM26
+	setvar VAR_0x8008, 9
+	call MPFR_EventScript_GymTremor
+	msgbox ViridianCity_Gym_Text_MpfrGiovanniTremor
 	release
 	end
 
@@ -304,3 +307,9 @@ ViridianCity_Gym_Text_GymStatuePlayerWon::
 ViridianCity_Gym_Text_JasonNotEnoughMons::
 	.string "My duet needs a partner.\n"
 	.string "Bring at least two POKéMON!$"
+
+ViridianCity_Gym_Text_MpfrGiovanniTremor::
+	.string "GIOVANNI: …That tremor.\p"
+	.string "So the reports were true.\n"
+	.string "Something is tearing at the world\l"
+	.string "itself.$"

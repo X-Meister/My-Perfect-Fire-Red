@@ -5856,6 +5856,19 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
         return FALSE;
     }
 
+    // MPFR playtest: at the faster walk/run speeds the player can finish a whole step while the
+    // follower is still busy (coming out of its ball, a jump), which left it two tiles back for
+    // good. Snap it to the tile next to its target so it always ends one tile behind (Yellow Legacy).
+    if (abs(x - targetX) + abs(y - targetY) > 1)
+    {
+        direction = GetDirectionToFace(targetX, targetY, x, y);
+        x = targetX;
+        y = targetY;
+        MoveCoords(direction, &x, &y);
+        MoveObjectEventToMapCoords(objectEvent, x, y);
+        ClearObjectEventMovement(objectEvent, sprite);
+    }
+
     // Follow player
     direction = GetDirectionToFace(x, y, targetX, targetY);
     // During a script, if player sidesteps or backsteps,
@@ -5893,6 +5906,11 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
     {
         // MPFR: keep up with the faster running speed
         objectEvent->movementActionId = GetRideWaterCurrentMovementAction(direction);
+    }
+    else if (gSprites[gPlayerAvatar.spriteId].data[4] >= MOVE_SPEED_FASTER)
+    {
+        // MPFR playtest: keep up with the bike (Mach Bike top speed)
+        objectEvent->movementActionId = GetWalkFasterMovementAction(direction);
     }
     else
     {

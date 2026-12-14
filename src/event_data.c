@@ -160,8 +160,18 @@ bool32 CanResetRTC(void)
         return FALSE;
 }
 
+// MPFR: vars that FRLG builds define as 0 (VAR_CABLE_CLUB_STATE and other
+// Emerald-only vars) point at a scratch var that always reads 0. Returning NULL
+// for them let the compiler turn script reads into a trap (Pokemon Center 2F hang).
+static u16 sMpfrZeroVar;
+
 u16 *GetVarPointer(u16 id)
 {
+    if (id == 0)
+    {
+        sMpfrZeroVar = 0;
+        return &sMpfrZeroVar;
+    }
     if (id < VARS_START)
         return NULL;
     else if (id < SPECIAL_VARS_START)

@@ -151,7 +151,20 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_ORAN",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_1",
+      "script": "BerryTreeScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
+      "x": 29,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_2",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -164,7 +177,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_SITRUS",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_3",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -177,7 +190,20 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_CHERI",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_4",
+      "script": "BerryTreeScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
+      "x": 33,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_5",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -190,7 +216,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_CHESTO",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_6",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -203,7 +229,20 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_PECHA",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_7",
+      "script": "BerryTreeScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
+      "x": 29,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_8",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -216,7 +255,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_RAWST",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_9",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -229,7 +268,20 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_ASPEAR",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_10",
+      "script": "BerryTreeScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
+      "x": 33,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_11",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -242,7 +294,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_PERSIM",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MPFR_PEWTER_12",
       "script": "BerryTreeScript",
       "flag": "0"
     }

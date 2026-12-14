@@ -107,6 +107,9 @@ FuchsiaCity_WardensHouse_Text_ExplainStrength::
 	.string "STRENGTH.\p"
 	.string "It lets POKéMON move boulders when\n"
 	.string "you're outside of battle.\p"
+	.string "With the RAINBOWBADGE, a POKéMON\n"
+	.string "that could learn it doesn't even\l"
+	.string "need to know the move.\p"
 	.string "Oh yes, did you find the SECRET\n"
 	.string "HOUSE in the SAFARI ZONE?$"
 

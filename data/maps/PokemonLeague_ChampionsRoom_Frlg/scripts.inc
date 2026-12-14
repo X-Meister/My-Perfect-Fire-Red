@@ -74,6 +74,7 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	setflag FLAG_DEFEATED_CHAMP
 	setflag FLAG_TEMP_4
 	msgbox PokemonLeague_ChampionsRoom_Text_PostBattle
+	call_if_unset FLAG_SYS_GAME_CLEAR, PokemonLeague_ChampionsRoom_EventScript_MpfrTremor
 	playbgm MUS_RG_SLOW_PALLET, 0
 	addobject LOCALID_CHAMPIONS_ROOM_PROF_OAK
 	msgbox PokemonLeague_ChampionsRoom_Text_OakPlayer
@@ -494,3 +495,16 @@ MPFR_Text_OakMansionInvite::
 	.string "meet me at the POKéMON MANSION on\l"
 	.string "CINNABAR ISLAND. Go to the bottom\l"
 	.string "floor, the old lab.$"
+
+@ MPFR playtest (session 3): first Champion win, magnitude 9
+PokemonLeague_ChampionsRoom_EventScript_MpfrTremor::
+	setvar VAR_0x8008, 9
+	call MPFR_EventScript_GymTremor
+	msgbox PokemonLeague_ChampionsRoom_Text_MpfrTremor
+	return
+
+PokemonLeague_ChampionsRoom_Text_MpfrTremor::
+	.string "{RIVAL}: Wh-whoa!\n"
+	.string "Even the LEAGUE is shaking!\p"
+	.string "What in the world is going on out\n"
+	.string "there?$"

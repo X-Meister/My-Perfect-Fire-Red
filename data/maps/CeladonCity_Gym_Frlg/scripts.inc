@@ -27,6 +27,9 @@ CeladonCity_Gym_EventScript_GiveTM19::
 	giveitem_msg CeladonCity_Gym_Text_ReceivedTM19FromErika, ITEM_TM19
 	setflag FLAG_GOT_TM19_FROM_ERIKA
 	msgbox CeladonCity_Gym_Text_ExplainTM19
+	setvar VAR_0x8008, 5
+	call MPFR_EventScript_GymTremor
+	msgbox CeladonCity_Gym_Text_MpfrErikaTremor
 	release
 	end
 
@@ -118,6 +121,9 @@ CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis::
 	.string "POKéMON up to Lv. 50 obey.\p"
 	.string "It also allows POKéMON to use\n"
 	.string "STRENGTH in and out of battle.\p"
+	.string "Your POKéMON don't even have to\n"
+	.string "learn it. One in your party that\l"
+	.string "could learn STRENGTH is enough.\p"
 	.string "Please also take this with you.$"
 
 CeladonCity_Gym_Text_ReceivedTM19FromErika::
@@ -236,3 +242,8 @@ CeladonCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+CeladonCity_Gym_Text_MpfrErikaTremor::
+	.string "ERIKA: Oh my…\n"
+	.string "The flowers are all trembling.\p"
+	.string "The ground has never quaked like\n"
+	.string "this in CELADON before…$"

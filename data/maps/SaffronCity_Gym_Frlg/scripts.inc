@@ -27,6 +27,9 @@ SaffronCity_Gym_EventScript_GiveTM04::
 	giveitem_msg SaffronCity_Gym_Text_ReceivedTM04FromSabrina, ITEM_TM04
 	setflag FLAG_GOT_TM04_FROM_SABRINA
 	msgbox SaffronCity_Gym_Text_SabrinaPostBattle
+	setvar VAR_0x8008, 7
+	call MPFR_EventScript_GymTremor
+	msgbox SaffronCity_Gym_Text_MpfrSabrinaTremor
 	release
 	end
 
@@ -257,3 +260,9 @@ SaffronCity_Gym_Text_GymStatuePlayerWon::
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
 
+SaffronCity_Gym_Text_MpfrSabrinaTremor::
+	.string "SABRINA: …I sensed that before it\n"
+	.string "happened.\p"
+	.string "Something is pushing at the edges\n"
+	.string "of our world.\p"
+	.string "And it is getting closer.$"

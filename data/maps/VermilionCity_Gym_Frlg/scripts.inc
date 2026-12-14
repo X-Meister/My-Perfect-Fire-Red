@@ -231,6 +231,9 @@ VermilionCity_Gym_EventScript_GiveTM34::
 	giveitem_msg VermilionCity_Gym_Text_ReceivedTM34FromLtSurge, ITEM_TM34
 	setflag FLAG_GOT_TM34_FROM_SURGE
 	msgbox VermilionCity_Gym_Text_ExplainTM34
+	setvar VAR_0x8008, 4
+	call MPFR_EventScript_GymTremor
+	msgbox VermilionCity_Gym_Text_MpfrSurgeTremor
 	release
 	end
 
@@ -309,6 +312,9 @@ VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis::
 	.string "POKéMON's SPEED!\p"
 	.string "It also lets your POKéMON FLY\n"
 	.string "lightning-quick anytime, kid!\p"
+	.string "Your POKéMON don't even have to\n"
+	.string "learn it. One that could learn FLY\l"
+	.string "is enough!\p"
 	.string "You're special, kid!\n"
 	.string "Take this!$"
 
@@ -425,3 +431,9 @@ VermilionCity_Gym_Text_OnlyTrashLocksWereReset::
 VermilionCity_Gym_Text_TuckerNotEnoughMons::
 	.string "My POKéMON fight as a squad.\n"
 	.string "Come back with at least two!$"
+
+VermilionCity_Gym_Text_MpfrSurgeTremor::
+	.string "LT. SURGE: Whoa! That shook the\n"
+	.string "whole GYM, kid!\p"
+	.string "That's no thunder…\n"
+	.string "Something big is rumbling out there!$"

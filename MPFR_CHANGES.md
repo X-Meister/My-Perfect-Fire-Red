@@ -66,7 +66,7 @@ Last updated: 2026-12-13 (patch build-2026-12-13d: Draft 1 batches 1-3).
 
 ## Paradox weather (D77, D78)
 
-- From the first Hall of Fame until both Paradox Donphans (Great Tusk, Iron Treads) are defeated or caught. Then it ends for good.
+- From the Boulder Badge (playtest session 3; was the first Hall of Fame) until both Paradox Donphans (Great Tusk, Iron Treads) are defeated or caught. Then it ends for good.
 - Rotating weather, rerolled region-wide every 500 steps: Route 10 thunder 50 / rain 25 / clear 25; Routes 12-13 rain 50 / downpour 20 / clear 30; Route 20 downpour 40 / rain 30 / clear 30; Route 3 snow 50 / clear 50.
 - While the weather is up, weather-only Pokemon take 20% of the table: Route 3 Snorunt / Alolan Sandshrew / Swinub; Route 10 (thunder) Electrike / Mareep; Routes 12-13 Lotad / Wingull; Route 20 (downpour, surfing) Mantine / Pelipper.
 - Permanent weather: harsh sun on Kindle Road, Mt. Ember outside, Cinnabar; snow on Four Island; sandstorm on Route 23 and Sevault Canyon + Entrance. Overworld weather carries into battle.
@@ -104,6 +104,16 @@ Last updated: 2026-12-13 (patch build-2026-12-13d: Draft 1 batches 1-3).
 - Safari Zone (D39, D44): no step limit, only Safari Balls; bait keeps the Pokemon from fleeing for a few turns, rocks raise the catch rate (and stop fleeing while it is still eating), rare Pokemon (catch rate 45 or lower) flee more. `src/battle_safari.c`, `src/safari_zone.c`.
 - Viridian Forest north gate youngster talks about shaking grass (D57).
 - Snubbull/Granbull learn Fire/Ice/Thunder Fang by level (D63).
+
+## Draft 2 playtest, session 3 (Dec 14)
+
+- Pokemon Center 2F hang fixed: vars FRLG defines as 0 (e.g. VAR_CABLE_CLUB_STATE) now read as 0 instead of trapping (`src/event_data.c`).
+- Center move tutor stands beside the nurse behind the counter, Emerald Pokemon Breeder sprite (`OBJ_EVENT_GFX_WOMAN_2`).
+- Pewter garden: two rows of 6 berry trees on Emerald soft soil (new tiles in the Pewter tileset, palette 7), flower rows between; picked spots can't be replanted and regrow the same berry every 4000 steps. 12 trees because 16 goes over the 16 on-screen object limit.
+- Follower stays one tile behind at the faster walk/run/bike speeds (`FollowablePlayerMovement_Step`).
+- TM text: TMs are reusable; badge HM text says a Pokemon only has to be able to learn the move.
+- Tremors scale like Magnitude: Oak's Lab 1, each gym leader after their TM speech (Brock 2 ... Giovanni 9, own line), first Champion win 9, Vermilion port 10; story tremors use badges + 1 (`MpfrSetTremorMagnitude`).
+- Lunatone/Solrock moved from Mt. Moon to Rock Tunnel (Lv14-16, replacing a Mawile and an Onix slot); Mt. Moon slots went to Cleffa, Aron, Bonsly; Super Nerd Jovan now uses Clefairy + Aron (Jesus picked).
 
 ## Fixes
 

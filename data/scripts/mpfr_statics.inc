@@ -455,12 +455,8 @@ MPFR_EventScript_PortParadoxScene::
 	end
 
 MPFR_EventScript_PortQuake:
-	setvar VAR_0x8004, 4  @ vertical pan
-	setvar VAR_0x8005, 4  @ horizontal pan
-	setvar VAR_0x8006, 24 @ num shakes
-	setvar VAR_0x8007, 3  @ shake delay
-	special ShakeCamera
-	waitstate
+	setvar VAR_0x8008, 10 @ magnitude 10, the biggest
+	call MPFR_EventScript_Tremor
 	return
 
 MPFR_Text_PortQuake1:
