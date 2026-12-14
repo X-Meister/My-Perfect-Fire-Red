@@ -7132,6 +7132,14 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
                 RecordAbilityBattle(battlerDef, ABILITY_THICK_FAT);
         }
         break;
+    case ABILITY_MAGMA_ARMOR: // MPFR: Emerald Legacy, Water attacks deal 1/8 (Magcargo-only ability)
+        if (moveType == TYPE_WATER)
+        {
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.125));
+            if (ctx->updateFlags)
+                RecordAbilityBattle(battlerDef, ABILITY_MAGMA_ARMOR);
+        }
+        break;
     case ABILITY_PURIFYING_SALT:
         if (moveType == TYPE_GHOST)
         {

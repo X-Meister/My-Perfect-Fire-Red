@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-14 (patch build-2026-12-14i: level-up moveset review + Gen 9 TM list).
+Last updated: 2026-12-14 (patch build-2026-12-14j: base stats pass + Ledian rework, on top of the moveset review).
 
 ## Base rules and mechanics
 
@@ -122,6 +122,13 @@ Last updated: 2026-12-14 (patch build-2026-12-14i: level-up moveset review + Gen
 - TM list: still 100 TMs in the same places; 17 swaps: TM01 Giga Impact, TM03 Roar (Misty), TM07 Body Press, TM46 Foul Play, TM48 Power Gem, TM52 Haze, TM54 Poltergeist, TM55 Yawn, TM56 Trailblaze, TM57 Snarl, TM60 Roost, TM61 Bug Buzz, TM62 Defog, TM73 Flare Blitz, TM74 Charm, TM75 Avalanche, TM92 Moonblast (`include/constants/tms_hms.h`, `src/data/items.h`). Compatibility comes from `all_learnables.json` (every game, every method).
 - The 17 removed TM moves are now Move Reminder (tutor) moves for every Pokemon that could learn them (`extraTutors` in `src/data/pokemon/special_movesets.json`).
 - Evolutions: Hisuian Voltorb Lv30 (was Leaf Stone); Magby, Elekid and Smoochum by friendship (were Lv30); Slugma Lv27 (was 38).
+
+## Base stats pass (Dec 14 review)
+
+- New base stats for 110 species entries from Jesus's 28 review sets (birds, early bugs, starters and grass, Electric/Fire/Dark/Poison, fighters/psychics/fairies/normals, Water/Rock/Ground/Ghost, Flareon). Regional forms change where the review says "both forms" (Geodude line, Marowak) or lists them (Raticate, Ninetales, Meowth, Persian, Dugtrio, Sandslash); all four Castform forms change. Values are plain numbers in `src/data/pokemon/species_info/gen_*_families.h`.
+- Megas stay exactly 100 above their base forms (Pidgeot, Beedrill, Meganium, Manectric, Absol, Absol Z, Sharpedo, Mawile, Sableye, Banette).
+- Abilities: Magma Armor also cuts Water damage to 1/8 (Emerald Legacy) and is Magcargo-only; Slugma = Flame Body / Flame Body / Weak Armor; Camerupt = Flame Body / Solid Rock / Anger Point; Tropius = Chlorophyll / Thick Fat / Harvest (`src/battle_util.c`, `src/data/abilities.h`).
+- Ledian is a physical puncher: Iron Fist / Iron Fist / Early Bird (hidden). Ledian and Ledyba: Comet Punch for Swift, Lunge for Struggle Bug, Ice/Thunder/Fire Punch for Bug Buzz, Dual Wingbeat for Air Slash, Leech Life added; Ledian learns Power-Up Punch on evolving. Replaced moves stay as Lv1 Move Reminder entries.
 
 ## Fixes
 
