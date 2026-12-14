@@ -62,6 +62,7 @@ Last updated: 2026-12-13 (patch build-2026-12-13d: Draft 1 batches 1-3).
 - Jessie & James arc: double battles at Mt. Moon B2F (Meowth stands with them, D69), Rocket Hideout, Pokemon Tower, Silph Co.; postgame Viridian Gym side story and rematch. `data/scripts/mpfr_jessie_james.inc`, `src/mpfr_jj_gym.c`.
 - Weather trio quest, mythical events, 24 postgame statics (legendaries + Paradoxes, 3 perfect IVs), roaming Johto dogs and Latis, postgame starters in Pattern Bush / Sevault Canyon Entrance / Water Path.
 - Professor superbosses (Oak, Elm, Birch) after a Champion rematch; Professor Rowan final boss in Cerulean Cave.
+- Sinnoh sprites (Dec 14): Cynthia's and Rowan's overworld sprites are FireRed-size (16x32) Sinnoh sprites from LiderMorti00/Sinnoh-pokeemerald-expansion; Cynthia's battle sprite is her Diamond/Pearl sprite from sinnoh-remakes/pokeemerald-platinum. Rowan's battle sprite is still the DP intro placeholder.
 
 ## Paradox weather (D77, D78)
 
@@ -115,3 +116,4 @@ Last updated: 2026-12-13 (patch build-2026-12-13d: Draft 1 batches 1-3).
 - D73 title screen art (waits on artwork); ROM title is PARADOXKANTO (D72).
 - D76 (Draft 2): hidden-ability-by-chance rework.
 - Routes 16-18 grass drop choice is still open.
+- Professor Rowan battle sprite: Jesus is making a custom one (current `prof_rowan_mpfr.png` is a placeholder).
