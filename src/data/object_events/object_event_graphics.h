@@ -387,7 +387,7 @@ const u16 gObjectEventPal_Lugia[] = INCGFX_U16("graphics/object_events/palettes/
 
 const u16 gObjectEventPaletteLight[] = INCGFX_U16("graphics/object_events/palettes/light.pal", ".gbapal");
 const u16 gObjectEventPaletteLight2[] = INCGFX_U16("graphics/object_events/palettes/light2.pal", ".gbapal");
-const u16 gObjectEventPic_MpfrRowan[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_rowan.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_MpfrRowan[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_rowan.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_MpfrRowan[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_rowan.png", ".gbapal");
 const u16 gObjectEventPic_MpfrBirch[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_birch.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_MpfrBirch[] = INCGFX_U16("graphics/object_events/pics/people/mpfr_birch.png", ".gbapal");
