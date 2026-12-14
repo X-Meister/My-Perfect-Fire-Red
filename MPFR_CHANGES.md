@@ -113,7 +113,7 @@ Last updated: 2026-12-13 (patch build-2026-12-13d: Draft 1 batches 1-3).
 - Follower stays one tile behind at the faster walk/run/bike speeds (`FollowablePlayerMovement_Step`).
 - TM text: TMs are reusable; badge HM text says a Pokemon only has to be able to learn the move.
 - Tremors scale like Magnitude: Oak's Lab 1, each gym leader after their TM speech (Brock 2 ... Giovanni 9, own line), first Champion win 9, Vermilion port 10; story tremors use badges + 1 (`MpfrSetTremorMagnitude`).
-- Lunatone/Solrock moved from Mt. Moon to Rock Tunnel (Lv14-16, replacing a Mawile and an Onix slot); Mt. Moon slots went to Cleffa, Aron, Bonsly.
+- Lunatone/Solrock moved from Mt. Moon to Rock Tunnel (Lv14-16, replacing a Mawile and an Onix slot); Mt. Moon slots went to Cleffa, Aron, Bonsly; Super Nerd Jovan now uses Clefairy + Aron (Jesus picked).
 
 ## Fixes
 

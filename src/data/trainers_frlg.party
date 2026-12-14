@@ -2226,23 +2226,23 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Lunatone
-Ability: Levitate
+Clefairy
+Ability: Cute Charm
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Confusion
-- Rock Throw
-- Hypnosis
-- Rock Polish
+- Disarming Voice
+- Sing
+- Encore
+- Pound
 
-Solrock
-Ability: Levitate
+Aron
+Ability: Sturdy
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Confusion
-- Rock Throw
+- Metal Claw
+- Rock Tomb
 - Harden
-- Rock Polish
+- Roar
 
 === TRAINER_SUPER_NERD_MIGUEL ===
 Name: MIGUEL
