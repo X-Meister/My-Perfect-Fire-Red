@@ -13438,7 +13438,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sVoltorbHisuiLevelUpLearnset,
         .teachableLearnset = sVoltorbHisuiTeachableLearnset,
         .formSpeciesIdTable = sVoltorbFormSpeciesIdTable,
-        .evolutions = EVOLUTION({EVO_ITEM, ITEM_LEAF_STONE, SPECIES_ELECTRODE_HISUI}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ELECTRODE_HISUI}), // My Perfect Fire Red: Lv30 like Kanto Voltorb (was Leaf Stone)
     },
 
     [SPECIES_ELECTRODE_HISUI] =
@@ -16832,7 +16832,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sJynxLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
         .teachableLearnset = sJynxTeachableLearnset,
         .eggMoveLearnset = sSmoochumEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_JYNX}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_JYNX, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}), // My Perfect Fire Red: friendship (was Lv30)
     },
 #endif //P_GEN_2_CROSS_EVOS
 
@@ -16980,7 +16980,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sElectabuzzLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
         .teachableLearnset = sElectabuzzTeachableLearnset,
         .eggMoveLearnset = sElekidEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ELECTABUZZ}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_ELECTABUZZ, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}), // My Perfect Fire Red: friendship (was Lv30)
     },
 #endif //P_GEN_2_CROSS_EVOS
 
@@ -17207,7 +17207,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sMagmarLevelUpLearnset, // My Perfect Fire Red: baby uses its evolution's learnset
         .teachableLearnset = sMagmarTeachableLearnset,
         .eggMoveLearnset = sMagbyEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_MAGMAR}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_MAGMAR, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}), // My Perfect Fire Red: friendship (was Lv30)
     },
 #endif //P_GEN_2_CROSS_EVOS
 

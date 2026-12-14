@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-13 (patch build-2026-12-13d: Draft 1 batches 1-3).
+Last updated: 2026-12-14 (patch build-2026-12-14i: level-up moveset review + Gen 9 TM list).
 
 ## Base rules and mechanics
 
@@ -114,6 +114,14 @@ Last updated: 2026-12-13 (patch build-2026-12-13d: Draft 1 batches 1-3).
 - TM text: TMs are reusable; badge HM text says a Pokemon only has to be able to learn the move.
 - Tremors scale like Magnitude: Oak's Lab 1, each gym leader after their TM speech (Brock 2 ... Giovanni 9, own line), first Champion win 9, Vermilion port 10; story tremors use badges + 1 (`MpfrSetTremorMagnitude`).
 - Lunatone/Solrock moved from Mt. Moon to Rock Tunnel (Lv14-16, replacing a Mawile and an Onix slot); Mt. Moon slots went to Cleffa, Aron, Bonsly; Super Nerd Jovan now uses Clefairy + Aron (Jesus picked).
+
+## Level-up movesets and TM list (Dec 14 review)
+
+- Level-up learnsets changed for 341 learnsets from Jesus's 29 review Docs (evolved forms mostly use the first stage's levels; big moves pulled before the Elite Four; signature moves on evolving). Op lists and script in `tools/mpfr_learnset_review/`.
+- Moves taken off level-up (doubles-only moves and anything else removed) are kept as Lv1 entries, so the Move Reminder still teaches them. Snubbull/Granbull lose Growl completely.
+- TM list: still 100 TMs in the same places; 17 swaps: TM01 Giga Impact, TM03 Roar (Misty), TM07 Body Press, TM46 Foul Play, TM48 Power Gem, TM52 Haze, TM54 Poltergeist, TM55 Yawn, TM56 Trailblaze, TM57 Snarl, TM60 Roost, TM61 Bug Buzz, TM62 Defog, TM73 Flare Blitz, TM74 Charm, TM75 Avalanche, TM92 Moonblast (`include/constants/tms_hms.h`, `src/data/items.h`). Compatibility comes from `all_learnables.json` (every game, every method).
+- The 17 removed TM moves are now Move Reminder (tutor) moves for every Pokemon that could learn them (`extraTutors` in `src/data/pokemon/special_movesets.json`).
+- Evolutions: Hisuian Voltorb Lv30 (was Leaf Stone); Magby, Elekid and Smoochum by friendship (were Lv30); Slugma Lv27 (was 38).
 
 ## Fixes
 
