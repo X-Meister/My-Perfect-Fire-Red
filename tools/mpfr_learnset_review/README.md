@@ -8,3 +8,5 @@ One op file per review Doc. Each line: `Species: MOVE LEVEL, ...` where the spec
 - `MOVE D` deletes the move entirely.
 
 Run once from the repo root on the pre-review learnsets: `python3 tools/mpfr_learnset_review/apply_ops.py src/data/pokemon/level_up_learnsets/gen_9.h`. It is not idempotent for `+` ops.
+
+After the ops, the Ledyba/Ledian punch rework (Dec 14 base stats pass) was edited by hand in `gen_9.h`; re-running the ops from scratch would not include it.
