@@ -96,9 +96,15 @@ void m4aSoundInit(void)
     }
 }
 
+// MPFR: TRUE from a cry's MPlayStart until the next sound frame (VBlank) has picked it up.
+// Double-speed battles can check a cry twice before that VBlank; without this, the check
+// saw "not playing", cleared the cry song data, and the sound engine then looped forever.
+static volatile bool8 sMpfrCryStartPending;
+
 void m4aSoundMain(void)
 {
     SoundMain();
+    sMpfrCryStartPending = FALSE;
 }
 
 void m4aSongNumStart(u16 n)
@@ -1569,6 +1575,7 @@ start_song:
     mplayInfo->ident = ID_NUMBER;
 
     MPlayStart(mplayInfo, (struct SongHeader *)(&gPokemonCrySongs[i]));
+    sMpfrCryStartPending = TRUE;
 
     return mplayInfo;
 }
@@ -1611,6 +1618,8 @@ bool32 IsPokemonCryPlaying(struct MusicPlayerInfo *mplayInfo)
 {
     struct MusicPlayerTrack *track = mplayInfo->tracks;
 
+    if (sMpfrCryStartPending)
+        return TRUE;
     if (track->chan && track->chan->track == track)
         return TRUE;
     else
