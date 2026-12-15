@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-15 (patch build-2026-12-15a: Draft 4 final wild encounter plan, on top of the base stats pass).
+Last updated: 2026-12-15 (patch build-2026-12-15b: Draft 4 final wild plan + trainer pass, on top of the base stats pass).
 
 ## Base rules and mechanics
 
@@ -115,6 +115,15 @@ Jesus's map-by-map review of Dec 15, applied with `tools/mpfr_wild_draft4/` (`sp
 - Poke Radar: every list redone, 3 per map (2 early finds with a useful hidden ability + 1 strong Pokemon). Water-only maps now have 3. Safari Center and Route 21 lists are now land lists.
 - Shares that do not fit the 12 fixed grass slots: Route 4 (Ekans 20, Sandshrew 20, Cacnea 4, Phanpy 1), Route 25 (Azurill 20, Chingling 5), Route 5 (Happiny 20, Zigzagoon 9, Growlithe 1), Route 6 (Electrike 20, Houndour 9, Vulpix 1), Route 11 (Farfetch'd 20, Pineco 5).
 - Levels: the plan's band per table; evolved Pokemon start at their evolution level (or the upper half of the band for item/friendship evolutions).
+
+## Trainer pass (Dec 15)
+
+Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/trainers_frlg.party`, listed in `tools/mpfr_trainer_pass/ops.py` (`apply_ops.py` is the one-shot script; do not rerun).
+
+- Rules: trainers use Pokemon from their area or any earlier route; water trainers may use Pokemon from the water of passed areas; Rocket grunts keep the Rocket pool; any learnable move is fine (level-up, TM, egg, tutor).
+- Sections 1-7: species swaps where the old Pokemon is no longer catchable by then (Nidorans, Machop, Voltorb, Dodrio, Xatu and others), with new lesson moves. Cocoons stay only on Greg and James (Route 3).
+- Feint Attack (not learnable) replaced on 16 Pokemon; Assist replaced on Susie's Delcatty.
+- Move fixes: Lt. Surge (Electro Ball), Erika (Weather Ball), Blaine (Wild Charge), Giovanni in the Hideout (Crunch), rival at Pokemon Tower (Sucker Punch; Lairon Lv22 is now Aron on all three Kanto teams).
 
 ## Draft 2 playtest, session 3 (Dec 14)
 

@@ -22,16 +22,16 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Tail Whip
 - Sand Attack
-- Headbutt
+- Covet
 
-Nidoran-M
-Ability: Poison Point
+Ekans
+Ability: Intimidate
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Peck
-- Poison Sting
-- Focus Energy
+- Wrap
 - Leer
+- Poison Sting
+- Bite
 
 Sandshrew
 Ability: Sand Veil
@@ -85,20 +85,20 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Astonish
 - Absorb
 - Supersonic
-- Bite
+- Mean Look
 
 Zigzagoon
 Ability: Pickup
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
-- Headbutt
+- Covet
 - Tail Whip
 - Sand Attack
 
 Sentret
 Ability: Run Away
-Level: 12
+Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
 - Quick Attack
@@ -163,7 +163,7 @@ Spearow
 Ability: Keen Eye
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Feint Attack
+- Assurance
 - Fury Attack
 - Peck
 - Leer
@@ -173,7 +173,7 @@ Ability: Frisk
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
-- Tackle
+- Scratch
 - Defense Curl
 - Focus Energy
 
@@ -186,14 +186,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Psyduck
-Ability: Damp
+Chingling
+Ability: Levitate
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Water Pulse
-- Psybeam
 - Yawn
-- Scratch
+- Disable
+- Confusion
+- Astonish
 
 Slowpoke
 Ability: Own Tempo
@@ -247,16 +247,16 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Fury Attack
 - Aerial Ace
 - Leer
-- Feint Attack
+- Assurance
 
-Nidorino
-Ability: Rivalry
+Zangoose
+Ability: Immunity
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Horn Attack
-- Double Kick
-- Poison Sting
-- Defense Curl
+- Slash
+- Hone Claws
+- Quick Attack
+- Fury Cutter
 
 === TRAINER_YOUNGSTER_EDDIE ===
 Name: EDDIE
@@ -294,23 +294,23 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Nidorino
+Raticate-Alola
 Ability: Hustle
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Horn Attack
-- Double Kick
-- Poison Sting
-- Defense Curl
+- Assurance
+- Hyper Fang
+- Pursuit
+- Bite
 
-Nidorina
+Roselia
 Ability: Poison Point
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Double Kick
-- Poison Tail
-- Tackle
-- Poison Sting
+- Toxic Spikes
+- Magical Leaf
+- Leech Seed
+- Mega Drain
 
 === TRAINER_YOUNGSTER_YASU ===
 Name: YASU
@@ -392,12 +392,11 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Wurmple
+Caterpie
 Ability: Shield Dust
 Level: 6
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
-- Poison Sting
 - String Shot
 
 Weedle
@@ -423,11 +422,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Poison Sting
 - String Shot
 
-Kakuna
-Ability: Shed Skin
+Spinarak
+Ability: Swarm
 Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Harden
+- Poison Sting
+- String Shot
+- Absorb
+- Infestation
 
 Wurmple
 Ability: Shield Dust
@@ -446,11 +448,12 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Metapod
-Ability: Shed Skin
+Paras
+Ability: Effect Spore
 Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Harden
+- Scratch
+- Stun Spore
 
 Pineco
 Ability: Sturdy
@@ -476,7 +479,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Swift
 - Supersonic
-- Light Screen
+- Comet Punch
 
 Spinarak
 Ability: Swarm
@@ -494,7 +497,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Gust
 - Confusion
 - Sleep Powder
-- Struggle Bug
+- Bug Bite
 
 === TRAINER_BUG_CATCHER_GREG ===
 Name: GREG
@@ -511,14 +514,14 @@ Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Harden
 
-Seedot
-Ability: Chlorophyll
+Nincada
+Ability: Compound Eyes
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
+- Scratch
+- Sand Attack
 - Harden
-- Bide
-- Bullet Seed
+- False Swipe
 
 Dustox
 Ability: Shield Dust
@@ -567,18 +570,18 @@ Ability: Compound Eyes
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
+- Disable
 - Supersonic
 - Confusion
-- Poison Powder
 
-Paras
-Ability: Effect Spore
+Nincada
+Ability: Compound Eyes
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
-- Absorb
-- Stun Spore
-- Poison Powder
+- Sand Attack
+- Harden
+- False Swipe
 
 === TRAINER_BUG_CATCHER_ROBBY ===
 Name: ROBBY
@@ -598,11 +601,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Stun Spore
 - Poison Powder
 
-Kakuna
-Ability: Shed Skin
+Pineco
+Ability: Sturdy
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Harden
+- Tackle
+- Protect
+- Self-Destruct
+- Bug Bite
 
 Beedrill
 Ability: Swarm
@@ -802,14 +808,14 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Nidoran-F
-Ability: Poison Point
+Igglybuff
+Ability: Cute Charm
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Scratch
-- Poison Sting
-- Tail Whip
-- Growl
+- Pound
+- Sing
+- Copycat
+- Sweet Kiss
 
 Whismur
 Ability: Soundproof
@@ -896,10 +902,10 @@ Budew
 Ability: Natural Cure
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Mega Drain
-- Leech Seed
-- Poison Sting
+- Absorb
+- Growth
 - Stun Spore
+- Worry Seed
 
 Shroomish
 Ability: Effect Spore
@@ -919,14 +925,14 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Skitty
+Cleffa
 Ability: Cute Charm
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
+- Pound
 - Sing
-- Attract
-- Tail Whip
+- Copycat
+- Sweet Kiss
 
 Clefairy
 Ability: Cute Charm
@@ -946,23 +952,23 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Nidorina
+Budew
 Ability: Poison Point
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Double Kick
-- Poison Tail
-- Tackle
-- Growl
+- Mega Drain
+- Leech Seed
+- Magical Leaf
+- Stun Spore
 
-Nidorino
-Ability: Poison Point
+Mareep
+Ability: Static
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Double Kick
-- Horn Attack
-- Poison Tail
-- Defense Curl
+- Charge
+- Cotton Spore
+- Thunder Shock
+- Thunder Wave
 
 Jigglypuff
 Ability: Cute Charm
@@ -1162,14 +1168,14 @@ Music: Cute
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Xatu
-Ability: Magic Bounce
+Kadabra
+Ability: Magic Guard
 Level: 27
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Synchronoise
-- Night Shade
-- Leer
-- Refresh
+- Psybeam
+- Recover
+- Reflect
+- Disable
 
 Kirlia
 Ability: Trace
@@ -1276,14 +1282,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Headbutt
 - Encore
 
-Machop
-Ability: No Guard
+Wooper-Paldea
+Ability: Water Absorb
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Rolling Kick
-- Karate Chop
-- Low Kick
-- Tickle
+- Mud Shot
+- Poison Tail
+- Yawn
+- Toxic Spikes
 
 === TRAINER_SAILOR_TREVOR ===
 Name: TREVOR
@@ -1294,14 +1300,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Machop
-Ability: No Guard
+Lombre
+Ability: Swift Swim
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Karate Chop
-- Rolling Kick
-- Low Kick
-- Knock Off
+- Water Gun
+- Fake Out
+- Mega Drain
+- Leech Seed
 
 Tentacool
 Ability: Liquid Ooze
@@ -1411,14 +1417,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Protect
 - Harden
 
-Machop
-Ability: Guts
+Marill
+Ability: Huge Power
 Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Rolling Kick
-- Low Kick
-- Tickle
-- Karate Chop
+- Play Rough
+- Aqua Tail
+- Bounce
+- Aqua Jet
 
 === TRAINER_SAILOR_PHILLIP ===
 Name: PHILLIP
@@ -1560,14 +1566,13 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
 - Thief
 
-Vigoroth
-Ability: Vital Spirit
+Wynaut
+Ability: Shadow Tag
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Encore
-- Uproar
-- Scratch
-- Focus Energy
+- Counter
+- Mirror Coat
 
 === TRAINER_CAMPER_RICKY ===
 Name: RICKY
@@ -1838,14 +1843,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Thunder Shock
 - Take Down
 
-Plusle
+Pikachu
 Ability: Lightning Rod
 Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Agility
 - Spark
-- Quick Attack
-- Encore
-- Thunder Wave
+- Feint
+- Electro Ball
 
 === TRAINER_PICNICKER_HEIDI ===
 Name: HEIDI
@@ -2199,14 +2204,14 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Kecleon
-Ability: Color Change
+Baltoy
+Ability: Levitate
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Astonish
-- Fury Swipes
-- Feint Attack
-- Lick
+- Cosmic Power
+- Psybeam
+- Rapid Spin
+- Mud-Slap
 
 Slowpoke
 Ability: Oblivious
@@ -2253,23 +2258,23 @@ Music: Dangerous
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Voltorb
-Ability: Soundproof
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Spark
-- Tackle
-- Screech
-- Charge
-
-Magnemite
-Ability: Sturdy
+Pichu
+Ability: Static
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Thunder Shock
-- Thunder Wave
+- Play Nice
+- Sweet Kiss
+- Nuzzle
+
+Geodude-Alola
+Ability: Magnet Pull
+Level: 13
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
-- Electro Ball
+- Charge
+- Rollout
+- Spark
 
 Mawile
 Ability: Intimidate
@@ -2278,7 +2283,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Fairy Wind
 - Bite
 - Astonish
-- Fake Tears
+- Sweet Scent
 
 === TRAINER_SUPER_NERD_AIDAN ===
 Name: AIDAN
@@ -2511,14 +2516,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Roar
 
-Onix
+Sudowoodo
 Ability: Sturdy
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Throw
-- Dragon Breath
-- Rock Polish
-- Tackle
+- Flail
+- Fake Tears
+- Block
 
 === TRAINER_HIKER_FRANKLIN ===
 Name: FRANKLIN
@@ -2529,14 +2534,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Machop
-Ability: No Guard
+Trapinch
+Ability: Arena Trap
 Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Rolling Kick
-- Low Kick
-- Tickle
-- Encore
+- Sand Attack
+- Bite
+- Mud-Slap
+- Astonish
 
 Geodude
 Ability: Sturdy
@@ -2583,14 +2588,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Metal Claw
 - Harden
 
-Machop
-Ability: Guts
+Phanpy
+Ability: Pickup
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Karate Chop
-- Low Kick
-- Tickle
+- Defense Curl
+- Rollout
 - Encore
+- Tackle
 
 Geodude
 Ability: Sturdy
@@ -2610,23 +2615,23 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Nosepass
+Aron
 Ability: Sturdy
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Thunder Wave
-- Rock Throw
-- Rest
 - Iron Defense
+- Rest
+- Metal Claw
+- Rock Tomb
 
-Onix
+Sudowoodo
 Ability: Rock Head
 Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Screech
-- Mud-Slap
-- Rock Tomb
-- Bind
+- Block
+- Rock Throw
+- Rest
+- Flail
 
 === TRAINER_HIKER_ALAN ===
 Name: ALAN
@@ -2646,14 +2651,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Knock Off
 - Whirlwind
 
-Machop
-Ability: Steadfast
+Rhyhorn
+Ability: Rock Head
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Rolling Kick
-- Low Kick
-- Knock Off
-- Tickle
+- Scary Face
+- Horn Attack
+- Bulldoze
+- Smack Down
 
 === TRAINER_HIKER_BRICE ===
 Name: BRICE
@@ -2673,14 +2678,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sand Tomb
 - Rock Slide
 
-Nosepass
-Ability: Magnet Pull
+Dugtrio
+Ability: Arena Trap
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Thunder Wave
-- Rock Slide
-- Block
-- Rest
+- Slash
+- Sucker Punch
+- Bulldoze
+- Mud-Slap
 
 === TRAINER_HIKER_CLARK ===
 Name: CLARK
@@ -2718,14 +2723,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Machoke
-Ability: Guts
+Teddiursa
+Ability: Quick Feet
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Rolling Kick
-- Knock Off
-- Low Kick
-- Leer
+- Play Nice
+- Slash
+- Sweet Scent
+- Payback
 
 Graveler
 Ability: Rock Head
@@ -3118,7 +3123,7 @@ Absol
 Ability: Super Luck
 Level: 34
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Feint Attack
+- Night Slash
 - Sucker Punch
 - Swords Dance
 - Quick Attack
@@ -3141,14 +3146,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Slugma
+Ponyta
 Ability: Flame Body
 Level: 34
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Flamethrower
-- Rock Slide
-- Amnesia
-- Harden
+- Flame Charge
+- Stomp
+- Take Down
+- Will-O-Wisp
 
 Houndoom
 Ability: Flash Fire
@@ -3525,14 +3530,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sonic Boom
 - Flash Cannon
 
-Voltorb
+Electrike
 Ability: Static
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Volt Switch
-- Charge Beam
-- Tackle
-- Screech
+- Thunder Wave
+- Bite
+- Shock Wave
+- Quick Attack
 
 === TRAINER_FISHERMAN_DALE ===
 Name: DALE
@@ -4259,14 +4264,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Kangaskhan
+Loudred
 Ability: Scrappy
 Level: 33
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Comet Punch
-- Mega Punch
+- Hyper Voice
+- Brick Break
+- Stomp
 - Bite
-- Body Slam
 
 Machoke
 Ability: No Guard
@@ -4379,14 +4384,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Voltorb
-Ability: Aftermath
+Pineco
+Ability: Sturdy
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Self-Destruct
-- Volt Switch
-- Charge Beam
-- Screech
+- Explosion
+- Rollout
+- Rapid Spin
+- Take Down
 
 Koffing
 Ability: Levitate
@@ -4442,14 +4447,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Flash Cannon
 - Psych Up
 
-Voltorb
+Loudred
 Ability: Soundproof
 Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Charge Beam
-- Tackle
+- Echoed Voice
+- Stomp
+- Bite
 - Screech
-- Thunder Wave
 
 === TRAINER_GAMER_DARIAN ===
 Name: DARIAN
@@ -4487,14 +4492,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Poliwhirl
-Ability: Swift Swim
+Flaaffy
+Ability: Static
 Level: 28
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Rain Dance
-- Bubble Beam
-- Hypnosis
-- Body Slam
+- Thunder
+- Shock Wave
+- Take Down
+- Charge
 
 Lombre
 Ability: Swift Swim
@@ -4503,7 +4508,7 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Water Pulse
 - Fake Out
 - Bullet Seed
-- Astonish
+- Rain Dance
 
 === TRAINER_GAMER_RICH ===
 Name: RICH
@@ -5522,14 +5527,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Dodrio
-Ability: Early Bird
+Farfetchd
+Ability: Keen Eye
 Level: 31
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Swift
-- Drill Peck
+- Air Slash
 - Agility
-- Assurance
+- Sand Attack
 
 Pidgeotto
 Ability: Big Pecks
@@ -5556,16 +5561,16 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Drill Peck
 - Tailwind
 - Leer
-- Feint Attack
+- Assurance
 
-Xatu
-Ability: Synchronize
+Pelipper
+Ability: Keen Eye
 Level: 32
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Tailwind
-- Psychic
-- Night Shade
-- Leer
+- Water Pulse
+- Wing Attack
+- Supersonic
 
 === TRAINER_BIRD_KEEPER_DONALD ===
 Name: DONALD
@@ -5585,14 +5590,14 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Air Slash
 - Agility
 
-Xatu
-Ability: Early Bird
+Noctowl
+Ability: Insomnia
 Level: 33
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Psychic
+- Hypnosis
 - Air Slash
-- Leer
-- Refresh
+- Extrasensory
+- Reflect
 
 === TRAINER_BIRD_KEEPER_BENNY ===
 Name: BENNY
@@ -5639,8 +5644,8 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Peck
 - Safeguard
 
-Dodrio
-Ability: Early Bird
+Skarmory
+Ability: Keen Eye
 Level: 33
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Drill Peck
@@ -5672,7 +5677,7 @@ Level: 32
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Drill Peck
 - Leer
-- Feint Attack
+- Assurance
 - Agility
 
 === TRAINER_BIRD_KEEPER_WILTON ===
@@ -5745,7 +5750,7 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Drill Peck
 - Steel Wing
 - Leer
-- Feint Attack
+- Assurance
 
 === TRAINER_BIRD_KEEPER_ROGER ===
 Name: ROGER
@@ -5850,7 +5855,7 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Mirror Move
 - Drill Peck
 - Leer
-- Feint Attack
+- Assurance
 
 Noctowl
 Ability: Insomnia
@@ -5870,14 +5875,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Dodrio
-Ability: Run Away
+Fearow
+Ability: Keen Eye
 Level: 32
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Aerial Ace
-- Drill Peck
-- Low Kick
+- Drill Run
 - Agility
+- Leer
 
 === TRAINER_BIRD_KEEPER_MARLON ===
 Name: MARLON
@@ -5902,7 +5907,7 @@ Ability: Super Luck
 Level: 32
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Drill Peck
-- Feint Attack
+- Sucker Punch
 - Taunt
 - Haze
 
@@ -6829,7 +6834,7 @@ Level: 31
 - Rock Tomb
 - Bulldoze
 - Double-Edge
-- Bite
+- Crunch
 
 === TRAINER_BOSS_GIOVANNI_2 ===
 Name: GIOVANNI
@@ -6960,7 +6965,7 @@ Ability: Inner Focus
 Level: 12
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Astonish
-- Bite
+- Wing Attack
 - Supersonic
 - Absorb
 
@@ -7058,7 +7063,7 @@ Carvanha
 Ability: Rough Skin
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Bite
+- Poison Fang
 - Leer
 - Aqua Jet
 - Focus Energy
@@ -7070,7 +7075,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Bite
 - Quick Attack
 - Focus Energy
-- Hyper Fang
+- Pursuit
 
 === TRAINER_TEAM_ROCKET_GRUNT_5 ===
 Name: GRUNT
@@ -7753,7 +7758,7 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Seed Bomb
 - Sucker Punch
 - Spikes
-- Feint Attack
+- Payback
 
 === TRAINER_TEAM_ROCKET_GRUNT_30 ===
 Name: GRUNT
@@ -7930,7 +7935,7 @@ Honchkrow
 Ability: Super Luck
 Level: 38
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Feint Attack
+- Night Slash
 - Sucker Punch
 - Wing Attack
 - Nasty Plot
@@ -8282,7 +8287,7 @@ Level: 12
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Fake Out
 - Scratch
-- Bite
+- Pay Day
 - Growl
 
 === TRAINER_COOLTRAINER_ROLANDO ===
@@ -8372,7 +8377,6 @@ Ability: Swift Swim
 Level: 10
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Splash
-- Tackle
 
 === TRAINER_ROCKET_JESSIE_HIDEOUT ===
 Name: JESSIE
@@ -8610,7 +8614,7 @@ Umbreon @ Sitrus Berry
 Ability: Synchronize
 Level: 51
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Feint Attack
+- Foul Play
 - Wish
 - Protect
 - Toxic
@@ -9264,7 +9268,7 @@ Voltorb-Hisui
 Ability: Soundproof
 Level: 23
 - Thunder Wave
-- Shock Wave
+- Electro Ball
 - Bullet Seed
 - Swift
 
@@ -9306,7 +9310,7 @@ Vulpix
 Ability: Drought
 Level: 30
 - Flamethrower
-- Solar Beam
+- Weather Ball
 - Will-O-Wisp
 - Quick Attack
 
@@ -9448,7 +9452,7 @@ Level: 47
 - Head Smash
 - Flare Blitz
 - Extreme Speed
-- High Horsepower
+- Wild Charge
 
 === TRAINER_LEADER_SABRINA ===
 Name: SABRINA
@@ -9830,7 +9834,8 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Focus Energy
 - Yawn
 
-Lairon
+Aron
+Ability: Sturdy
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Slide
@@ -9880,7 +9885,8 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Focus Energy
 - Yawn
 
-Lairon
+Aron
+Ability: Sturdy
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Slide
@@ -9926,11 +9932,12 @@ Nuzleaf
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Razor Leaf
-- Feint Attack
+- Sucker Punch
 - Growth
 - Fake Out
 
-Lairon
+Aron
+Ability: Sturdy
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Slide
@@ -11018,8 +11025,8 @@ Level: 31
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Attract
 - Fake Out
-- Assist
-- Feint Attack
+- Copycat
+- Sucker Punch
 
 === TRAINER_PICNICKER_VALERIE ===
 Name: VALERIE
@@ -11306,7 +11313,7 @@ Level: 33
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Fake Out
 - Seed Bomb
-- Feint Attack
+- Sucker Punch
 - Growth
 
 === TRAINER_PICNICKER_KINDRA ===
@@ -12287,7 +12294,7 @@ Level: 42
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Swords Dance
 - Knock Off
-- Feint Attack
+- Night Slash
 - Sucker Punch
 
 Seviper
@@ -12308,13 +12315,13 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Nincada
+Venonat
 Ability: Compound Eyes
 Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Scratch
-- Harden
-- Sand Attack
+- Tackle
+- Disable
+- Supersonic
 
 Shroomish
 Ability: Effect Spore
@@ -12342,23 +12349,22 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Supersonic
 - Swift
 
-Spinarak
+Volbeat
 Ability: Swarm
-Level: 8
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Poison Sting
-- String Shot
-- Absorb
-- Infestation
+- Tackle
+- Double Team
+- Confuse Ray
 
 Beautifly
 Ability: Swarm
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Gust
-- Absorb
 - Tackle
 - String Shot
+- Poison Sting
 
 === TRAINER_TWINS_ELI_ANNE_2 ===
 Name: ELI & ANNE
@@ -12449,13 +12455,13 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Encore
 - Sludge
 
-Seviper
-Ability: Shed Skin
+Arbok
+Ability: Intimidate
 Level: 28
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Poison Tail
 - Glare
 - Bite
+- Acid Spray
 - Screech
 
 === TRAINER_TEAM_ROCKET_GRUNT_43 ===
