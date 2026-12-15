@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-14 (patch build-2026-12-14j: base stats pass + Ledian rework, on top of the moveset review).
+Last updated: 2026-12-15 (patch build-2026-12-15a: Draft 4 final wild encounter plan, on top of the base stats pass).
 
 ## Base rules and mechanics
 
@@ -51,7 +51,7 @@ Last updated: 2026-12-14 (patch build-2026-12-14j: base stats pass + Ledian rewo
 - Oak gives the Poke Radar with the Poke Balls (old saves get it on load). The DexNav screen stays as a map/info page; its search is off.
 - After 50 steps of charge, using the radar shakes one patch per ring (1-4 tiles). Stepping on a patch starts a battle; winning reshakes and continues the chain. Farther patches are likelier to keep the chained species.
 - Chain bonuses: hidden-list odds 10% + 2% per link (max 40%), perfect IVs = chain / 5 (max 3), extra shiny rolls = chain / 2 (max 20). Another battle or walking 6+ tiles away ends the chain.
-- Every land place has 3 hidden Pokemon (list in the D75 planning file); hidden-only Pokemon have their hidden ability.
+- Every place with wild Pokemon has 3 hidden Pokemon, land or water (Draft 4 lists: `tools/mpfr_wild_draft4/spec.py`); hidden-only Pokemon have their hidden ability.
 - Code: bottom of `src/dexnav.c` (`MpfrRadar*`); hidden lists in `src/data/wild_encounters.json` (`hidden_mons`, encounter_rate 1 = water list).
 
 ## Starters, rival, story
@@ -105,6 +105,17 @@ Last updated: 2026-12-14 (patch build-2026-12-14j: base stats pass + Ledian rewo
 - Viridian Forest north gate youngster talks about shaking grass (D57).
 - Snubbull/Granbull learn Fire/Ice/Thunder Fang by level (D63).
 
+## Draft 4 wild plan (Dec 15, final)
+
+Jesus's map-by-map review of Dec 15, applied with `tools/mpfr_wild_draft4/` (`spec.py` = the plan, `apply_draft4.py` = one-shot script; do not rerun on later builds). FireRed and LeafGreen entries match.
+
+- Surf: 19 of the 20 reviewed tables changed (Route 4 kept), plus Safari North Surf and rods (Clamperl, Luvdisc, Relicanth, Chinchou, Lanturn).
+- Grass and caves: 47 tables, Route 1 to Cerulean Cave. Rule now: weak Pokemon early, repeats allowed, neighbouring routes share 1-2 species at most. Later homes: Nidorans Route 9, Slakoth Route 8, Doduo Routes 16-18.
+- Altering Cave is a postgame cave at Lv40-48 (all 9 variants share one table). Cerulean Cave is Lv58-68 (grass, Rock Smash, Radar).
+- Poke Radar: every list redone, 3 per map (2 early finds with a useful hidden ability + 1 strong Pokemon). Water-only maps now have 3. Safari Center and Route 21 lists are now land lists.
+- Shares that do not fit the 12 fixed grass slots: Route 4 (Ekans 20, Sandshrew 20, Cacnea 4, Phanpy 1), Route 25 (Azurill 20, Chingling 5), Route 5 (Happiny 20, Zigzagoon 9, Growlithe 1), Route 6 (Electrike 20, Houndour 9, Vulpix 1), Route 11 (Farfetch'd 20, Pineco 5).
+- Levels: the plan's band per table; evolved Pokemon start at their evolution level (or the upper half of the band for item/friendship evolutions).
+
 ## Draft 2 playtest, session 3 (Dec 14)
 
 - Pokemon Center 2F hang fixed: vars FRLG defines as 0 (e.g. VAR_CABLE_CLUB_STATE) now read as 0 instead of trapping (`src/event_data.c`).
@@ -140,5 +151,5 @@ Last updated: 2026-12-14 (patch build-2026-12-14j: base stats pass + Ledian rewo
 
 - D73 title screen art (waits on artwork); ROM title is PARADOXKANTO (D72).
 - D76 (Draft 2): hidden-ability-by-chance rework.
-- Routes 16-18 grass drop choice is still open.
+- Static Wailord Lv40 on Routes 19-20 (proposed, undecided). Wyrdeer has no wild home yet.
 - Professor Rowan battle sprite: Jesus is making a custom one (current `prof_rowan_mpfr.png` is a placeholder).
