@@ -1041,6 +1041,7 @@ gStdScripts_End::
 	.include "data/scripts/mpfr_hidden_items.inc"
 	.include "data/scripts/mpfr_trainer_guide.inc"
 	.include "data/scripts/mpfr_pc_tutor.inc"
+	.include "data/scripts/mpfr_upstairs_tutors.inc"
 	.include "data/scripts/mpfr_select_menu.inc"
 	.include "data/scripts/mpfr_gym_tips.inc"
 	.include "data/scripts/cable_club_frlg.inc"
@@ -1598,7 +1599,7 @@ EventScript_CableClub_SetVarResult0::
 
 Common_EventScript_UnionRoomAttendant::
 #if IS_FRLG
-	call CableClub_EventScript_UnionRoomAttendant_Frlg
+	goto MPFR_EventScript_UpstairsCombatTutor @ MPFR: middle attendant = combat tutor
 #else
 	call CableClub_EventScript_UnionRoomAttendant
 #endif
@@ -1606,7 +1607,7 @@ Common_EventScript_UnionRoomAttendant::
 
 Common_EventScript_WirelessClubAttendant::
 #if IS_FRLG
-	call CableClub_EventScript_WirelessClubAttendant_Frlg
+	goto MPFR_EventScript_UpstairsUtilityTutor @ MPFR: left attendant = utility tutor
 #else
 	call CableClub_EventScript_WirelessClubAttendant
 #endif

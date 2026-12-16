@@ -14,6 +14,7 @@
 #include "move_relearner.h"
 #include "list_menu.h"
 #include "malloc.h"
+#include "money.h"
 #include "menu.h"
 #include "menu_helpers.h"
 #include "menu_specialized.h"
@@ -65,7 +66,7 @@ static EWRAM_DATA struct
     u16 movesToLearn[MAX_RELEARNER_MOVES];
     struct ListMenuItem menuItems[MAX_RELEARNER_MOVES + 1];
     u8 mainTask;
-    u8 numMenuChoices;
+    u16 numMenuChoices; // MPFR: u16, post-game tutor lists can pass 255
     u8 numToShowAtOnce;
     u8 moveListMenuTask;
     u8 moveListScrollArrowTask;
@@ -80,6 +81,14 @@ static EWRAM_DATA struct {
 } sMoveRelearnerScrollState = {0};
 
 EWRAM_DATA enum MoveRelearnerStates gMoveRelearnerState = MOVE_RELEARNER_LEVEL_UP_MOVES;
+// MPFR: which Pokemon Center 2F tutor opened the relearner (MPFR_UPSTAIRS_NONE when it's any other relearner)
+EWRAM_DATA u8 gMpfrUpstairsTutor = MPFR_UPSTAIRS_NONE;
+
+static u32 GetMpfrUpstairsMoves(struct BoxPokemon *mon, u16 *moves);
+static bool32 HasMpfrUpstairsMoves(struct BoxPokemon *boxMon);
+static bool32 MpfrUpstairsIsPaid(enum Move move);
+static void MpfrUpstairsSetPaid(enum Move move);
+static void Task_MoveRelearner_MpfrCantPay(u8 taskId);
 EWRAM_DATA enum RelearnMode gRelearnMode = RELEARN_MODE_NONE;
 
 static const u16 sUI_Pal[] = INCGFX_U16("graphics/interface/ui_learn_move.png", ".gbapal");
@@ -436,6 +445,16 @@ static bool32 GameHasDifferentRelearners(void)
 
 static void StoreMoveText(void)
 {
+    if (gMpfrUpstairsTutor == MPFR_UPSTAIRS_UTILITY)
+    {
+        StringCopy(gStringVar3, COMPOUND_STRING("utility move"));
+        return;
+    }
+    if (gMpfrUpstairsTutor == MPFR_UPSTAIRS_COMBAT)
+    {
+        StringCopy(gStringVar3, COMPOUND_STRING("combat move"));
+        return;
+    }
     if (GameHasDifferentRelearners() || gRelearnMode == RELEARN_MODE_SCRIPT)
         StringCopy(gStringVar3, sRelearnTypes[gMoveRelearnerState].moveText);
     else
@@ -528,6 +547,11 @@ static void RedrawMoveList(void)
 
 static void UIEndTask(u8 taskId)
 {
+    if (gSpecialVar_Result == TRUE && gMpfrUpstairsTutor != MPFR_UPSTAIRS_NONE && !MpfrUpstairsIsPaid(gTasks[taskId].tMove))
+    {
+        RemoveMoney(&gSaveBlock1Ptr->money, MpfrUpstairsMovePrice(gTasks[taskId].tMove));
+        MpfrUpstairsSetPaid(gTasks[taskId].tMove);
+    }
     if (gSpecialVar_Result == TRUE && ShouldConsumeTmItem(gTasks[taskId].tMove))
     {
         enum Item item = GetTMHMItemIdFromMoveId(gTasks[taskId].tMove);
@@ -702,7 +726,19 @@ static void Task_MoveRelearner_HandleInput(u8 taskId)
         gTasks[taskId].tMove = GetCurrentSelectedMove();
         gTasks[taskId].tState = GetLearnMoveStartAfterPromptState();
         const u8 *message = gText_MoveRelearnerTeachMoveConfirm;
-        if (ShouldConsumeTmItem(gTasks[taskId].tMove))
+        if (gMpfrUpstairsTutor != MPFR_UPSTAIRS_NONE && !MpfrUpstairsIsPaid(gTasks[taskId].tMove))
+        {
+            u32 price = MpfrUpstairsMovePrice(gTasks[taskId].tMove);
+            ConvertIntToDecimalStringN(gStringVar3, price, STR_CONV_MODE_LEFT_ALIGN, 6);
+            if (!IsEnoughMoney(&gSaveBlock1Ptr->money, price))
+            {
+                UIPrintMessage(COMPOUND_STRING("The first lesson of {STR_VAR_2}\ncosts ¥{STR_VAR_3}. You're short on money."));
+                gTasks[taskId].func = Task_MoveRelearner_MpfrCantPay;
+                break;
+            }
+            message = COMPOUND_STRING("Teach {STR_VAR_2} for ¥{STR_VAR_3}?\nAfter that, it's free for all.");
+        }
+        else if (ShouldConsumeTmItem(gTasks[taskId].tMove))
         {
             enum Item item = GetTMHMItemIdFromMoveId(gTasks[taskId].tMove);
             StringCopy(gStringVar3, GetItemName(item));
@@ -786,7 +822,9 @@ static void CreateLearnableMovesList(void)
     s32 i;
 
     struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
-    if (gRelearnMode == RELEARN_MODE_SCRIPT || sRelearnTypes[gMoveRelearnerState].isActive())
+    if (gMpfrUpstairsTutor != MPFR_UPSTAIRS_NONE)
+        sMoveRelearnerStruct->numMenuChoices = GetMpfrUpstairsMoves(boxmon, sMoveRelearnerStruct->movesToLearn);
+    else if (gRelearnMode == RELEARN_MODE_SCRIPT || sRelearnTypes[gMoveRelearnerState].isActive())
         sMoveRelearnerStruct->numMenuChoices = sRelearnTypes[gMoveRelearnerState].getMoves(boxmon, sMoveRelearnerStruct->movesToLearn);
 
     if (P_SORT_MOVES)
@@ -934,7 +972,7 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
                 if (learnset[i].move == moves[j])
                     alreadyInList = TRUE;
             }
-            if (!alreadyInList)
+            if (!alreadyInList && numMoves < MAX_RELEARNER_MOVES)
                 moves[numMoves++] = learnset[i].move;
         }
 
@@ -958,7 +996,7 @@ static u32 GetRelearnerEggMoves(struct BoxPokemon *mon, u16 *moves)
 
     for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
     {
-        if (!BoxMonKnowsMove(mon, eggMoves[i]))
+        if (!BoxMonKnowsMove(mon, eggMoves[i]) && numMoves < MAX_RELEARNER_MOVES)
             moves[numMoves++] = eggMoves[i];
     }
 
@@ -984,7 +1022,7 @@ static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves)
         if (!CanLearnTeachableMove(species, move))
             continue;
 
-        if (!BoxMonKnowsMove(mon, move))
+        if (!BoxMonKnowsMove(mon, move) && numMoves < MAX_RELEARNER_MOVES)
             moves[numMoves++] = move;
     }
 
@@ -1003,7 +1041,7 @@ static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves)
         if (!CanLearnTeachableMove(species, move))
             continue;
 
-        if (!BoxMonKnowsMove(mon, move))
+        if (!BoxMonKnowsMove(mon, move) && numMoves < MAX_RELEARNER_MOVES)
             moves[numMoves++] = move;
     }
 
@@ -1021,6 +1059,8 @@ void Special_HasMoveToRelearn(void)
 
 bool32 CanBoxMonRelearnMoves(struct BoxPokemon *boxMon, enum MoveRelearnerStates state)
 {
+    if (gMpfrUpstairsTutor != MPFR_UPSTAIRS_NONE)
+        return !GetBoxMonData(boxMon, MON_DATA_IS_EGG) && HasMpfrUpstairsMoves(boxMon);
     if (!sRelearnTypes[state].isActive())
         return FALSE;
     if (GetBoxMonData(boxMon, MON_DATA_IS_EGG))
@@ -1030,6 +1070,8 @@ bool32 CanBoxMonRelearnMoves(struct BoxPokemon *boxMon, enum MoveRelearnerStates
 
 bool32 HasMoveToRelearn(struct BoxPokemon *boxMon, enum MoveRelearnerStates state)
 {
+    if (gMpfrUpstairsTutor != MPFR_UPSTAIRS_NONE)
+        return HasMpfrUpstairsMoves(boxMon);
     return sRelearnTypes[state].hasMoveToRelearn(boxMon);
 }
 
@@ -1138,4 +1180,135 @@ static bool32 IsTMMoveRelearnerActive(void)
 static bool32 IsTutorMoveRelearnerActive(void)
 {
     return (FlagGet(P_FLAG_TUTOR_MOVES) || P_ENABLE_MOVE_RELEARNERS);
+}
+
+// ---------------------------------------------------------------------------------------------
+// MPFR: post-game Pokemon Center 2F tutors (left attendant = utility, middle = combat).
+// The list is every move the species can learn in any official game (generated into
+// src/data/pokemon/mpfr_upstairs_learnsets.h) minus TM/HM moves and its own level-up moves,
+// split by status / damaging. Each move's first
+// lesson costs money by power; after that it's free for every Pokemon.
+// ---------------------------------------------------------------------------------------------
+
+#define MPFR_TUTOR_PAID_MAGIC 0x7A5E
+
+// Jesus, Dec 16: level-up moves are left out (the move relearner has them). Same species chain
+// the level-up relearner uses.
+static bool32 MpfrIsLevelUpMove(enum Species species, enum Move move)
+{
+    do
+    {
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        {
+            if (learnset[i].move == move)
+                return TRUE;
+        }
+        species = (P_PRE_EVO_MOVES ? GetSpeciesPreEvolution(species) : SPECIES_NONE);
+    } while (species != SPECIES_NONE);
+    return FALSE;
+}
+
+static bool32 MpfrUpstairsMoveFits(enum Species species, enum Move move)
+{
+    bool32 isStatus = (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS);
+    if (MpfrIsLevelUpMove(species, move))
+        return FALSE;
+    if (gMpfrUpstairsTutor == MPFR_UPSTAIRS_UTILITY)
+        return isStatus;
+    return !isStatus;
+}
+
+static u32 GetMpfrUpstairsMoves(struct BoxPokemon *mon, u16 *moves)
+{
+    enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
+    const u16 *learnset = GetSpeciesMpfrUpstairsLearnset(species);
+    u32 numMoves = 0;
+
+    for (u32 i = 0; learnset[i] != MOVE_UNAVAILABLE && numMoves < MAX_RELEARNER_MOVES; i++)
+    {
+        if (MpfrUpstairsMoveFits(species, learnset[i]) && !BoxMonKnowsMove(mon, learnset[i]))
+            moves[numMoves++] = learnset[i];
+    }
+    return numMoves;
+}
+
+static bool32 HasMpfrUpstairsMoves(struct BoxPokemon *boxMon)
+{
+    enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
+    const u16 *learnset = GetSpeciesMpfrUpstairsLearnset(species);
+
+    for (u32 i = 0; learnset[i] != MOVE_UNAVAILABLE; i++)
+    {
+        if (MpfrUpstairsMoveFits(species, learnset[i]) && !BoxMonKnowsMove(boxMon, learnset[i]))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Status 2,000; no set power (Low Kick, Seismic Toss...) 3,000; under 60 1,000; 60-89 3,000; 90+ 5,000
+u32 MpfrUpstairsMovePrice(enum Move move)
+{
+    u32 power = GetMovePower(move);
+
+    if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+        return 2000;
+    if (power <= 1)
+        return 3000;
+    if (power < 60)
+        return 1000;
+    if (power < 90)
+        return 3000;
+    return 5000;
+}
+
+// Older saves and new games start with no lessons paid (the bytes past the old SaveBlock3 end
+// may hold leftovers, so they are cleared until the magic value is written).
+static void MpfrUpstairsCheckPaidData(void)
+{
+    if (gSaveBlock3Ptr->mpfrTutorPaidMagic != MPFR_TUTOR_PAID_MAGIC)
+    {
+        memset(gSaveBlock3Ptr->mpfrTutorPaid, 0, sizeof(gSaveBlock3Ptr->mpfrTutorPaid));
+        gSaveBlock3Ptr->mpfrTutorPaidMagic = MPFR_TUTOR_PAID_MAGIC;
+    }
+}
+
+static bool32 MpfrUpstairsIsPaid(enum Move move)
+{
+    MpfrUpstairsCheckPaidData();
+    if (move >= MOVES_COUNT)
+        return TRUE;
+    return (gSaveBlock3Ptr->mpfrTutorPaid[move / 8] >> (move % 8)) & 1;
+}
+
+static void MpfrUpstairsSetPaid(enum Move move)
+{
+    MpfrUpstairsCheckPaidData();
+    if (move < MOVES_COUNT)
+        gSaveBlock3Ptr->mpfrTutorPaid[move / 8] |= 1 << (move % 8);
+}
+
+static void Task_MoveRelearner_MpfrCantPay(u8 taskId)
+{
+    if (IsTextPrinterActiveOnWindow(RELEARNERWIN_MSG))
+        return;
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        ShowTeachMoveText();
+        AddScrollArrows();
+        gTasks[taskId].func = Task_MoveRelearner_HandleInput;
+    }
+}
+
+// Specials. VAR_0x8005 = MPFR_UPSTAIRS_UTILITY or MPFR_UPSTAIRS_COMBAT
+void MpfrUpstairsTutorBegin(void)
+{
+    gMpfrUpstairsTutor = gSpecialVar_0x8005;
+}
+
+void MpfrUpstairsTutorEnd(void)
+{
+    gMpfrUpstairsTutor = MPFR_UPSTAIRS_NONE;
 }

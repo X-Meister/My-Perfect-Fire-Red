@@ -243,8 +243,8 @@ MPFR_Text_TM84Give:
 	.string "ninja to ninja.$"
 
 MPFR_Text_TM84After:
-	.string "TM84 is TOXIC SPIKES. Foes get\n"
-	.string "poisoned just by switching in!$"
+	.string "TM84 is EXPLOSION. A ninja's last\n"
+	.string "resort, so use it wisely!$"
 
 MPFR_Text_TM84NotYet:
 	.string "Beat KOGA first. Heh heh…$"

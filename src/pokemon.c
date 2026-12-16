@@ -481,6 +481,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #endif
 
 #include "data/pokemon/teachable_learnsets.h"
+#include "data/pokemon/mpfr_upstairs_learnsets.h" // MPFR: post-game Pokemon Center 2F tutors
 #include "data/pokemon/egg_moves.h"
 #include "data/pokemon/form_species_tables.h"
 #include "data/pokemon/form_change_tables.h"
@@ -5035,6 +5036,20 @@ bool8 TryIncrementMonLevel(struct Pokemon *mon)
         SetMonData(mon, MON_DATA_LEVEL, &nextLevel);
         return TRUE;
     }
+}
+
+// MPFR: the post-game Pokemon Center 2F tutor list for a species (found through its teachable
+// learnset, so forms that share a teachable list share this one too).
+const u16 *GetSpeciesMpfrUpstairsLearnset(enum Species species)
+{
+    const u16 *teachable = GetSpeciesTeachableLearnset(species);
+
+    for (u32 i = 0; i < ARRAY_COUNT(sMpfrUpstairsLearnsets); i++)
+    {
+        if (sMpfrUpstairsLearnsets[i].teachable == teachable)
+            return sMpfrUpstairsLearnsets[i].upstairs;
+    }
+    return sNoneTeachableLearnset;
 }
 
 bool32 CanLearnTeachableMove(enum Species species, enum Move move)
