@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-16 (patch build-2026-12-16c: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list).
+Last updated: 2026-12-16 (patch build-2026-12-16d: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, plus the last two Feint Attack swaps).
 
 ## Base rules and mechanics
 
@@ -123,6 +123,7 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Rules: trainers use Pokemon from their area or any earlier route; water trainers may use Pokemon from the water of passed areas; Rocket grunts keep the Rocket pool; any learnable move is fine (level-up, TM, egg, tutor).
 - Sections 1-7: species swaps where the old Pokemon is no longer catchable by then (Nidorans, Machop, Voltorb, Dodrio, Xatu and others), with new lesson moves. Cocoons stay only on Greg and James (Route 3).
 - Feint Attack (not learnable) replaced on 16 Pokemon; Assist replaced on Susie's Delcatty.
+- Dec 16: the last two Feint Attacks are gone too (Silph Grunt 31's Sneasel has Knock Off, Breeder Bethany's Sableye has Shadow Sneak).
 - Move fixes: Lt. Surge (Electro Ball), Erika (Weather Ball), Blaine (Wild Charge), Giovanni in the Hideout (Crunch), rival at Pokemon Tower (Sucker Punch; Lairon Lv22 is now Aron on all three Kanto teams).
 
 ## Follow-up fixes (Dec 16)
