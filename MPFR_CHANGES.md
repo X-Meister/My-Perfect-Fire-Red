@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-16 (patch build-2026-12-16c: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list).
+Last updated: 2026-12-16 (patch build-2026-12-16e: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
 
 ## Base rules and mechanics
 
@@ -123,6 +123,7 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Rules: trainers use Pokemon from their area or any earlier route; water trainers may use Pokemon from the water of passed areas; Rocket grunts keep the Rocket pool; any learnable move is fine (level-up, TM, egg, tutor).
 - Sections 1-7: species swaps where the old Pokemon is no longer catchable by then (Nidorans, Machop, Voltorb, Dodrio, Xatu and others), with new lesson moves. Cocoons stay only on Greg and James (Route 3).
 - Feint Attack (not learnable) replaced on 16 Pokemon; Assist replaced on Susie's Delcatty.
+- Dec 16: the last two Feint Attacks are gone too (Silph Grunt 31's Sneasel has Knock Off, Breeder Bethany's Sableye has Shadow Sneak).
 - Move fixes: Lt. Surge (Electro Ball), Erika (Weather Ball), Blaine (Wild Charge), Giovanni in the Hideout (Crunch), rival at Pokemon Tower (Sucker Punch; Lairon Lv22 is now Aron on all three Kanto teams).
 
 ## Follow-up fixes (Dec 16)
@@ -171,9 +172,14 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Save corruption when save blocks move; non-TM items in the TM pocket repaired on load; old saves loading a wrong layout.
 - AI never Dynamaxes or Terastallizes.
 
+## Wailord, Wyrdeer, Elm's egg (Dec 16)
+
+- Static Wailord Lv40 on Route 19 at (4,46): open water at the south end where the route turns west toward Route 20 and Seafoam. Main story, one time. Gone once caught or fainted; stays if the player runs or blacks out. Flag `FLAG_MPFR_HIDE_WAILORD` (0x7F8), script `Route19_EventScript_Wailord`.
+- Wyrdeer Lv40-50 takes Fearow's 20% grass slot at Sevault Canyon Entrance (FireRed and LeafGreen tables).
+- Professor Elm's aide stands in the Pewter City Pokemon Center at (11,5) and gives one Togepi egg after the Boulder Badge. Flag `FLAG_MPFR_GOT_ELM_EGG` (0x7F9). The Water Labyrinth Togepi egg is unchanged, so two Togepi eggs exist.
+
 ## Not done yet
 
 - D73 title screen art (waits on artwork); ROM title is PARADOXKANTO (D72).
 - D76 (Draft 2): hidden-ability-by-chance rework.
-- Static Wailord Lv40 on Routes 19-20 (proposed, undecided). Wyrdeer has no wild home yet.
 - Professor Rowan battle sprite: Jesus is making a custom one (current `prof_rowan_mpfr.png` is a placeholder).
