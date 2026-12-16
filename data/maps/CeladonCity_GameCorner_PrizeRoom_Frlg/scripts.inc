@@ -273,8 +273,9 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeItem::
 	case 1, CeladonCity_GameCorner_PrizeRoom_EventScript_MiracleSeed
 	case 2, CeladonCity_GameCorner_PrizeRoom_EventScript_Charcoal
 	case 3, CeladonCity_GameCorner_PrizeRoom_EventScript_MysticWater
-	case 4, CeladonCity_GameCorner_PrizeRoom_EventScript_YellowFlute
-	case 5, CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	case 4, CeladonCity_GameCorner_PrizeRoom_EventScript_FairyFeather
+	case 5, CeladonCity_GameCorner_PrizeRoom_EventScript_LoadedDice
+	case 6, CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
 	case 127, CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
 	end
 
@@ -302,9 +303,16 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_MysticWater::
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
 	end
 
-CeladonCity_GameCorner_PrizeRoom_EventScript_YellowFlute::
-	setvar VAR_TEMP_1, ITEM_YELLOW_FLUTE
-	setvar VAR_TEMP_2, 1600
+@ MPFR item plan: Yellow Flute cut; Fairy Feather joins the type boosters; Loaded Dice added.
+CeladonCity_GameCorner_PrizeRoom_EventScript_FairyFeather::
+	setvar VAR_TEMP_1, ITEM_FAIRY_FEATHER
+	setvar VAR_TEMP_2, 1000
+	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
+	end
+
+CeladonCity_GameCorner_PrizeRoom_EventScript_LoadedDice::
+	setvar VAR_TEMP_1, ITEM_LOADED_DICE
+	setvar VAR_TEMP_2, 3000
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
 	end
 

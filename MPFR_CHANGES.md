@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-16 (patch build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
+Last updated: 2026-12-16 (patch build-2026-12-16g: item review and item spots. Before that, build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
 
 ## Base rules and mechanics
 
@@ -177,6 +177,22 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Static Wailord Lv40 on Route 19 at (4,46): open water at the south end where the route turns west toward Route 20 and Seafoam. Main story, one time. Gone after any battle with it, including running away or blacking out. Flag `FLAG_MPFR_HIDE_WAILORD` (0x7F8), script `Route19_EventScript_Wailord`.
 - Wyrdeer Lv40-50 takes Fearow's 20% grass slot at Sevault Canyon Entrance (FireRed and LeafGreen tables).
 - Professor Elm's aide stands in the Pewter City Pokemon Center at (11,5) and gives one Togepi egg after the Boulder Badge. Flag `FLAG_MPFR_GOT_ELM_EGG` (0x7F9). The Water Labyrinth Togepi egg is unchanged, so two Togepi eggs exist.
+
+## Item review and item spots (Dec 16)
+
+| Change | Where |
+|---|---|
+| "Cut" items keep their data but leave every map, shop, gift and wild held slot: X items, Dire Hit, Guard Spec., Yellow Flute (Game Corner), Heart Scale (Tanoby sparkles give Nuggets), Town Map (One Island gift), Max Revive balls (now Max Honey) | item scripts, shops |
+| 27 one-time item balls swapped to held battle items (Shell Bell, Life Orb, Choice Specs, Focus Sash...); labels keep old names | `data/scripts/item_ball_scripts_frlg.inc` |
+| 20 returning spots changed (Nuggets, Bottle Caps, Exp. Candies, Max Honey) | `data/scripts/mpfr_hidden_items.inc` |
+| Returning spots show an animated sparkle instead of a ball (OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE, 169 objects) | `graphics/object_events/pics/misc/mpfr_item_sparkle.png`, 76 map.json |
+| 19 new item balls (FLAG_0x300-0x312) and 3 Max Honey sparkles (0x313-0x315) | `data/scripts/mpfr_item_plan.inc`, map.json |
+| Gifts (FLAG_0x316-0x320): Luck + Odd Incense (Day Care man), Room Service (Celadon Hotel), Toxic Orb (Fuchsia gym guide, 5 badges), Punching Glove (Karate Master), Mirror Herb (Copycat), Utility Umbrella (Cinnabar), Black + White Flute (Vermilion, 3 badges + HM01), Oval/Catching/Exp. Charm (Oak's aides, postgame), Soul Dew (Birch, Champion room) | `data/scripts/mpfr_item_plan.inc` |
+| Celadon 5F: Power items on the X-item list, Fresh-Start Mochi after the Champion, herb seller NPC (Energy Powder/Root, Heal Powder, Revival Herb) | `CeladonCity_DepartmentStore_5F_Frlg` |
+| Game Corner: Fairy Feather 1,000 coins, Loaded Dice 3,000 coins (replace Yellow Flute) | prize room, `src/data/script_menu.h` |
+| Indigo Plateau mart sells Max Revive; Mega Stone seller adds Booster Energy (10,000) once the Paradox story opens | Indigo PC, `data/scripts/mpfr_mega_stones.inc`, `src/data/items.h` |
+| Wild Luvdisc hold Rare Candy 50%; every Meowth form may hold a Rocket Ball (5%) | species info |
+| Diglett's Cave (all 3 maps): permanent sandstorm | map.json |
 
 ## Not done yet
 

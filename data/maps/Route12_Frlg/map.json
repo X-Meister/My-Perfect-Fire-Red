@@ -244,7 +244,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 18,
       "y": 57,
       "elevation": 3,
@@ -258,7 +258,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 14,
       "y": 71,
       "elevation": 3,
@@ -272,7 +272,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 9,
       "y": 116,
       "elevation": 3,
@@ -283,6 +283,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MPFR_EventScript_HI_ROUTE12_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE12_RARE_CANDY"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 15,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_ItemDampRock",
+      "flag": "FLAG_MPFR_ITEM_DAMP_ROCK"
     }
   ],
   "warp_events": [

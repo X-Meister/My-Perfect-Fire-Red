@@ -25,14 +25,21 @@ CeladonCity_DepartmentStore_5F_EventScript_ClerkXItems::
 
 	.align 2
 CeladonCity_DepartmentStore_5F_XItems::
-	.2byte ITEM_X_ATTACK
-	.2byte ITEM_X_DEFEND
-	.2byte ITEM_X_SPEED
-	.2byte ITEM_X_SPECIAL
-	.2byte ITEM_X_ACCURACY
-	.2byte ITEM_GUARD_SPEC
-	.2byte ITEM_DIRE_HIT
+	@ MPFR item plan: X items, Guard Spec. and Dire Hit cut; this counter sells the Power items.
+	.2byte ITEM_POWER_WEIGHT
+	.2byte ITEM_POWER_BRACER
+	.2byte ITEM_POWER_BELT
+	.2byte ITEM_POWER_LENS
+	.2byte ITEM_POWER_BAND
+	.2byte ITEM_POWER_ANKLET
 	.2byte ITEM_NONE
+	release
+	end
+
+@ MPFR item plan: Fresh-Start Mochi joins the vitamins after the Champion.
+CeladonCity_DepartmentStore_5F_EventScript_VitaminsPostgame::
+	pokemart CeladonCity_DepartmentStore_5F_VitaminsPostgame
+	msgbox gText_PleaseComeAgain
 	release
 	end
 
@@ -41,6 +48,7 @@ CeladonCity_DepartmentStore_5F_EventScript_ClerkVitamins::
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
+	goto_if_set FLAG_SYS_GAME_CLEAR, CeladonCity_DepartmentStore_5F_EventScript_VitaminsPostgame
 	pokemart CeladonCity_DepartmentStore_5F_Vitamins
 	msgbox gText_PleaseComeAgain
 	release
@@ -54,6 +62,40 @@ CeladonCity_DepartmentStore_5F_Vitamins::
 	.2byte ITEM_CALCIUM
 	.2byte ITEM_ZINC
 	.2byte ITEM_CARBOS
+	.2byte ITEM_LONELY_MINT
+	.2byte ITEM_ADAMANT_MINT
+	.2byte ITEM_NAUGHTY_MINT
+	.2byte ITEM_BRAVE_MINT
+	.2byte ITEM_BOLD_MINT
+	.2byte ITEM_IMPISH_MINT
+	.2byte ITEM_LAX_MINT
+	.2byte ITEM_RELAXED_MINT
+	.2byte ITEM_MODEST_MINT
+	.2byte ITEM_MILD_MINT
+	.2byte ITEM_RASH_MINT
+	.2byte ITEM_QUIET_MINT
+	.2byte ITEM_CALM_MINT
+	.2byte ITEM_GENTLE_MINT
+	.2byte ITEM_CAREFUL_MINT
+	.2byte ITEM_SASSY_MINT
+	.2byte ITEM_TIMID_MINT
+	.2byte ITEM_HASTY_MINT
+	.2byte ITEM_JOLLY_MINT
+	.2byte ITEM_NAIVE_MINT
+	.2byte ITEM_SERIOUS_MINT
+	.2byte ITEM_NONE
+	release
+	end
+
+	.align 2
+CeladonCity_DepartmentStore_5F_VitaminsPostgame::
+	.2byte ITEM_HP_UP
+	.2byte ITEM_PROTEIN
+	.2byte ITEM_IRON
+	.2byte ITEM_CALCIUM
+	.2byte ITEM_ZINC
+	.2byte ITEM_CARBOS
+	.2byte ITEM_FRESH_START_MOCHI
 	.2byte ITEM_LONELY_MINT
 	.2byte ITEM_ADAMANT_MINT
 	.2byte ITEM_NAUGHTY_MINT
@@ -102,3 +144,32 @@ CeladonCity_DepartmentStore_5F_Text_HereForStatEnhancers::
 CeladonCity_DepartmentStore_5F_Text_Drugstore::
 	.string "5F: DRUGSTORE$"
 
+
+@ MPFR item plan: herb shop (like Goldenrod's in Gold and Silver).
+CeladonCity_DepartmentStore_5F_EventScript_Herbalist::
+	lock
+	faceplayer
+	msgbox CeladonCity_DepartmentStore_5F_Text_HerbalistIntro
+	pokemart CeladonCity_DepartmentStore_5F_Herbs
+	msgbox CeladonCity_DepartmentStore_5F_Text_HerbalistBye
+	release
+	end
+
+	.align 2
+CeladonCity_DepartmentStore_5F_Herbs::
+	.2byte ITEM_ENERGY_POWDER
+	.2byte ITEM_ENERGY_ROOT
+	.2byte ITEM_HEAL_POWDER
+	.2byte ITEM_REVIVAL_HERB
+	.2byte ITEM_NONE
+	release
+	end
+
+CeladonCity_DepartmentStore_5F_Text_HerbalistIntro::
+	.string "Herbal medicine works wonders,\n"
+	.string "dearie. It's cheap, too!\p"
+	.string "Just don't expect your POKéMON\n"
+	.string "to enjoy the bitter taste.$"
+
+CeladonCity_DepartmentStore_5F_Text_HerbalistBye::
+	.string "Come again, dearie.$"

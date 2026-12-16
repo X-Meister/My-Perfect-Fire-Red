@@ -1039,6 +1039,7 @@ gStdScripts_End::
 	.include "data/scripts/mpfr_story.inc"
 	.include "data/scripts/mpfr_tms.inc"
 	.include "data/scripts/mpfr_hidden_items.inc"
+	.include "data/scripts/mpfr_item_plan.inc"
 	.include "data/scripts/mpfr_trainer_guide.inc"
 	.include "data/scripts/mpfr_pc_tutor.inc"
 	.include "data/scripts/mpfr_upstairs_tutors.inc"

@@ -134,7 +134,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 19,
       "y": 43,
       "elevation": 3,
@@ -148,7 +148,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 20,
       "y": 73,
       "elevation": 3,
@@ -162,7 +162,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 11,
       "y": 101,
       "elevation": 3,
@@ -176,7 +176,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 3,
       "y": 18,
       "elevation": 3,
@@ -190,7 +190,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 2,
       "y": 29,
       "elevation": 3,
@@ -204,7 +204,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 10,
       "y": 67,
       "elevation": 3,
@@ -218,7 +218,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 3,
       "y": 128,
       "elevation": 3,
@@ -232,7 +232,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 9,
       "y": 8,
       "elevation": 3,
@@ -243,6 +243,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MPFR_EventScript_HI_ROUTE23_MAX_ELIXIR",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE23_MAX_ELIXIR"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 18,
+      "y": 48,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_ItemAssaultVest",
+      "flag": "FLAG_MPFR_ITEM_ASSAULT_VEST"
     }
   ],
   "warp_events": [

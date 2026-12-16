@@ -69,12 +69,12 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SaffronCity_CopycatsHouse_2F_EventScript_Copycat",
+      "script": "MPFR_EventScript_GiftMirrorHerb",
       "flag": "0"
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 2,
       "y": 2,
       "elevation": 3,

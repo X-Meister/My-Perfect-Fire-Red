@@ -93,6 +93,40 @@
 #define FLAG_MPFR_HIDE_ARTICUNO_GALAR        0x7F7 // D47: Galarian Articuno's object on Seafoam B4F (Kyogre uses FLAG_MPFR_STATIC_HIDE)
 #define FLAG_MPFR_HIDE_WAILORD               0x7F8 // Route 19 static Wailord was battled
 #define FLAG_MPFR_GOT_ELM_EGG                0x7F9 // Togepi egg from Elm's aide (Pewter Pokemon Center)
+// MPFR item plan (2026-12-16): new one-time item balls and Max Honey sparkles
+#define FLAG_MPFR_ITEM_PURE_INCENSE              FLAG_0x300
+#define FLAG_MPFR_ITEM_BINDING_BAND              FLAG_0x301
+#define FLAG_MPFR_ITEM_FULL_INCENSE              FLAG_0x302
+#define FLAG_MPFR_ITEM_WAVE_INCENSE              FLAG_0x303
+#define FLAG_MPFR_ITEM_SMOOTH_ROCK               FLAG_0x304
+#define FLAG_MPFR_ITEM_DAMP_ROCK                 FLAG_0x305
+#define FLAG_MPFR_ITEM_EJECT_BUTTON              FLAG_0x306
+#define FLAG_MPFR_ITEM_SAFETY_GOGGLES            FLAG_0x307
+#define FLAG_MPFR_ITEM_ICY_ROCK                  FLAG_0x308
+#define FLAG_MPFR_ITEM_ROCKY_HELMET              FLAG_0x309
+#define FLAG_MPFR_ITEM_WEAKNESS_POLICY           FLAG_0x30A
+#define FLAG_MPFR_ITEM_CLEAR_AMULET              FLAG_0x30B
+#define FLAG_MPFR_ITEM_ASSAULT_VEST              FLAG_0x30C
+#define FLAG_MPFR_ITEM_CHOICE_SCARF              FLAG_0x30D
+#define FLAG_MPFR_ITEM_EXPERT_BELT               FLAG_0x30E
+#define FLAG_MPFR_ITEM_BLUNDER_POLICY            FLAG_0x30F
+#define FLAG_MPFR_ITEM_EJECT_PACK                FLAG_0x310
+#define FLAG_MPFR_ITEM_TERRAIN_EXTENDER          FLAG_0x311
+#define FLAG_MPFR_ITEM_ABILITY_SHIELD            FLAG_0x312
+#define FLAG_MPFR_SPARKLE_MAX_HONEY_1            FLAG_0x313
+#define FLAG_MPFR_SPARKLE_MAX_HONEY_2            FLAG_0x314
+#define FLAG_MPFR_SPARKLE_MAX_HONEY_3            FLAG_0x315
+#define FLAG_MPFR_GOT_DAYCARE_INCENSE            FLAG_0x316
+#define FLAG_MPFR_GOT_ROOM_SERVICE               FLAG_0x317
+#define FLAG_MPFR_GOT_TOXIC_ORB                  FLAG_0x318
+#define FLAG_MPFR_GOT_MIRROR_HERB                FLAG_0x319
+#define FLAG_MPFR_GOT_UTILITY_UMBRELLA           FLAG_0x31A
+#define FLAG_MPFR_GOT_FLUTES                     FLAG_0x31B
+#define FLAG_MPFR_GOT_OVAL_CHARM                 FLAG_0x31C
+#define FLAG_MPFR_GOT_CATCHING_CHARM             FLAG_0x31D
+#define FLAG_MPFR_GOT_EXP_CHARM                  FLAG_0x31E
+#define FLAG_MPFR_GOT_PUNCHING_GLOVE             FLAG_0x31F
+#define FLAG_MPFR_GOT_SOUL_DEW                   FLAG_0x320
 #define FLAG_MPFR_SCREAM_TAIL_DONE     FLAG_0x4F3 // Scream Tail static (Mt. Moon 1F) done; was the Celio gift flag
 #define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
 #define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest

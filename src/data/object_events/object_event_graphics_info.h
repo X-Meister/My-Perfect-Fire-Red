@@ -7415,3 +7415,36 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrCynthia = {
     .images = sPicTable_MpfrCynthia,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// MPFR: twinkling sparkle for the returning item spots (old hidden items); NPC_3 palette like the Poke Ball.
+static const union AnimCmd sAnim_MpfrItemSparkle[] =
+{
+    ANIMCMD_FRAME(0, 24),
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_FRAME(2, 10),
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_MpfrItemSparkle[] =
+{
+    sAnim_MpfrItemSparkle,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrItemSparkle = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_3,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_MpfrItemSparkle,
+    .images = sPicTable_MpfrItemSparkle,
+};

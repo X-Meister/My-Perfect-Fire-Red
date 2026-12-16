@@ -433,6 +433,7 @@ MPFR_EventScript_ChampionRoamersNews::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox MPFR_Text_BirchLatis
+	call_if_unset FLAG_MPFR_GOT_SOUL_DEW, MPFR_EventScript_GiftSoulDew
 	closemessage
 	special MpfrReleaseRoamers
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
