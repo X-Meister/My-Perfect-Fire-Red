@@ -1099,8 +1099,8 @@ static const struct InGameTrade sIngameTrades[] =
     },
     [INGAME_TRADE_NIDORINOA] =
     {
-        .nickname = _("MUDDY"),
-        .species = SPECIES_WOOPER_PALDEA,
+        .nickname = _("CURRY"),
+        .species = SPECIES_SLOWPOKE_GALAR,
         .ivs = {22, 25, 18, 19, 22, 15},
         .abilityNum = 0,
         .otId = 13637,
