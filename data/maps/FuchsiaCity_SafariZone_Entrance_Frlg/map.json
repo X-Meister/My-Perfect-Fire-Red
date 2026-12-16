@@ -41,7 +41,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "FuchsiaCity_SafariZone_Entrance_EventScript_InfoAttendant",
+      "script": "MPFR_EventScript_MegaGiftScizorite",
       "flag": "0"
     }
   ],

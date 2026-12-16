@@ -7177,10 +7177,6 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if ((atkBaseSpeciesId == SPECIES_CUBONE || atkBaseSpeciesId == SPECIES_MAROWAK) && IsBattleMovePhysical(move))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
         break;
-    case HOLD_EFFECT_VOLCANIC_CORE:
-        if (atkBaseSpeciesId == SPECIES_TYPHLOSION && IsBattleMoveSpecial(move))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
-        break;
     case HOLD_EFFECT_DEEP_SEA_TOOTH:
         if (gBattleMons[battlerAtk].species == SPECIES_CLAMPERL && IsBattleMoveSpecial(move))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
@@ -8756,7 +8752,11 @@ void ActivateMegaEvolution(enum BattlerId battler)
     else
     {
         TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability);
-        BattleScriptPushCursorAndCallback(BattleScript_MegaEvolution);
+        if (gBattleMons[battler].species == SPECIES_TYPHLOSION_POWERED
+         || gBattleMons[battler].species == SPECIES_TYPHLOSION_HISUI_POWERED)
+            BattleScriptPushCursorAndCallback(BattleScript_MpfrVolcanicCorePowerUp); // MPFR
+        else
+            BattleScriptPushCursorAndCallback(BattleScript_MegaEvolution);
     }
 }
 

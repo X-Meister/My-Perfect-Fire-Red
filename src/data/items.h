@@ -14098,12 +14098,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_VOLCANIC_CORE] =
     {
         .name = ITEM_NAME("Volcanic Core"),
-        .price = 0,
-        .holdEffect = HOLD_EFFECT_VOLCANIC_CORE,
+        .price = 10000,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE, // MPFR: Volcanic Core uses the Mega button (form change table)
         .description = COMPOUND_STRING(
             "Typhlosion's core.\n"
-            "Ups its Sp. Atk a\n"
-            "lot and its Speed."),
+            "It powers up in\n"
+            "battle, like a Mega."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
