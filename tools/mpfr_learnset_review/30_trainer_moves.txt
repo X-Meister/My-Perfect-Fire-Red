@@ -1,0 +1,8 @@
+Exeggutor: LEAF_STORM +1
+ExeggutorAlola: WOOD_HAMMER +1
+Swellow: BRAVE_BIRD +1
+Fearow: DRILL_RUN +1
+Obstagoon: CROSS_CHOP +1
+SandslashAlola: ICICLE_CRASH +1
+Venomoth: QUIVER_DANCE +1
+Blastoise: SHELL_SMASH +1
