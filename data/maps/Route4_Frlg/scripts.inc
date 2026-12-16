@@ -139,9 +139,8 @@ Route4_EventScript_FossilAideClaw::
 	end
 
 Route4_EventScript_FossilAideAmber::
-	setvar VAR_0x8008, ITEM_OLD_AMBER
-	setvar VAR_0x8009, SPECIES_AERODACTYL
-	goto Route4_EventScript_FossilAideOffer
+	msgbox Route4_Text_FossilAideAmber
+	release
 	end
 
 Route4_EventScript_FossilAideOffer::
@@ -206,6 +205,11 @@ Route4_Text_FossilAideNoFossil::
 	.string "My machine is all set up!\p"
 	.string "Bring me a fossil, and I'll bring\n"
 	.string "the POKéMON back to life!$"
+
+Route4_Text_FossilAideAmber::
+	.string "Oh! That's an OLD AMBER!\p"
+	.string "I'm sorry, my machine can't work\n"
+	.string "with amber. It only takes fossils.$"
 
 Route4_Text_FossilAideOffer::
 	.string "There you are! My machine is ready.\p"

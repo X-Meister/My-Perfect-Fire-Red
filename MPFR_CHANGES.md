@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-15 (patch build-2026-12-15b: Draft 4 final wild plan + trainer pass, on top of the base stats pass).
+Last updated: 2026-12-16 (patch build-2026-12-16a: Draft 4 final wild plan, trainer pass and 4 follow-up fixes).
 
 ## Base rules and mechanics
 
@@ -124,6 +124,13 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Sections 1-7: species swaps where the old Pokemon is no longer catchable by then (Nidorans, Machop, Voltorb, Dodrio, Xatu and others), with new lesson moves. Cocoons stay only on Greg and James (Route 3).
 - Feint Attack (not learnable) replaced on 16 Pokemon; Assist replaced on Susie's Delcatty.
 - Move fixes: Lt. Surge (Electro Ball), Erika (Weather Ball), Blaine (Wild Charge), Giovanni in the Hideout (Crunch), rival at Pokemon Tower (Sucker Punch; Lairon Lv22 is now Aron on all three Kanto teams).
+
+## Follow-up fixes (Dec 16)
+
+- Typhlosion and Hisuian Typhlosion: Eruption is also a Lv1 (relearner) move; Lv60 stays. `gen_9.h`.
+- Waterfall (HM07) item ball moved from Icefall Cave 1F to Seafoam Islands B4F, beside Articuno (same flag, so saves that already took it get no second copy).
+- Route 4 fossil aide no longer revives Old Amber (fossils only). `data/maps/Route4_Frlg/scripts.inc`.
+- Route 11 east gate trade: Nidorino for Galarian Slowpoke (was Paldean Wooper). `src/data/trade.h`.
 
 ## Draft 2 playtest, session 3 (Dec 14)
 
