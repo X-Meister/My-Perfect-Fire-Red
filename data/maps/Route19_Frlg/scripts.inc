@@ -1,6 +1,39 @@
 Route19_Frlg_MapScripts::
 	.byte 0
 
+@ MPFR: one-time Wailord Lv40 in the open water where Route 19 turns west. Stays if the player runs or loses.
+Route19_EventScript_Wailord::
+	lock
+	faceplayer
+	msgbox Route19_Text_WailordFloating
+	waitse
+	playmoncry SPECIES_WAILORD, CRY_MODE_ENCOUNTER
+	msgbox Route19_Text_WailordCry
+	waitmoncry
+	closemessage
+	setwildbattle SPECIES_WAILORD, 40
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route19_EventScript_WailordGone
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Route19_EventScript_WailordGone
+	release
+	end
+
+Route19_EventScript_WailordGone::
+	setflag FLAG_MPFR_HIDE_WAILORD
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+Route19_Text_WailordFloating::
+	.string "A huge POKéMON is floating here,\n"
+	.string "blocking the current…$"
+
+Route19_Text_WailordCry::
+	.string "WAILORD: Bwooooh!$"
+
 Route19_EventScript_RouteSign::
 	msgbox Route19_Text_RouteSign, MSGBOX_SIGN
 	end
