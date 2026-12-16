@@ -40,6 +40,7 @@
 #include "constants/items.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/rgb.h"
+#include "event_data.h"
 #include "constants/songs.h"
 
 #define TAG_SCROLL_ARROW   2100
@@ -634,6 +635,48 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 3, 1, 0, COLORID_NORMAL);
 }
 
+// My Perfect Fire Red: the Indigo Mega Stone seller's postgame stock is one of each.
+// Once bought, the item shows SOLD OUT for good (a flag, so selling it back doesn't restock it).
+static const u16 sMpfrOneOfAKindItems[][2] =
+{
+    {ITEM_VENUSAURITE, FLAG_MPFR_SOLD_VENUSAURITE},
+    {ITEM_CHARIZARDITE_X, FLAG_MPFR_SOLD_CHARIZARDITE_X},
+    {ITEM_CHARIZARDITE_Y, FLAG_MPFR_SOLD_CHARIZARDITE_Y},
+    {ITEM_BLASTOISINITE, FLAG_MPFR_SOLD_BLASTOISINITE},
+    {ITEM_MEGANIUMITE, FLAG_MPFR_SOLD_MEGANIUMITE},
+    {ITEM_FERALIGITE, FLAG_MPFR_SOLD_FERALIGITE},
+    {ITEM_SCEPTILITE, FLAG_MPFR_SOLD_SCEPTILITE},
+    {ITEM_BLAZIKENITE, FLAG_MPFR_SOLD_BLAZIKENITE},
+    {ITEM_SWAMPERTITE, FLAG_MPFR_SOLD_SWAMPERTITE},
+    {ITEM_DRAGONINITE, FLAG_MPFR_SOLD_DRAGONINITE},
+    {ITEM_TYRANITARITE, FLAG_MPFR_SOLD_TYRANITARITE},
+    {ITEM_SALAMENCITE, FLAG_MPFR_SOLD_SALAMENCITE},
+    {ITEM_METAGROSSITE, FLAG_MPFR_SOLD_METAGROSSITE},
+    {ITEM_LATIASITE, FLAG_MPFR_SOLD_LATIASITE},
+    {ITEM_LATIOSITE, FLAG_MPFR_SOLD_LATIOSITE},
+    {ITEM_ABSOLITE_Z, FLAG_MPFR_SOLD_ABSOLITE_Z},
+    {ITEM_VOLCANIC_CORE, FLAG_MPFR_SOLD_VOLCANIC_CORE},
+};
+
+static u32 MpfrOneOfAKindFlag(u32 itemId)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sMpfrOneOfAKindItems); i++)
+    {
+        if (sMpfrOneOfAKindItems[i][0] == itemId)
+            return sMpfrOneOfAKindItems[i][1];
+    }
+    return 0;
+}
+
+static bool32 MpfrIsShopItemSoldOut(u32 itemId)
+{
+    u32 flag = MpfrOneOfAKindFlag(itemId);
+    if (flag != 0)
+        return FlagGet(flag);
+    return GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1));
+}
+
 static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
 {
     u8 x;
@@ -657,7 +700,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
                 6);
         }
 
-        if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
+        if (sMartInfo.martType == MART_TYPE_NORMAL && MpfrIsShopItemSoldOut(itemId))
             StringCopy(gStringVar4, gText_SoldOut);
         else
             StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
@@ -1021,7 +1064,7 @@ static void Task_BuyMenu(u8 taskId)
             else
                 sShopData->totalCost = gDecorations[itemId].price;
 
-            if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
+            if (sMartInfo.martType == MART_TYPE_NORMAL && MpfrIsShopItemSoldOut(itemId))
                 BuyMenuDisplayMessage(taskId, gText_ThatItemIsSoldOut, BuyMenuReturnToItemList);
             else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sShopData->totalCost))
             {
@@ -1032,7 +1075,7 @@ static void Task_BuyMenu(u8 taskId)
                 if (sMartInfo.martType == MART_TYPE_NORMAL)
                 {
                     CopyItemName(itemId, gStringVar1);
-                    if (GetItemImportance(itemId))
+                    if (GetItemImportance(itemId) || MpfrOneOfAKindFlag(itemId))
                     {
                         ConvertIntToDecimalStringN(gStringVar2, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, 6);
                         StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
@@ -1150,6 +1193,8 @@ static void BuyMenuTryMakePurchase(u8 taskId)
         if (AddBagItem(tItemId, tItemCount) == TRUE)
         {
             GetSetItemObtained(tItemId, FLAG_SET_ITEM_OBTAINED);
+            if (MpfrOneOfAKindFlag(tItemId))
+                FlagSet(MpfrOneOfAKindFlag(tItemId));
             RecordItemPurchase(taskId);
             BuyMenuDisplayMessage(taskId, gText_HereYouGoThankYou, BuyMenuSubtractMoney);
         }

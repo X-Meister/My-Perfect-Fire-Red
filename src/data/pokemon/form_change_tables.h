@@ -458,6 +458,56 @@ static const struct FormChange sFeraligatrFormChangeTable[] =
 };
 #endif //P_FAMILY_TOTODILE
 
+#if P_FAMILY_CYNDAQUIL
+// My Perfect Fire Red: Volcanic Core power-up
+static const struct FormChange sTyphlosionFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_TYPHLOSION_POWERED, ITEM_VOLCANIC_CORE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                         SPECIES_TYPHLOSION, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                         SPECIES_TYPHLOSION},
+#endif
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_TYPHLOSION},
+    {FORM_CHANGE_TERMINATOR},
+};
+static const struct FormChange sTyphlosionPoweredFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_TYPHLOSION_POWERED, ITEM_VOLCANIC_CORE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                         SPECIES_TYPHLOSION, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                         SPECIES_TYPHLOSION},
+#endif
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_TYPHLOSION},
+    {FORM_CHANGE_TERMINATOR},
+};
+#if P_HISUIAN_FORMS
+static const struct FormChange sTyphlosionHisuiFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_TYPHLOSION_HISUI_POWERED, ITEM_VOLCANIC_CORE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                         SPECIES_TYPHLOSION_HISUI, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                         SPECIES_TYPHLOSION_HISUI},
+#endif
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_TYPHLOSION_HISUI},
+    {FORM_CHANGE_TERMINATOR},
+};
+static const struct FormChange sTyphlosionHisuiPoweredFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_TYPHLOSION_HISUI_POWERED, ITEM_VOLCANIC_CORE},
+#if B_FAINTING_KEEPS_FORM >= GEN_CHAMPIONS
+    {FORM_CHANGE_FAINT,                         SPECIES_TYPHLOSION_HISUI, DONT_REVERT_FORM_AFTER_FAINTING_IN_BATTLE},
+#else
+    {FORM_CHANGE_FAINT,                         SPECIES_TYPHLOSION_HISUI},
+#endif
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_TYPHLOSION_HISUI},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif
+#endif //P_FAMILY_CYNDAQUIL
+
 #if P_FAMILY_MAREEP
 static const struct FormChange sAmpharosFormChangeTable[] =
 {
