@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-16 (patch build-2026-12-16a: Draft 4 final wild plan, trainer pass and 4 follow-up fixes).
+Last updated: 2026-12-16 (patch build-2026-12-16c: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list).
 
 ## Base rules and mechanics
 
