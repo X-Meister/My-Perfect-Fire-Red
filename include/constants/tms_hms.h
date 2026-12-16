@@ -6,11 +6,11 @@
     F(DRAGON_CLAW) \
     F(ROAR) \
     F(CALM_MIND) \
-    F(FLIP_TURN) \
+    F(SWAGGER) \
     F(TOXIC) \
     F(BODY_PRESS) \
     F(BULK_UP) \
-    F(BULLET_SEED) \
+    F(PAYBACK) \
     F(U_TURN) \
     F(SUNNY_DAY) \
     F(TAUNT) \
@@ -33,7 +33,7 @@
     F(PSYCHIC) \
     F(SHADOW_BALL) \
     F(BRICK_BREAK) \
-    F(STEALTH_ROCK) \
+    F(DOUBLE_TEAM) \
     F(REFLECT) \
     F(VOLT_SWITCH) \
     F(FLAMETHROWER) \
@@ -47,25 +47,25 @@
     F(SEED_BOMB) \
     F(REST) \
     F(SWORDS_DANCE) \
-    F(FOUL_PLAY) \
+    F(THIEF) \
     F(FLASH_CANNON) \
     F(POWER_GEM) \
-    F(NASTY_PLOT) \
+    F(TORMENT) \
     F(OVERHEAT) \
     F(THUNDER_WAVE) \
-    F(HAZE) \
-    F(ICY_WIND) \
-    F(POLTERGEIST) \
-    F(YAWN) \
-    F(TRAILBLAZE) \
-    F(SNARL) \
-    F(BULLDOZE) \
+    F(FALSE_SWIPE) \
+    F(FLING) \
+    F(FLAME_CHARGE) \
+    F(ATTRACT) \
+    F(SAFEGUARD) \
+    F(PSYCH_UP) \
+    F(HIDDEN_POWER) \
     F(ACROBATICS) \
     F(ROOST) \
     F(BUG_BUZZ) \
-    F(DEFOG) \
+    F(STEEL_WING) \
     F(HEX) \
-    F(AGILITY) \
+    F(DREAM_EATER) \
     F(SUBSTITUTE) \
     F(SLEEP_TALK) \
     F(ZEN_HEADBUTT) \
@@ -81,11 +81,11 @@
     F(X_SCISSOR) \
     F(PSYSHOCK) \
     F(DAZZLING_GLEAM) \
-    F(LEECH_LIFE) \
-    F(ENCORE) \
+    F(RETURN) \
+    F(FRUSTRATION) \
     F(IRON_DEFENSE) \
-    F(SPIKES) \
-    F(TOXIC_SPIKES) \
+    F(PSYCHIC_FANGS) \
+    F(EXPLOSION) \
     F(CRUNCH) \
     F(SCALD) \
     F(LIQUIDATION) \
@@ -97,10 +97,10 @@
     F(HURRICANE) \
     F(DRAGON_PULSE) \
     F(FOCUS_BLAST) \
-    F(DRAGON_DANCE) \
+    F(ICICLE_CRASH) \
     F(TRICK_ROOM) \
-    F(TAILWIND) \
-    F(GUNK_SHOT) \
+    F(HAIL) \
+    F(DUAL_WINGBEAT) \
     F(CLOSE_COMBAT)
 
 #define FOREACH_HM(F) \

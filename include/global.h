@@ -317,6 +317,8 @@ struct SaveBlock3
 #endif
     u32 mpfrHeldMon[20]; // MPFR: struct BoxPokemon (80 bytes);: the party Pokemon Birch holds while Rayquaza is on loan (Birth Island)
     u16 mpfrRegisteredItems[3]; // MPFR D55: SELECT slots 2-4 (slot 1 = SaveBlock1 registeredItem)
+    u16 mpfrTutorPaidMagic; // MPFR: Pokemon Center 2F tutors; bits below are cleared until this holds the magic value
+    u8 mpfrTutorPaid[(MOVES_COUNT + 7) / 8]; // MPFR: one bit per move, set once the move's first lesson is paid
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

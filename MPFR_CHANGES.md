@@ -150,6 +150,14 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Abilities: Magma Armor also cuts Water damage to 1/8 (Emerald Legacy) and is Magcargo-only; Slugma = Flame Body / Flame Body / Weak Armor; Camerupt = Flame Body / Solid Rock / Anger Point; Tropius = Chlorophyll / Thick Fat / Harvest (`src/battle_util.c`, `src/data/abilities.h`).
 - Ledian is a physical puncher: Iron Fist / Iron Fist / Early Bird (hidden). Ledian and Ledyba: Comet Punch for Swift, Lunge for Struggle Bug, Ice/Thunder/Fire Punch for Bug Buzz, Dual Wingbeat for Air Slash, Leech Life added; Ledian learns Power-Up Punch on evolving. Replaced moves stay as Lv1 Move Reminder entries.
 
+## Upstairs move tutors and final TM list (Dec 16 plan)
+
+- Pokemon Center 2F, all Kanto/Sevii Centers: the left desk (was Wireless Club) is the UTILITY TUTOR (status moves) and the middle desk (was Union Room) is the COMBAT TUTOR (damaging moves), open after the first Hall of Fame (`FLAG_SYS_GAME_CLEAR`). Before that both say the service is undergoing maintenance. Direct Corner is unchanged. Teala's Wireless Club first-visit tutorial is off. `data/scripts/mpfr_upstairs_tutors.inc`.
+- Tutor list per Pokemon = every move it can learn in any official game (`all_learnables.json`), minus moves the modern games dropped (not usable in Sword/Shield, Scarlet/Violet or Legends Z-A: Return, Frustration, Hidden Power, Secret Power, Pursuit... list in `mpfrUpstairsExcluded`, `special_movesets.json`), minus the 100 TM moves, minus its own level-up moves (Jesus, Dec 16). Uses the move relearner screen; data generated into `src/data/pokemon/mpfr_upstairs_learnsets.h`; logic in `src/move_relearner.c`.
+- Price per move, paid once, then free for every Pokemon: status 2,000; under 60 power 1,000; 60-89 3,000; 90+ 5,000; no set power 3,000. Paid moves are one bit per move at the end of SaveBlock3 (older saves start with none paid).
+- Relearner list cap raised from 60 to 300 (Mew's 100 TMs + HMs overflowed 60); the summary-screen relearner keeps its own lists, so these moves stay locked mid-game.
+- TM list (Doc's final 100, same 100 places): TM05 Swagger, TM09 Payback, TM32 Double Team, TM46 Thief, TM49 Torment, TM52 False Swipe, TM53 Fling, TM54 Flame Charge, TM55 Attract, TM56 Safeguard, TM57 Psych Up, TM58 Hidden Power, TM62 Steel Wing, TM64 Dream Eater, TM80 Return, TM81 Frustration, TM83 Psychic Fangs, TM84 Explosion (Koga's gym trainer), TM96 Icicle Crash, TM98 Hail, TM99 Dual Wingbeat. The 21 cut TM moves are at the upstairs tutors.
+
 ## Fixes
 
 - Teleport froze on FRLG (Mr. Briney reset script on a null var) (D65).

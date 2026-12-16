@@ -3,8 +3,14 @@
 
 // Max number of moves shown by the move relearner.
 // Increased from 25 to 60 so Mew can display all TMs/HMs.
-// If you plan on adding more TMs, increase this number too.
-#define MAX_RELEARNER_MOVES 60
+// MPFR: 300 so the post-game Pokemon Center 2F tutors can list a whole move pool (Mew) and
+// all 100 TMs + HMs fit. If you plan on adding more TMs, increase this number too.
+#define MAX_RELEARNER_MOVES 300
+
+// MPFR: Pokemon Center 2F tutors (gMpfrUpstairsTutor, VAR_0x8005 for special MpfrUpstairsTutorBegin)
+#define MPFR_UPSTAIRS_NONE    0
+#define MPFR_UPSTAIRS_UTILITY 1
+#define MPFR_UPSTAIRS_COMBAT  2
 
 // Move Relearner menu change constants
 enum MoveRelearnerStates
