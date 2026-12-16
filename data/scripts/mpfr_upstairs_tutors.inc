@@ -3,7 +3,7 @@
 @ Middle attendant (was Union Room) = combat tutor (damaging moves).
 @ Before the first Hall of Fame (FLAG_SYS_GAME_CLEAR) both are "under maintenance".
 @ The list is every move the Pokemon can learn in any official game, minus old dropped moves,
-@ the 100 TM moves and its own level-up moves (Jesus, Dec 16).
+@ the 100 TM moves, the HM moves and its own level-up moves (Jesus, Dec 16).
 @ Each move's first lesson costs money by power, then it's free for every Pokemon.
 @ Logic in src/move_relearner.c (MPFR section). The Direct Corner attendant is unchanged.
 
@@ -71,7 +71,7 @@ MPFR_Text_UpstairsMaintenance::
 MPFR_Text_UpstairsUtilityIntro::
 	.string "Welcome to the UTILITY TUTOR.\p"
 	.string "I teach status moves from any region\n"
-	.string "that TMs and leveling up can't.\p"
+	.string "that TMs, HMs and level-ups can't.\p"
 	.string "The first lesson of a move costs\n"
 	.string "¥2,000. After that, it's free\l"
 	.string "for every POKéMON.\p"
@@ -80,7 +80,7 @@ MPFR_Text_UpstairsUtilityIntro::
 MPFR_Text_UpstairsCombatIntro::
 	.string "Welcome to the COMBAT TUTOR.\p"
 	.string "I teach attacks from any region\n"
-	.string "that TMs and leveling up can't.\p"
+	.string "that TMs, HMs and level-ups can't.\p"
 	.string "The first lesson of a move costs\n"
 	.string "¥1,000 to ¥5,000 by its power.\l"
 	.string "After that, it's free for all.\p"

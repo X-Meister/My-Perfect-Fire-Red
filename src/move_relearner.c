@@ -1185,7 +1185,7 @@ static bool32 IsTutorMoveRelearnerActive(void)
 // ---------------------------------------------------------------------------------------------
 // MPFR: post-game Pokemon Center 2F tutors (left attendant = utility, middle = combat).
 // The list is every move the species can learn in any official game (generated into
-// src/data/pokemon/mpfr_upstairs_learnsets.h) minus TM moves and its own level-up moves,
+// src/data/pokemon/mpfr_upstairs_learnsets.h) minus TM/HM moves and its own level-up moves,
 // split by status / damaging. Each move's first
 // lesson costs money by power; after that it's free for every Pokemon.
 // ---------------------------------------------------------------------------------------------

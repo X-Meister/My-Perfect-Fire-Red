@@ -186,17 +186,15 @@ def write_mpfr_upstairs(all_learnables, special_movesets, repo_teaching_types):
     """
     MPFR: per-species move lists for the post-game Pokemon Center 2F tutors.
     Every move the species can learn in any official game (all_learnables.json), minus the
-    old moves in special_movesets.json "mpfrUpstairsExcluded" and minus the TM moves.
+    old moves in special_movesets.json "mpfrUpstairsExcluded" and minus the TM/HM moves.
     Identical lists are shared.
     Writes src/data/pokemon/mpfr_upstairs_learnsets.h (included by src/pokemon.c right after
     teachable_learnsets.h, so it can point at the static teachable arrays).
     """
     excluded = set(special_movesets.get("mpfrUpstairsExcluded", []))
-    # Jesus, Dec 16: TM moves are left out (TMs are reusable). Level-up moves are left out at
-    # runtime (src/move_relearner.c), since they're per species.
-    with open("./include/constants/tms_hms.h", "r") as tmshms_fp:
-        tm_part = tmshms_fp.read().split("FOREACH_HM")[0]
-    excluded |= {f"MOVE_{m}" for m in TMHM_MACRO_PAT.findall(tm_part)}
+    # Jesus, Dec 16: TM and HM moves are left out (TMs are reusable). Level-up moves are left
+    # out at runtime (src/move_relearner.c), since they're per species.
+    excluded |= set(extract_repo_tms())
     lists = {}
     out = [
         "//",
