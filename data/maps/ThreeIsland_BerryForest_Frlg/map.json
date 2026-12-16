@@ -215,7 +215,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 31,
       "y": 25,
       "elevation": 3,
@@ -229,7 +229,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 15,
       "y": 15,
       "elevation": 3,
@@ -243,7 +243,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 25,
       "y": 24,
       "elevation": 3,
@@ -257,7 +257,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 11,
       "y": 24,
       "elevation": 3,
@@ -271,7 +271,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 37,
       "y": 18,
       "elevation": 3,
@@ -285,7 +285,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 14,
       "y": 23,
       "elevation": 3,
@@ -299,7 +299,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 47,
       "y": 5,
       "elevation": 3,
@@ -313,7 +313,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 7,
       "y": 30,
       "elevation": 3,
@@ -327,7 +327,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 16,
       "y": 5,
       "elevation": 3,
@@ -341,7 +341,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 25,
       "y": 6,
       "elevation": 3,
@@ -355,7 +355,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 46,
       "y": 32,
       "elevation": 3,
@@ -369,7 +369,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 43,
       "y": 16,
       "elevation": 3,
@@ -383,7 +383,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 8,
       "y": 5,
       "elevation": 3,
@@ -394,6 +394,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MPFR_EventScript_HI_THREE_ISLAND_BERRY_FOREST_LUM_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_LUM_BERRY"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
+      "x": 24,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MPFR_EventScript_SparkleMaxHoney2",
+      "flag": "FLAG_MPFR_SPARKLE_MAX_HONEY_2"
     }
   ],
   "warp_events": [

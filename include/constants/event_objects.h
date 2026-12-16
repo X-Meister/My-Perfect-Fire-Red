@@ -423,6 +423,7 @@ enum
     OBJ_EVENT_GFX_MPFR_MAGMA_M,
     OBJ_EVENT_GFX_MPFR_MAGMA_F,
     OBJ_EVENT_GFX_MPFR_CYNTHIA,
+    OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE, // MPFR: returning item spots (old hidden items)
     NUM_OBJ_EVENT_GFX,
 };
 

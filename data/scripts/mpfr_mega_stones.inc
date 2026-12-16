@@ -107,10 +107,17 @@ MPFR_EventScript_MegaGiftNoRoom::
 	end
 
 @ ---------------------------------------------------------------- postgame salesman
+MPFR_EventScript_MegaStoneSalesmanParadox::
+	pokemart MPFR_MegaStoneSalesmanItemsParadox
+	msgbox MPFR_Text_MegaSalesmanBye
+	release
+	end
+
 MPFR_EventScript_MegaStoneSalesman::
 	lock
 	faceplayer
 	msgbox MPFR_Text_MegaSalesmanIntro
+	goto_if_ge VAR_MPFR_TRIO_STAGE, 4, MPFR_EventScript_MegaStoneSalesmanParadox
 	pokemart MPFR_MegaStoneSalesmanItems
 	msgbox MPFR_Text_MegaSalesmanBye
 	release
@@ -118,6 +125,55 @@ MPFR_EventScript_MegaStoneSalesman::
 
 	.align 2
 MPFR_MegaStoneSalesmanItems::
+	.2byte ITEM_ABSOLITE
+	.2byte ITEM_ABSOLITE_Z
+	.2byte ITEM_AGGRONITE
+	.2byte ITEM_ALTARIANITE
+	.2byte ITEM_AMPHAROSITE
+	.2byte ITEM_BANETTITE
+	.2byte ITEM_BLASTOISINITE
+	.2byte ITEM_BLAZIKENITE
+	.2byte ITEM_CAMERUPTITE
+	.2byte ITEM_CHARIZARDITE_X
+	.2byte ITEM_CHARIZARDITE_Y
+	.2byte ITEM_CHIMECHITE
+	.2byte ITEM_CLEFABLITE
+	.2byte ITEM_DRAGONINITE
+	.2byte ITEM_FERALIGITE
+	.2byte ITEM_FROSLASSITE
+	.2byte ITEM_GALLADITE
+	.2byte ITEM_GARDEVOIRITE
+	.2byte ITEM_GLALITITE
+	.2byte ITEM_HERACRONITE
+	.2byte ITEM_HOUNDOOMINITE
+	.2byte ITEM_LATIASITE
+	.2byte ITEM_LATIOSITE
+	.2byte ITEM_MANECTITE
+	.2byte ITEM_MAWILITE
+	.2byte ITEM_MEDICHAMITE
+	.2byte ITEM_MEGANIUMITE
+	.2byte ITEM_METAGROSSITE
+	.2byte ITEM_RAICHUNITE_X
+	.2byte ITEM_RAICHUNITE_Y
+	.2byte ITEM_SABLENITE
+	.2byte ITEM_SALAMENCITE
+	.2byte ITEM_SCEPTILITE
+	.2byte ITEM_SCIZORITE
+	.2byte ITEM_SHARPEDONITE
+	.2byte ITEM_SKARMORITE
+	.2byte ITEM_SLOWBRONITE
+	.2byte ITEM_STARMINITE
+	.2byte ITEM_STEELIXITE
+	.2byte ITEM_SWAMPERTITE
+	.2byte ITEM_TYRANITARITE
+	.2byte ITEM_VENUSAURITE
+	.2byte ITEM_VICTREEBELITE
+	.2byte ITEM_NONE
+
+	.align 2
+@ MPFR item plan: Booster Energy is added once the Paradox story has opened (VAR_MPFR_TRIO_STAGE 4)
+MPFR_MegaStoneSalesmanItemsParadox::
+	.2byte ITEM_BOOSTER_ENERGY
 	.2byte ITEM_ABSOLITE
 	.2byte ITEM_ABSOLITE_Z
 	.2byte ITEM_AGGRONITE

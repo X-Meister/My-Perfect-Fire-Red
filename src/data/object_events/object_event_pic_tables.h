@@ -2531,6 +2531,12 @@ static const struct SpriteFrameImage sPicTable_MpfrMagmaF[] = {
     overworld_ascending_frames(gObjectEventPic_MpfrMagmaF, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_MpfrItemSparkle[] = {
+    overworld_frame(gObjectEventPic_MpfrItemSparkle, 2, 4, 0),
+    overworld_frame(gObjectEventPic_MpfrItemSparkle, 2, 4, 1),
+    overworld_frame(gObjectEventPic_MpfrItemSparkle, 2, 4, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_MpfrCynthia[] = {
     overworld_ascending_frames(gObjectEventPic_MpfrCynthia, 2, 4),
 };

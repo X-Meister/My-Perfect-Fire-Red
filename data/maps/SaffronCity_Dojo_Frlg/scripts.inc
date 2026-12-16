@@ -159,6 +159,7 @@ SaffronCity_Dojo_EventScript_Mike::
 
 SaffronCity_Dojo_EventScript_MasterKoichi::
 	trainerbattle_single TRAINER_BLACK_BELT_KOICHI, SaffronCity_Dojo_Text_MasterKoichiIntro, SaffronCity_Dojo_Text_MasterKoichiDefeat, SaffronCity_Dojo_EventScript_DefeatedMasterKoichi
+	call_if_unset FLAG_MPFR_GOT_PUNCHING_GLOVE, MPFR_EventScript_GiftPunchingGlove
 	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_MasterKoichiAlreadyGotHitmon
 	msgbox SaffronCity_Dojo_Text_ChoosePrizedFightingMon, MSGBOX_AUTOCLOSE
 	end
@@ -170,6 +171,7 @@ SaffronCity_Dojo_EventScript_MasterKoichiAlreadyGotHitmon::
 
 SaffronCity_Dojo_EventScript_DefeatedMasterKoichi::
 	setvar VAR_MAP_SCENE_SAFFRON_CITY_DOJO, 1
+	call_if_unset FLAG_MPFR_GOT_PUNCHING_GLOVE, MPFR_EventScript_GiftPunchingGlove
 	release
 	end
 

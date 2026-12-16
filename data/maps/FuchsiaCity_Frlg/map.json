@@ -244,7 +244,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE",
       "x": 33,
       "y": 26,
       "elevation": 3,
