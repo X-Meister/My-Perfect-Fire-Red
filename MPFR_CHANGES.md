@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-16 (patch build-2026-12-16g: item review and item spots. Before that, build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
+Last updated: 2026-12-16 (patch build-2026-12-16i: trainer moves added back to learnsets. Before that, build-2026-12-16g: item review and item spots; before that, build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
 
 ## Base rules and mechanics
 
@@ -150,6 +150,7 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - TM list: still 100 TMs in the same places; 17 swaps: TM01 Giga Impact, TM03 Roar (Misty), TM07 Body Press, TM46 Foul Play, TM48 Power Gem, TM52 Haze, TM54 Poltergeist, TM55 Yawn, TM56 Trailblaze, TM57 Snarl, TM60 Roost, TM61 Bug Buzz, TM62 Defog, TM73 Flare Blitz, TM74 Charm, TM75 Avalanche, TM92 Moonblast (`include/constants/tms_hms.h`, `src/data/items.h`). Compatibility comes from `all_learnables.json` (every game, every method).
 - The 17 removed TM moves are now Move Reminder (tutor) moves for every Pokemon that could learn them (`extraTutors` in `src/data/pokemon/special_movesets.json`).
 - Evolutions: Hisuian Voltorb Lv30 (was Leaf Stone); Magby, Elekid and Smoochum by friendship (were Lv30); Slugma Lv27 (was 38).
+- Trainer moves (Dec 16, Jesus chose "add them back"): 8 moves that trainers use below the new learn level got a Lv1 Move Reminder entry again, keeping the reviewed level too: Exeggutor Leaf Storm, Alolan Exeggutor Wood Hammer, Swellow Brave Bird, Fearow Drill Run, Obstagoon Cross Chop, Alolan Sandslash Icicle Crash, Venomoth Quiver Dance, Blastoise Shell Smash (`tools/mpfr_learnset_review/30_trainer_moves.txt`).
 
 ## Base stats pass (Dec 14 review)
 

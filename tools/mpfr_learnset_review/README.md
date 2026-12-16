@@ -10,3 +10,5 @@ One op file per review Doc. Each line: `Species: MOVE LEVEL, ...` where the spec
 Run once from the repo root on the pre-review learnsets: `python3 tools/mpfr_learnset_review/apply_ops.py src/data/pokemon/level_up_learnsets/gen_9.h`. It is not idempotent for `+` ops.
 
 After the ops, the Ledyba/Ledian punch rework (Dec 14 base stats pass) was edited by hand in `gen_9.h`; re-running the ops from scratch would not include it.
+
+`30_trainer_moves.txt` (Dec 16) adds Lv1 Move Reminder entries so trainers that use these moves below their new learn level stay legal (Jesus chose "add them back to learnsets"). It was applied by hand on top of the reviewed `gen_9.h`, after the Ledian edit.
