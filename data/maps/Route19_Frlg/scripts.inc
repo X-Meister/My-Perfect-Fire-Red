@@ -1,7 +1,8 @@
 Route19_Frlg_MapScripts::
 	.byte 0
 
-@ MPFR: one-time Wailord Lv40 in the open water where Route 19 turns west. Stays if the player runs or loses.
+@ MPFR: one-time Wailord Lv40 in the open water where Route 19 turns west. Gone after any battle (the hide flag
+@ is set before the battle, so running or blacking out also removes it).
 Route19_EventScript_Wailord::
 	lock
 	faceplayer
@@ -12,15 +13,8 @@ Route19_EventScript_Wailord::
 	waitmoncry
 	closemessage
 	setwildbattle SPECIES_WAILORD, 40
-	dowildbattle
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Route19_EventScript_WailordGone
-	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Route19_EventScript_WailordGone
-	release
-	end
-
-Route19_EventScript_WailordGone::
 	setflag FLAG_MPFR_HIDE_WAILORD
+	dowildbattle
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	fadescreenswapbuffers FADE_FROM_BLACK
