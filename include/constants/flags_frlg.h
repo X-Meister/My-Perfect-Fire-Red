@@ -127,6 +127,50 @@
 #define FLAG_MPFR_GOT_EXP_CHARM                  FLAG_0x31E
 #define FLAG_MPFR_GOT_PUNCHING_GLOVE             FLAG_0x31F
 #define FLAG_MPFR_GOT_SOUL_DEW                   FLAG_0x320
+// Mega Stone plan (2026-12-16): show-a-Pokemon gifts, then one-of-a-kind stock at the Indigo Mega Stone seller
+#define FLAG_MPFR_GOT_MAWILITE                   FLAG_0x321
+#define FLAG_MPFR_GOT_CLEFABLITE                 FLAG_0x322
+#define FLAG_MPFR_GOT_SLOWBRONITE                FLAG_0x323
+#define FLAG_MPFR_GOT_VICTREEBELITE              FLAG_0x324
+#define FLAG_MPFR_GOT_MANECTITE                  FLAG_0x325
+#define FLAG_MPFR_GOT_AMPHAROSITE                FLAG_0x326
+#define FLAG_MPFR_GOT_CAMERUPTITE                FLAG_0x327
+#define FLAG_MPFR_GOT_STEELIXITE                 FLAG_0x328
+#define FLAG_MPFR_GOT_SABLENITE                  FLAG_0x329
+#define FLAG_MPFR_GOT_ABSOLITE                   FLAG_0x32A
+#define FLAG_MPFR_GOT_BANETTITE                  FLAG_0x32B
+#define FLAG_MPFR_GOT_SCIZORITE                  FLAG_0x32C
+#define FLAG_MPFR_GOT_SKARMORITE                 FLAG_0x32D
+#define FLAG_MPFR_GOT_MEDICHAMITE                FLAG_0x32E
+#define FLAG_MPFR_GOT_RAICHUNITE                 FLAG_0x32F
+#define FLAG_MPFR_GOT_STARMINITE                 FLAG_0x330
+#define FLAG_MPFR_GOT_SHARPEDONITE               FLAG_0x331
+#define FLAG_MPFR_GOT_GLALITITE                  FLAG_0x332
+#define FLAG_MPFR_GOT_FROSLASSITE                FLAG_0x333
+#define FLAG_MPFR_GOT_HOUNDOOMINITE              FLAG_0x334
+#define FLAG_MPFR_GOT_AGGRONITE                  FLAG_0x335
+#define FLAG_MPFR_GOT_ALTARIANITE                FLAG_0x336
+#define FLAG_MPFR_GOT_HERACRONITE                FLAG_0x337
+#define FLAG_MPFR_GOT_GARDEVOIRITE               FLAG_0x338
+#define FLAG_MPFR_GOT_GALLADITE                  FLAG_0x339
+#define FLAG_MPFR_GOT_CHIMECHITE                 FLAG_0x33A
+#define FLAG_MPFR_SOLD_VENUSAURITE               FLAG_0x33B
+#define FLAG_MPFR_SOLD_CHARIZARDITE_X            FLAG_0x33C
+#define FLAG_MPFR_SOLD_CHARIZARDITE_Y            FLAG_0x33D
+#define FLAG_MPFR_SOLD_BLASTOISINITE             FLAG_0x33E
+#define FLAG_MPFR_SOLD_MEGANIUMITE               FLAG_0x33F
+#define FLAG_MPFR_SOLD_FERALIGITE                FLAG_0x340
+#define FLAG_MPFR_SOLD_SCEPTILITE                FLAG_0x341
+#define FLAG_MPFR_SOLD_BLAZIKENITE               FLAG_0x342
+#define FLAG_MPFR_SOLD_SWAMPERTITE               FLAG_0x343
+#define FLAG_MPFR_SOLD_DRAGONINITE               FLAG_0x344
+#define FLAG_MPFR_SOLD_TYRANITARITE              FLAG_0x345
+#define FLAG_MPFR_SOLD_SALAMENCITE               FLAG_0x346
+#define FLAG_MPFR_SOLD_METAGROSSITE              FLAG_0x347
+#define FLAG_MPFR_SOLD_LATIASITE                 FLAG_0x348
+#define FLAG_MPFR_SOLD_LATIOSITE                 FLAG_0x349
+#define FLAG_MPFR_SOLD_ABSOLITE_Z                FLAG_0x34A
+#define FLAG_MPFR_SOLD_VOLCANIC_CORE             FLAG_0x34B
 #define FLAG_MPFR_SCREAM_TAIL_DONE     FLAG_0x4F3 // Scream Tail static (Mt. Moon 1F) done; was the Celio gift flag
 #define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
 #define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest

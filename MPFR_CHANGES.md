@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-16 (patch build-2026-12-16g: item review and item spots. Before that, build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
+Last updated: 2026-12-16 (patch build-2026-12-16h: Mega Stone plan, Volcanic Core power-up, Drought Typhlosion, 21-EV vitamins. Before that, build-2026-12-16g: item review and item spots. Before that, build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
 
 ## Base rules and mechanics
 
@@ -193,6 +193,16 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 | Indigo Plateau mart sells Max Revive; Mega Stone seller adds Booster Energy (10,000) once the Paradox story opens | Indigo PC, `data/scripts/mpfr_mega_stones.inc`, `src/data/items.h` |
 | Wild Luvdisc hold Rare Candy 50%; every Meowth form may hold a Rocket Ball (5%) | species info |
 | Diglett's Cave (all 3 maps): permanent sandstorm | map.json |
+
+## Mega Stones, Volcanic Core, vitamins (Dec 16)
+
+| Change | Where |
+|---|---|
+| 27 seller-only stones became show-a-Pokemon gifts from NPCs near where each Pokemon lives (FLAG_0x321-0x33A) | `data/scripts/mpfr_mega_stones.inc`, 24 map.json (Scizorite: Safari Zone gate info attendant) |
+| Indigo Mega Stone seller (postgame) sells only the starter, pseudo-legendary and legendary stones, Absolite Z and Volcanic Core, one of each; SOLD OUT once bought (FLAG_0x33B-0x34B); Booster Energy added after the Paradox story opens | `mpfr_mega_stones.inc`, `src/shop.c` |
+| Volcanic Core: press the Mega button; "Typhlosion is powering up!", Mega flash animation, battle-only forms SPECIES_TYPHLOSION_POWERED (78/64/128/149/85/130, Fluffy) and SPECIES_TYPHLOSION_HISUI_POWERED (73/84/78/149/125/125, Ice Scales), same sprites; uses the battle's one Mega. Old always-on 1.5x SpA / 1.2x Spe removed | `include/constants/species.h`, `gen_2_families.h`, form tables, `src/battle_util.c`, `data/battle_scripts_1.s` |
+| Johto and Hisuian Typhlosion hidden ability = Drought (Cyndaquil/Quilava keep Flash Fire) | `gen_2_families.h` |
+| Vitamins give 21 EVs (252 cap, 10,000 each) | `src/data/pokemon/item_effects.h` |
 
 ## Not done yet
 

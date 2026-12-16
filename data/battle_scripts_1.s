@@ -2617,6 +2617,21 @@ BattleScript_MegaEvolutionAfterString:
 	effectsafterformchange
 	end3
 
+@ My Perfect Fire Red: Volcanic Core power-up (Typhlosion, no new sprite; counts as the Mega)
+BattleScript_MpfrVolcanicCorePowerUp::
+	flushtextbox
+	printstring STRINGID_MEGAEVOREACTING
+	waitmessage B_WAIT_TIME_LONG
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_MEGA_EVOLUTION
+	waitanimation
+	handleformchange BS_SCRIPTING, 1
+	printstring STRINGID_MPFR_POWERINGUP
+	waitmessage B_WAIT_TIME_LONG
+	switchinabilities BS_SCRIPTING
+	effectsafterformchange
+	end3
+
 BattleScript_WishMegaEvolution::
 	flushtextbox
 	printstring STRINGID_FERVENTWISHREACHED
