@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-16 (patch build-2026-12-16e: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
+Last updated: 2026-12-16 (patch build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
 
 ## Base rules and mechanics
 
@@ -174,7 +174,7 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 
 ## Wailord, Wyrdeer, Elm's egg (Dec 16)
 
-- Static Wailord Lv40 on Route 19 at (4,46): open water at the south end where the route turns west toward Route 20 and Seafoam. Main story, one time. Gone once caught or fainted; stays if the player runs or blacks out. Flag `FLAG_MPFR_HIDE_WAILORD` (0x7F8), script `Route19_EventScript_Wailord`.
+- Static Wailord Lv40 on Route 19 at (4,46): open water at the south end where the route turns west toward Route 20 and Seafoam. Main story, one time. Gone after any battle with it, including running away or blacking out. Flag `FLAG_MPFR_HIDE_WAILORD` (0x7F8), script `Route19_EventScript_Wailord`.
 - Wyrdeer Lv40-50 takes Fearow's 20% grass slot at Sevault Canyon Entrance (FireRed and LeafGreen tables).
 - Professor Elm's aide stands in the Pewter City Pokemon Center at (11,5) and gives one Togepi egg after the Boulder Badge. Flag `FLAG_MPFR_GOT_ELM_EGG` (0x7F9). The Water Labyrinth Togepi egg is unchanged, so two Togepi eggs exist.
 
