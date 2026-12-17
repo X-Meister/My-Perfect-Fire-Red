@@ -6,7 +6,7 @@ level-up moves, locations, and item sources without hidden items).
     make firered RELEASE=1 -j$(nproc)          # needs pokefirered-release.elf/.gba
     python3 tools/mpfr_pokedex/export.py       # writes tools/mpfr_pokedex/page/data.json
 
-`page/index.html` loads `data.json`; publish both files together.
+`page/index.html` loads `data.json`, `mons.png` (front sprites, 64px cells, 24 per row) and `items.png` (item icons, 24px cells); publish all four together. Sprites come from the PNG/palette files the ROM build uses (TM/HM discs coloured by move type).
 
 How it reads the data:
 - Stats, abilities, evolutions, learnsets, item names: read from the built ROM, with

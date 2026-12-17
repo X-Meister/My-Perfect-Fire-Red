@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paradox Kanto Pokédex</title>
-<meta name="claude:search" content="A searchable Pokédex for the FireRed ROM hack Paradox Kanto. Look up any Pokémon to see its base stats, abilities including hidden ones, how it evolves, its level-up moves and every place it can be found, or switch to the item finder to see where items are picked up, bought or given. Styled like a red handheld Pokédex with a dark screen.">
+<meta name="claude:search" content="A searchable Pokédex for the FireRed ROM hack Paradox Kanto, with each Pokémon's in-game sprite and item icon. Look up any Pokémon to see its base stats, abilities including hidden ones, how it evolves, its level-up moves and every place it can be found, or switch to the item finder to see where items are picked up, bought or given. Styled like a red handheld Pokédex with a dark screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -86,6 +86,11 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{max-width:1240px;margin:auto;padding-bottom:30px;color:var(--mut);font-size:14px}
 #load{padding:40px 0;color:var(--mut)}
 [hidden]{display:none!important}
+.sp{display:inline-block;flex:none;background-repeat:no-repeat;image-rendering:pixelated}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero .sp{background-color:var(--scr2);border-radius:16px;box-shadow:inset 0 0 0 2px #0b1612}
+.evo a{display:flex;gap:10px;align-items:center}.evo a div{min-width:0}
+.it .head{display:flex;gap:10px;align-items:center}.it .sp{background-color:var(--bg);border-radius:10px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -146,15 +151,17 @@ const $=id=>document.getElementById(id);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let D,BY={},cur=null,ishow=60;
 const kind=l=>/Radar/.test(l.m)?'radar':/Rod/.test(l.m)?'fish':/Grass|Surf|Rock Smash/.test(l.m)?'wild':'special';
+const spr=(sheet,i,cell,size)=>i<0?'':`<span class="sp" aria-hidden="true" style="width:${size}px;height:${size}px;background-image:url(${sheet});background-size:${24*size}px auto;background-position:-${(i%24)*size}px -${Math.floor(i/24)*size}px"></span>`;
+const mon=(i,size)=>spr('mons.png',i,64,size),icon=(i,size)=>spr('items.png',i,24,size);
 const ty=t=>`<span class="ty" style="background:${TC[t]||'#777'}">${esc(t)}</span>`;
 function list(){
   const q=norm($('q').value.trim()),t=$('ft').value,f=$('fl').value;
   const r=D.species.filter(s=>(!q||norm(s.n).includes(q)||String(s.d)===q.replace(/^#?0*/,''))&&(!t||s.t.includes(t))&&
     (!f||(f==='none'?!s.l.length:s.l.some(l=>kind(l)===f))));
   $('cnt').textContent=`${r.length} of ${D.species.length} Pokémon`;
-  $('list').innerHTML=r.map(s=>`<li><button data-id="${s.id}"${s.id===cur?' class="on"':''}><small>#${String(s.d).padStart(4,'0')}</small>${esc(s.n)}</button></li>`).join('');
+  $('list').innerHTML=r.map(s=>`<li><button data-id="${s.id}"${s.id===cur?' class="on"':''}>${mon(s.i,32)}<small>#${String(s.d).padStart(4,'0')}</small>${esc(s.n)}</button></li>`).join('');
 }
-function evoBox(id,how,self){const s=BY[id];return `<a href="#mon-${id}"${self?' class="self"':''}><b>${esc(s.n)}</b><span>${esc(how)}</span></a>`}
+function evoBox(id,how,self){const s=BY[id];return `<a href="#mon-${id}"${self?' class="self"':''}>${mon(s.i,64)}<div><b>${esc(s.n)}</b><span>${esc(how)}</span></div></a>`}
 function chain(s){
   // walk to the root, then list every stage under it
   let root=s,guard=0;while(root.f.length&&guard++<5)root=BY[root.f[0][0]];
@@ -173,8 +180,9 @@ function show(id){
     ls.map(l=>`<tr><td>${esc(l.p)}</td><td><span class="pill">${esc(l.m)}</span></td><td class="n">${esc(l.l)}</td><td class="n">${l.c!==''?esc(l.c)+'%':''}</td><td>${esc(l.n)}</td></tr>`).join('')}</tbody></table></div>`).join('')
     :`<p class="empty">Not found in the wild or as a gift. Get it by evolving${s.f.length?' '+esc(BY[s.f[0][0]].n):''} or by breeding.</p>`;
   $('det').innerHTML=`<div class="screen">
+    <div class="hero">${mon(s.i,Math.min(192,innerWidth<500?128:192))}<div>
     <div class="dex">#${String(s.d).padStart(4,'0')}</div><h2>${esc(s.n)}</h2>
-    <div class="types">${s.t.map(ty).join('')}</div>
+    <div class="types">${s.t.map(ty).join('')}</div></div></div>
     <div class="grid"><div><h3>Base stats</h3>${ORD.map(i=>`<div class="st"><span>${SN[i]}</span><b>${s.s[i]}</b><div class="bar"><i style="width:${Math.min(100,s.s[i]/1.8)}%;background:${s.s[i]>=100?'#7cf29b':s.s[i]>=70?'#ffd23f':'#ff8a5b'}"></i></div></div>`).join('')}
       <div class="tot">Total ${tot}</div></div>
       <div><h3>Abilities</h3>${ab}</div></div></div>
@@ -188,7 +196,7 @@ function items(){
   const q=norm($('iq').value.trim()),f=$('isrc').value;
   const r=D.items.filter(i=>(!q||norm(i.n).includes(q))&&(!f||i.src.some(x=>x.m===f)));
   $('icnt').textContent=`${r.length} items`;
-  $('ilist').innerHTML=r.slice(0,ishow).map(i=>`<div class="it"><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p><ul>${i.src.filter(x=>!f||x.m===f).map(x=>`<li><span class="pill">${esc(x.m)}</span>${esc(x.p)}${x.n?` <span class="note">(${esc(x.n)})</span>`:''}</li>`).join('')}</ul></div>`).join('');
+  $('ilist').innerHTML=r.slice(0,ishow).map(i=>`<div class="it"><div class="head">${icon(i.i,48)}<h3>${esc(i.n)}</h3></div><p>${esc(i.d)}</p><ul>${i.src.filter(x=>!f||x.m===f).map(x=>`<li><span class="pill">${esc(x.m)}</span>${esc(x.p)}${x.n?` <span class="note">(${esc(x.n)})</span>`:''}</li>`).join('')}</ul></div>`).join('');
   $('imore').hidden=r.length<=ishow;
 }
 function tab(t){

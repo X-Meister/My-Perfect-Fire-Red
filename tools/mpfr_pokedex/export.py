@@ -38,7 +38,9 @@ def layout():
         if m: cur = m.group(1); continue
         m = re.match(r'\s+\.word\s+(-?\d+)', l)
         if m and cur and cur not in out: out[cur] = int(m.group(1))
+        if m and cur: LISTS.setdefault(cur, []).append(int(m.group(1)))
     return collections.defaultdict(int, out)   # zero-valued constants land in .bss
+LISTS = {}
 L = layout()
 
 SYMS = {}
@@ -73,7 +75,7 @@ def text(addr, maxlen=400):
 
 # ---------------------------------------------------------------- enums from headers
 def enum_values(src, enum_name):
-    m = re.search(r'enum\s+' + enum_name + r'\s*\{(.*?)\};', src, re.S)
+    m = re.search(r'enum\s+(?:__attribute__\(\(\w+\)\)\s+)?' + enum_name + r'\s*\{(.*?)\};', src, re.S)
     vals, n = {}, 0
     for item in re.sub(r'//[^\n]*|/\*.*?\*/', '', m.group(1), flags=re.S).split(','):
         item = item.strip()
@@ -164,7 +166,8 @@ def species(sid):
             evos.append((meth, par, tgt, conds))
             a += L['size_Evolution']
     held = (u16(b + L['off_SpeciesInfo_itemCommon']), u16(b + L['off_SpeciesInfo_itemRare']))
-    return dict(stats=st, types=ty, abilities=ab, name=name, dex=dex, moves=moves, evos=evos, held=held,
+    pic = (u32(b + L['off_SpeciesInfo_frontPic']), u32(b + L['off_SpeciesInfo_palette']))
+    return dict(stats=st, types=ty, abilities=ab, name=name, dex=dex, moves=moves, evos=evos, held=held, pic=pic,
                 catch=u8(b + L['off_SpeciesInfo_catchRate']))
 
 ALL = {}
@@ -465,6 +468,67 @@ for sid, ls in LOC.items():
 for const, ls in ITEM_SRC.items():
     ITEM_SRC[const] = [e for e in ls if not (e['n'] and any(o['m'] == e['m'] and o['p'] == e['p'] and not o['n'] for o in ls))]
 
+# ---------------------------------------------------------------- pictures (game sprites, packed into two sheets)
+from PIL import Image
+ADDR2SYM = {}
+for k, v in SYMS.items(): ADDR2SYM.setdefault(v, k)
+GBA_STYLE = re.search(r'define P_GBA_STYLE_SPECIES_GFX\s+TRUE', rd('include/config/pokemon.h')) is not None
+GFX = {}   # symbol -> source file
+for hdr in ('src/data/graphics/pokemon.h', 'src/data/graphics/items.h'):
+    for sym, path in re.findall(r'(\w+)\[\]\s*=\s*INCGFX_U(?:16|32)\("([^"]+)"', rd(hdr)):
+        if sym in GFX and ('_gba.' in path) != GBA_STYLE: continue
+        GFX[sym] = path
+def read_pal(path):
+    if path.endswith('.png'): im = Image.open(os.path.join(ROOT, path)); return [tuple(im.getpalette()[i*3:i*3+3]) for i in range(16)]
+    lines = open(os.path.join(ROOT, path)).read().split('\n')[3:]
+    return [tuple(int(x) for x in l.split()[:3]) for l in lines if l.strip()]
+def sprite(pic_addr, pal_addr, size):
+    ps, qs = ADDR2SYM.get(pic_addr), ADDR2SYM.get(pal_addr)
+    if ps not in GFX or qs not in GFX: return None
+    im = Image.open(os.path.join(ROOT, GFX[ps]))
+    if im.mode != 'P': return None
+    im = im.crop((0, 0, size, size)); pal = read_pal(GFX[qs])
+    out = Image.new('RGBA', (size, size)); px = im.load(); op = out.load()
+    for y in range(size):
+        for x in range(size):
+            i = px[x, y]
+            if i and i < len(pal): op[x, y] = pal[i] + (255,)
+    return out
+def sheet(keys, size, name):
+    cache, tiles = {}, []
+    idx = {}
+    for k, (pic, pal) in keys.items():
+        if (pic, pal) not in cache:
+            img = sprite(pic, pal, size)
+            cache[(pic, pal)] = len(tiles) if img else -1
+            if img: tiles.append(img)
+        idx[k] = cache[(pic, pal)]
+    cols = 24
+    sh = Image.new('RGBA', (cols * size, max(1, -(-len(tiles) // cols)) * size))
+    for n, t in enumerate(tiles): sh.paste(t, ((n % cols) * size, (n // cols) * size))
+    os.makedirs(OUT, exist_ok=True); sh.save(os.path.join(OUT, name))
+    return idx, len(tiles)
+# TMs/HMs: one disc picture, coloured by the move's type (src/item_icon.c), named with their move
+TH = rd('include/constants/tms_hms.h')
+tm_moves = re.findall(r'F\((\w+)\)', TH[TH.find('FOREACH_TM('):TH.find('FOREACH_HM(')])
+hm_moves = re.findall(r'F\((\w+)\)', TH[TH.find('FOREACH_HM('):TH.find('FOREACH_TMHM(')])
+MOVE_TYPE = {}
+for mv, body in re.findall(r'\[(MOVE_\w+)\]\s*=\s*\{(.*?)\n    \},', rd('src/data/moves_info.h'), re.S):
+    t = re.search(r'\.type\s*=\s*(TYPE_\w+)', body)
+    if t: MOVE_TYPE[mv] = t.group(1)
+TMHM_ID = dict(zip([f'ITEM_TM{n:02d}' for n in range(1, len(tm_moves) + 1)] + [f'ITEM_HM{n:02d}' for n in range(1, len(hm_moves) + 1)], LISTS['tmhm_moves']))
+TYPE_IDS = {v: k for k, v in enum_values(rd('include/constants/pokemon.h'), 'Type').items()}
+TMHM = {}   # item const -> (move const, is_hm)
+for n, mv in enumerate(tm_moves, 1): TMHM[f'ITEM_TM{n:02d}'] = ('MOVE_' + mv, False)
+for n, mv in enumerate(hm_moves, 1): TMHM[f'ITEM_HM{n:02d}'] = ('MOVE_' + mv, True)
+def item_pic(c):
+    if c in TMHM:
+        mv, hm = TMHM[c]; t = TYPE_IDS.get(MOVE_TYPE.get(mv, 'TYPE_NORMAL'), 1)
+        return (SYMS['gItemIcon_HM' if hm else 'gItemIcon_TM'], u32(SYMS['gTypesInfo'] + t * L['size_TypeInfo'] + L['off_TypeInfo_paletteTMHM']))
+    return (u32(item_base(ITEMS[c]) + L['off_ItemInfo_iconPic']), u32(item_base(ITEMS[c]) + L['off_ItemInfo_iconPalette']))
+MON_PIC, n_mon = sheet({sid: ALL[sid]['pic'] for sid in listed}, 64, 'mons.png')
+ITEM_PIC, n_item = sheet({c: item_pic(c) for c in ITEM_SRC}, 24, 'items.png')
+
 # ---------------------------------------------------------------- write
 abil_cache = {}
 def ab(a):
@@ -481,16 +545,18 @@ for sid in sorted(listed, key=lambda s: (ALL[s]['dex'], s)):
         a=[abs_[0], abs_[1] if abs_[1] != abs_[0] else 0, abs_[2]],
         e=[[t, how] for t, how in evo_to[sid] if t in listed],
         f=[[t, how] for t, how in evo_from[sid] if t in listed],
-        m=s['moves'], l=LOC.get(sid, []),
+        m=s['moves'], l=LOC.get(sid, []), i=MON_PIC[sid],
     ))
 out_items = []
 for const, srcs in ITEM_SRC.items():
     i = ITEMS[const]
-    out_items.append(dict(n=item_name(i), d=item_desc(i), src=srcs))
+    nm = item_name(i)
+    if const in TMHM: nm += ' ' + move_name(TMHM_ID[const])
+    out_items.append(dict(n=nm, d=item_desc(i), src=srcs, i=ITEM_PIC[const]))
 out_items.sort(key=lambda x: x['n'])
 data = dict(species=out_species, items=out_items,
             abilities={str(k): v for k, v in abil_cache.items()},
             built=subprocess.run(['git', 'log', '-1', '--format=%h %cs'], cwd=ROOT, capture_output=True, text=True).stdout.strip())
 os.makedirs(OUT, exist_ok=True)
 json.dump(data, open(os.path.join(OUT, 'data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-print(f'{len(out_species)} species, {len(out_items)} items -> {OUT}/data.json')
+print(f'{len(out_species)} species ({n_mon} sprites), {len(out_items)} items ({n_item} icons) -> {OUT}/data.json')
