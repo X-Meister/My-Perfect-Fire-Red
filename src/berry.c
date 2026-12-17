@@ -3129,8 +3129,8 @@ static void AddTreeBonus(struct BerryTree *tree, u8 bonus)
 // grow over time: they are planted ripe the first time the player enters Pewter, and any
 // picked tree is ripe again with the same berry on every second item respawn (2 x 2000 steps,
 // MpfrUpdateItemRespawn). Garden spots can't be replanted (BerryTreeScript).
-// VAR_MPFR_PEWTER_GARDEN: 0 not planted, 1 old 8-tree layout, 2/3 current layout (3 = regrow
-// on the next respawn).
+// VAR_MPFR_PEWTER_GARDEN: 0 not planted, 1-3 older layouts, 4/5 current layout (one top row of
+// 8 trees, playtest session 4; 5 = regrow on the next respawn).
 static const u8 sMpfrPewterGardenBerries[BERRY_TREE_MPFR_PEWTER_COUNT] =
 {
     BERRY_ID_CHERI,
@@ -3138,13 +3138,9 @@ static const u8 sMpfrPewterGardenBerries[BERRY_TREE_MPFR_PEWTER_COUNT] =
     BERRY_ID_PECHA,
     BERRY_ID_RAWST,
     BERRY_ID_ASPEAR,
+    BERRY_ID_ORAN,
     BERRY_ID_PERSIM,
-    BERRY_ID_ORAN,
     BERRY_ID_SITRUS,
-    BERRY_ID_ORAN,
-    BERRY_ID_ORAN,
-    BERRY_ID_SITRUS,
-    BERRY_ID_ORAN,
 };
 
 void MpfrPewterGardenRegrow(void)
@@ -3165,14 +3161,14 @@ void MpfrPewterGardenOnRespawn(void)
 {
 #ifdef VAR_MPFR_PEWTER_GARDEN // FRLG vars only
     u16 state = VarGet(VAR_MPFR_PEWTER_GARDEN);
-    if (state == 3)
+    if (state == 5)
     {
         MpfrPewterGardenRegrow();
-        VarSet(VAR_MPFR_PEWTER_GARDEN, 2);
+        VarSet(VAR_MPFR_PEWTER_GARDEN, 4);
     }
-    else if (state == 2)
+    else if (state == 4)
     {
-        VarSet(VAR_MPFR_PEWTER_GARDEN, 3);
+        VarSet(VAR_MPFR_PEWTER_GARDEN, 5);
     }
 #endif
 }
@@ -3186,9 +3182,12 @@ bool8 MpfrIsPewterGardenTree(u8 id)
 void MpfrPewterGardenInit(void)
 {
 #ifdef VAR_MPFR_PEWTER_GARDEN // FRLG vars only
-    if (VarGet(VAR_MPFR_PEWTER_GARDEN) >= 2)
+    if (VarGet(VAR_MPFR_PEWTER_GARDEN) >= 4)
         return;
+    // older layouts: clear the trees this layout no longer uses
+    for (u32 id = BERRY_TREE_MPFR_PEWTER_FIRST + BERRY_TREE_MPFR_PEWTER_COUNT; id < BERRY_TREE_MPFR_PEWTER_FIRST + 12; id++)
+        gSaveBlock1Ptr->berryTrees[id] = gBlankBerryTree;
     MpfrPewterGardenRegrow();
-    VarSet(VAR_MPFR_PEWTER_GARDEN, 2);
+    VarSet(VAR_MPFR_PEWTER_GARDEN, 4);
 #endif
 }

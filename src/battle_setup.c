@@ -1301,6 +1301,11 @@ void ConfigureApproachingTrainerBattle(struct ApproachingTrainer *approachingTra
     }
 
     BattleSetup_ConfigureApproachingTrainerBattle(&gTrainerBattleParameter, &trainerBattleScriptStack);
+    // MPFR: a single spotting trainer whose script names a second opponent (e.g. Route 3 Greg + Sally)
+    // starts a two-trainer battle, like the talk-to path does.
+    if (gNoOfApproachingTrainers == 1 && TRAINER_BATTLE_PARAM.opponentA != TRAINER_NONE
+     && TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
+        gNoOfApproachingTrainers = 2;
     ScriptContext_SetupGlobalContextFromStack(&trainerBattleScriptStack);
     ScriptContext_Enable();
 }

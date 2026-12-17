@@ -168,6 +168,13 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Relearner list cap raised from 60 to 300 (Mew's 100 TMs + HMs overflowed 60); the summary-screen relearner keeps its own lists, so these moves stay locked mid-game.
 - TM list (Doc's final 100, same 100 places): TM05 Swagger, TM09 Payback, TM32 Double Team, TM46 Thief, TM49 Torment, TM52 False Swipe, TM53 Fling, TM54 Flame Charge, TM55 Attract, TM56 Safeguard, TM57 Psych Up, TM58 Hidden Power, TM62 Steel Wing, TM64 Dream Eater, TM80 Return, TM81 Frustration, TM83 Psychic Fangs, TM84 Explosion (Koga's gym trainer), TM96 Icicle Crash, TM98 Hail, TM99 Dual Wingbeat. The 21 cut TM moves are at the upstairs tutors.
 
+## Draft 2 playtest, session 4 (Dec 17)
+
+- Summary screen shows IVs as numbers 0-31 (`P_SUMMARY_SCREEN_IV_EV_VALUES`).
+- Sparkling item spots don't block anyone; stepping onto one picks the item up (`MpfrTryPickUpSparkle`).
+- Pewter garden: one top row of 8 trees on soft soil, 4 each side of the berry NPC (Cheri, Chesto, Pecha, Rawst | Aspear, Oran, Persim, Sitrus); bottom row flowers again. Older saves are replanted on entering Pewter.
+- Idea logged, not built: bike upgrades with Fly/Surf (Jesus will design).
+
 ## Fixes
 
 - Teleport froze on FRLG (Mr. Briney reset script on a null var) (D65).
