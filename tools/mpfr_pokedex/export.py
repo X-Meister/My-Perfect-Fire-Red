@@ -303,6 +303,21 @@ for m in re.finditer(r'\{\s*MAPID\((MAP_\w+)\),\s*(SPECIES_\w+),\s*(\d+),\s*(TRU
     if paradox == 'TRUE': note.append('3 perfect IVs')
     note.append('after the Hall of Fame')
     add_loc(CONST2ID.get(sp), region_of(MAPS.get(mid, '')), map_name(mid), 'Paradox encounter' if paradox == 'TRUE' else 'Legendary encounter', lv, '', ', '.join(note))
+# postgame starter lines (src/mpfr_statics.c, MpfrMaybeStarterEncounter)
+st = rd('src/mpfr_statics.c')
+pct = int(re.search(r'#define MPFR_STARTER_LINE_PERCENT (\d+)', st).group(1))
+LINES = {}
+for name, body in re.findall(r'struct MpfrStarterLine (\w+)\[\]\s*=\s*\{(.*?)\n\};', st, re.S):
+    LINES[name] = re.findall(r'\{\s*\{\s*(\w+),\s*(\w+),\s*(\w+)\s*\},\s*(\w+),\s*\{\s*(\d+),\s*(\d+),\s*(\d+)\s*\},\s*\{\s*(\d+),\s*(\d+),\s*(\d+)\s*\}', body)
+for mid, surf, lname in re.findall(r'\{\s*MAPID\((MAP_\w+)\),\s*(TRUE|FALSE),\s*(\w+)\s*\}', st):
+    for ln in LINES.get(lname, []):
+        sp = list(ln[:3]); alt = ln[3]; lo = ln[4:7]; hi = ln[7:10]
+        for k in range(3):
+            share = pct / 3
+            finals = [sp[k]] + ([alt] if k == 2 and alt != 'SPECIES_NONE' else [])
+            for f in finals:
+                add_loc(CONST2ID.get(f), region_of(MAPS.get(mid, '')), map_name(mid), 'Surfing' if surf == 'TRUE' else 'Grass / cave',
+                        f'{lo[k]}-{hi[k]}', round(share / len(finals), 1), 'after the Hall of Fame')
 # roamers
 m = re.search(r'sMpfrRoamers\[\]\s*=\s*\{([^}]*)\}', rd('src/roamer.c'))
 if m:
