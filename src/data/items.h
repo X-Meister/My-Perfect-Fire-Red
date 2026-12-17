@@ -14109,8 +14109,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_Magmarizer,
-        .iconPalette = gItemIconPalette_Magmarizer,
+        .iconPic = gItemIcon_VolcanicCore,
+        .iconPalette = gItemIconPalette_VolcanicCore,
     },
 
     [ITEM_ROCKET_BALL] =
@@ -14127,8 +14127,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_LightBall,
-        .iconPalette = gItemIconPalette_LightBall,
+        .iconPic = gItemIcon_RocketBall,
+        .iconPalette = gItemIconPalette_RocketBall,
     },
 
     [ITEM_INFINITE_REPEL] =

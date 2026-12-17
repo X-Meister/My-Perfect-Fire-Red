@@ -215,4 +215,5 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 ## Playtest 4 (Dec 17)
 
 - Spinarak evolves at Lv21 (Emerald Legacy).
+- Rocket Ball (black ball, red R) and Volcanic Core (molten rock core) have their own item icons (drafts; Jesus may redraw). `graphics/items/icons/rocket_ball.png`, `volcanic_core.png`.
 - Postgame starter lines moved/expanded as above (`src/mpfr_statics.c`, MpfrMaybeStarterEncounter); Sevault Canyon Entrance no longer has starters, Pattern Bush no longer has Cyndaquil.

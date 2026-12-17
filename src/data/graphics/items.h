@@ -1144,6 +1144,11 @@ const u16 gItemIconPalette_UltranecroziumZ[] = INCGFX_U16("graphics/items/icon_p
 
 const u32 gItemIcon_LightBall[] = INCGFX_U32("graphics/items/icons/light_ball.png", ".4bpp.smol");
 const u16 gItemIconPalette_LightBall[] = INCGFX_U16("graphics/items/icon_palettes/light_ball.pal", ".gbapal");
+// My Perfect Fire Red: own icons for the Rocket Ball and Volcanic Core
+const u32 gItemIcon_RocketBall[] = INCGFX_U32("graphics/items/icons/rocket_ball.png", ".4bpp.smol");
+const u16 gItemIconPalette_RocketBall[] = INCGFX_U16("graphics/items/icon_palettes/rocket_ball.pal", ".gbapal");
+const u32 gItemIcon_VolcanicCore[] = INCGFX_U32("graphics/items/icons/volcanic_core.png", ".4bpp.smol");
+const u16 gItemIconPalette_VolcanicCore[] = INCGFX_U16("graphics/items/icon_palettes/volcanic_core.pal", ".gbapal");
 
 const u32 gItemIcon_Leek[] = INCGFX_U32("graphics/items/icons/leek.png", ".4bpp.smol");
 const u16 gItemIconPalette_Leek[] = INCGFX_U16("graphics/items/icon_palettes/leek.pal", ".gbapal");
