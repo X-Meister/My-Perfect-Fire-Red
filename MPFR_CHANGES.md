@@ -60,7 +60,7 @@ Last updated: 2026-12-16 (patch build-2026-12-16k: trainer moves added back to l
 - Rival has nine full team progressions (per starter); Johto/Hoenn versions use separate trainer IDs picked in code.
 - Story (world-merging, tremors, Paradox reveal): `data/scripts/mpfr_story.inc`, `src/mpfr_statics.c`. Vermilion port: Great Tusk and Iron Treads story battles, "Donphan theory".
 - Jessie & James arc: double battles at Mt. Moon B2F (Meowth stands with them, D69), Rocket Hideout, Pokemon Tower, Silph Co.; postgame Viridian Gym side story and rematch. `data/scripts/mpfr_jessie_james.inc`, `src/mpfr_jj_gym.c`.
-- Weather trio quest, mythical events, 24 postgame statics (legendaries + Paradoxes, 3 perfect IVs), roaming Johto dogs and Latis, postgame starters in Pattern Bush / Sevault Canyon Entrance / Water Path.
+- Weather trio quest, mythical events, 24 postgame statics (legendaries + Paradoxes, 3 perfect IVs), roaming Johto dogs and Latis, postgame starters (all three stages, after the Hall of Fame, 5% per line): grass lines in Pattern Bush, water lines surfing Water Path, fire lines (plus Hisuian Typhlosion) in Mt. Ember Ruby Path 1F-B3F (playtest 4).
 - Professor superbosses (Oak, Elm, Birch) after a Champion rematch; Professor Rowan final boss in Cerulean Cave.
 - Sinnoh sprites (Dec 14): Cynthia's and Rowan's overworld sprites are FireRed-size (16x32) Sinnoh sprites from LiderMorti00/Sinnoh-pokeemerald-expansion; Cynthia's battle sprite is her Diamond/Pearl sprite from sinnoh-remakes/pokeemerald-platinum. Rowan's battle sprite is still the DP intro placeholder.
 
@@ -218,3 +218,9 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - D73 title screen art (waits on artwork); ROM title is PARADOXKANTO (D72).
 - D76 (Draft 2): hidden-ability-by-chance rework.
 - Professor Rowan battle sprite: Jesus is making a custom one (current `prof_rowan_mpfr.png` is a placeholder).
+
+## Playtest 4 (Dec 17)
+
+- Spinarak evolves at Lv21 (Emerald Legacy).
+- Rocket Ball (black ball, red R) and Volcanic Core (molten rock core) have their own item icons (drafts; Jesus may redraw). `graphics/items/icons/rocket_ball.png`, `volcanic_core.png`.
+- Postgame starter lines moved/expanded as above (`src/mpfr_statics.c`, MpfrMaybeStarterEncounter); Sevault Canyon Entrance no longer has starters, Pattern Bush no longer has Cyndaquil.

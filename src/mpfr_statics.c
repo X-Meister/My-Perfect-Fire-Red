@@ -324,62 +324,81 @@ void MpfrSetDeoxysForm(void)
     UpdateFollowingPokemon();
 }
 
-// ---- Postgame starters as rare wild encounters ----
-// Grass trio + Cyndaquil (D79, for Hisuian Typhlosion): Pattern Bush grass. Fire trio: Sevault Canyon Entrance grass. Water trio: Water Path surfing.
-// Each basic starter 3% (water 2%), each final evolution 1% (user's rule). Finals are at least Lv 45.
+// ---- Postgame starters as wild encounters ----
+// Playtest 4 (#35): all three stages of each starter line, after the Hall of Fame.
+// Grass lines: Pattern Bush grass. Water lines: Water Path surfing. Fire lines: Mt. Ember Ruby Path 1F-B3F.
+// Each line is MPFR_STARTER_LINE_PERCENT of encounters there; the stage is picked evenly, then a level
+// in that stage's range (basic: 5 up to its evo level, middle: up to its evo level, final: up to the area's top level).
+#define MPFR_STARTER_LINE_PERCENT 5
+
+struct MpfrStarterLine
+{
+    u16 species[3];
+    u16 altFinal;   // 50/50 with species[2] (Hisuian Typhlosion), or SPECIES_NONE
+    u8 minLevel[3];
+    u8 maxLevel[3];
+};
+
+static const struct MpfrStarterLine sMpfrGrassLines[] =
+{
+    { { SPECIES_BULBASAUR, SPECIES_IVYSAUR, SPECIES_VENUSAUR },   SPECIES_NONE, { 5, 16, 32 }, { 15, 31, 50 } },
+    { { SPECIES_CHIKORITA, SPECIES_BAYLEEF, SPECIES_MEGANIUM },   SPECIES_NONE, { 5, 16, 32 }, { 15, 31, 50 } },
+    { { SPECIES_TREECKO,   SPECIES_GROVYLE, SPECIES_SCEPTILE },   SPECIES_NONE, { 5, 16, 36 }, { 15, 35, 50 } },
+};
+static const struct MpfrStarterLine sMpfrWaterLines[] =
+{
+    { { SPECIES_SQUIRTLE,  SPECIES_WARTORTLE, SPECIES_BLASTOISE },  SPECIES_NONE, { 5, 16, 36 }, { 15, 35, 48 } },
+    { { SPECIES_TOTODILE,  SPECIES_CROCONAW,  SPECIES_FERALIGATR }, SPECIES_NONE, { 5, 18, 30 }, { 17, 29, 48 } },
+    { { SPECIES_MUDKIP,    SPECIES_MARSHTOMP, SPECIES_SWAMPERT },   SPECIES_NONE, { 5, 16, 36 }, { 15, 35, 48 } },
+};
+static const struct MpfrStarterLine sMpfrFireLines[] =
+{
+    { { SPECIES_CHARMANDER, SPECIES_CHARMELEON, SPECIES_CHARIZARD },  SPECIES_NONE,               { 5, 16, 36 }, { 15, 35, 44 } },
+    { { SPECIES_CYNDAQUIL,  SPECIES_QUILAVA,    SPECIES_TYPHLOSION }, SPECIES_TYPHLOSION_HISUI,   { 5, 14, 36 }, { 13, 35, 44 } },
+    { { SPECIES_TORCHIC,    SPECIES_COMBUSKEN,  SPECIES_BLAZIKEN },   SPECIES_NONE,               { 5, 16, 36 }, { 15, 35, 44 } },
+};
+
 struct MpfrStarterArea
 {
     u16 mapId;
     bool8 surf;
-    u8 basePercent;
-    u16 base[4]; // a 4th base is optional (SPECIES_NONE = unused)
-    u16 final[3];
+    const struct MpfrStarterLine *lines; // always 3 lines
 };
 
 static const struct MpfrStarterArea sMpfrStarterAreas[] =
 {
-    { MAPID(MAP_SIX_ISLAND_PATTERN_BUSH), FALSE, 3,
-      { SPECIES_BULBASAUR, SPECIES_CHIKORITA, SPECIES_TREECKO, SPECIES_CYNDAQUIL }, { SPECIES_VENUSAUR, SPECIES_MEGANIUM, SPECIES_SCEPTILE } },
-    { MAPID(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE), FALSE, 3,
-      { SPECIES_CHARMANDER, SPECIES_CYNDAQUIL, SPECIES_TORCHIC }, { SPECIES_CHARIZARD, SPECIES_TYPHLOSION, SPECIES_BLAZIKEN } },
-    { MAPID(MAP_SIX_ISLAND_WATER_PATH), TRUE, 2,
-      { SPECIES_SQUIRTLE, SPECIES_TOTODILE, SPECIES_MUDKIP }, { SPECIES_BLASTOISE, SPECIES_FERALIGATR, SPECIES_SWAMPERT } },
+    { MAPID(MAP_SIX_ISLAND_PATTERN_BUSH),   FALSE, sMpfrGrassLines },
+    { MAPID(MAP_SIX_ISLAND_WATER_PATH),     TRUE,  sMpfrWaterLines },
+    { MAPID(MAP_MT_EMBER_RUBY_PATH_1F),     FALSE, sMpfrFireLines },
+    { MAPID(MAP_MT_EMBER_RUBY_PATH_B1F),    FALSE, sMpfrFireLines },
+    { MAPID(MAP_MT_EMBER_RUBY_PATH_B2F),    FALSE, sMpfrFireLines },
+    { MAPID(MAP_MT_EMBER_RUBY_PATH_B3F),    FALSE, sMpfrFireLines },
 };
 
 void MpfrMaybeStarterEncounter(enum Species *species, u8 *level, bool32 surfing)
 {
     u16 id = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
-    u32 i, roll, j;
+    u32 i, roll, stage;
+    const struct MpfrStarterLine *line;
+
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        return;
     for (i = 0; i < ARRAY_COUNT(sMpfrStarterAreas); i++)
     {
-        const struct MpfrStarterArea *a = &sMpfrStarterAreas[i];
-        if (a->mapId != id || a->surf != surfing)
-            continue;
-        roll = Random() % 100;
-        for (j = 0; j < ARRAY_COUNT(a->base); j++)
-        {
-            if (a->base[j] == SPECIES_NONE)
-                continue;
-            if (roll < a->basePercent)
-            {
-                *species = a->base[j];
-                return;
-            }
-            roll -= a->basePercent;
-        }
-        for (j = 0; j < 3; j++)
-        {
-            if (roll < 1)
-            {
-                *species = a->final[j];
-                if (*level < 45)
-                    *level = 45;
-                return;
-            }
-            roll -= 1;
-        }
-        return;
+        if (sMpfrStarterAreas[i].mapId == id && sMpfrStarterAreas[i].surf == surfing)
+            break;
     }
+    if (i == ARRAY_COUNT(sMpfrStarterAreas))
+        return;
+    roll = Random() % 100;
+    if (roll >= 3 * MPFR_STARTER_LINE_PERCENT)
+        return;
+    line = &sMpfrStarterAreas[i].lines[roll / MPFR_STARTER_LINE_PERCENT];
+    stage = Random() % 3;
+    *species = line->species[stage];
+    if (stage == 2 && line->altFinal != SPECIES_NONE && (Random() & 1))
+        *species = line->altFinal;
+    *level = line->minLevel[stage] + Random() % (line->maxLevel[stage] - line->minLevel[stage] + 1);
 }
 
 

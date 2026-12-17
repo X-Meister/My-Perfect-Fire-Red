@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradox Kanto Pokédex</title>
+<meta name="claude:search" content="A searchable Pokédex for the FireRed ROM hack Paradox Kanto, with each Pokémon's in-game sprite and item icon. Look up any Pokémon to see its base stats, abilities including hidden ones, how it evolves, its level-up moves and every place it can be found, or switch to the item finder to see where items are picked up, bought or given. Styled like a red handheld Pokédex with a dark screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#d3202f;--red2:#9e1420;--bg:light-dark(#f4f1ec,#15171b);--card:light-dark(#ffffff,#1f2228);--ink:light-dark(#1b1c1f,#eceef2);--mut:light-dark(#5d6169,#a4a9b3);--line:light-dark(#e1ddd6,#2e323a);--scr:#13261f;--scr2:#1d3a2f;--glow:#9ff0b9;--acc:#ffcb05}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff;padding-block:18px 0}
+.top{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;max-width:1240px;margin:auto}
+.lens{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfefff 0 12%,#2aa6e8 30%,#0a4f8c 75%);border:4px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.25);flex:none}
+.dots{display:flex;gap:6px;align-self:flex-start;margin-top:6px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid rgba(0,0,0,.25)}
+h1{font-size:clamp(30px,4.6vw,46px)}
+.sub{opacity:.9;font-size:15px}
+nav{display:flex;gap:6px;max-width:1240px;margin:16px auto 0}
+nav button{background:rgba(0,0,0,.22);color:#fff;border:0;border-radius:12px 12px 0 0;padding:10px 20px;min-height:44px;cursor:pointer;font-weight:700}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:auto;padding-block:20px 40px}
+.split{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;position:sticky;top:10px}
+@media(max-width:820px){.side{position:static}}
+.side input,.side select,#iq,#isrc{width:100%;font-size:16px;padding:10px 12px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+#list{list-style:none;margin:10px 0 0;padding:0;max-height:calc(100vh - 190px);overflow:auto}
+@media(max-width:820px){#list{max-height:300px}}
+#list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;min-height:40px;color:var(--ink);cursor:pointer}
+#list button:hover{background:var(--line)}
+#list button.on{background:var(--red);color:#fff}
+#list small{color:var(--mut);font-variant-numeric:tabular-nums;width:3.2em;flex:none}
+#list button.on small{color:#fff}
+.count{color:var(--mut);font-size:13px;margin-top:6px}
+.screen{background:var(--scr);color:#e9fff0;border-radius:18px;padding:clamp(16px,3vw,28px);border:6px solid #2b2f36;box-shadow:inset 0 0 0 2px #0b1612}
+.screen h2{font-size:clamp(32px,4.8vw,50px);color:#fff}
+.dex{font-family:"Chakra Petch",sans-serif;color:var(--glow);font-size:20px}
+.types{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.ty{display:inline-block;padding:3px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:16px}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.st{display:grid;grid-template-columns:4.2em 2.6em minmax(0,1fr);gap:8px;align-items:center;font-size:15px;margin:5px 0}
+.st b{font-variant-numeric:tabular-nums;text-align:right}
+.bar{height:12px;border-radius:6px;background:var(--scr2);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.tot{margin-top:8px;color:var(--glow);font-family:"Chakra Petch",sans-serif;font-size:18px}
+.ab{background:var(--scr2);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.ab b{color:#fff}.ab em{font-style:normal;font-size:13px;background:var(--acc);color:#222;border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:700}
+.ab p{margin:4px 0 0;font-size:14px;color:#c9e9d4}
+.screen h3{font-size:18px;color:var(--glow);margin:0 0 8px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,22px);margin-top:18px}
+section.card h3{font-size:22px;margin-bottom:10px}
+.evo{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.evo a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-width:150px;flex:1 1 180px}
+.evo a:hover{border-color:var(--red)}
+.evo a b{display:block;font-size:17px}.evo a span{color:var(--mut);font-size:14px}
+.evo a.self{border-color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.moves{columns:2 260px;column-gap:24px}
+.mv{display:flex;gap:10px;break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}
+.mv span{width:3.2em;flex:none;color:var(--mut);font-variant-numeric:tabular-nums}
+.reg{margin:14px 0 6px;font-family:"Chakra Petch",sans-serif;font-size:17px;color:var(--red)}
+.pill{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;background:var(--line);white-space:nowrap}
+.empty{color:var(--mut)}
+.note{color:var(--mut);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.it h3{font-size:19px}.it p{margin:4px 0 8px;color:var(--mut);font-size:14px}
+.it ul{margin:0;padding:0;list-style:none}.it li{padding:4px 0;border-top:1px solid var(--line);font-size:15px}
+.it li .pill{margin-right:6px}
+.ibar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+@media(max-width:560px){.ibar{grid-template-columns:minmax(0,1fr)}}
+.more{display:block;margin:16px auto 0;background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 22px;min-height:44px;cursor:pointer;font-weight:700}
+footer{max-width:1240px;margin:auto;padding-bottom:30px;color:var(--mut);font-size:14px}
+#load{padding:40px 0;color:var(--mut)}
+[hidden]{display:none!important}
+.sp{display:inline-block;flex:none;background-repeat:no-repeat;image-rendering:pixelated}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero .sp{background-color:var(--scr2);border-radius:16px;box-shadow:inset 0 0 0 2px #0b1612}
+.evo a{display:flex;gap:10px;align-items:center}.evo a div{min-width:0}
+.it .head{display:flex;gap:10px;align-items:center}.it .sp{background-color:var(--bg);border-radius:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div class="lens" aria-hidden="true"></div>
+    <div class="dots" aria-hidden="true"><i style="background:#ff5b5b"></i><i style="background:#ffd23f"></i><i style="background:#4cd964"></i></div>
+    <div>
+      <h1>Paradox Kanto Pokédex</h1>
+      <div class="sub">Stats, abilities, evolutions, moves and where to find every Pokémon and item in the game.</div>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button id="tab-p" role="tab" aria-selected="true">Pokémon</button>
+    <button id="tab-i" role="tab" aria-selected="false">Items</button>
+  </nav>
+</header>
+<main class="band">
+  <div id="load">Loading game data…</div>
+  <div id="vp" class="split" hidden>
+    <aside class="side">
+      <label for="q" class="note">Search by name or dex number</label>
+      <input id="q" type="search" placeholder="e.g. Typhlosion or 157" autocomplete="off">
+      <div class="row2">
+        <select id="ft" aria-label="Filter by type"><option value="">All types</option></select>
+        <select id="fl" aria-label="Filter by how to get it">
+          <option value="">Any way</option><option value="wild">Wild</option><option value="radar">Poké Radar</option><option value="fish">Fishing</option><option value="special">Gift / static / trade</option><option value="none">Evolve only</option>
+        </select>
+      </div>
+      <div class="count" id="cnt"></div>
+      <ul id="list"></ul>
+    </aside>
+    <div id="det"></div>
+  </div>
+  <div id="vi" hidden>
+    <div class="ibar">
+      <input id="iq" type="search" placeholder="Search items, e.g. Leftovers or Fire Stone" autocomplete="off" aria-label="Search items">
+      <select id="isrc" aria-label="Filter by source">
+        <option value="">Any source</option><option>Item ball</option><option>Shop</option><option>Gift</option><option>Held by wild Pokémon</option>
+      </select>
+    </div>
+    <p class="note">Hidden items (the ones you find with the Itemfinder or that sparkle and come back) are not listed.</p>
+    <div class="count" id="icnt"></div>
+    <div class="items" id="ilist"></div>
+    <button class="more" id="imore" hidden>Show more</button>
+  </div>
+</main>
+<footer class="band" id="foot"></footer>
+<script>
+{
+const TC={Normal:'#9a9a78',Fire:'#ec7a34',Water:'#5a8be8',Electric:'#e5b820',Grass:'#5fae3f',Ice:'#5fc6c2',Fighting:'#bb2f26',Poison:'#9a3f9a',Ground:'#c9a24c',Flying:'#8e7fe0',Psychic:'#ee4f80',Bug:'#93a51e',Rock:'#a89338',Ghost:'#6a5490',Dragon:'#6a3ef0',Dark:'#6a5446',Steel:'#9a9ab8',Fairy:'#e07fa8',Stellar:'#40b5a5','???':'#68a090'};
+const SN=['HP','Attack','Defense','Speed','Sp. Atk','Sp. Def'];
+const ORD=[0,1,2,4,5,3];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let D,BY={},cur=null,ishow=60;
+const kind=l=>/Radar/.test(l.m)?'radar':/Rod/.test(l.m)?'fish':/Grass|Surf|Rock Smash/.test(l.m)?'wild':'special';
+const spr=(sheet,i,cell,size)=>i<0?'':`<span class="sp" aria-hidden="true" style="width:${size}px;height:${size}px;background-image:url(${sheet});background-size:${24*size}px auto;background-position:-${(i%24)*size}px -${Math.floor(i/24)*size}px"></span>`;
+const mon=(i,size)=>spr('mons.png',i,64,size),icon=(i,size)=>spr('items.png',i,24,size);
+const ty=t=>`<span class="ty" style="background:${TC[t]||'#777'}">${esc(t)}</span>`;
+function list(){
+  const q=norm($('q').value.trim()),t=$('ft').value,f=$('fl').value;
+  const r=D.species.filter(s=>(!q||norm(s.n).includes(q)||String(s.d)===q.replace(/^#?0*/,''))&&(!t||s.t.includes(t))&&
+    (!f||(f==='none'?!s.l.length:s.l.some(l=>kind(l)===f))));
+  $('cnt').textContent=`${r.length} of ${D.species.length} Pokémon`;
+  $('list').innerHTML=r.map(s=>`<li><button data-id="${s.id}"${s.id===cur?' class="on"':''}>${mon(s.i,32)}<small>#${String(s.d).padStart(4,'0')}</small>${esc(s.n)}</button></li>`).join('');
+}
+function evoBox(id,how,self){const s=BY[id];return `<a href="#mon-${id}"${self?' class="self"':''}>${mon(s.i,64)}<div><b>${esc(s.n)}</b><span>${esc(how)}</span></div></a>`}
+function chain(s){
+  // walk to the root, then list every stage under it
+  let root=s,guard=0;while(root.f.length&&guard++<5)root=BY[root.f[0][0]];
+  const rows=[];const seen=new Set();
+  (function walk(x,how,depth){if(seen.has(x.id))return;seen.add(x.id);(rows[depth]=rows[depth]||[]).push([x.id,how]);x.e.forEach(([t,h])=>BY[t]&&walk(BY[t],h,depth+1))})(root,'Base form',0);
+  if(rows.length<2)return '<p class="empty">Does not evolve.</p>';
+  return rows.map((r,i)=>`<div class="reg">${i?'Stage '+(i+1):'Stage 1'}</div><div class="evo">${r.map(([id,h])=>evoBox(id,h,id===s.id)).join('')}</div>`).join('');
+}
+function show(id){
+  const s=BY[id];if(!s)return;cur=id;
+  document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('on',+b.dataset.id===id));
+  const tot=s.s.reduce((a,b)=>a+b,0);
+  const ab=s.a.map((a,i)=>a?`<div class="ab"><b>${esc(D.abilities[a][0])}</b>${i===2?'<em>Hidden</em>':''}<p>${esc(D.abilities[a][1])}</p></div>`:'').join('');
+  const regs={};s.l.forEach(l=>(regs[l.r]=regs[l.r]||[]).push(l));
+  const loc=s.l.length?Object.entries(regs).map(([r,ls])=>`<div class="reg">${esc(r)}</div><div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>How</th><th>Level</th><th>Chance</th><th>Note</th></tr></thead><tbody>${
+    ls.map(l=>`<tr><td>${esc(l.p)}</td><td><span class="pill">${esc(l.m)}</span></td><td class="n">${esc(l.l)}</td><td class="n">${l.c!==''?esc(l.c)+'%':''}</td><td>${esc(l.n)}</td></tr>`).join('')}</tbody></table></div>`).join('')
+    :`<p class="empty">Not found in the wild or as a gift. Get it by evolving${s.f.length?' '+esc(BY[s.f[0][0]].n):''} or by breeding.</p>`;
+  $('det').innerHTML=`<div class="screen">
+    <div class="hero">${mon(s.i,Math.min(192,innerWidth<500?128:192))}<div>
+    <div class="dex">#${String(s.d).padStart(4,'0')}</div><h2>${esc(s.n)}</h2>
+    <div class="types">${s.t.map(ty).join('')}</div></div></div>
+    <div class="grid"><div><h3>Base stats</h3>${ORD.map(i=>`<div class="st"><span>${SN[i]}</span><b>${s.s[i]}</b><div class="bar"><i style="width:${Math.min(100,s.s[i]/1.8)}%;background:${s.s[i]>=100?'#7cf29b':s.s[i]>=70?'#ffd23f':'#ff8a5b'}"></i></div></div>`).join('')}
+      <div class="tot">Total ${tot}</div></div>
+      <div><h3>Abilities</h3>${ab}</div></div></div>
+  <section class="card"><h3>Evolution</h3>${chain(s)}</section>
+  <section class="card"><h3>Where to find it</h3>${loc}<p class="note">Chance is the share of encounters with that method on that map. Poké Radar shows the share among Radar finds.</p></section>
+  <section class="card"><h3>Level-up moves</h3>${s.m.length?`<div class="moves">${s.m.map(([l,m])=>`<div class="mv"><span>${l===0?'Evo':l===1?'Start':'Lv '+l}</span>${esc(m)}</div>`).join('')}</div><p class="note">"Start" moves are known at Lv 1 or can be taught by the Move Reminder. "Evo" moves are learned on evolving.</p>`:'<p class="empty">No level-up moves.</p>'}</section>`;
+  if(location.hash!=='#mon-'+id)history.replaceState(null,'','#mon-'+id);
+  document.title=s.n+' · Paradox Kanto Pokédex';
+}
+function items(){
+  const q=norm($('iq').value.trim()),f=$('isrc').value;
+  const r=D.items.filter(i=>(!q||norm(i.n).includes(q))&&(!f||i.src.some(x=>x.m===f)));
+  $('icnt').textContent=`${r.length} items`;
+  $('ilist').innerHTML=r.slice(0,ishow).map(i=>`<div class="it"><div class="head">${icon(i.i,48)}<h3>${esc(i.n)}</h3></div><p>${esc(i.d)}</p><ul>${i.src.filter(x=>!f||x.m===f).map(x=>`<li><span class="pill">${esc(x.m)}</span>${esc(x.p)}${x.n?` <span class="note">(${esc(x.n)})</span>`:''}</li>`).join('')}</ul></div>`).join('');
+  $('imore').hidden=r.length<=ishow;
+}
+function tab(t){
+  $('tab-p').setAttribute('aria-selected',t==='p');$('tab-i').setAttribute('aria-selected',t==='i');
+  $('vp').hidden=t!=='p';$('vi').hidden=t!=='i';
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h==='items'){tab('i');items();document.title='Items · Paradox Kanto Pokédex';return}
+  tab('p');const m=/^mon-(\d+)$/.exec(h);show(m&&BY[m[1]]?+m[1]:(cur??D.species[0].id));
+}
+$('q').addEventListener('input',list);$('ft').addEventListener('change',list);$('fl').addEventListener('change',list);
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash='mon-'+b.dataset.id;if(innerWidth<=820)$('det').scrollIntoView({behavior:'smooth'})}});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=document.querySelector('#list button');if(b)b.click()}});
+$('tab-p').addEventListener('click',()=>{location.hash=cur!=null?'mon-'+cur:''});
+$('tab-i').addEventListener('click',()=>{location.hash='items'});
+$('iq').addEventListener('input',()=>{ishow=60;items()});$('isrc').addEventListener('change',()=>{ishow=60;items()});
+$('imore').addEventListener('click',()=>{ishow+=60;items()});
+addEventListener('hashchange',route);
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;d.species.forEach(s=>BY[s.id]=s);
+  [...new Set(d.species.flatMap(s=>s.t))].sort().forEach(t=>$('ft').insertAdjacentHTML('beforeend',`<option>${esc(t)}</option>`));
+  $('load').hidden=true;$('vp').hidden=false;
+  $('foot').textContent=`Data read from the game build (commit ${d.built}). ${d.species.length} Pokémon, ${d.items.length} items.`;
+  list();route();
+}).catch(()=>{$('load').textContent='Could not load the game data. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
