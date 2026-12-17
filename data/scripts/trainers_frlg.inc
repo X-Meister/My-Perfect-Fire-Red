@@ -34,8 +34,10 @@ Route3_EventScript_ColtonRematch::
 	msgbox Route3_Text_ColtonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+@ MPFR (user playtest 4): Greg + Sally are Route 3's first double battle. Whichever one spots
+@ the player starts a two-trainer battle against both (rematches stay single).
 Route3_EventScript_Greg::
-	trainerbattle_single TRAINER_BUG_CATCHER_GREG, Route3_Text_GregIntro, Route3_Text_GregDefeat
+	trainerbattle LOCALID_NONE, TRAINER_BUG_CATCHER_GREG, Route3_Text_GregIntro, Route3_Text_GregDefeat, NULL, LOCALID_NONE, TRAINER_LASS_SALLY, Route3_Text_SallyIntro, Route3_Text_SallyDefeat, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_GregRematch
 	msgbox Route3_Text_GregPostBattle, MSGBOX_AUTOCLOSE
@@ -71,7 +73,7 @@ Route3_EventScript_JaniceRematch::
 	end
 
 Route3_EventScript_Sally::
-	trainerbattle_single TRAINER_LASS_SALLY, Route3_Text_SallyIntro, Route3_Text_SallyDefeat
+	trainerbattle LOCALID_NONE, TRAINER_LASS_SALLY, Route3_Text_SallyIntro, Route3_Text_SallyDefeat, NULL, LOCALID_NONE, TRAINER_BUG_CATCHER_GREG, Route3_Text_GregIntro, Route3_Text_GregDefeat, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_SallyRematch
 	msgbox Route3_Text_SallyPostBattle, MSGBOX_AUTOCLOSE

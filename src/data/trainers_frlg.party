@@ -508,11 +508,14 @@ Music: Serious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Silcoon
-Ability: Shed Skin
+Ledyba
+Ability: Swarm
 Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Harden
+- Struggle Bug
+- Supersonic
+- Comet Punch
+- Tackle
 
 Nincada
 Ability: Compound Eyes
