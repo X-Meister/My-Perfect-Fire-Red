@@ -145,31 +145,3 @@ CeladonCity_DepartmentStore_5F_Text_Drugstore::
 	.string "5F: DRUGSTORE$"
 
 
-@ MPFR item plan: herb shop (like Goldenrod's in Gold and Silver).
-CeladonCity_DepartmentStore_5F_EventScript_Herbalist::
-	lock
-	faceplayer
-	msgbox CeladonCity_DepartmentStore_5F_Text_HerbalistIntro
-	pokemart CeladonCity_DepartmentStore_5F_Herbs
-	msgbox CeladonCity_DepartmentStore_5F_Text_HerbalistBye
-	release
-	end
-
-	.align 2
-CeladonCity_DepartmentStore_5F_Herbs::
-	.2byte ITEM_ENERGY_POWDER
-	.2byte ITEM_ENERGY_ROOT
-	.2byte ITEM_HEAL_POWDER
-	.2byte ITEM_REVIVAL_HERB
-	.2byte ITEM_NONE
-	release
-	end
-
-CeladonCity_DepartmentStore_5F_Text_HerbalistIntro::
-	.string "Herbal medicine works wonders,\n"
-	.string "dearie. It's cheap, too!\p"
-	.string "Just don't expect your POKéMON\n"
-	.string "to enjoy the bitter taste.$"
-
-CeladonCity_DepartmentStore_5F_Text_HerbalistBye::
-	.string "Come again, dearie.$"

@@ -98,9 +98,8 @@ CinnabarIsland_EventScript_BillScene::
 	call_if_unset FLAG_TEMP_2, CinnabarIsland_EventScript_BillApproachPlayer1
 	call_if_set FLAG_TEMP_2, CinnabarIsland_EventScript_BillApproachPlayer2
 	msgbox CinnabarIsland_Text_HeyIfItIsntPlayer
-	msgbox CinnabarIsland_Text_ComeWithMeToOneIsland, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, CinnabarIsland_EventScript_AgreeSailToOneIsland
-	goto_if_eq VAR_RESULT, NO, CinnabarIsland_EventScript_DeclineSailToOneIsland
+	msgbox CinnabarIsland_Text_ComeWithMeToOneIsland @ MPFR: the trip is mandatory (user playtest 4)
+	goto CinnabarIsland_EventScript_AgreeSailToOneIsland
 	end
 
 CinnabarIsland_EventScript_BillFacePlayer1::
@@ -129,17 +128,6 @@ CinnabarIsland_EventScript_AgreeSailToOneIsland::
 	msgbox CinnabarIsland_Text_AllRightLetsGo
 	closemessage
 	call CinnabarIsland_EventScript_SailToOneIsland
-	releaseall
-	end
-
-CinnabarIsland_EventScript_DeclineSailToOneIsland::
-	msgbox CinnabarIsland_Text_IllBeWaitingInPokeCenter
-	closemessage
-	call_if_unset FLAG_TEMP_2, CinnabarIsland_EventScript_BillExitToPokeCenter
-	call_if_set FLAG_TEMP_2, CinnabarIsland_EventScript_BillReturnToPokeCenter
-	removeobject LOCALID_CINNABAR_BILL
-	setvar VAR_MAP_SCENE_CINNABAR_ISLAND, 2
-	clearflag FLAG_HIDE_CINNABAR_POKECENTER_BILL
 	releaseall
 	end
 
@@ -393,21 +381,12 @@ CinnabarIsland_Text_ComeWithMeToOneIsland::
 	.string "south called ONE ISLAND.\p"
 	.string "A friend invited me, so I'm on my\n"
 	.string "way out there.\p"
-	.string "How about it?\n"
-	.string "Do you feel like coming with me?$"
+	.string "Come on, you're coming with me!\n"
+	.string "I won't take no for an answer!$"
 
 CinnabarIsland_Text_AllRightLetsGo::
 	.string "All right, then.\n"
 	.string "Let's go!$"
-
-CinnabarIsland_Text_IllBeWaitingInPokeCenter::
-	.string "What, are you too busy?\p"
-	.string "Well, all right.\n"
-	.string "The boat hasn't arrived yet anyway.\p"
-	.string "I'll be waiting at the POKéMON\n"
-	.string "CENTER over there.\p"
-	.string "Come see me when you're done with\n"
-	.string "your business here.$"
 
 CinnabarIsland_Text_MyPalsBoatArrived::
 	.string "Looks like my pal's boat arrived,\n"

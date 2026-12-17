@@ -34,7 +34,7 @@ PewterCity_Mart_Items::
 
 PewterCity_Mart_Text_BoughtWeirdFishFromShadyGuy::
 	.string "A shady old guy sucked me into\n"
-	.string "buying this weird fish POKéMON!\p"
+	.string "buying this weird bug POKéMON!\p"
 	.string "It's totally weak and it cost ¥500!$"
 
 PewterCity_Mart_Text_GoodThingsIfRaiseMonsDiligently::

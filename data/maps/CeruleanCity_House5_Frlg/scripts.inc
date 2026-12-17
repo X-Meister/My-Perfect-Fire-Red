@@ -1,20 +1,34 @@
 CeruleanCity_House5_Frlg_MapScripts::
 	.byte 0
 
+@ MPFR (user playtest 4): the Berry Powder man is now a plain herb shop paid with money.
 CeruleanCity_House5_EventScript_BerryPowderMan::
 	lock
 	faceplayer
-	goto_if_set FLAG_GOT_POWDER_JAR, CeruleanCity_House5_EventScript_AskToExchangePowder
-	msgbox CeruleanCity_House1_Text_AnyInterestInBerries, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, CeruleanCity_House5_EventScript_NoInterestInBerries
-	goto_if_unset FLAG_SYS_GOT_BERRY_POUCH, CeruleanCity_House5_EventScript_NoBerries
-	msgbox CeruleanCity_House1_Text_HaveJustTheThing
-	setflag FLAG_GOT_POWDER_JAR
-	giveitem ITEM_POWDER_JAR
-	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
-	msgbox CeruleanCity_House1_Text_GoCrushBerriesAtDirectCorner
+	msgbox CeruleanCity_House5_Text_MpfrHerbIntro
+	pokemart CeruleanCity_House5_MpfrHerbs
+	msgbox CeruleanCity_House5_Text_MpfrHerbBye
 	release
 	end
+
+	.align 2
+CeruleanCity_House5_MpfrHerbs::
+	.2byte ITEM_ENERGY_POWDER
+	.2byte ITEM_ENERGY_ROOT
+	.2byte ITEM_HEAL_POWDER
+	.2byte ITEM_REVIVAL_HERB
+	.2byte ITEM_NONE
+	release
+	end
+
+CeruleanCity_House5_Text_MpfrHerbIntro::
+	.string "Herbal medicine works wonders,\n"
+	.string "and it's cheap, too!\p"
+	.string "Just don't expect your POKéMON\n"
+	.string "to enjoy the bitter taste.$"
+
+CeruleanCity_House5_Text_MpfrHerbBye::
+	.string "Come again!$"
 
 CeruleanCity_House5_EventScript_NoBerries::
 	msgbox CeruleanCity_House1_Text_WhyMustYouLieNoBerries
