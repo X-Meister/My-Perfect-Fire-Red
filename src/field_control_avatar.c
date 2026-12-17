@@ -682,11 +682,38 @@ void MpfrUpdateItemRespawn(void);
 void MpfrUpdateParadoxWeather(void);
 bool8 MpfrTryBeastSignalScript(void);
 
+// MPFR playtest (session 4): sparkling item spots don't block the player; stepping onto one
+// runs its item script, like talking to it.
+static bool8 MpfrTryPickUpSparkle(struct MapPosition *position)
+{
+    u32 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        if (obj->active && !obj->isPlayer && obj->graphicsId == OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE
+         && obj->currentCoords.x == position->x && obj->currentCoords.y == position->y)
+        {
+            const u8 *script = GetObjectEventScriptPointerByObjectEventId(i);
+            if (script == NULL)
+                return FALSE;
+            gSelectedObjectEvent = i;
+            gSpecialVar_LastTalked = obj->localId;
+            gSpecialVar_Facing = GetPlayerFacingDirection();
+            ScriptContext_SetupScript(script);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
     MpfrUpdateItemRespawn(); // MPFR: every step counts toward item respawn
     MpfrUpdateParadoxWeather(); // MPFR D77: Paradox weather rotation
     if (TryStartCoordEventScript(position) == TRUE)
+        return TRUE;
+    if (MpfrTryPickUpSparkle(position)) // MPFR playtest: walking onto a sparkling item picks it up
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
         return TRUE;
