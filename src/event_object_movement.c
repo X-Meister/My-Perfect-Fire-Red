@@ -6585,6 +6585,7 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
         curObject = &gObjectEvents[i];
         if (curObject->active && (curObject->movementType != MOVEMENT_TYPE_FOLLOW_PLAYER || objectEvent != &gObjectEvents[gPlayerAvatar.objectEventId]) && curObject != objectEvent
          && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
+         && curObject->graphicsId != OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE // MPFR playtest: sparkling items can be walked through
          )
         {
             // check for collision if curObject is active, not the object in question, and not exempt from collisions

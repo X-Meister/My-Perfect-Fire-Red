@@ -149,15 +149,11 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_MPFR_PEWTER_3 92 // Pecha
 #define BERRY_TREE_MPFR_PEWTER_4 93 // Rawst
 #define BERRY_TREE_MPFR_PEWTER_5 94 // Aspear
-#define BERRY_TREE_MPFR_PEWTER_6 95 // Persim
-#define BERRY_TREE_MPFR_PEWTER_7 96 // Oran
+#define BERRY_TREE_MPFR_PEWTER_6 95 // Oran
+#define BERRY_TREE_MPFR_PEWTER_7 96 // Persim
 #define BERRY_TREE_MPFR_PEWTER_8 97 // Sitrus
-#define BERRY_TREE_MPFR_PEWTER_9 98 // Oran
-#define BERRY_TREE_MPFR_PEWTER_10 99 // Oran
-#define BERRY_TREE_MPFR_PEWTER_11 100 // Sitrus
-#define BERRY_TREE_MPFR_PEWTER_12 101 // Oran
 #define BERRY_TREE_MPFR_PEWTER_FIRST  BERRY_TREE_MPFR_PEWTER_1
-#define BERRY_TREE_MPFR_PEWTER_COUNT  12
+#define BERRY_TREE_MPFR_PEWTER_COUNT  8
 #define MPFR_BERRY_STAGE_GARDEN_RESTING 0xFE // BerryTreeScript: picked garden spot
 
 // Remainder are unused
