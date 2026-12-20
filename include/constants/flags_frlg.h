@@ -93,6 +93,7 @@
 #define FLAG_MPFR_HIDE_ARTICUNO_GALAR        0x7F7 // D47: Galarian Articuno's object on Seafoam B4F (Kyogre uses FLAG_MPFR_STATIC_HIDE)
 #define FLAG_MPFR_HIDE_WAILORD               0x7F8 // Route 19 static Wailord was battled
 #define FLAG_MPFR_GOT_ELM_EGG                0x7F9 // Togepi egg from Elm's aide (Pewter Pokemon Center)
+#define FLAG_MPFR_GOT_BUILDER_MASTER_BALL    0x7FA // Note 50: Master Ball from the builder in his finished Vermilion house (post-E4)
 // MPFR item plan (2026-12-16): new one-time item balls and Max Honey sparkles
 #define FLAG_MPFR_ITEM_PURE_INCENSE              FLAG_0x300
 #define FLAG_MPFR_ITEM_BINDING_BAND              FLAG_0x301
