@@ -63,6 +63,8 @@ static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
 
+// MPFR note 58: set during Oak's speech, applied after InitEventData() wipes the flags.
+EWRAM_DATA bool8 gMpfrNewGameHardMode = FALSE;
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
 EWRAM_DATA bool8 gEnableContestDebugging = FALSE;
 
@@ -185,6 +187,10 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
+#ifdef FLAG_MPFR_HARD_MODE
+    if (gMpfrNewGameHardMode) // MPFR note 58
+        FlagSet(FLAG_MPFR_HARD_MODE);
+#endif
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();

@@ -8,6 +8,7 @@
 #include "math_util.h"
 #include "menu.h"
 #include "naming_screen.h"
+#include "new_game.h"
 #include "overworld.h"
 #include "palette.h"
 #include "pokeball.h"
@@ -76,6 +77,9 @@ static void Task_OakSpeech_FadeOutOak(u8);
 static void Task_OakSpeech_AskPlayerGender(u8);
 static void Task_OakSpeech_ShowGenderOptions(u8);
 static void Task_OakSpeech_HandleGenderInput(u8);
+static void Task_OakSpeech_ClearGenderMenu(u8);
+static void Task_OakSpeech_ShowDifficultyOptions(u8);
+static void Task_OakSpeech_HandleDifficultyInput(u8);
 static void Task_OakSpeech_ClearGenderWindows(u8);
 static void Task_OakSpeech_LoadPlayerPic(u8);
 static void Task_OakSpeech_YourNameWhatIsIt(u8);
@@ -1326,8 +1330,57 @@ static void Task_OakSpeech_HandleGenderInput(u8 taskId)
     case MENU_NOTHING_CHOSEN:
         return;
     }
-    gTasks[taskId].func = Task_OakSpeech_ClearGenderWindows;
+    gTasks[taskId].func = Task_OakSpeech_ClearGenderMenu;
+}
 
+// MPFR note 58: ask NORMAL/HARD right after the boy/girl choice.
+static const u8 sText_MpfrNormal[] = _("NORMAL");
+static const u8 sText_MpfrHard[] = _("HARD");
+
+static void Task_OakSpeech_ClearGenderMenu(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    ClearStdWindowAndFrameToTransparent(tMenuWindowId, TRUE);
+    RemoveWindow(tMenuWindowId);
+    OakSpeechPrintMessage(gOakSpeech_Text_AskDifficulty, sOakSpeechResources->textSpeed, FALSE);
+    gTasks[taskId].func = Task_OakSpeech_ShowDifficultyOptions;
+}
+
+static void Task_OakSpeech_ShowDifficultyOptions(u8 taskId)
+{
+    if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
+    {
+        gTasks[taskId].tMenuWindowId = AddWindow(&sIntro_WindowTemplates[WIN_INTRO_BOYGIRL]);
+        PutWindowTilemap(gTasks[taskId].tMenuWindowId);
+        DrawStdFrameWithCustomTileAndPalette(gTasks[taskId].tMenuWindowId, TRUE, STD_WINDOW_BASE_TILE_NUM, 14);
+        FillWindowPixelBuffer(gTasks[taskId].tMenuWindowId, PIXEL_FILL(1));
+        sOakSpeechResources->textColor[0] = 1;
+        sOakSpeechResources->textColor[1] = 2;
+        sOakSpeechResources->textColor[2] = 3;
+        AddTextPrinterParameterized3(gTasks[taskId].tMenuWindowId, FONT_NORMAL, 8, 1, sOakSpeechResources->textColor, 0, sText_MpfrNormal);
+        AddTextPrinterParameterized3(gTasks[taskId].tMenuWindowId, FONT_NORMAL, 8, 17, sOakSpeechResources->textColor, 0, sText_MpfrHard);
+        InitMenuNormal(gTasks[taskId].tMenuWindowId, FONT_NORMAL, 0, 1, GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) + 2, 2, 0);
+        CopyWindowToVram(gTasks[taskId].tMenuWindowId, COPYWIN_FULL);
+        gTasks[taskId].func = Task_OakSpeech_HandleDifficultyInput;
+    }
+}
+
+static void Task_OakSpeech_HandleDifficultyInput(u8 taskId)
+{
+    s8 input = Menu_ProcessInputNoWrap();
+    switch (input)
+    {
+    case 0: // NORMAL
+        gMpfrNewGameHardMode = FALSE;
+        break;
+    case 1: // HARD
+        gMpfrNewGameHardMode = TRUE;
+        break;
+    case MENU_B_PRESSED:
+    case MENU_NOTHING_CHOSEN:
+        return;
+    }
+    gTasks[taskId].func = Task_OakSpeech_ClearGenderWindows;
 }
 
 static void Task_OakSpeech_ClearGenderWindows(u8 taskId)

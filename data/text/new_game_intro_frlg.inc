@@ -158,6 +158,14 @@ gOakSpeech_Text_AskPlayerGender::
 	.string "Now tell me. Are you a boy?\n"
 	.string "Or are you a girl?$"
 
+gOakSpeech_Text_AskDifficulty::
+	.string "One more thing.\n"
+	.string "How tough should your journey be?\p"
+	.string "NORMAL: each GYM BADGE boosts your\n"
+	.string "POKéMON's stats in battle.\p"
+	.string "HARD: BADGES give no boosts until\n"
+	.string "you become the CHAMPION.$"
+
 gPikachuIntro_Text_Page1::
 	.string "In the world which you are about to\n"
 	.string "enter, you will embark on a grand\n"
