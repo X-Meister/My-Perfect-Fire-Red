@@ -37,6 +37,9 @@ CeruleanCity_BikeShop_EventScript_ExchangeBikeVoucher::
 	additem ITEM_BICYCLE
 	removeitem ITEM_BIKE_VOUCHER
 	msgbox CeruleanCity_BikeShop_Text_CommitteeUpgrades
+	goto_if_set FLAG_BADGE05_GET, CeruleanCity_BikeShop_EventScript_GiveWaterBike
+	goto_if_set FLAG_BADGE03_GET, CeruleanCity_BikeShop_EventScript_GiveHoverBike
+	msgbox CeruleanCity_BikeShop_Text_WinThunderBadge
 	msgbox CeruleanCity_BikeShop_Text_ThankYouComeAgain
 	release
 	end
@@ -178,8 +181,8 @@ CeruleanCity_BikeShop_Text_CommitteeUpgrades::
 	.string "The ELITE FOUR COMMITTEE asked me\n"
 	.string "to upgrade the BIKES of TRAINERS\l"
 	.string "who keep earning BADGES.\p"
-	.string "Come see me again once you've won\n"
-	.string "a few more!$"
+	.string "Let's have a look at your BADGE\n"
+	.string "case…$"
 
 CeruleanCity_BikeShop_Text_WinThunderBadge::
 	.string "Win the THUNDER BADGE and I'll\n"
