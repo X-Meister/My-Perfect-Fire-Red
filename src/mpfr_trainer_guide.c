@@ -24,6 +24,9 @@
 #include "constants/vars.h"
 #include "constants/items.h"
 #include "item.h"
+#include "menu.h"
+#include "text.h"
+#include "window.h"
 
 u32 MpfrGuideEstimateExp(struct Pokemon *mon, u16 species, u8 level);
 
@@ -88,6 +91,12 @@ static EWRAM_DATA u8 sGuidePlaces[GUIDE_LIST_MAX] = {0};
 static EWRAM_DATA u16 sGuideTrainers[GUIDE_LIST_MAX] = {0};
 
 static const u8 sText_Mixed[] = _("MIXED");
+
+// MPFR note 45: Pokedex-style list. The scrolling list (script_menu.c, DYN_MULTICHOICE_CB_MPFR_GUIDE)
+// calls the panel functions below; the panel on the right shows the highlighted entry.
+enum { GUIDE_PANEL_PEOPLE, GUIDE_PANEL_TRAINERS };
+static EWRAM_DATA u8 sGuidePanelMode = 0;
+static EWRAM_DATA u8 sGuidePanelWindow = 0; // 0 = none; window id + 1
 
 static u16 GetRivalTrainer(void)
 {
@@ -249,6 +258,8 @@ void MpfrGuidePushPeople(void)
 {
     u32 i, count = 0;
 
+    sGuidePanelMode = GUIDE_PANEL_PEOPLE;
+
     for (i = 0; i < GUIDE_PERSON_COUNT; i++)
     {
         if (!IsPersonKnown(i))
@@ -342,7 +353,8 @@ void MpfrGuidePushTrainers(void)
     u32 i, count = 0;
     u8 mapsec;
     u8 name[48];
-    u8 *s;
+
+    sGuidePanelMode = GUIDE_PANEL_TRAINERS;
 
     if (gSpecialVar_0x8004 >= GUIDE_LIST_MAX)
     {
@@ -354,9 +366,7 @@ void MpfrGuidePushTrainers(void)
     {
         if (sMpfrGuideTrainers[i].mapsec != mapsec || !HasTrainerBeenFought(sMpfrGuideTrainers[i].trainerId))
             continue;
-        s = StringCopy(name, GetTrainerClassNameFromId(sMpfrGuideTrainers[i].trainerId));
-        *s++ = CHAR_SPACE;
-        StringCopy(s, GetGuideTrainerName(sMpfrGuideTrainers[i].trainerId));
+        StringCopy(name, GetGuideTrainerName(sMpfrGuideTrainers[i].trainerId));
         sGuideTrainers[count] = sMpfrGuideTrainers[i].trainerId;
         PushItem(name, count);
         count++;
@@ -366,11 +376,10 @@ void MpfrGuidePushTrainers(void)
 
 // MPFR playtest (Draft 2): prize money (same formula as the battle; Amulet Coin doubles it)
 // and the EXP the current lead would get for beating the whole team alone.
-static u8 *AppendPrizeAndExp(u8 *s, u16 trainer)
+static u32 GetGuidePrizeMoney(u16 trainer)
 {
     const struct Trainer *data = GetTrainerStructFromId(trainer);
-    struct Pokemon *lead = NULL;
-    u32 i, money, exp = 0, classMoney;
+    u32 money, classMoney;
 
     classMoney = gTrainerClasses[data->trainerClass].money ?: 5;
     money = 4 * data->party[data->partySize - 1].lvl * classMoney;
@@ -378,28 +387,51 @@ static u8 *AppendPrizeAndExp(u8 *s, u16 trainer)
         money *= 2;
     if (GetItemHoldEffect(GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM)) == HOLD_EFFECT_DOUBLE_PRIZE)
         money *= 2; // the lead's Amulet Coin
-    *s++ = CHAR_PROMPT_CLEAR;
-    s = StringCopy(s, COMPOUND_STRING("Prize money: ¥"));
-    s = ConvertIntToDecimalStringN(s, money, STR_CONV_MODE_LEFT_ALIGN, 7);
+    return money;
+}
 
+// First non-egg party Pokemon, or NULL.
+static struct Pokemon *GetGuideLead(void)
+{
+    u32 i;
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
          && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
-        {
-            lead = &gPlayerParty[i];
-            break;
-        }
+            return &gPlayerParty[i];
     }
+    return NULL;
+}
+
+// EXP the lead would get for beating the whole team alone.
+static u32 GetGuideLeadExp(struct Pokemon *lead, u16 trainer, s32 levelOffset)
+{
+    const struct Trainer *data = GetTrainerStructFromId(trainer);
+    u32 i, exp = 0;
+    s32 level;
+
+    for (i = 0; i < data->partySize; i++)
+    {
+        level = max(MIN_LEVEL, min(MAX_LEVEL, data->party[i].lvl + levelOffset));
+        exp += MpfrGuideEstimateExp(lead, data->party[i].species, level);
+    }
+    return exp;
+}
+
+static u8 *AppendPrizeAndExp(u8 *s, u16 trainer)
+{
+    struct Pokemon *lead = GetGuideLead();
+
+    *s++ = CHAR_PROMPT_CLEAR;
+    s = StringCopy(s, COMPOUND_STRING("Prize money: ¥"));
+    s = ConvertIntToDecimalStringN(s, GetGuidePrizeMoney(trainer), STR_CONV_MODE_LEFT_ALIGN, 7);
     if (lead == NULL)
         return s;
-    for (i = 0; i < data->partySize; i++)
-        exp += MpfrGuideEstimateExp(lead, data->party[i].species, data->party[i].lvl);
     *s++ = CHAR_NEWLINE;
     s = StringCopy(s, COMPOUND_STRING("EXP for "));
     s = StringCopy(s, GetSpeciesName(GetMonData(lead, MON_DATA_SPECIES)));
     s = StringCopy(s, COMPOUND_STRING(": "));
-    s = ConvertIntToDecimalStringN(s, exp, STR_CONV_MODE_LEFT_ALIGN, 7);
+    s = ConvertIntToDecimalStringN(s, GetGuideLeadExp(lead, trainer, 0), STR_CONV_MODE_LEFT_ALIGN, 7);
     return s;
 }
 
@@ -422,4 +454,131 @@ void MpfrGuideShowTrainer(void)
     s = AppendParty(s, trainer, 0, &lines);
     s = AppendPrizeAndExp(s, trainer);
     *s = EOS;
+}
+
+// ---- MPFR note 45: details panel beside the scrolling list ----
+#define GUIDE_PANEL_LEFT   15
+#define GUIDE_PANEL_TOP    1
+#define GUIDE_PANEL_WIDTH  14
+#define GUIDE_PANEL_HEIGHT 17
+#define GUIDE_PANEL_BASE   0x220 // BG0 tiles after the window frames; the list uses 0x64+
+#define GUIDE_LINE_H       12
+#define PANEL_WIN          (sGuidePanelWindow - 1)
+
+static void PanelPrint(u32 *y, const u8 *str)
+{
+    AddTextPrinterParameterized(PANEL_WIN, FONT_SMALL, str, 2, *y, TEXT_SKIP_DRAW, NULL);
+    *y += GUIDE_LINE_H;
+}
+
+static void PanelPrintParty(u32 *y, u16 partyTrainer, s32 levelOffset)
+{
+    const struct Trainer *trainer = GetTrainerStructFromId(partyTrainer);
+    u8 buf[40], *s;
+    u32 i;
+    s32 level;
+
+    for (i = 0; i < trainer->partySize; i++)
+    {
+        s = StringCopy(buf, GetSpeciesName(trainer->party[i].species));
+        level = max(MIN_LEVEL, min(MAX_LEVEL, trainer->party[i].lvl + levelOffset));
+        AddTextPrinterParameterized(PANEL_WIN, FONT_SMALL, buf, 2, *y, TEXT_SKIP_DRAW, NULL);
+        s = StringCopy(buf, COMPOUND_STRING("Lv. "));
+        ConvertIntToDecimalStringN(s, level, STR_CONV_MODE_LEFT_ALIGN, 3);
+        AddTextPrinterParameterized(PANEL_WIN, FONT_SMALL, buf, 80, *y, TEXT_SKIP_DRAW, NULL);
+        *y += GUIDE_LINE_H;
+    }
+}
+
+static void PanelPrintPrizeAndExp(u32 *y, u16 trainer, s32 levelOffset)
+{
+    struct Pokemon *lead = GetGuideLead();
+    u8 buf[40], *s;
+
+    s = StringCopy(buf, COMPOUND_STRING("Prize: ¥"));
+    ConvertIntToDecimalStringN(s, GetGuidePrizeMoney(trainer), STR_CONV_MODE_LEFT_ALIGN, 7);
+    PanelPrint(y, buf);
+    if (lead == NULL)
+        return;
+    s = StringCopy(buf, COMPOUND_STRING("EXP for lead: "));
+    ConvertIntToDecimalStringN(s, GetGuideLeadExp(lead, trainer, levelOffset), STR_CONV_MODE_LEFT_ALIGN, 7);
+    PanelPrint(y, buf);
+}
+
+static void PanelPrintPerson(u32 person)
+{
+    u16 trainer, partyTrainer;
+    s32 offset = 0;
+    enum Type mainType;
+    u32 y = 1;
+    u8 buf[40], *s;
+
+    if (person >= GUIDE_PERSON_COUNT)
+        return;
+    trainer = GetPersonTrainer(person);
+    partyTrainer = GetBadgeScaledLeaderPartyTrainerId(trainer);
+    if (partyTrainer == trainer)
+        offset = GetBadgeScaledLeaderLevelOffset(trainer);
+    mainType = GetMainType(partyTrainer);
+
+    PanelPrint(&y, GetTrainerClassNameFromId(trainer));
+    PanelPrint(&y, GetGuideTrainerName(trainer));
+    s = StringCopy(buf, COMPOUND_STRING("Type: "));
+    StringCopy(s, mainType == TYPE_NONE ? sText_Mixed : gTypesInfo[mainType].name);
+    PanelPrint(&y, buf);
+    PanelPrintParty(&y, partyTrainer, offset);
+    PanelPrintPrizeAndExp(&y, partyTrainer, offset);
+}
+
+static void PanelPrintTrainer(u32 index)
+{
+    u16 trainer;
+    u32 y = 1;
+
+    if (index >= GUIDE_LIST_MAX)
+        return;
+    trainer = sGuideTrainers[index];
+    PanelPrint(&y, GetTrainerClassNameFromId(trainer));
+    PanelPrint(&y, GetGuideTrainerName(trainer));
+    y += 4;
+    PanelPrintParty(&y, trainer, 0);
+    y += 4;
+    PanelPrintPrizeAndExp(&y, trainer, 0);
+}
+
+void MpfrGuidePanel_Init(void)
+{
+    struct WindowTemplate template = CreateWindowTemplate(0, GUIDE_PANEL_LEFT, GUIDE_PANEL_TOP,
+        GUIDE_PANEL_WIDTH, GUIDE_PANEL_HEIGHT, 15, GUIDE_PANEL_BASE);
+    u8 win = AddWindow(&template);
+    if (win == WINDOW_NONE)
+    {
+        sGuidePanelWindow = 0;
+        return;
+    }
+    sGuidePanelWindow = win + 1;
+    SetStandardWindowBorderStyle(win, FALSE);
+    FillWindowPixelBuffer(win, PIXEL_FILL(1));
+    CopyWindowToVram(win, COPYWIN_FULL);
+}
+
+void MpfrGuidePanel_Show(u32 id)
+{
+    if (sGuidePanelWindow == 0)
+        return;
+    FillWindowPixelBuffer(PANEL_WIN, PIXEL_FILL(1));
+    if (sGuidePanelMode == GUIDE_PANEL_PEOPLE)
+        PanelPrintPerson(id);
+    else
+        PanelPrintTrainer(id);
+    CopyWindowToVram(PANEL_WIN, COPYWIN_GFX);
+}
+
+void MpfrGuidePanel_Destroy(void)
+{
+    if (sGuidePanelWindow == 0)
+        return;
+    ClearStdWindowAndFrame(PANEL_WIN, TRUE);
+    RemoveWindow(PANEL_WIN);
+    sGuidePanelWindow = 0;
 }

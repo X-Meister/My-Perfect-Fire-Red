@@ -71,6 +71,14 @@ static void MultichoiceDynamicEventShowItem_OnSelectionChanged(struct DynamicLis
 static void MultichoiceDynamicEventShowPkmn_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
 static void MultichoiceDynamicEventShowSprite_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
 
+// MPFR note 45: Trainer Guide details panel (src/mpfr_trainer_guide.c)
+void MpfrGuidePanel_Init(void);
+void MpfrGuidePanel_Show(u32 id);
+void MpfrGuidePanel_Destroy(void);
+static void MultichoiceDynamicEventMpfrGuide_OnInit(struct DynamicListMenuEventArgs *eventArgs) { MpfrGuidePanel_Init(); }
+static void MultichoiceDynamicEventMpfrGuide_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs) { MpfrGuidePanel_Show(eventArgs->selectedItem); }
+static void MultichoiceDynamicEventMpfrGuide_OnDestroy(struct DynamicListMenuEventArgs *eventArgs) { MpfrGuidePanel_Destroy(); }
+
 static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollections[] =
 {
     [DYN_MULTICHOICE_CB_DEBUG] =
@@ -90,7 +98,13 @@ static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollecti
         .OnInit = MultichoiceDynamicEventShowSprite_OnInit,
         .OnSelectionChanged = MultichoiceDynamicEventShowPkmn_OnSelectionChanged,
         .OnDestroy = MultichoiceDynamicEventShowSprite_OnDestroy
-    }
+    },
+    [DYN_MULTICHOICE_CB_MPFR_GUIDE] =
+    {
+        .OnInit = MultichoiceDynamicEventMpfrGuide_OnInit,
+        .OnSelectionChanged = MultichoiceDynamicEventMpfrGuide_OnSelectionChanged,
+        .OnDestroy = MultichoiceDynamicEventMpfrGuide_OnDestroy
+    },
 };
 
 static const struct ListMenuTemplate sScriptableListMenuTemplate =

@@ -231,6 +231,7 @@ enum
     DYN_MULTICHOICE_CB_DEBUG,
     DYN_MULTICHOICE_CB_SHOW_ITEM,
     DYN_MULTICHOICE_CB_SHOW_PKMN,
+    DYN_MULTICHOICE_CB_MPFR_GUIDE, // MPFR note 45
     //add new callback choices after this comment!
     
     DYN_MULTICHOICE_CB_NONE,

@@ -1524,8 +1524,18 @@ static u8 ModifyBreedingScoreForOvalCharm(u8 score)
 void PutMonInRoute5Daycare(void)
 {
 #if IS_FRLG
-    u8 monIdx = GetCursorSelectionMonId();
-    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][monIdx], &gSaveBlock1Ptr->route5DayCareMon);
+    // MPFR note 44: the mon can come from the PC boxes (chooseboxmon) or the party
+    if (gSpecialVar_0x8004 == PC_MON_CHOSEN)
+    {
+        struct Pokemon *mon = Alloc(sizeof(struct Pokemon));
+        RemoveSelectedPcMon(mon);
+        StorePokemonInDaycare(mon, &gSaveBlock1Ptr->route5DayCareMon);
+        Free(mon);
+    }
+    else
+    {
+        StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], &gSaveBlock1Ptr->route5DayCareMon);
+    }
 #endif
 }
 
