@@ -1013,8 +1013,8 @@
 #define FLAG_0x34C               0x34C
 #define FLAG_MPFR_RUN_OVER                       0x34D // note 58: Nuzlocke run ended (whiteout); HARD rules switch off
 #define FLAG_MPFR_GOT_VIRIDIAN_ABILITY_PATCH     0x34E // note 64: item ball behind the Viridian Cut tree
-#define FLAG_0x34F               0x34F
-#define FLAG_0x350               0x350
+#define FLAG_MPFR_GOT_HOVER_BIKE                 0x34F // note 68: Cerulean bike shop upgrade (Thunder Badge)
+#define FLAG_MPFR_GOT_WATER_BIKE                 0x350 // note 68: Cerulean bike shop upgrade (Soul Badge)
 #define FLAG_0x351               0x351
 #define FLAG_0x352               0x352
 #define FLAG_0x353               0x353
