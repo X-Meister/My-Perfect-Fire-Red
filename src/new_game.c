@@ -1,6 +1,7 @@
 #include "global.h"
 #include "clock.h"
 #include "new_game.h"
+#include "mpfr_nuzlocke.h"
 #include "mpfr_select_menu.h"
 #include "random.h"
 #include "clock.h"
@@ -187,10 +188,6 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
-#ifdef FLAG_MPFR_HARD_MODE
-    if (gMpfrNewGameHardMode) // MPFR note 58
-        FlagSet(FLAG_MPFR_HARD_MODE);
-#endif
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();
@@ -206,6 +203,7 @@ void NewGameInitData(void)
     gPartiesCount[B_TRAINER_PLAYER] = 0;
     ZeroPlayerPartyMons();
     ResetPokemonStorageSystem();
+    MpfrNuzlockeInitNewGame(); // MPFR note 58: HARD flag + FALLEN box name (after the flag/storage wipes)
     DeactivateAllRoamers();
     MpfrClearRegisteredItems(); // MPFR D55: all 4 SELECT slots
     ClearBag();

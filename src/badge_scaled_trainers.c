@@ -22,6 +22,14 @@ u16 CountPlayerBadges(void)
 #if IS_FRLG
 #include "data/badge_scaled_trainers.h"
 
+// MPFR note 58: Nuzlocke level cap = ace of the Gym Leader in the given badge slot.
+u32 MpfrGymAceLevelForSlot(u32 slot)
+{
+    if (slot >= NUM_BADGES)
+        slot = NUM_BADGES - 1;
+    return sGymAceLevelBySlot[slot];
+}
+
 static const struct BadgeScaledGym *FindGym(u16 trainerId, bool32 *isLeader)
 {
     for (u32 i = 0; i < ARRAY_COUNT(sBadgeScaledGyms); i++)

@@ -41,6 +41,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/rgb.h"
 #include "event_data.h"
+#include "mpfr_nuzlocke.h"
 #include "constants/songs.h"
 
 #define TAG_SCROLL_ARROW   2100
@@ -672,6 +673,8 @@ static u32 MpfrOneOfAKindFlag(u32 itemId)
 static bool32 MpfrIsShopItemSoldOut(u32 itemId)
 {
     u32 flag = MpfrOneOfAKindFlag(itemId);
+    if (MpfrNuzlockeActive() && MpfrNuzlockeIsReviveItem(itemId)) // MPFR note 58: no revives in HARD mode
+        return TRUE;
     if (flag != 0)
         return FlagGet(flag);
     return GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1));

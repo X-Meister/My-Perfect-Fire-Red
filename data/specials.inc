@@ -674,3 +674,6 @@ gSpecials::
 	def_special MpfrUpstairsTutorBegin
 	def_special MpfrUpstairsTutorEnd
 	def_special MpfrSetTremorMagnitude
+	def_special MpfrNuzlockePendingKind
+	def_special MpfrNuzlockeBufferFallen
+	def_special MpfrNuzlockeAutosave

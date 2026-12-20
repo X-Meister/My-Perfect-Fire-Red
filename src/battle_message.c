@@ -419,6 +419,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_BUTNOPPLEFT]                          = COMPOUND_STRING("But there was no PP left for the move!"),
     [STRINGID_PLAYERUSEDITEM]                       = COMPOUND_STRING("You used {B_LAST_ITEM}!"),
     [STRINGID_TRAINERBLOCKEDBALL]                   = COMPOUND_STRING("The Trainer blocked your Poké Ball!"),
+    [STRINGID_MPFR_NUZ_AREAUSED]                    = COMPOUND_STRING("You already met your POKéMON\nin this area! The ball missed."),
+    [STRINGID_MPFR_NUZ_DUPE]                        = COMPOUND_STRING("You already have one of this\nfamily! The ball missed."),
     [STRINGID_DONTBEATHIEF]                         = COMPOUND_STRING("Don't be a thief!"),
     [STRINGID_ITDODGEDBALL]                         = COMPOUND_STRING("It dodged your thrown Poké Ball! This Pokémon can't be caught!"),
     [STRINGID_PKMNBROKEFREE]                        = COMPOUND_STRING("Oh no! The Pokémon broke free!"),
@@ -1144,6 +1146,9 @@ const u16 gUproarAwakeStringIds[] =
     [B_MSG_CANT_SLEEP_UPROAR]  = STRINGID_PKMNCANTSLEEPINUPROAR2,
     [B_MSG_UPROAR_KEPT_AWAKE]  = STRINGID_UPROARKEPTPKMNAWAKE,
 };
+
+// MPFR note 58: Nuzlocke ball block reasons (area used, duplicate family)
+const u16 gMpfrNuzlockeBlockStringIds[] = { STRINGID_MPFR_NUZ_AREAUSED, STRINGID_MPFR_NUZ_DUPE };
 
 const u16 gStatUpStringIds[] =
 {

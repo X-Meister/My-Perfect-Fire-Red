@@ -171,7 +171,7 @@
 #define FLAG_MPFR_SOLD_LATIOSITE                 FLAG_0x349
 #define FLAG_MPFR_SOLD_ABSOLITE_Z                FLAG_0x34A
 #define FLAG_MPFR_SOLD_VOLCANIC_CORE             FLAG_0x34B
-#define FLAG_MPFR_HARD_MODE                      FLAG_0x34C // note 58: chosen at new game; no badge stat boosts
+#define FLAG_MPFR_HARD_MODE                      FLAG_0x34C // note 58: chosen at new game; Nuzlocke rules (src/mpfr_nuzlocke.c)
 #define FLAG_MPFR_SCREAM_TAIL_DONE     FLAG_0x4F3 // Scream Tail static (Mt. Moon 1F) done; was the Celio gift flag
 #define FLAG_MPFR_MEW_EVENT_DONE       FLAG_0x4F5 // Oak's scene in Pokemon Mansion B1F
 #define FLAG_MPFR_CELEBI_EVENT_DONE    FLAG_0x4F6 // Elm's scene in Viridian Forest
@@ -1010,7 +1010,7 @@
 #define FLAG_0x34A               0x34A
 #define FLAG_0x34B               0x34B
 #define FLAG_0x34C               0x34C
-#define FLAG_0x34D               0x34D
+#define FLAG_MPFR_RUN_OVER                       0x34D // note 58: Nuzlocke run ended (whiteout); HARD rules switch off
 #define FLAG_0x34E               0x34E
 #define FLAG_0x34F               0x34F
 #define FLAG_0x350               0x350

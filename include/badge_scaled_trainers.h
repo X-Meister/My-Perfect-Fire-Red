@@ -10,5 +10,6 @@ void ApplyBadgeScalingToTrainerParty(struct Pokemon *party, u16 trainerId);
 u16 GetBadgeScaledLeaderPartyTrainerId(u16 trainerId);
 s32 GetBadgeScaledLeaderLevelOffset(u16 trainerId);
 u16 CountPlayerBadges(void);
+u32 MpfrGymAceLevelForSlot(u32 slot);
 
 #endif // GUARD_BADGE_SCALED_TRAINERS_H
