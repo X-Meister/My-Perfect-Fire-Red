@@ -11,7 +11,7 @@ ViridianForest_EventScript_ItemPokeBall::
 	end
 
 ViridianForest_EventScript_ItemAntidote::
-	finditem ITEM_ANTIDOTE
+	finditem ITEM_PECHA_BERRY
 	end
 
 ViridianForest_EventScript_ItemPotion::
@@ -31,7 +31,7 @@ MtMoon_1F_EventScript_ItemPotion::
 	end
 
 MtMoon_1F_EventScript_ItemRareCandy::
-	finditem ITEM_RARE_CANDY
+	finditem ITEM_EXP_CANDY_S
 	end
 
 MtMoon_1F_EventScript_ItemEscapeRope::
@@ -119,7 +119,7 @@ RocketHideout_B2F_EventScript_ItemSuperPotion::
 	end
 
 RocketHideout_B3F_EventScript_ItemRareCandy::
-	finditem ITEM_RARE_CANDY
+	finditem ITEM_EXP_CANDY_M
 	end
 
 RocketHideout_B3F_EventScript_ItemTM21::
@@ -159,7 +159,7 @@ PokemonTower_5F_EventScript_ItemNugget::
 	end
 
 PokemonTower_6F_EventScript_ItemRareCandy::
-	finditem ITEM_RARE_CANDY
+	finditem ITEM_EXP_CANDY_M
 	end
 
 PokemonTower_6F_EventScript_ItemXAccuracy::
@@ -399,7 +399,7 @@ CeruleanCave_B1F_EventScript_ItemUltraBall::
 	end
 
 FuchsiaCity_WardensHouse_EventScript_ItemRareCandy::
-	finditem ITEM_RARE_CANDY
+	finditem ITEM_EXP_CANDY_M
 	end
 
 TwoIsland_EventScript_ItemRevive::
@@ -479,7 +479,7 @@ Route11_EventScript_ItemGreatBall::
 	end
 
 Route11_EventScript_ItemAwakening::
-	finditem ITEM_AWAKENING
+	finditem ITEM_CHESTO_BERRY
 	end
 
 PokemonTower_5F_EventScript_ItemCleanseTag::

@@ -9195,6 +9195,10 @@ bool32 ShouldGetStatBadgeBoost(u16 badgeFlag, enum BattlerId battler)
 {
     if (GetConfig(B_BADGE_BOOST) <= GEN_3 && badgeFlag != 0)
     {
+#ifdef FLAG_MPFR_HARD_MODE
+        if (FlagGet(FLAG_MPFR_HARD_MODE)) // MPFR note 58: Hard mode turns badge boosts off
+            return FALSE;
+#endif
         if (HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
             return FALSE;
         else if (!IsOnPlayerSide(battler))

@@ -224,3 +224,11 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Spinarak evolves at Lv21 (Emerald Legacy).
 - Rocket Ball (black ball, red R) and Volcanic Core (molten rock core) have their own item icons (drafts; Jesus may redraw). `graphics/items/icons/rocket_ball.png`, `volcanic_core.png`.
 - Postgame starter lines moved/expanded as above (`src/mpfr_statics.c`, MpfrMaybeStarterEncounter); Sevault Canyon Entrance no longer has starters, Pattern Bush no longer has Cyndaquil.
+
+## Hidden items review + notes 39, 47, 58, 59 (Dec 20)
+
+- Hidden items review (Doc https://claude.ai/artifact/HtAAnto3K2Rd7QgvMwtVun, "Your picks"): 35 returning sparkles changed in `data/scripts/mpfr_hidden_items.inc` (labels keep old item names). The 14 non-status berry spots become resist berries, Exp. Candies, Rare Candies or the never-sold Lansat/Starf/Enigma/Salac/Liechi; Oran/Sitrus spots per the doc; field cure items become their berry (Antidote->Pecha, Paralyze Heal->Cheri, Awakening->Chesto, Burn Heal->Rawst, Ice Heal->Aspear).
+- Item balls (`item_ball_scripts_frlg.inc`): Viridian Forest Antidote -> Pecha Berry, Route 11 Awakening -> Chesto Berry; note 47 Rare Candy rule (S before 3rd badge, M up to 5th, Rare after): Mt. Moon 1F -> Exp. Candy S, Rocket Hideout B3F / Pokemon Tower 6F / Fuchsia Warden's House -> Exp. Candy M. Marts still sell cure items.
+- Note 39: berry seller tiers no longer sell Razz, Bluk, Nanab, Wepear, Pinap, Cornn, Magost, Rabuta, Nomel, Spelon, Pamtre, Watmel, Durin, Belue (item data kept).
+- Note 58: `B_BADGE_BOOST` = GEN_3 (FRLG badge stat boosts). New games ask NORMAL or HARD in the bedroom; HARD (FLAG_MPFR_HARD_MODE, FLAG_0x34C) turns badge boosts off. Old saves = NORMAL.
+- Note 59: former trade evolutions also evolve by trade again (held item where the original needed one), beside their new methods: Alakazam, Machamp, Golem (both), Gengar, Politoed, Slowking, Steelix, Scizor, Kingdra, Porygon2, Porygon-Z, Rhyperior, Electivire, Magmortar, Dusknoir, Huntail, Gorebyss, Milotic.
