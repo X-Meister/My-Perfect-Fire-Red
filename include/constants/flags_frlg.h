@@ -1012,7 +1012,7 @@
 #define FLAG_0x34B               0x34B
 #define FLAG_0x34C               0x34C
 #define FLAG_MPFR_RUN_OVER                       0x34D // note 58: Nuzlocke run ended (whiteout); HARD rules switch off
-#define FLAG_0x34E               0x34E
+#define FLAG_MPFR_GOT_VIRIDIAN_ABILITY_PATCH     0x34E // note 64: item ball behind the Viridian Cut tree
 #define FLAG_0x34F               0x34F
 #define FLAG_0x350               0x350
 #define FLAG_0x351               0x351

@@ -7,7 +7,8 @@ SSAnne_B1F_Room3_EventScript_Dylan::
 	end
 
 SSAnne_B1F_Room3_Text_DylanIntro::
-	.string "I like feisty kids like you!$"
+	.string "A storm's brewing! Let's see if\n"
+	.string "you can weather it!$"
 
 SSAnne_B1F_Room3_Text_DylanDefeat::
 	.string "Argh!\n"

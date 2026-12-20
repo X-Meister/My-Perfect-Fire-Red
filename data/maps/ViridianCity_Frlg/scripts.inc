@@ -200,6 +200,10 @@ ViridianCity_EventScript_WomanRoadBlocked::
 	release
 	end
 
+ViridianCity_EventScript_ItemAbilityPatch::
+	finditem ITEM_ABILITY_PATCH
+	end
+
 ViridianCity_EventScript_DreamEaterTutor::
 	goto EventScript_DreamEaterTutor
 	end
