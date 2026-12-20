@@ -10,6 +10,7 @@ s8 MpfrFindRegisteredSlot(u16 itemId);
 bool8 MpfrIsItemRegistered(u16 itemId);
 void MpfrClearRegisteredItems(void);
 void MpfrSwapRegisteredBikes(void);
+void MpfrUpgradeBike(void);
 bool8 MpfrUseRegisteredItemsOnField(void);
 
 #endif // GUARD_MPFR_SELECT_MENU_H

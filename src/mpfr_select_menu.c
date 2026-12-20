@@ -76,6 +76,23 @@ void MpfrSwapRegisteredBikes(void)
     }
 }
 
+// MPFR note 68: swap VAR_0x8004 (old bike) for VAR_0x8005 (new bike) in the bag,
+// keeping the SELECT slot the old bike was registered to.
+void MpfrUpgradeBike(void)
+{
+    u32 i;
+    u16 oldItem = gSpecialVar_0x8004;
+    u16 newItem = gSpecialVar_0x8005;
+
+    RemoveBagItem(oldItem, 1);
+    AddBagItem(newItem, 1);
+    for (i = 0; i < MPFR_REGISTER_SLOTS; i++)
+    {
+        if (MpfrGetRegisteredItem(i) == oldItem)
+            MpfrSetRegisteredItem(i, newItem);
+    }
+}
+
 static void UseItem(u16 itemId)
 {
     u8 taskId;
