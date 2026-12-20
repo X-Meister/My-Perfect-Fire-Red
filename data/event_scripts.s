@@ -897,6 +897,7 @@ gStdScripts_End::
 	.include "data/maps/VermilionCity_Mart_Frlg/scripts.inc"
 	.include "data/maps/VermilionCity_Gym_Frlg/scripts.inc"
 	.include "data/maps/VermilionCity_House3_Frlg/scripts.inc"
+	.include "data/maps/VermilionCity_House4_Frlg/scripts.inc"
 	.include "data/maps/CeladonCity_DepartmentStore_1F_Frlg/scripts.inc"
 	.include "data/maps/CeladonCity_DepartmentStore_2F_Frlg/scripts.inc"
 	.include "data/maps/CeladonCity_DepartmentStore_3F_Frlg/scripts.inc"
@@ -1552,7 +1553,8 @@ EventScript_GetInGameTradeSpeciesInfo::
 	return
 
 EventScript_ChooseMonForInGameTrade::
-	special ChoosePartyMon
+	chooseboxmon SELECT_PC_MON_TRADE
+	waitstate
 	lock
 	faceplayer
 	return

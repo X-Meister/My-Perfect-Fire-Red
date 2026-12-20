@@ -19,7 +19,6 @@ SixIsland_Mart_Items::
 	.2byte ITEM_REVIVE
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_MAX_REPEL
-	.2byte ITEM_DREAM_MAIL
 	.2byte ITEM_NONE
 	release
 	end
@@ -37,6 +36,6 @@ SixIsland_Mart_Text_AgathaOldestEverEliteFourMember::
 	.string "She spurs me to do bigger things.$"
 
 SixIsland_Mart_Text_ShouldBuyMailAndWriteLetter::
-	.string "I should buy some MAIL and write\n"
-	.string "him a letter…$"
+	.string "I should write him a letter…\p"
+	.string "Maybe a PIDGEY could fly it to him.$"
 

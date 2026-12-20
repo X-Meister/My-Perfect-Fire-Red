@@ -23,8 +23,8 @@ SafariZone_Center_Text_RestHouse::
 
 SafariZone_Center_Text_PressStartToCheckTime::
 	.string "TRAINER TIPS\p"
-	.string "Press START to check\n"
-	.string "remaining time.$"
+	.string "There's no time limit! You play\n"
+	.string "until your SAFARI BALLS run out.$"
 
 SafariZone_Center_Text_CenterArea::
 	.string "CENTER AREA$"

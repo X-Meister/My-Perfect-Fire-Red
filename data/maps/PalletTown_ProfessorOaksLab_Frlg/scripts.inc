@@ -1606,7 +1606,8 @@ PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls::
 	.string "They contain POKéMON!$"
 
 PalletTown_ProfessorOaksLab_Text_OaksLastMon::
-	.string "That's PROF. OAK's last POKéMON.$"
+	.string "That's the last POKéMON left on the\n"
+	.string "table.$"
 
 PalletTown_ProfessorOaksLab_Text_PressStartToOpenMenu::
 	.string "Press START to open the MENU!$"

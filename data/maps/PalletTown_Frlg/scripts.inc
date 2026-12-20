@@ -557,8 +557,9 @@ PalletTown_Text_RaisingMonsToo::
 
 PalletTown_Text_CanStoreItemsAndMonsInPC::
 	.string "Technology is incredible!\p"
-	.string "You can now store and recall items\n"
-	.string "and POKéMON as data via PC.$"
+	.string "I hear there's even a gadget that\n"
+	.string "reaches your PC boxes from\l"
+	.string "anywhere!$"
 
 PalletTown_Text_OakPokemonResearchLab::
 	.string "OAK POKéMON RESEARCH LAB$"

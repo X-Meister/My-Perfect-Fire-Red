@@ -11,9 +11,7 @@ CeladonCity_EventScript_LittleGirl::
 	end
 
 CeladonCity_EventScript_OldMan1::
-	lock
-	msgbox CeladonCity_Text_GymIsGreatFullOfWomen
-	release
+	msgbox CeladonCity_Text_GymIsGreatFullOfWomen, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_Woman::
@@ -108,8 +106,10 @@ CeladonCity_Text_GotMyKoffingInCinnabar::
 	.string "poison when it's angry.$"
 
 CeladonCity_Text_GymIsGreatFullOfWomen::
-	.string "Heheh! This GYM is great!\n"
-	.string "It's full of women!$"
+	.string "Someday I'm going to join ERIKA's\n"
+	.string "GYM!\p"
+	.string "I'll grow the prettiest GRASS\n"
+	.string "POKéMON ever!$"
 
 CeladonCity_Text_GameCornerIsBadForCitysImage::
 	.string "CELADON takes pride in its efforts\n"
@@ -142,12 +142,10 @@ CeladonCity_Text_KeepOutOfTeamRocketsWay::
 
 CeladonCity_Text_ExplainXAccuracyDireHit::
 	.string "TRAINER TIPS\p"
-	.string "X ACCURACY boosts the accuracy of\n"
-	.string "techniques.\p"
-	.string "DIRE HIT jacks up the likelihood\n"
-	.string "of critical hits.\p"
-	.string "Get your items at the CELADON\n"
-	.string "DEPT. STORE!$"
+	.string "POWER items on 5F help a POKéMON\n"
+	.string "train one stat faster.\p"
+	.string "Get your items at the CELADON DEPT.\n"
+	.string "STORE!$"
 
 CeladonCity_Text_CitySign::
 	.string "CELADON CITY\n"
@@ -167,11 +165,10 @@ CeladonCity_Text_DeptStoreSign::
 
 CeladonCity_Text_GuardSpecProtectsFromStatus::
 	.string "TRAINER TIPS\p"
-	.string "GUARD SPEC. protects POKéMON\n"
-	.string "from status-reduction moves during\l"
-	.string "battle.\p"
-	.string "Get your items at the\n"
-	.string "CELADON DEPT. STORE!$"
+	.string "NATURE MINTS on 5F change which\n"
+	.string "stat a POKéMON's nature favors.\p"
+	.string "Get your items at the CELADON DEPT.\n"
+	.string "STORE!$"
 
 CeladonCity_Text_PrizeExchangeSign::
 	.string "COINS exchanged for prizes!\n"

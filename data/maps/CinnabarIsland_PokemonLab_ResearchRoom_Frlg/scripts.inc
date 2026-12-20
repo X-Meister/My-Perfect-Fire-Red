@@ -18,8 +18,11 @@ CinnabarIsland_PokemonLab_ResearchRoom_EventScript_AmberPipe::
 	end
 
 CinnabarIsland_PokemonLab_ResearchRoom_Text_EeveeCanEvolveIntroThreeMons::
-	.string "EEVEE can evolve into one of three\n"
-	.string "kinds of POKéMON.$"
+	.string "EEVEE could only evolve into three\n"
+	.string "kinds of POKéMON.\p"
+	.string "But with all these strange changes\n"
+	.string "around KANTO, it seems to have\l"
+	.string "gained new forms!$"
 
 CinnabarIsland_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail::
 	.string "There's an e-mail message.\p"

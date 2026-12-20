@@ -245,8 +245,8 @@ SaffronCity_Gym_Text_GymGuyAdvice::
 
 SaffronCity_Gym_Text_GymGuyPostVictory::
 	.string "Psychic power, huh?\p"
-	.string "If I had that, I'd make a bundle\n"
-	.string "at the slots!$"
+	.string "If I had that, I'd clear every flip\n"
+	.string "panel in town!$"
 
 SaffronCity_Gym_Text_GymStatue::
 	.string "SAFFRON POKéMON GYM\n"

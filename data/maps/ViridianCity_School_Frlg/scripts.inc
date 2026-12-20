@@ -167,9 +167,8 @@ ViridianCity_School_Text_ExplainBurn::
 	.string "Use BURN HEAL to cure a burn.$"
 
 ViridianCity_School_Text_ExplainPoison::
-	.string "When poisoned, a POKéMON's health\n"
-	.string "steadily drops.\p"
-	.string "Poison lingers after battles.\n"
+	.string "Poison only hurts in battle, but it\n"
+	.string "lingers afterward.\p"
 	.string "Use an ANTIDOTE to cure poison!$"
 
 ViridianCity_School_Text_ExplainFreeze::

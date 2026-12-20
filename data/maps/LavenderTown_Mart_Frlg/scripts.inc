@@ -39,13 +39,12 @@ LavenderTown_Mart_Items::
 	end
 
 LavenderTown_Mart_Text_SearchingForStatRaiseItems::
-	.string "I'm searching for items that raise\n"
-	.string "the stats of POKéMON.\p"
-	.string "They're effective over the course\n"
-	.string "of a single battle.\p"
-	.string "X ATTACK, X DEFEND, X SPEED, \n"
-	.string "and X SPECIAL are what I'm after.\p"
-	.string "Do you know where I can get them?$"
+	.string "I'm hunting for LIECHI and SALAC\n"
+	.string "BERRIES.\p"
+	.string "A POKéMON holding one gets stronger\n"
+	.string "in a pinch!\p"
+	.string "The BERRY counter says I need more\n"
+	.string "BADGES first.$"
 
 LavenderTown_Mart_Text_DidYouBuyRevives::
 	.string "Did you buy some REVIVES?\n"
