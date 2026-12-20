@@ -62,21 +62,24 @@ bool8 MpfrBikeCollisionOverride(struct ObjectEvent *objectEvent, s16 x, s16 y, e
     tier = MpfrBikeTier();
     if (tier == MPFR_BIKE_NORMAL)
         return FALSE;
-    if (MapGridGetCollisionAt(x, y) || GetMapBorderIdAt(x, y) == CONNECTION_INVALID)
-        return FALSE;
-    if (objectEvent->trackedByCamera && !CanCameraMoveInDirection(direction))
-        return FALSE;
-
     nextBehavior = MapGridGetMetatileBehaviorAt(x, y);
     curBehavior = MapGridGetMetatileBehaviorAt(objectEvent->currentCoords.x, objectEvent->currentCoords.y);
     nextElevation = MapGridGetElevationAt(x, y);
+
+    // FRLG ledge metatiles carry the impassable bit and rely on the jump direction; the Hover Bike ignores both.
+    if (GetMapBorderIdAt(x, y) == CONNECTION_INVALID)
+        return FALSE;
+    if (MapGridGetCollisionAt(x, y) && !IsLedge(nextBehavior))
+        return FALSE;
+    if (objectEvent->trackedByCamera && !CanCameraMoveInDirection(direction))
+        return FALSE;
 
     if (GetObjectEventIdByPosition(x, y, nextElevation) != OBJECT_EVENTS_COUNT
      || GetObjectEventIdByPosition(x, y, objectEvent->currentElevation) != OBJECT_EVENTS_COUNT)
         return FALSE;
 
     // Hover: a ledge is just ground, from either side.
-    if (collision == COLLISION_IMPASSABLE && IsLedge(nextBehavior)
+    if (IsLedge(nextBehavior) && collision <= COLLISION_ELEVATION_MISMATCH
      && AreElevationsCompatible(objectEvent->currentElevation, nextElevation))
         return TRUE;
 
