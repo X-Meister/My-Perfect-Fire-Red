@@ -423,6 +423,7 @@ enum
     OBJ_EVENT_GFX_MPFR_MAGMA_M,
     OBJ_EVENT_GFX_MPFR_MAGMA_F,
     OBJ_EVENT_GFX_MPFR_CYNTHIA,
+    OBJ_EVENT_GFX_MPFR_PC_TUTOR, // MPFR note 55: blue Mystery Gift man recolor (Jesus)
     OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE, // MPFR: returning item spots (old hidden items)
     NUM_OBJ_EVENT_GFX,
 };
@@ -627,6 +628,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_MPFR_MAGMA_M 0x1177
 #define OBJ_EVENT_PAL_TAG_MPFR_MAGMA_F 0x1178
 #define OBJ_EVENT_PAL_TAG_MPFR_CYNTHIA 0x1179
+#define OBJ_EVENT_PAL_TAG_MPFR_PC_TUTOR 0x117A
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
 #define OBJ_EVENT_PAL_TAG_LIGHT_2                 0x8002

@@ -587,6 +587,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_MpfrMagmaM, OBJ_EVENT_PAL_TAG_MPFR_MAGMA_M},
     {gObjectEventPal_MpfrMagmaF, OBJ_EVENT_PAL_TAG_MPFR_MAGMA_F},
     {gObjectEventPal_MpfrCynthia, OBJ_EVENT_PAL_TAG_MPFR_CYNTHIA},
+    {gObjectEventPal_MpfrPcTutor, OBJ_EVENT_PAL_TAG_MPFR_PC_TUTOR},
     {gObjectEventPal_MpfrJessie, OBJ_EVENT_PAL_TAG_MPFR_JESSIE},
     {gObjectEventPal_MpfrJames, OBJ_EVENT_PAL_TAG_MPFR_JAMES},
     {gObjectEventPal_Substitute,            OBJ_EVENT_PAL_TAG_SUBSTITUTE},

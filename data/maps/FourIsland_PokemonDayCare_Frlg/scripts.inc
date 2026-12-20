@@ -15,12 +15,11 @@ FourIsland_PokemonDayCare_EventScript_DaycareWoman::
 	end
 
 FourIsland_PokemonDayCare_GiveMonToRaise::
-	specialvar VAR_RESULT, CountPartyNonEggMons
-	goto_if_eq VAR_RESULT, 1, FourIsland_PokemonDayCare_OnlyOneMonInParty
+	@ MPFR note 44: pick from the PC boxes or the party
 	msgbox DayCare_Text_WhichMonShouldWeRaise
-	fadescreen FADE_TO_BLACK
-	special ChooseSendDaycareMon
-	goto_if_ge VAR_0x8004, PARTY_SIZE, FourIsland_PokemonDayCare_ComeAgain
+	chooseboxmon SELECT_PC_MON_DAYCARE
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, FourIsland_PokemonDayCare_ComeAgain
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
 	goto_if_eq VAR_RESULT, 0, FourIsland_PokemonDayCare_OnlyOneAliveMonInParty
 	specialvar VAR_0x8005, GetSelectedMonNicknameAndSpecies
