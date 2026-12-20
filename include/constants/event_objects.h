@@ -423,7 +423,8 @@ enum
     OBJ_EVENT_GFX_MPFR_MAGMA_M,
     OBJ_EVENT_GFX_MPFR_MAGMA_F,
     OBJ_EVENT_GFX_MPFR_CYNTHIA,
-    OBJ_EVENT_GFX_MPFR_PC_TUTOR, // MPFR note 55: blue Mystery Gift man recolor (Jesus)
+    OBJ_EVENT_GFX_MPFR_PC_TUTOR,
+    OBJ_EVENT_GFX_MPFR_HOVER_BIKE_RED, // MPFR note 68: male player on the Hover Bike (Jesus's sprite) // MPFR note 55: blue Mystery Gift man recolor (Jesus)
     OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE, // MPFR: returning item spots (old hidden items)
     NUM_OBJ_EVENT_GFX,
 };
