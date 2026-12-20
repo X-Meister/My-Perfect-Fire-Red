@@ -8,6 +8,9 @@ DiglettsCave_NorthEntrance_EventScript_Hiker::
 DiglettsCave_NorthEntrance_RockTunnelPitchBlack::
 	.string "I went inside ROCK TUNNEL, but it's\n"
 	.string "pitch-black and scary in there.\p"
-	.string "If I could get a POKéMON to use\n"
-	.string "FLASH and light it up…$"
+	.string "If only I had the BOULDERBADGE.\n"
+	.string "Then any POKéMON that could learn\l"
+	.string "FLASH could light it up…\p"
+	.string "And now these strange strong winds\n"
+	.string "have blown a sandstorm in, too!$"
 

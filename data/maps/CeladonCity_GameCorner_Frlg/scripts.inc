@@ -546,8 +546,8 @@ CeladonCity_GameCorner_Text_RumoredTeamRocketRunsThisPlace::
 	.string "by TEAM ROCKET.$"
 
 CeladonCity_GameCorner_Text_ThinkMachinesHaveDifferentOdds::
-	.string "I think these machines have\n"
-	.string "different odds.$"
+	.string "Each panel board is different.\p"
+	.string "Higher levels pay more!$"
 
 CeladonCity_GameCorner_Text_DoYouWantToPlay::
 	.string "Kid, do you want to play?$"
@@ -564,8 +564,8 @@ CeladonCity_GameCorner_Text_WinsComeAndGo::
 	.string "Nothing's a sure thing.$"
 
 CeladonCity_GameCorner_Text_WinOrLoseItsOnlyLuck::
-	.string "These slot games…\n"
-	.string "Win or lose, it's only by luck.$"
+	.string "These flip panels…\p"
+	.string "Flip a VOLTORB and it's all gone!$"
 
 CeladonCity_GameCorner_Text_GymGuyAdvice::
 	.string "Hey!\p"
@@ -616,8 +616,8 @@ CeladonCity_GameCorner_Text_YouveGotPlentyCoins::
 	.string "COINS!$"
 
 CeladonCity_GameCorner_Text_WatchReelsClosely::
-	.string "The trick is to watch the reels\n"
-	.string "closely.$"
+	.string "The trick is to read the row and\n"
+	.string "column numbers before you flip!$"
 
 CeladonCity_GameCorner_Text_GruntIntro::
 	.string "I'm guarding this poster!\n"

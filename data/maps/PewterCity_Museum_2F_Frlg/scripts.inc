@@ -90,11 +90,11 @@ PewterCity_Museum_1F_Text_WhatsSpecialAboutMoonStone::
 	.string "Looks like an ordinary rock to me.$"
 
 PewterCity_Museum_1F_Text_BoughtColorTVForMoonLanding::
-	.string "July 20, 1969!\p"
-	.string "Humankind first set foot on the\n"
-	.string "moon that day.\p"
-	.string "I bought a color TV just so I\n"
-	.string "could watch that news.$"
+	.string "They say CLEFAIRY came to MT. MOON\n"
+	.string "from the moon itself, riding a\l"
+	.string "falling star.\p"
+	.string "On quiet nights, they dance under\n"
+	.string "the full moon!$"
 
 PewterCity_Museum_1F_Text_RunningSpaceExhibitThisMonth::
 	.string "This month, we're running a space\n"

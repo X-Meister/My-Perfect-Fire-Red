@@ -200,8 +200,9 @@ Route4_PokemonCenter_1F_Text_IDontGiveRefunds::
 Route4_PokemonCenter_1F_Text_ShouldStoreMonsUsingPC::
 	.string "Sometimes, you'll have too many\n"
 	.string "POKéMON with you to add any more.\p"
-	.string "In that case, you should just\n"
-	.string "store some using any PC.$"
+	.string "In that case, you can store some in\n"
+	.string "a PC. With a BOX LINK, you can do\l"
+	.string "it right where you stand!$"
 
 Route4_PokemonCenter_1F_Text_ItsANewspaper::
 	.string "It's a newspaper.$"

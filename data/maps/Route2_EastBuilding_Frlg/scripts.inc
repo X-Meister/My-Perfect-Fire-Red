@@ -61,10 +61,10 @@ Route2_EastBuilding_Text_ReceivedHM05FromAide::
 	.string "from the AIDE.$"
 
 Route2_EastBuilding_Text_ExplainHM05::
-	.string "HM05 contains the hidden move\n"
-	.string "FLASH.\p"
-	.string "FLASH lights up even the darkest\n"
-	.string "of caves and dungeons.$"
+	.string "HM05 holds FLASH.\p"
+	.string "You don't even need to teach it.\n"
+	.string "Just bring a POKéMON that could\l"
+	.string "learn it!$"
 
 Route2_EastBuilding_Text_CanGetThroughRockTunnel::
 	.string "With the BOULDERBADGE, any POKéMON\n"

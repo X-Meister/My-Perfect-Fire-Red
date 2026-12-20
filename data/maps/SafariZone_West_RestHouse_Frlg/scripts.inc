@@ -22,9 +22,10 @@ SafariZone_West_Text_KogaPatrolsSafariEverySoOften::
 	.string "knowing that we're safe.$"
 
 SafariZone_West_Text_RocksMakeMonRunButEasierCatch::
-	.string "Tossing ROCKS at POKéMON might\n"
-	.string "make them run, but they'll be\l"
-	.string "easier to catch.$"
+	.string "A ROCK makes POKéMON easier to\n"
+	.string "catch.\p"
+	.string "Throw it while one eats BAIT and it\n"
+	.string "won't run!$"
 
 SafariZone_West_Text_BaitMakesMonStickAround::
 	.string "Using BAIT will make POKéMON more\n"

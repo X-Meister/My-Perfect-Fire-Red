@@ -270,8 +270,9 @@ VermilionCity_Text_GrimerMultipliesInSludge::
 	.string "toxic sludge.$"
 
 VermilionCity_Text_DidYouSeeSSAnneInHarbor::
-	.string "Did you see the S.S. ANNE moored\n"
-	.string "in the harbor?$"
+	.string "Did you see the S.S. ANNE? Those\n"
+	.string "tremors had her rocking at the dock\l"
+	.string "all night!$"
 
 VermilionCity_Text_SSAnneHasDepartedForYear::
 	.string "So, the S.S. ANNE has departed?\p"

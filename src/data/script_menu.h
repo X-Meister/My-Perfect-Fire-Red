@@ -959,9 +959,9 @@ static const struct MenuAction sMultichoiceList_GameCornerCoinPurchaseCounter[] 
 };
 
 static const struct MenuAction sMultichoiceList_LinkedDirectUnion[] = {
-    {COMPOUND_STRING("LINKED GAME PLAY")},
+    {COMPOUND_STRING("UTILITY TUTOR")},
+    {COMPOUND_STRING("COMBAT TUTOR")},
     {COMPOUND_STRING("DIRECT CORNER")},
-    {COMPOUND_STRING("UNION ROOM")},
     {gText_Exit}
 };
 

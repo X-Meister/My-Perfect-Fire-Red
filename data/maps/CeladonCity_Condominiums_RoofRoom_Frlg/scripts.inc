@@ -66,8 +66,8 @@ CeladonCity_Condominiums_RoofRoom_EventScript_Blackboard::
 	multichoice 0, 0, MULTI_LINKED_DIRECT_UNION, FALSE
 	switch VAR_RESULT
 	case 0, CeladonCity_Condominiums_RoofRoom_EventScript_WirelessClub
-	case 1, CeladonCity_Condominiums_RoofRoom_EventScript_DirectCorner
-	case 2, CeladonCity_Condominiums_RoofRoom_EventScript_UnionRoom
+	case 1, CeladonCity_Condominiums_RoofRoom_EventScript_UnionRoom
+	case 2, CeladonCity_Condominiums_RoofRoom_EventScript_DirectCorner
 	case 3, CeladonCity_Condominiums_RoofRoom_EventScript_ExitBlackboard
 	case 127, CeladonCity_Condominiums_RoofRoom_EventScript_ExitBlackboard
 	end
@@ -78,8 +78,8 @@ CeladonCity_Condominiums_RoofRoom_EventScript_ReadAnotherHeading::
 	multichoice 0, 0, MULTI_LINKED_DIRECT_UNION, FALSE
 	switch VAR_RESULT
 	case 0, CeladonCity_Condominiums_RoofRoom_EventScript_WirelessClub
-	case 1, CeladonCity_Condominiums_RoofRoom_EventScript_DirectCorner
-	case 2, CeladonCity_Condominiums_RoofRoom_EventScript_UnionRoom
+	case 1, CeladonCity_Condominiums_RoofRoom_EventScript_UnionRoom
+	case 2, CeladonCity_Condominiums_RoofRoom_EventScript_DirectCorner
 	case 3, CeladonCity_Condominiums_RoofRoom_EventScript_ExitBlackboard
 	case 127, CeladonCity_Condominiums_RoofRoom_EventScript_ExitBlackboard
 	end
@@ -106,10 +106,10 @@ CeladonCity_Condominiums_RoofRoom_EventScript_ExitBlackboard::
 CeladonCity_Condominiums_RoofRoom_Text_TheresNothingIDontKnow::
 	.string "There is nothing that I don't know,\n"
 	.string "like I wrote on the blackboard.\p"
-	.string "I know about the world of POKéMON\n"
-	.string "in your GAME BOY ADVANCE!\p"
-	.string "Get together with your friends and\n"
-	.string "enjoy trading POKéMON!$"
+	.string "I know all about the world of\n"
+	.string "POKéMON!\p"
+	.string "Even why KANTO keeps shaking… but\n"
+	.string "I'm not telling!$"
 
 CeladonCity_Condominiums_RoofRoom_Text_ObtainedAnEevee::
 	.string "{PLAYER} obtained an EEVEE!$"
@@ -120,38 +120,32 @@ CeladonCity_Condominiums_RoofRoom_Text_BoxIsFull::
 
 CeladonCity_Condominiums_RoofRoom_Text_WirelessAdapterLecture::
 	.string "POKéMON Lecture\p"
-	.string "Playing with the Wireless Adapter$"
+	.string "Upstairs at the POKéMON CENTER$"
 
 CeladonCity_Condominiums_RoofRoom_Text_ReadWhichHeading::
 	.string "Which heading do you want to read?$"
 
 CeladonCity_Condominiums_RoofRoom_Text_ExplainWirelessClub::
-	.string "The POKéMON WIRELESS CLUB is\n"
-	.string "upstairs at any POKéMON CENTER.\p"
-	.string "Visit one to link up with friend(s)\n"
-	.string "using your Wireless Adapter.$"
+	.string "The left counter teaches status\n"
+	.string "moves. It opens once you're\l"
+	.string "CHAMPION.$"
 
 CeladonCity_Condominiums_RoofRoom_Text_ExplainDirectCorner::
-	.string "To link only with a friend, go to\n"
-	.string "the DIRECT CORNER.\p"
-	.string "It is the right counter at the\n"
-	.string "POKéMON WIRELESS CLUB.\p"
-	.string "Go into the TRADE CORNER or the\n"
-	.string "COLOSSEUM with your friend.$"
+	.string "The right counter links you with a\n"
+	.string "friend to trade or battle.$"
 
 CeladonCity_Condominiums_RoofRoom_Text_ExplainUnionRoom::
-	.string "To link and communicate with\n"
-	.string "anyone, go to the UNION ROOM.\p"
-	.string "It is the left counter at the\n"
-	.string "POKéMON WIRELESS CLUB.\p"
-	.string "Go to the UNION ROOM and enjoy\n"
-	.string "meeting other TRAINERS.$"
+	.string "The middle counter teaches attacks.\n"
+	.string "Pay once per move, then it's free\l"
+	.string "for every POKéMON.$"
 
 CeladonCity_Condominiums_RoofRoom_Text_PamphletOnTMs::
 	.string "It's a pamphlet on TMs.\p"
 	.string "… …\p"
-	.string "There are fifty TMs in all.\p"
-	.string "There are also seven HMs that\n"
-	.string "can be used repeatedly.\p"
+	.string "There are 100 TMs in all, and they\n"
+	.string "never break!\p"
+	.string "With the right BADGE, a POKéMON\n"
+	.string "doesn't even need to learn HM\l"
+	.string "moves.\p"
 	.string "SILPH CO.$"
 

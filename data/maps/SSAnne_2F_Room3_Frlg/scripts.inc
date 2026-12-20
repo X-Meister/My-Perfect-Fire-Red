@@ -18,6 +18,7 @@ SSAnne_2F_Room3_Text_SomeTreesCanBeCutDown::
 	.string "using the move CUT.\p"
 	.string "But remember this!\n"
 	.string "CUT is an HM technique.\p"
-	.string "Once learned, it is not so easily\n"
-	.string "discarded.$"
+	.string "Any POKéMON that could learn it\n"
+	.string "can use it, so save your move\l"
+	.string "slots!$"
 
