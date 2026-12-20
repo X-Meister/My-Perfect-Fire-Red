@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mpfr_bike.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -943,6 +944,12 @@ static bool8 CheckStandardWildEncounter(u16 metatileBehavior)
 {
     if (ShouldDisableRandomEncounters())
         return FALSE;
+
+    if (MpfrHoverRiding() && !MetatileBehavior_IsSurfableWaterOrUnderwater(metatileBehavior)) // MPFR note 68: no grass battles on the Hover Bike
+    {
+        sPrevMetatileBehavior = metatileBehavior;
+        return FALSE;
+    }
 
     if (sWildEncounterImmunitySteps < 4)
     {

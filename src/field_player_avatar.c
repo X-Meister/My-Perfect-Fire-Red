@@ -1,5 +1,6 @@
 #include "global.h"
 #include "field_move.h"
+#include "mpfr_bike.h"
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
@@ -967,10 +968,13 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 {
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
 
+    if (MpfrBikeCollisionOverride(objectEvent, x, y, direction, collision)) // MPFR note 68: Hover/Water Bike
+        collision = COLLISION_NONE;
+
     if (collision == COLLISION_ELEVATION_MISMATCH && CanStopSurfing(x, y, direction))
         return COLLISION_STOP_SURFING;
 
-    if (ShouldJumpLedge(x, y, direction))
+    if (!MpfrHoverRiding() && ShouldJumpLedge(x, y, direction))
     {
         IncrementGameStat(GAME_STAT_JUMPED_DOWN_LEDGES);
         return COLLISION_LEDGE_JUMP;
@@ -991,6 +995,9 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction, u8 metatileBehavior)
 {
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
+
+    if (MpfrBikeCollisionOverride(objectEvent, x, y, direction, collision)) // MPFR note 68: Hover/Water Bike
+        collision = COLLISION_NONE;
 
     if (collision == COLLISION_NONE)
     {
@@ -1572,7 +1579,7 @@ u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
-    return sPlayerAvatarGfxIds[state][gender];
+    return MpfrPlayerBikeGraphicsId(sPlayerAvatarGfxIds[state][gender], gender); // MPFR note 68
 }
 
 u16 GetFRLGAvatarGraphicsIdByGender(enum Gender gender)
@@ -1592,7 +1599,7 @@ u16 GetPlayerAvatarGraphicsIdByStateId(u8 state)
 
 enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
 {
-    switch (gfxId)
+    switch (MpfrPlayerBikeBaseGraphicsId(gfxId))
     {
     case OBJ_EVENT_GFX_MAY_NORMAL:
     case OBJ_EVENT_GFX_MAY_MACH_BIKE:
@@ -1671,6 +1678,8 @@ static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
 {
     u8 i;
 
+    graphicsId = MpfrPlayerBikeBaseGraphicsId(graphicsId); // MPFR note 68
+
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (sPlayerAvatarGfxToStateFlag[gender][i].graphicsId == graphicsId)
@@ -1687,7 +1696,7 @@ u16 GetPlayerAvatarGraphicsIdByCurrentState(void)
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].playerFlag & flags)
-            return sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].graphicsId;
+            return MpfrPlayerBikeGraphicsId(sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].graphicsId, gPlayerAvatar.gender); // MPFR note 68
     }
     return 0;
 }

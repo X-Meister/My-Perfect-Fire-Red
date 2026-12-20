@@ -1827,6 +1827,10 @@ const u16 gItemIconPalette_DynamaxBand[] = INCGFX_U16("graphics/items/icon_palet
 
 const u32 gItemIcon_Bicycle[] = INCGFX_U32("graphics/items/icons/bicycle.png", ".4bpp.smol");
 const u16 gItemIconPalette_Bicycle[] = INCGFX_U16("graphics/items/icon_palettes/bicycle.pal", ".gbapal");
+const u32 gItemIcon_MpfrHoverBike[] = INCGFX_U32("graphics/items/icons/mpfr_hover_bike.png", ".4bpp.smol"); // MPFR note 68, PokeSprite (msikma) Rotom Bike
+const u16 gItemIconPalette_MpfrHoverBike[] = INCGFX_U16("graphics/items/icon_palettes/mpfr_hover_bike.pal", ".gbapal");
+const u32 gItemIcon_MpfrWaterBike[] = INCGFX_U32("graphics/items/icons/mpfr_water_bike.png", ".4bpp.smol");
+const u16 gItemIconPalette_MpfrWaterBike[] = INCGFX_U16("graphics/items/icon_palettes/mpfr_water_bike.pal", ".gbapal");
 
 const u32 gItemIcon_MachBike[] = INCGFX_U32("graphics/items/icons/mach_bike.png", ".4bpp.smol");
 const u16 gItemIconPalette_MachBike[] = INCGFX_U16("graphics/items/icon_palettes/mach_bike.pal", ".gbapal");

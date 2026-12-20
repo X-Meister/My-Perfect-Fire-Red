@@ -14147,6 +14147,40 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_MaxRepel,
     },
 
+    [ITEM_HOVER_BIKE] = // MPFR playtest note 68: Cerulean bike shop upgrade (Thunder Badge)
+    {
+        .name = ITEM_NAME("Hover Bike"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A bike that floats.\n"
+            "Crosses ledges and\n"
+            "scares off wild Pokémon."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Bike,
+        .secondaryId = STANDARD_BIKE,
+        .iconPic = gItemIcon_MpfrHoverBike,
+        .iconPalette = gItemIconPalette_MpfrHoverBike,
+    },
+
+    [ITEM_WATER_BIKE] = // MPFR playtest note 68: Cerulean bike shop upgrade (Soul Badge)
+    {
+        .name = ITEM_NAME("Water Bike"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A hover bike that\n"
+            "also glides across\n"
+            "water like Surf."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Bike,
+        .secondaryId = STANDARD_BIKE,
+        .iconPic = gItemIcon_MpfrWaterBike,
+        .iconPalette = gItemIconPalette_MpfrWaterBike,
+    },
+
     [ITEM_MEGA_RING] =
     {
         .name = ITEM_NAME("Mega Ring"),
