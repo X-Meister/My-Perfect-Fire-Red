@@ -6,7 +6,7 @@ with the files to read for details. Decision numbers (D1-D81) refer to the plann
 files kept outside the repo (`firered-hack/confirmed/` in the project files).
 Commit messages carry the full history; start from "Stage 1: Gen 6 mechanics baseline".
 
-Last updated: 2026-12-20 (patch build-2026-12-20b: playtest notes 44/45/55: Day Cares take Pokemon from the PC, Trainer Guide list + details panel, blue PC tutor sprite. Before that, build-2026-12-16k: trainer moves added back to learnsets, Jessie Seviper Coil. Before that, build-2026-12-16h: Mega Stone plan, Volcanic Core power-up, Drought Typhlosion, 21-EV vitamins. Before that, build-2026-12-16g: item review and item spots. Before that, build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
+Last updated: 2026-12-20 (patch build-2026-12-20b (PR 22) + build-2026-12-20a (PR 21, hidden items review, notes 39/47/58/59): playtest notes 44/45/55: Day Cares take Pokemon from the PC, Trainer Guide list + details panel, blue PC tutor sprite. Before that, build-2026-12-16k: trainer moves added back to learnsets, Jessie Seviper Coil. Before that, build-2026-12-16h: Mega Stone plan, Volcanic Core power-up, Drought Typhlosion, 21-EV vitamins. Before that, build-2026-12-16g: item review and item spots. Before that, build-2026-12-16f: Draft 4 final wild plan, trainer pass, 4 follow-up fixes, upstairs move tutors and the final 100-TM list, the last two Feint Attack swaps, plus static Wailord, Wyrdeer and Elm's Togepi egg).
 
 ## Base rules and mechanics
 
@@ -232,3 +232,11 @@ Every trainer checked against the Draft 4 wild tables; 86 edits in `src/data/tra
 - Trainer Guide: scrolling list + details panel (see Trainer Guide section).
 - PC tutor NPC (Pokemon Center 1F, 19 Centers) uses Jesus's blue recolor of the Mystery Gift deliveryman, with its own palette: `OBJ_EVENT_GFX_MPFR_PC_TUTOR`, `graphics/object_events/pics/people/mpfr_pc_tutor.png`, palette tag 0x117A. The Mystery Gift man is unchanged.
 - Note 54 (tutor screen redesign like Pokemon Champions) is logged only; waits for Jesus's drawings.
+
+## Hidden items review + notes 39, 47, 58, 59 (Dec 20)
+
+- Hidden items review (Doc https://claude.ai/artifact/HtAAnto3K2Rd7QgvMwtVun, "Your picks"): 35 returning sparkles changed in `data/scripts/mpfr_hidden_items.inc` (labels keep old item names). The 14 non-status berry spots become resist berries, Exp. Candies, Rare Candies or the never-sold Lansat/Starf/Enigma/Salac/Liechi; Oran/Sitrus spots per the doc; field cure items become their berry (Antidote->Pecha, Paralyze Heal->Cheri, Awakening->Chesto, Burn Heal->Rawst, Ice Heal->Aspear).
+- Item balls (`item_ball_scripts_frlg.inc`): Viridian Forest Antidote -> Pecha Berry, Route 11 Awakening -> Chesto Berry; note 47 Rare Candy rule (S before 3rd badge, M up to 5th, Rare after): Mt. Moon 1F -> Exp. Candy S, Rocket Hideout B3F / Pokemon Tower 6F / Fuchsia Warden's House -> Exp. Candy M. Marts still sell cure items.
+- Note 39: berry seller tiers no longer sell Razz, Bluk, Nanab, Wepear, Pinap, Cornn, Magost, Rabuta, Nomel, Spelon, Pamtre, Watmel, Durin, Belue (item data kept).
+- Note 58: `B_BADGE_BOOST` = GEN_3 (FRLG badge stat boosts). New games ask NORMAL or HARD in the bedroom; HARD (FLAG_MPFR_HARD_MODE, FLAG_0x34C) turns badge boosts off. Old saves = NORMAL.
+- Note 59: former trade evolutions also evolve by trade again (held item where the original needed one), beside their new methods: Alakazam, Machamp, Golem (both), Gengar, Politoed, Slowking, Steelix, Scizor, Kingdra, Porygon2, Porygon-Z, Rhyperior, Electivire, Magmortar, Dusknoir, Huntail, Gorebyss, Milotic.
