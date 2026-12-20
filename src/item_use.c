@@ -12,6 +12,7 @@
 #include "coins.h"
 #include "data.h"
 #include "event_data.h"
+#include "mpfr_nuzlocke.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -1211,14 +1212,33 @@ static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
     }
 }
 
+static const u8 sText_MpfrNuzlockeNoItems[] = _("HARD mode: only POKé BALLS can be\nused from the BAG in battle.{PAUSE_UNTIL_PRESS}");
+
+// MPFR note 58: HARD mode = no bag items in battle; say so in the bag instead of opening the party menu.
+static bool32 MpfrNuzlockeBlockBagItem(u8 taskId)
+{
+    if (!MpfrNuzlockeActive())
+        return FALSE;
+    StringExpandPlaceholders(gStringVar4, sText_MpfrNuzlockeNoItems);
+    if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+        DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+    else
+        DisplayItemMessageInBattlePyramid(taskId, gStringVar4, Task_CloseBattlePyramidBagMessage);
+    return TRUE;
+}
+
 void ItemUseInBattle_PartyMenu(u8 taskId)
 {
+    if (MpfrNuzlockeBlockBagItem(taskId))
+        return;
     gItemUseCB = ItemUseCB_BattleScript;
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
 
 void ItemUseInBattle_PartyMenuChooseMove(u8 taskId)
 {
+    if (MpfrNuzlockeBlockBagItem(taskId))
+        return;
     gItemUseCB = ItemUseCB_BattleChooseMove;
     ItemUseInBattle_ShowPartyMenu(taskId);
 }
@@ -1253,6 +1273,12 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
     const u8* failStr = NULL;
     u32 i, battlerTarget;
     u16 hp = GetMonData(mon, MON_DATA_HP);
+
+    if (MpfrNuzlockeActive() && battleUsage != EFFECT_ITEM_THROW_BALL) // MPFR note 58: HARD mode = no bag items in battle
+    {
+        StringExpandPlaceholders(gStringVar4, sText_MpfrNuzlockeNoItems);
+        return TRUE;
+    }
 
     if (gPartyMenu.slotId == 0)
         battlerTarget = B_POSITION_PLAYER_LEFT;
@@ -1392,7 +1418,8 @@ void ItemUseInBattle_BagMenu(u8 taskId)
     else
     {
         PlaySE(SE_SELECT);
-        if (!GetItemImportance(gSpecialVar_ItemId) && !(B_TRY_CATCH_TRAINER_BALL >= GEN_4 && (GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL) && IsTrainerBattle()))
+        if (!GetItemImportance(gSpecialVar_ItemId) && !(B_TRY_CATCH_TRAINER_BALL >= GEN_4 && (GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL) && IsTrainerBattle())
+         && !(GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL && !MpfrNuzlockeAnyCatchAllowed())) // MPFR note 58: a blocked ball isn't lost
             RemoveUsedItem();
         ScheduleBgCopyTilemapToVram(2);
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)

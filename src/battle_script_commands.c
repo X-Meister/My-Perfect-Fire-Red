@@ -38,6 +38,7 @@
 #include "m4a.h"
 #include "mail.h"
 #include "event_data.h"
+#include "mpfr_nuzlocke.h"
 #include "pokemon_storage_system.h"
 #include "task.h"
 #include "naming_screen.h"
@@ -5925,6 +5926,13 @@ static void Cmd_handleballthrow(void)
         MarkBattlerForControllerExec(gBattlerAttacker);
         gBattlescriptCurrInstr = BattleScript_WallyBallThrow;
     }
+    else if (MpfrNuzlockeBallBlockReason(gBattlerTarget) != 0) // MPFR note 58: one catch per area
+    {
+        gBattleCommunication[MULTISTRING_CHOOSER] = MpfrNuzlockeBallBlockReason(gBattlerTarget) - 1;
+        BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
+        MarkBattlerForControllerExec(gBattlerAttacker);
+        gBattlescriptCurrInstr = BattleScript_MpfrNuzlockeBallBlock;
+    }
     else
     {
         SetBallThrowShakes();
@@ -6224,6 +6232,12 @@ static void Cmd_trygivecaughtmonnick(void)
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
+        if (MpfrNuzlockeActive()) // MPFR note 58: HARD mode always opens the nickname screen
+        {
+            gBattleCommunication[MULTIUSE_STATE] = 2;
+            BeginFastPaletteFade(3);
+            break;
+        }
         HandleBattleWindow(YESNOBOX_X_Y, 0);
         BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
         gBattleCommunication[MULTIUSE_STATE]++;

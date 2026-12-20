@@ -6,6 +6,7 @@
 #include "dma3.h"
 #include "dynamic_placeholder_text_util.h"
 #include "event_data.h"
+#include "mpfr_nuzlocke.h"
 #include "event_object_movement.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
@@ -97,6 +98,7 @@ enum {
     MSG_WHICH_ONE_WILL_TAKE,
     MSG_CANT_RELEASE_EGG,
     MSG_CANT_RELEASE_FUSED_MON,
+    MSG_MPFR_FALLEN,
     MSG_CONTINUE_BOX,
     MSG_CAME_BACK,
     MSG_WORRIED,
@@ -660,6 +662,7 @@ static void InitSummaryScreenData(void);
 static void SetSelectionAfterSummaryScreen(void);
 static void SetMonMarkings(u8);
 static bool8 IsRemovingLastPartyMon(void);
+static bool8 MpfrCursorInLockedBox(void);
 static bool8 CanPlaceMon(void);
 static bool8 CanShiftMon(void);
 static bool8 IsMonBeingMoved(void);
@@ -1068,6 +1071,7 @@ static const struct StorageMessage sMessages[] =
     [MSG_WHICH_ONE_WILL_TAKE]    = {COMPOUND_STRING("Which one will you take?"),       MSG_VAR_NONE},
     [MSG_CANT_RELEASE_EGG]       = {COMPOUND_STRING("You can't release an EGG."),      MSG_VAR_NONE},
     [MSG_CANT_RELEASE_FUSED_MON] = {COMPOUND_STRING("Can't release a fused POKéMON."), MSG_VAR_NONE},
+    [MSG_MPFR_FALLEN]            = {COMPOUND_STRING("The FALLEN rest here until\nyou are the CHAMPION."),  MSG_VAR_NONE},
     [MSG_CONTINUE_BOX]           = {COMPOUND_STRING("Continue BOX operations?"),       MSG_VAR_NONE},
     [MSG_CAME_BACK]              = {COMPOUND_STRING("{DYNAMIC 0} came back!"),         MSG_VAR_MON_NAME_1},
     [MSG_WORRIED]                = {COMPOUND_STRING("Was it worried about you?"),      MSG_VAR_NONE},
@@ -2237,6 +2241,7 @@ enum {
     MSTATE_WAIT_MSG,
     MSTATE_ERROR_LAST_PARTY_MON,
     MSTATE_ERROR_HAS_MAIL,
+    MSTATE_ERROR_FALLEN,
     MSTATE_WAIT_ERROR_MSG,
     MSTATE_MULTIMOVE_RUN,
     MSTATE_MULTIMOVE_RUN_CANCEL,
@@ -2345,7 +2350,11 @@ static void Task_PokeStorageMain(u8 taskId)
             }
             break;
         case INPUT_MOVE_MON:
-            if (IsRemovingLastPartyMon())
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = MSTATE_ERROR_FALLEN;
+            }
+            else if (IsRemovingLastPartyMon())
             {
                 sStorage->state = MSTATE_ERROR_LAST_PARTY_MON;
             }
@@ -2356,7 +2365,11 @@ static void Task_PokeStorageMain(u8 taskId)
             }
             break;
         case INPUT_SHIFT_MON:
-            if (!CanShiftMon())
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = MSTATE_ERROR_FALLEN;
+            }
+            else if (!CanShiftMon())
             {
                 sStorage->state = MSTATE_ERROR_LAST_PARTY_MON;
             }
@@ -2367,10 +2380,20 @@ static void Task_PokeStorageMain(u8 taskId)
             }
             break;
         case INPUT_WITHDRAW:
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = MSTATE_ERROR_FALLEN;
+                break;
+            }
             PlaySE(SE_SELECT);
             SetPokeStorageTask(Task_WithdrawMon);
             break;
         case INPUT_PLACE_MON:
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = MSTATE_ERROR_FALLEN;
+                break;
+            }
             PlaySE(SE_SELECT);
             SetPokeStorageTask(Task_PlaceMon);
             break;
@@ -2387,6 +2410,11 @@ static void Task_PokeStorageMain(u8 taskId)
             SetPokeStorageTask(Task_SwitchSelectedItem);
             break;
         case INPUT_MULTIMOVE_START:
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = MSTATE_ERROR_FALLEN;
+                break;
+            }
             PlaySE(SE_SELECT);
             MultiMove_SetFunction(MULTIMOVE_START);
             sStorage->state = MSTATE_MULTIMOVE_RUN;
@@ -2410,6 +2438,11 @@ static void Task_PokeStorageMain(u8 taskId)
             sStorage->state = MSTATE_MULTIMOVE_RUN_MOVED;
             break;
         case INPUT_MULTIMOVE_PLACE_MONS:
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = MSTATE_ERROR_FALLEN;
+                break;
+            }
             PlaySE(SE_SELECT);
             MultiMove_SetFunction(MULTIMOVE_PLACE_MONS);
             sStorage->state = MSTATE_MULTIMOVE_RUN;
@@ -2470,6 +2503,11 @@ static void Task_PokeStorageMain(u8 taskId)
     case MSTATE_ERROR_HAS_MAIL:
         PlaySE(SE_FAILURE);
         PrintMessage(MSG_PLEASE_REMOVE_MAIL);
+        sStorage->state = MSTATE_WAIT_ERROR_MSG;
+        break;
+    case MSTATE_ERROR_FALLEN: // MPFR note 58: the FALLEN box is locked in HARD mode
+        PlaySE(SE_FAILURE);
+        PrintMessage(MSG_MPFR_FALLEN);
         sStorage->state = MSTATE_WAIT_ERROR_MSG;
         break;
     case MSTATE_WAIT_ERROR_MSG:
@@ -2587,7 +2625,11 @@ static void Task_OnSelectedMon(u8 taskId)
             SetPokeStorageTask(Task_PokeStorageMain);
             break;
         case MENU_MOVE:
-            if (IsRemovingLastPartyMon())
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = 8;
+            }
+            else if (IsRemovingLastPartyMon())
             {
                 sStorage->state = 3;
             }
@@ -2599,12 +2641,21 @@ static void Task_OnSelectedMon(u8 taskId)
             }
             break;
         case MENU_PLACE:
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = 8;
+                break;
+            }
             PlaySE(SE_SELECT);
             ClearBottomWindow();
             SetPokeStorageTask(Task_PlaceMon);
             break;
         case MENU_SHIFT:
-            if (!CanShiftMon())
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = 8;
+            }
+            else if (!CanShiftMon())
             {
                 sStorage->state = 3;
             }
@@ -2616,6 +2667,11 @@ static void Task_OnSelectedMon(u8 taskId)
             }
             break;
         case MENU_WITHDRAW:
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = 8;
+                break;
+            }
             PlaySE(SE_SELECT);
             ClearBottomWindow();
             SetPokeStorageTask(Task_WithdrawMon);
@@ -2637,7 +2693,11 @@ static void Task_OnSelectedMon(u8 taskId)
             }
             break;
         case MENU_RELEASE:
-            if (IsRemovingLastPartyMon())
+            if (MpfrCursorInLockedBox())
+            {
+                sStorage->state = 8;
+            }
+            else if (IsRemovingLastPartyMon())
             {
                 sStorage->state = 3;
             }
@@ -2736,6 +2796,11 @@ static void Task_OnSelectedMon(u8 taskId)
     case 7:
         PlaySE(SE_FAILURE);
         PrintMessage(MSG_CANT_RELEASE_FUSED_MON);
+        sStorage->state = 6;
+        break;
+    case 8: // MPFR note 58
+        PlaySE(SE_FAILURE);
+        PrintMessage(MSG_MPFR_FALLEN);
         sStorage->state = 6;
         break;
     }
@@ -2876,7 +2941,13 @@ static void Task_DepositMenu(u8 taskId)
             SetPokeStorageTask(Task_PokeStorageMain);
             break;
         default:
-            if (TryStorePartyMonInBox(boxId))
+            if (MpfrNuzlockeBoxLocked(boxId)) // MPFR note 58
+            {
+                PlaySE(SE_FAILURE);
+                PrintMessage(MSG_MPFR_FALLEN);
+                sStorage->state = 4;
+            }
+            else if (TryStorePartyMonInBox(boxId))
             {
                 sDepositBoxId = boxId;
                 ClearBottomWindow();
@@ -6886,6 +6957,12 @@ static void SetMonMarkings(u8 markings)
         if (sCursorArea == CURSOR_AREA_IN_BOX)
             SetCurrentBoxMonData(sCursorPosition, MON_DATA_MARKINGS, &markings);
     }
+}
+
+// MPFR note 58: cursor is inside the locked FALLEN box.
+static bool8 MpfrCursorInLockedBox(void)
+{
+    return sCursorArea == CURSOR_AREA_IN_BOX && MpfrNuzlockeBoxLocked(StorageGetCurrentBox());
 }
 
 static bool8 IsRemovingLastPartyMon(void)

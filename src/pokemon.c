@@ -17,6 +17,7 @@
 #include "daycare.h"
 #include "dexnav.h"
 #include "event_data.h"
+#include "mpfr_nuzlocke.h"
 #include "event_object_movement.h"
 #include "evolution_scene.h"
 #include "field_player_avatar.h"
@@ -3477,6 +3478,8 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartySlot 
 
     // Get item effect
     itemEffect = GetItemEffect(item);
+    if (MpfrNuzlockeActive() && (itemEffect[4] & ITEM4_REVIVE)) // MPFR note 58: no revives in HARD mode
+        return TRUE;
     isLevelUpItem = (itemEffect[3] & ITEM3_LEVEL_UP) != 0;
     levelBefore = GetMonData(mon, MON_DATA_LEVEL, NULL);
 

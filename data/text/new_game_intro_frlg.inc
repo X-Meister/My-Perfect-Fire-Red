@@ -158,6 +158,19 @@ gOakSpeech_Text_AskPlayerGender::
 	.string "Now tell me. Are you a boy?\n"
 	.string "Or are you a girl?$"
 
+gOakSpeech_Text_AskDifficulty::
+	.string "One more thing.\n"
+	.string "How tough should your journey be?\p"
+	.string "NORMAL: each GYM BADGE boosts your\n"
+	.string "POKéMON's stats in battle.\p"
+	.string "HARD: NUZLOCKE rules until you\n"
+	.string "become the CHAMPION.\p"
+	.string "Fainted POKéMON are boxed away for\n"
+	.string "good, only the first POKéMON you\l"
+	.string "meet in each area can be caught,\l"
+	.string "BADGES give no stat boosts, and\l"
+	.string "the game saves after every battle.$"
+
 gPikachuIntro_Text_Page1::
 	.string "In the world which you are about to\n"
 	.string "enter, you will embark on a grand\n"

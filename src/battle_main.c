@@ -26,6 +26,7 @@
 #include "dexnav.h"
 #include "dma3.h"
 #include "event_data.h"
+#include "mpfr_nuzlocke.h"
 #include "evolution_scene.h"
 #include "frontier_util.h"
 #include "field_weather.h"
@@ -2775,6 +2776,8 @@ static void ClearSetBScriptingStruct(void)
 
     gBattleScripting.windowsType = temp;
     gBattleScripting.battleStyle = gSaveBlock2Ptr->optionsBattleStyle;
+    if (MpfrNuzlockeActive()) // MPFR note 58: HARD mode forces SET
+        gBattleScripting.battleStyle = OPTIONS_BATTLE_STYLE_SET;
     #if TESTING
     gBattleScripting.battleStyle = OPTIONS_BATTLE_STYLE_SET;
     #endif

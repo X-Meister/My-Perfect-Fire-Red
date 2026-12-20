@@ -1,6 +1,7 @@
 #include "global.h"
 #include "clock.h"
 #include "new_game.h"
+#include "mpfr_nuzlocke.h"
 #include "mpfr_select_menu.h"
 #include "random.h"
 #include "clock.h"
@@ -63,6 +64,8 @@ static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
 
+// MPFR note 58: set during Oak's speech, applied after InitEventData() wipes the flags.
+EWRAM_DATA bool8 gMpfrNewGameHardMode = FALSE;
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
 EWRAM_DATA bool8 gEnableContestDebugging = FALSE;
 
@@ -200,6 +203,7 @@ void NewGameInitData(void)
     gPartiesCount[B_TRAINER_PLAYER] = 0;
     ZeroPlayerPartyMons();
     ResetPokemonStorageSystem();
+    MpfrNuzlockeInitNewGame(); // MPFR note 58: HARD flag + FALLEN box name (after the flag/storage wipes)
     DeactivateAllRoamers();
     MpfrClearRegisteredItems(); // MPFR D55: all 4 SELECT slots
     ClearBag();

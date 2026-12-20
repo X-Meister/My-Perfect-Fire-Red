@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mpfr_nuzlocke.h"
 #include "badge_scaled_trainers.h"
 #include "event_data.h"
 #include "pokemon.h"
@@ -22,6 +23,14 @@ u16 CountPlayerBadges(void)
 
 #if IS_FRLG
 #include "data/badge_scaled_trainers.h"
+
+// MPFR note 58: Nuzlocke level cap = ace of the Gym Leader in the given badge slot.
+u32 MpfrGymAceLevelForSlot(u32 slot)
+{
+    if (slot >= NUM_BADGES)
+        slot = NUM_BADGES - 1;
+    return sGymAceLevelBySlot[slot];
+}
 
 static const struct BadgeScaledGym *FindGym(u16 trainerId, bool32 *isLeader)
 {
@@ -168,5 +177,5 @@ u16 MpfrBadgeBoostsOn(void)
 {
     if (B_BADGE_BOOST > GEN_3)
         return FALSE;
-    return GetCurrentDifficultyLevel() < DIFFICULTY_HARD;
+    return !MpfrNuzlockeActive(); // HARD mode (Nuzlocke) has no badge boosts until the Hall of Fame; same test as battle_util.c
 }

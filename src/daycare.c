@@ -1055,6 +1055,26 @@ void CreateEgg(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLoc
     SetMonData(mon, MON_DATA_IS_EGG, &isEgg);
 }
 
+// MPFR (Jesus 2026-12-20): there is no online trading, so every Day Care egg gets the Masuda Method's
+// extra shiny rolls (Gen 6+: 5 more, on top of the normal roll and the Shiny Charm's rolls).
+#define MPFR_MASUDA_EXTRA_ROLLS 5
+static void MpfrApplyMasudaRolls(struct Pokemon *mon)
+{
+    u32 i;
+    bool32 shiny = TRUE;
+
+    if (IsMonShiny(mon))
+        return;
+    for (i = 0; i < MPFR_MASUDA_EXTRA_ROLLS; i++)
+    {
+        if ((Random32() & 0xFFFF) < SHINY_ODDS)
+        {
+            SetMonData(mon, MON_DATA_IS_SHINY, &shiny);
+            return;
+        }
+    }
+}
+
 static void SetInitialEggData(struct Pokemon *mon, enum Species species, struct DayCare *daycare)
 {
     u32 personality;
@@ -1063,6 +1083,7 @@ static void SetInitialEggData(struct Pokemon *mon, enum Species species, struct 
 
     personality = GetMonPersonality(species, MON_GENDER_RANDOM, GetChildNature(daycare), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(mon, species, EGG_HATCH_LEVEL, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+    MpfrApplyMasudaRolls(mon);
     metLevel = 0;
     language = LANGUAGE_JAPANESE;
     SetMonData(mon, MON_DATA_NICKNAME, sJapaneseEggNickname);

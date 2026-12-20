@@ -15,6 +15,7 @@
 #include "battle_tower.h"
 #include "battle_transition.h"
 #include "event_data.h"
+#include "mpfr_nuzlocke.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fieldmap.h"
@@ -408,6 +409,7 @@ static void DoStandardWildBattle(bool32 isDouble)
     StopPlayerAvatar();
     gMain.savedCallback = CB2_EndWildBattle;
     gBattleTypeFlags = 0;
+    MpfrNuzlockeOnWildBattleStart(); // MPFR note 58
     if (IsNPCFollowerWildBattle())
     {
         gBattleTypeFlags |= BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_DOUBLE;
@@ -469,6 +471,7 @@ static void DoSafariBattle(void)
     StopPlayerAvatar();
     gMain.savedCallback = CB2_EndSafariBattle;
     gBattleTypeFlags = 0;
+    MpfrNuzlockeOnWildBattleStart(); // MPFR note 58
     if (!DoesSafariUsePlayerPokemon())
         gBattleTypeFlags |= BATTLE_TYPE_SAFARI;
     CreateBattleStartTask(GetWildBattleTransition(), 0);
@@ -723,6 +726,7 @@ static void CB2_EndWildBattle(void)
     }
     else
     {
+        MpfrNuzlockeOnBattleEnd(); // MPFR note 58
         SetMainCallback2(CB2_ReturnToField);
         DowngradeBadPoison();
         gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
@@ -743,6 +747,7 @@ static void CB2_EndScriptedWildBattle(void)
     }
     else
     {
+        MpfrNuzlockeOnBattleEnd(); // MPFR note 58
         DowngradeBadPoison();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
@@ -759,6 +764,7 @@ static void CB2_EndMarowakBattle(void)
     }
     else
     {
+        MpfrNuzlockeOnBattleEnd(); // MPFR note 58
         // If result is TRUE player didnt defeat Marowak, force player back from stairs
         if (gBattleOutcome == B_OUTCOME_WON)
             gSpecialVar_Result = FALSE;
@@ -1621,6 +1627,7 @@ static void CB2_EndTrainerBattle(void)
             }
             else
             {
+                MpfrNuzlockeExemptNextWhiteOut(); // MPFR note 58: losing to the early rival doesn't end the run
                 SetMainCallback2(CB2_WhiteOut);
                 return;
             }
@@ -1647,6 +1654,7 @@ static void CB2_EndTrainerBattle(void)
     }
     else
     {
+        MpfrNuzlockeOnBattleEnd(); // MPFR note 58
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         DowngradeBadPoison();
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge())
@@ -1670,6 +1678,7 @@ static void CB2_EndRematchBattle(void)
     }
     else
     {
+        MpfrNuzlockeOnBattleEnd(); // MPFR note 58
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         RegisterTrainerInMatchCall();
         SetBattledTrainersFlags();
@@ -1680,6 +1689,7 @@ static void CB2_EndRematchBattle(void)
 
 static void CB2_EndSafariBattle(void)
 {
+    MpfrNuzlockeOnBattleEnd(); // MPFR note 58: Safari counts as one area
     IncrementSafariValuesPostBattle(gBattleResults.pokeblockThrows, (gBattleOutcome == B_OUTCOME_CAUGHT));
     if (GetSafariBallCount())
     {

@@ -3,6 +3,7 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "mpfr_nuzlocke.h"
 
 
 u32 GetCurrentLevelCap(void)
@@ -21,6 +22,11 @@ u32 GetCurrentLevelCap(void)
     };
 
     u32 i;
+
+    // MPFR note 58: HARD mode caps at the next Gym Leader's ace; NORMAL has no cap (the flag list below is unused).
+    if (MpfrNuzlockeActive())
+        return MpfrNuzlockeLevelCap();
+    return MAX_LEVEL;
 
     if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
     {

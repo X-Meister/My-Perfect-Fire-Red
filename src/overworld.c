@@ -11,6 +11,7 @@
 #include "clock.h"
 #include "dexnav.h"
 #include "event_data.h"
+#include "mpfr_nuzlocke.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fake_rtc.h"
@@ -393,6 +394,7 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
+    MpfrNuzlockeOnWhiteOut(); // MPFR note 58: HARD mode run over
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetEliteFourEnd);
     else
@@ -1690,6 +1692,8 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     CancelSignPostMessageBox(&inputStruct);
     if (!ArePlayerFieldControlsLocked())
     {
+        if (MpfrNuzlockeStartPendingScript()) // MPFR note 58: fallen message / autosave once the player is free
+            return;
         if (ProcessPlayerFieldInput(&inputStruct) == 1)
         {
             LockPlayerFieldControls();

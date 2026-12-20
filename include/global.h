@@ -319,6 +319,7 @@ struct SaveBlock3
     u16 mpfrRegisteredItems[3]; // MPFR D55: SELECT slots 2-4 (slot 1 = SaveBlock1 registeredItem)
     u16 mpfrTutorPaidMagic; // MPFR: Pokemon Center 2F tutors; bits below are cleared until this holds the magic value
     u8 mpfrTutorPaid[(MOVES_COUNT + 7) / 8]; // MPFR: one bit per move, set once the move's first lesson is paid
+    u8 mpfrNuzEncounterUsed[32]; // MPFR note 58: one bit per map section, set once its first wild encounter is used up
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
