@@ -1569,6 +1569,10 @@ extern const u32 gItemIcon_DynamaxBand[];
 extern const u16 gItemIconPalette_DynamaxBand[];
 // Misc. Key Items
 extern const u32 gItemIcon_Bicycle[];
+extern const u32 gItemIcon_MpfrHoverBike[];
+extern const u16 gItemIconPalette_MpfrHoverBike[];
+extern const u32 gItemIcon_MpfrWaterBike[];
+extern const u16 gItemIconPalette_MpfrWaterBike[];
 extern const u16 gItemIconPalette_Bicycle[];
 extern const u32 gItemIcon_MachBike[];
 extern const u16 gItemIconPalette_MachBike[];
