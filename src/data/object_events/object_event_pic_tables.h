@@ -2540,3 +2540,16 @@ static const struct SpriteFrameImage sPicTable_MpfrItemSparkle[] = {
 static const struct SpriteFrameImage sPicTable_MpfrCynthia[] = {
     overworld_ascending_frames(gObjectEventPic_MpfrCynthia, 2, 4),
 };
+
+// MPFR note 55: PC tutor, 3 frames laid out like the Mystery Gift man
+static const struct SpriteFrameImage sPicTable_MpfrPcTutor[] = {
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 0),
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 1),
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 2),
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 0),
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 0),
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 1),
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 1),
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 2),
+    overworld_frame(gObjectEventPic_MpfrPcTutor, 2, 4, 2),
+};

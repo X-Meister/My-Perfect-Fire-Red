@@ -317,8 +317,9 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_LoadedDice::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_Text_FancyThatPorygon::
-	.string "I sure do fancy that PORYGON!\n"
-	.string "But, it's hard to win at slots!$"
+	.string "I sure do fancy that PORYGON!\p"
+	.string "But it's hard to clear those\n"
+	.string "panels!$"
 
 CeladonCity_GameCorner_PrizeRoom_Text_RakedItInToday::
 	.string "Gahaha! I raked it in today!\n"

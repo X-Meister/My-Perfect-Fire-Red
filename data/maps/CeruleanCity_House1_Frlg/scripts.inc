@@ -27,6 +27,8 @@ CeruleanCity_House1_EventScript_DescribeAnotherBadge::
 	end
 
 CeruleanCity_House1_EventScript_DescribeBoulderBadge::
+	specialvar VAR_RESULT, MpfrBadgeBoostsOn
+	call_if_eq VAR_RESULT, TRUE, CeruleanCity_House1_EventScript_AttackBoost
 	msgbox CeruleanCity_House1_Text_AttackStatFlash
 	goto CeruleanCity_House1_EventScript_DescribeAnotherBadge
 	end
@@ -37,6 +39,8 @@ CeruleanCity_House1_EventScript_DescribeCascadeBadge::
 	end
 
 CeruleanCity_House1_EventScript_DescribeThunderBadge::
+	specialvar VAR_RESULT, MpfrBadgeBoostsOn
+	call_if_eq VAR_RESULT, TRUE, CeruleanCity_House1_EventScript_SpeedBoost
 	msgbox CeruleanCity_House1_Text_SpeedStatFly
 	goto CeruleanCity_House1_EventScript_DescribeAnotherBadge
 	end
@@ -47,6 +51,8 @@ CeruleanCity_House1_EventScript_DescribeRainbowBadge::
 	end
 
 CeruleanCity_House1_EventScript_DescribeSoulBadge::
+	specialvar VAR_RESULT, MpfrBadgeBoostsOn
+	call_if_eq VAR_RESULT, TRUE, CeruleanCity_House1_EventScript_DefenseBoost
 	msgbox CeruleanCity_House1_Text_DefenseStatSurf
 	goto CeruleanCity_House1_EventScript_DescribeAnotherBadge
 	end
@@ -57,6 +63,8 @@ CeruleanCity_House1_EventScript_DescribeMarshBadge::
 	end
 
 CeruleanCity_House1_EventScript_DescribeVolcanoBadge::
+	specialvar VAR_RESULT, MpfrBadgeBoostsOn
+	call_if_eq VAR_RESULT, TRUE, CeruleanCity_House1_EventScript_SpStatsBoost
 	msgbox CeruleanCity_House1_Text_SpStatsWaterfall
 	goto CeruleanCity_House1_EventScript_DescribeAnotherBadge
 	end
@@ -87,59 +95,69 @@ CeruleanCity_House1_Text_ComeVisitAnytime::
 	.string "Come visit me anytime you wish.$"
 
 CeruleanCity_House1_Text_AttackStatFlash::
-	.string "The ATTACK stat of all your\n"
-	.string "POKéMON increases a little bit.\p"
-	.string "It also lets you use the move\n"
-	.string "FLASH outside of battle.$"
+	.string "Any POKéMON that could learn FLASH\n"
+	.string "can light up dark places. No need\l"
+	.string "to teach it!$"
 
 CeruleanCity_House1_Text_ObeyLv30Cut::
-	.string "POKéMON up to Lv. 30 will obey\n"
-	.string "you.\p"
-	.string "That includes even outsiders you\n"
-	.string "obtain in trades.\p"
-	.string "POKéMON of higher levels will\n"
-	.string "be unruly in battle, however.\p"
-	.string "It also lets you use the move\n"
-	.string "CUT outside of battle.$"
+	.string "POKéMON up to Lv. 30 will obey you.\p"
+	.string "Any POKéMON that could learn CUT\n"
+	.string "can clear small trees.$"
 
 CeruleanCity_House1_Text_SpeedStatFly::
-	.string "The SPEED stat of all your\n"
-	.string "POKéMON increases a little bit.\p"
-	.string "It also lets you use the move\n"
-	.string "FLY outside of battle.$"
+	.string "Any POKéMON that could learn FLY\n"
+	.string "can fly you to towns you've\l"
+	.string "visited.$"
 
 CeruleanCity_House1_Text_ObeyLv50Strength::
-	.string "POKéMON up to Lv. 50 will obey\n"
-	.string "you.\p"
-	.string "That includes even outsiders you\n"
-	.string "obtain in trades.\p"
-	.string "POKéMON of higher levels will\n"
-	.string "be unruly in battle, however.\p"
-	.string "It also lets you use the move\n"
-	.string "STRENGTH outside of battle.$"
+	.string "POKéMON up to Lv. 50 will obey you.\p"
+	.string "Any that could learn STRENGTH can\n"
+	.string "push boulders.$"
 
 CeruleanCity_House1_Text_DefenseStatSurf::
-	.string "The DEFENSE stat of all your\n"
-	.string "POKéMON increases a little bit.\p"
-	.string "It also lets you use the move\n"
-	.string "SURF outside of battle.$"
+	.string "Any POKéMON that could learn SURF\n"
+	.string "can carry you across water.$"
 
 CeruleanCity_House1_Text_ObeyLv70RockSmash::
-	.string "POKéMON up to Lv. 70 will obey\n"
-	.string "you.\p"
-	.string "That includes even outsiders you\n"
-	.string "obtain in trades.\p"
-	.string "POKéMON of higher levels will\n"
-	.string "be unruly in battle, however.\p"
-	.string "It also lets you use the move\n"
-	.string "ROCK SMASH outside of battle.$"
+	.string "POKéMON up to Lv. 70 will obey you.\p"
+	.string "Any that could learn ROCK SMASH can\n"
+	.string "break rocks.$"
 
 CeruleanCity_House1_Text_SpStatsWaterfall::
-	.string "The SP. ATK and SP. DEF stats of\n"
-	.string "all your POKéMON rise a little bit.\p"
-	.string "It also lets you use the move\n"
-	.string "WATERFALL outside of battle.$"
+	.string "Any POKéMON that could learn\n"
+	.string "WATERFALL can climb waterfalls.$"
 
 CeruleanCity_House1_Text_AllMonsWillObeyYou::
 	.string "All POKéMON will obey you!$"
 
+CeruleanCity_House1_EventScript_AttackBoost::
+	msgbox CeruleanCity_House1_Text_AttackBoost
+	return
+
+CeruleanCity_House1_Text_AttackBoost::
+	.string "The ATTACK of all your POKéMON\n"
+	.string "rises a little.$"
+
+CeruleanCity_House1_EventScript_SpeedBoost::
+	msgbox CeruleanCity_House1_Text_SpeedBoost
+	return
+
+CeruleanCity_House1_Text_SpeedBoost::
+	.string "The SPEED of all your POKéMON rises\n"
+	.string "a little.$"
+
+CeruleanCity_House1_EventScript_DefenseBoost::
+	msgbox CeruleanCity_House1_Text_DefenseBoost
+	return
+
+CeruleanCity_House1_Text_DefenseBoost::
+	.string "The DEFENSE of all your POKéMON\n"
+	.string "rises a little.$"
+
+CeruleanCity_House1_EventScript_SpStatsBoost::
+	msgbox CeruleanCity_House1_Text_SpStatsBoost
+	return
+
+CeruleanCity_House1_Text_SpStatsBoost::
+	.string "The SP. ATK and SP. DEF of all your\n"
+	.string "POKéMON rise a little.$"

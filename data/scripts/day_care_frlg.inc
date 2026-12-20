@@ -6,19 +6,18 @@ Route5_PokemonDayCare_EventScript_DaycareMan::
 	goto_if_eq VAR_RESULT, TRUE, Route5_PokemonDayCare_EventScript_CheckOnMon
 	msgbox Route5_PokemonDayCare_Text_WantMeToRaiseMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route5_PokemonDayCare_EventScript_TryGiveMon
-	msgbox Route5_PokemonDayCare_Text_ComeAgain
+	msgbox MPFR_Text_DaycareIncenseHint
 	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
 Route5_PokemonDayCare_EventScript_TryGiveMon::
-	specialvar VAR_RESULT, CountPartyNonEggMons
-	goto_if_eq VAR_RESULT, 1, Route5_PokemonDayCare_EventScript_OnlyOneMonInParty
+	@ MPFR note 44: pick from the PC boxes or the party
 	msgbox Route5_PokemonDayCare_Text_WhichMonShouldIRaise
-	fadescreen FADE_TO_BLACK
 	hidemoneybox
-	special ChooseSendDaycareMon
+	chooseboxmon SELECT_PC_MON_DAYCARE
+	waitstate
 	showmoneybox 0, 0
-	goto_if_ge VAR_0x8004, PARTY_SIZE, Route5_PokemonDayCare_EventScript_ComeAgain
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, Route5_PokemonDayCare_EventScript_ComeAgain
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
 	goto_if_eq VAR_RESULT, 0, Route5_PokemonDayCare_EventScript_OnlyOneAliveMonInParty
 	specialvar VAR_0x8005, GetSelectedMonNicknameAndSpecies
@@ -140,3 +139,11 @@ Route5_PokemonDayCare_EventScript_CloseMoneyBox::
 	hidemoneybox
 	release
 	end
+
+MPFR_Text_DaycareIncenseHint::
+	.string "Come again.\p"
+	.string "Oh, and remember: a baby's egg\n"
+	.string "needs no incense these days.\l"
+	.string "Breed SNORLAX and you get MUNCHLAX!\p"
+	.string "Two POKéMON? Try the DAY CARE on\n"
+	.string "FOUR ISLAND.$"

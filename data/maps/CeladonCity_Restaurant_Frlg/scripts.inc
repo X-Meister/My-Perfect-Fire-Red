@@ -54,13 +54,13 @@ CeladonCity_Restaurant_Text_PsstBasementUnderGameCorner::
 
 CeladonCity_Restaurant_Text_ManLostItAllAtSlots::
 	.string "Munch…\p"
-	.string "The man at that table lost it all\n"
-	.string "at the slots.$"
+	.string "The man at that table flipped a\n"
+	.string "VOLTORB and lost it all.$"
 
 CeladonCity_Restaurant_Text_TakeThisImBusted::
 	.string "Go ahead! Laugh!\n"
 	.string "I'm flat-out busted!\p"
-	.string "No more slots for me!\n"
+	.string "No more GAME CORNER for me!\n"
 	.string "I'm going straight!\p"
 	.string "Here!\n"
 	.string "I won't be needing this anymore!$"

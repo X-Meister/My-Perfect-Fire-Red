@@ -15,14 +15,13 @@ CeladonCity_House1_EventScript_Rocket2::
 
 CeladonCity_House1_Text_SlotsReelInTheDough::
 	.string "Hehehe!\p"
-	.string "The slots just reel in the dough,\n"
-	.string "big-time!$"
+	.string "The GAME CORNER just reels in the\n"
+	.string "dough, big-time!$"
 
 CeladonCity_House1_Text_ShippedMonsAsSlotPrizes::
 	.string "CHIEF!\p"
-	.string "We just shipped two thousand\n"
-	.string "more POKéMON as slot prizes\l"
-	.string "again today!$"
+	.string "We just shipped two thousand more\n"
+	.string "POKéMON as prizes again today!$"
 
 CeladonCity_House1_Text_DontTouchGameCornerPoster::
 	.string "Don't touch the poster at the GAME\n"

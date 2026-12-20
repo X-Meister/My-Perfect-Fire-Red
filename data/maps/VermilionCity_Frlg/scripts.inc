@@ -1,5 +1,6 @@
 VermilionCity_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, VermilionCity_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, VermilionCity_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, VermilionCity_OnFrame
 	.byte 0
 
@@ -20,6 +21,30 @@ VermilionCity_Movement_ExitSSAnne::
 	walk_up
 	walk_up
 	step_end
+
+VermilionCity_OnLoad::
+	call_if_set FLAG_SYS_GAME_CLEAR, VermilionCity_EventScript_DrawBuilderHouse
+	end
+
+@ Note 50: after the Elite Four the builder's house stands on the lot (tiles copied from House 3)
+VermilionCity_EventScript_DrawBuilderHouse::
+	setmetatile 33, 9, 0x2BB, FALSE
+	setmetatile 34, 9, 0x2BC, FALSE
+	setmetatile 35, 9, 0x2BC, FALSE
+	setmetatile 36, 9, 0x2BD, FALSE
+	setmetatile 33, 10, 0x2A8, TRUE
+	setmetatile 34, 10, 0x2A9, TRUE
+	setmetatile 35, 10, 0x2A9, TRUE
+	setmetatile 36, 10, 0x2AA, TRUE
+	setmetatile 33, 11, 0x2B0, TRUE
+	setmetatile 34, 11, 0x2A7, TRUE
+	setmetatile 35, 11, 0x2A3, TRUE
+	setmetatile 36, 11, 0x2A4, TRUE
+	setmetatile 33, 12, 0x2B8, TRUE
+	setmetatile 34, 12, 0x29E, TRUE
+	setmetatile 35, 12, 0x2FB, TRUE
+	setmetatile 36, 12, 0x2FC, TRUE
+	return
 
 VermilionCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_VERMILION_CITY
@@ -270,8 +295,9 @@ VermilionCity_Text_GrimerMultipliesInSludge::
 	.string "toxic sludge.$"
 
 VermilionCity_Text_DidYouSeeSSAnneInHarbor::
-	.string "Did you see the S.S. ANNE moored\n"
-	.string "in the harbor?$"
+	.string "Did you see the S.S. ANNE? Those\n"
+	.string "tremors had her rocking at the dock\l"
+	.string "all night!$"
 
 VermilionCity_Text_SSAnneHasDepartedForYear::
 	.string "So, the S.S. ANNE has departed?\p"

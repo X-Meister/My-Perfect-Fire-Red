@@ -1,4 +1,5 @@
 @ My Perfect Fire Red D70: Trainer Guide (the old Fame Checker). Logic in src/mpfr_trainer_guide.c.
+@ Playtest note 45: people and trainers are Pokedex-style lists with a details panel on the right.
 MPFR_EventScript_TrainerGuide::
 	lockall
 MPFR_EventScript_TrainerGuideTop::
@@ -12,9 +13,8 @@ MPFR_EventScript_TrainerGuideTop::
 MPFR_EventScript_TrainerGuidePeople::
 	special MpfrGuidePushPeople
 	goto_if_eq VAR_RESULT, 0, MPFR_EventScript_TrainerGuideNoPeople
-	message MPFR_Text_TrainerGuideWho
-	waitmessage
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	dynmultistack 0, 1, FALSE, 8, FALSE, 0, DYN_MULTICHOICE_CB_MPFR_GUIDE
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, MPFR_EventScript_TrainerGuideTop
 	copyvar VAR_0x8004, VAR_RESULT
 	special MpfrGuideShowPerson
@@ -33,9 +33,8 @@ MPFR_EventScript_TrainerGuideTrainers::
 	copyvar VAR_0x8004, VAR_0x8006
 	special MpfrGuidePushTrainers
 	goto_if_eq VAR_RESULT, 0, MPFR_EventScript_TrainerGuidePlaces
-	message MPFR_Text_TrainerGuideWhich
-	waitmessage
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	dynmultistack 0, 1, FALSE, 8, FALSE, 0, DYN_MULTICHOICE_CB_MPFR_GUIDE
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, MPFR_EventScript_TrainerGuidePlaces
 	copyvar VAR_0x8004, VAR_RESULT
 	special MpfrGuideShowTrainer

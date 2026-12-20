@@ -1,7 +1,9 @@
 #include "global.h"
+#include "mpfr_nuzlocke.h"
 #include "badge_scaled_trainers.h"
 #include "event_data.h"
 #include "pokemon.h"
+#include "difficulty.h"
 #include "constants/flags.h"
 #include "constants/opponents.h"
 
@@ -167,4 +169,13 @@ void MpfrSetTremorMagnitude(void)
     gSpecialVar_0x8005 = sMpfrTremors[magnitude - 1][1];
     gSpecialVar_0x8006 = sMpfrTremors[magnitude - 1][2];
     gSpecialVar_0x8007 = sMpfrTremors[magnitude - 1][3];
+}
+
+// special: VAR_RESULT = TRUE when badges boost the player's stats in battle (Cerulean badge man).
+// Boosts follow B_BADGE_BOOST and are off on the hard difficulty.
+u16 MpfrBadgeBoostsOn(void)
+{
+    if (B_BADGE_BOOST > GEN_3)
+        return FALSE;
+    return !MpfrNuzlockeActive(); // HARD mode (Nuzlocke) has no badge boosts until the Hall of Fame; same test as battle_util.c
 }

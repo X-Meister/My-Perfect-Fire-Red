@@ -11,5 +11,6 @@ u16 GetBadgeScaledLeaderPartyTrainerId(u16 trainerId);
 s32 GetBadgeScaledLeaderLevelOffset(u16 trainerId);
 u16 CountPlayerBadges(void);
 u32 MpfrGymAceLevelForSlot(u32 slot);
+u16 MpfrBadgeBoostsOn(void);
 
 #endif // GUARD_BADGE_SCALED_TRAINERS_H

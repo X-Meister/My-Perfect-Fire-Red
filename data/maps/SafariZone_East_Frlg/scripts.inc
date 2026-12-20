@@ -18,8 +18,8 @@ SafariZone_East_Text_RestHouse::
 
 SafariZone_East_Text_TimeDeclinesOnlyWhileYouWalk::
 	.string "TRAINER TIPS\p"
-	.string "The remaining time declines only\n"
-	.string "while you walk.$"
+	.string "Throw BAIT and the POKéMON stays to\n"
+	.string "eat for a few turns!$"
 
 SafariZone_East_Text_AreaSign::
 	.string "AREA 1\n"

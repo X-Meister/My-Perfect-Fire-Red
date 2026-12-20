@@ -151,8 +151,9 @@ VermilionCity_PokemonCenter_1F_Text_TrainerMonsStrongerThanWild::
 	.string "stronger than one in the wild.$"
 
 VermilionCity_PokemonCenter_1F_Text_PoisonedMonFaintedWhileWalking::
-	.string "My POKéMON was poisoned!\n"
-	.string "It fainted while we were walking!$"
+	.string "Poison only hurts in battle now,\n"
+	.string "but it still stays until you heal\l"
+	.string "it!$"
 
 VermilionCity_PokemonCenter_1F_Text_AllMonWeakToSpecificTypes::
 	.string "It is true that a higher-level\n"
@@ -230,9 +231,12 @@ VermilionCity_PokemonCenter_1F_Text_MegaAideNoTyphlosionMega::
 	.string "But the PROF. made this instead!$"
 
 VermilionCity_PokemonCenter_1F_Text_MegaAideVolcanicCoreHint::
-	.string "When TYPHLOSION holds the\n"
-	.string "VOLCANIC CORE, its SP. ATK and\l"
-	.string "SPEED rise, almost like a MEGA!\p"
+	.string "Let TYPHLOSION hold the VOLCANIC\n"
+	.string "CORE. In battle, press the MEGA\l"
+	.string "button and it powers up, almost\l"
+	.string "like a MEGA!\p"
+	.string "It counts as your one MEGA for\n"
+	.string "that battle, though.\p"
 	.string "Oh, and a CHANNELER in LAVENDER's\n"
 	.string "POKéMON CENTER knows an old\l"
 	.string "legend about QUILAVA.$"

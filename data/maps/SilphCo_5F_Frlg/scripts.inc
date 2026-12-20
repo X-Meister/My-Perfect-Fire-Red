@@ -119,7 +119,7 @@ SilphCo_5F_Text_PorygonFirstVRMon::
 
 SilphCo_5F_Text_Over350TechniquesConfirmed::
 	.string "It's a POKéMON REPORT!\p"
-	.string "Over 350 POKéMON techniques have\n"
+	.string "Over 900 POKéMON techniques have\n"
 	.string "been confirmed.$"
 
 SilphCo_5F_Text_SomeMonsEvolveWhenTraded::

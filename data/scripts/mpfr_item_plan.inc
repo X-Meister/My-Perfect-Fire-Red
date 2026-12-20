@@ -230,15 +230,22 @@ MPFR_EventScript_GiftSoulDew::
 MPFR_EventScript_GiftDaycareIncense_Text_Intro::
 	.string "Oh, a new face! Let me tell you a\n"
 	.string "secret about raising POKéMON.\p"
-	.string "Some POKéMON only lay eggs of their\n"
-	.string "baby form if they hold an incense.\p"
-	.string "CHANSEY needs a LUCK INCENSE, and\n"
-	.string "MR. MIME needs an ODD INCENSE.\p"
+	.string "Long ago, some POKéMON only laid\n"
+	.string "eggs of their baby form if a parent\l"
+	.string "held an incense.\p"
+	.string "These days, the babies come along\n"
+	.string "on their own! So I'm stuck with\l"
+	.string "incense I don't need.\p"
 	.string "Here, take these two!$"
 
 MPFR_EventScript_GiftDaycareIncense_Text_After::
-	.string "Hand one to a POKéMON before you\n"
-	.string "leave it with me. You'll see!$"
+	.string "LUCK INCENSE doubles the prize\n"
+	.string "money a battle brings. ODD INCENSE\l"
+	.string "powers up PSYCHIC-type moves.\p"
+	.string "Want eggs? Take two POKéMON to the\n"
+	.string "DAY CARE on FOUR ISLAND. SNORLAX\l"
+	.string "gives MUNCHLAX, MARILL gives\l"
+	.string "AZURILL, no incense needed!$"
 
 MPFR_EventScript_GiftRoomService_Text_Intro::
 	.string "Room service brought me this by\n"

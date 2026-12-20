@@ -91,10 +91,10 @@ CeruleanCity_House4_EventScript_NoRoomForBerries::
 	end
 
 CeruleanCity_House4_Text_NothingEntertaining::
-	.string "Sigh…\n"
-	.string "Too much time, too little to do…\p"
-	.string "Is nothing entertaining happening\n"
-	.string "anywhere?$"
+	.string "Sigh…\p"
+	.string "All the news is tremors and strange\n"
+	.string "POKéMON.\p"
+	.string "Is nothing fun happening anywhere?$"
 
 CeruleanCity_House4_Text_NewNewsInformativeHaveThis::
 	.string "Ah!\n"

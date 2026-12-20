@@ -27,11 +27,9 @@ SevenIsland_PokemonCenter_1F_EventScript_Beauty::
 	end
 
 SevenIsland_PokemonCenter_1F_Text_EventsDependingOnConnections::
-	.string "On this island, different events\n"
-	.string "occur depending on connections.\p"
-	.string "What are those connections?\p"
-	.string "They are for you to discover on\n"
-	.string "your own.$"
+	.string "TRAINERS come from all over to\n"
+	.string "battle at the BATTLE TOWER.\p"
+	.string "Who knows who you'll meet there!$"
 
 SevenIsland_PokemonCenter_1F_Text_DidYouRideSeagallopHere::
 	.string "Did you ride a SEAGALLOP ferry\n"
