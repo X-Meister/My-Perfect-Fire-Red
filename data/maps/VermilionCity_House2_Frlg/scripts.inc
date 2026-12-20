@@ -10,7 +10,7 @@ VermilionCity_House2_EventScript_Elyssa::
 	msgbox VermilionCity_House2_Text_DoYouHaveMonWantToTradeForMyMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, VermilionCity_House2_EventScript_DeclineTrade
 	call EventScript_ChooseMonForInGameTrade
-	goto_if_ge VAR_0x8004, PARTY_SIZE, VermilionCity_House2_EventScript_DeclineTrade
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, VermilionCity_House2_EventScript_DeclineTrade
 	call EventScript_GetInGameTradeSpecies
 	goto_if_ne VAR_RESULT, VAR_0x8009, VermilionCity_House2_EventScript_NotRequestedMon
 	call EventScript_DoInGameTrade

@@ -14,7 +14,7 @@ Route2_House_EventScript_Reyley::
 	msgbox Trade_Text_LookingForMonWannaTradeForMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route2_House_EventScript_DeclineTrade
 	call EventScript_ChooseMonForInGameTrade
-	goto_if_ge VAR_0x8004, PARTY_SIZE, Route2_House_EventScript_DeclineTrade
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, Route2_House_EventScript_DeclineTrade
 	call EventScript_GetInGameTradeSpecies
 	goto_if_ne VAR_RESULT, VAR_0x8009, Route2_House_EventScript_NotRequestedMon
 	call EventScript_DoInGameTrade
