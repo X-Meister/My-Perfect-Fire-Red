@@ -57,20 +57,18 @@ void TryBuildDynamicShopItemList(const u16 **ogItemList, u16 *resultingTotal)
             overallIdx++;
         }
 
-        // the extra balls go right after the mart's last ball
-        if (addBalls && GetItemPocket(item) == POCKET_POKE_BALLS
-         && (idx + 1 >= *resultingTotal || GetItemPocket(sDynamicShopItemListRef[idx + 1]) != POCKET_POKE_BALLS))
-        {
-            for (u32 i = 0; i < ARRAY_COUNT(sMpfrBadgeBalls); i++)
-            {
-                if (ShopCriteriaByBadgeCount(sMpfrBadgeBalls[i].badges)
-                 && !MpfrListHasItem(sDynamicShopItemListRef, *resultingTotal, sMpfrBadgeBalls[i].item))
-                    list[overallIdx++] = sMpfrBadgeBalls[i].item;
-            }
-            addBalls = FALSE;
-        }
-
         idx++;
+    }
+
+    // MPFR playtest note 63: the extra balls go at the END of the list (Poke/Great/Ultra stay on top)
+    if (addBalls)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sMpfrBadgeBalls); i++)
+        {
+            if (ShopCriteriaByBadgeCount(sMpfrBadgeBalls[i].badges)
+             && !MpfrListHasItem(sDynamicShopItemListRef, *resultingTotal, sMpfrBadgeBalls[i].item))
+                list[overallIdx++] = sMpfrBadgeBalls[i].item;
+        }
     }
 
     list[overallIdx] = ITEM_NONE;
