@@ -143,9 +143,8 @@ Route5_PokemonDayCare_EventScript_CloseMoneyBox::
 
 MPFR_Text_DaycareIncenseHint::
 	.string "Come again.\p"
-	.string "Oh, and remember: a parent holding\n"
-	.string "an incense lays a baby's egg.\l"
-	.string "SNORLAX and a FULL INCENSE give\l"
-	.string "MUNCHLAX!\p"
+	.string "Oh, and remember: a baby's egg\n"
+	.string "needs no incense these days.\l"
+	.string "Breed SNORLAX and you get MUNCHLAX!\p"
 	.string "Two POKéMON? Try the DAY CARE on\n"
 	.string "FOUR ISLAND.$"
