@@ -1494,7 +1494,7 @@ static void Task_SpinPokenavIcon(u8 taskId)
 static bool32 TrainerIsEligibleForRematch(int matchCallId)
 {
 #if FREE_MATCH_CALL == FALSE
-    return gSaveBlock1Ptr->trainerRematches[matchCallId] > 0;
+    return gSaveBlock1Ptr->mpfr.trainerRematches[matchCallId] > 0;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -2009,7 +2009,7 @@ void SetTrainerRematchStepCounter(u32 value)
 u32 GetActiveTrainerRematches(u32 matchCallId)
 {
 #if FREE_MATCH_CALL == FALSE
-    return gSaveBlock1Ptr->trainerRematches[matchCallId];
+    return gSaveBlock1Ptr->mpfr.trainerRematches[matchCallId];
 #else
     return 0;
 #endif
@@ -2018,6 +2018,6 @@ u32 GetActiveTrainerRematches(u32 matchCallId)
 void SetActiveTrainerRematches(u32 matchCallId, u32 value)
 {
 #if FREE_MATCH_CALL == FALSE
-    gSaveBlock1Ptr->trainerRematches[matchCallId] = value;
+    gSaveBlock1Ptr->mpfr.trainerRematches[matchCallId] = value;
 #endif
 }
