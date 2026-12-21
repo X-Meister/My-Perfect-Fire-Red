@@ -422,7 +422,7 @@ static void DrawSort(void)
 static void DrawHint(void)
 {
     FillWindowPixelBuffer(WIN_HINT, PIXEL_FILL(0));
-    PrintCentered(WIN_HINT, FONT_SMALL_NARROWER, COMPOUND_STRING("A:LEARN  B:BACK"), 1, 54, 2, sTextWhite);
+    PrintCentered(WIN_HINT, FONT_NORMAL, COMPOUND_STRING("A: Learn"), 1, 54, 0, sTextWhite);
     CopyWindowToVram(WIN_HINT, COPYWIN_FULL);
 }
 
