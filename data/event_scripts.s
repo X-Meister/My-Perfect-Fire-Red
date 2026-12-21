@@ -1044,6 +1044,7 @@ gStdScripts_End::
 	.include "data/scripts/mpfr_trainer_guide.inc"
 	.include "data/scripts/mpfr_pc_tutor.inc"
 	.include "data/scripts/mpfr_nuzlocke.inc"
+	.include "data/scripts/mpfr_bike.inc"
 	.include "data/scripts/mpfr_upstairs_tutors.inc"
 	.include "data/scripts/mpfr_select_menu.inc"
 	.include "data/scripts/mpfr_gym_tips.inc"

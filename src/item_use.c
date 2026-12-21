@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/metatile_behaviors.h"
 #include "item_use.h"
 #include "dexnav.h"
 #include "battle.h"
@@ -308,7 +309,8 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
     PlayerGetDestCoords(&coordsX, &coordsY);
     behavior = MapGridGetMetatileBehaviorAt(coordsX, coordsY);
     if (FlagGet(FLAG_SYS_CYCLING_ROAD) == TRUE || MetatileBehavior_IsVerticalRail(behavior) == TRUE || MetatileBehavior_IsHorizontalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedVerticalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedHorizontalRail(behavior) == TRUE
-     || (MpfrWaterBikeRiding() && MetatileBehavior_IsSurfableWaterOrUnderwater(behavior))) // MPFR note 68: no getting off the Water Bike on water
+     || (MpfrWaterBikeRiding() && MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)) // MPFR note 68: no getting off the Water Bike on water
+     || (MpfrHoverRiding() && behavior == MB_MPFR_HOVER_FENCE)) // MPFR note 68: nor off the Hover Bike on a fence/hedge
     {
         DisplayCannotDismountBikeMessage(taskId, tUsingRegisteredKeyItem);
     }
