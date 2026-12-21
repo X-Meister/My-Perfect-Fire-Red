@@ -39,8 +39,11 @@ MPFR_EventScript_UpstairsTutorChooseMon::
 	goto_if_eq VAR_RESULT, TRUE, MPFR_EventScript_UpstairsNothing
 	special Special_HasMoveToRelearn
 	goto_if_eq VAR_RESULT, FALSE, MPFR_EventScript_UpstairsNothing
-	special TeachMoveRelearnerMove
+	@ MPFR note 54: the tutor screen (src/mpfr_tutor_menu.c); VAR_0x8005 = MPFR_UPSTAIRS_* = MPFR_TUTOR_* + 1
+	addvar VAR_0x8005, 1
+	special MpfrTutorMenuOpen
 	waitstate
+	special MpfrTutorMenuClose
 	special MpfrUpstairsTutorEnd
 	goto MPFR_EventScript_UpstairsBye
 	end

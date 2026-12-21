@@ -84,10 +84,7 @@ EWRAM_DATA enum MoveRelearnerStates gMoveRelearnerState = MOVE_RELEARNER_LEVEL_U
 // MPFR: which Pokemon Center 2F tutor opened the relearner (MPFR_UPSTAIRS_NONE when it's any other relearner)
 EWRAM_DATA u8 gMpfrUpstairsTutor = MPFR_UPSTAIRS_NONE;
 
-static u32 GetMpfrUpstairsMoves(struct BoxPokemon *mon, u16 *moves);
 static bool32 HasMpfrUpstairsMoves(struct BoxPokemon *boxMon);
-static bool32 MpfrUpstairsIsPaid(enum Move move);
-static void MpfrUpstairsSetPaid(enum Move move);
 static void Task_MoveRelearner_MpfrCantPay(u8 taskId);
 EWRAM_DATA enum RelearnMode gRelearnMode = RELEARN_MODE_NONE;
 
@@ -1059,6 +1056,8 @@ void Special_HasMoveToRelearn(void)
 
 bool32 CanBoxMonRelearnMoves(struct BoxPokemon *boxMon, enum MoveRelearnerStates state)
 {
+    if (gMpfrTutorKind == MPFR_TUTOR_PC) // MPFR note 54: 1F tutor picks through the same box screen
+        return !GetBoxMonData(boxMon, MON_DATA_IS_EGG) && MpfrPCTutorHasMoves(boxMon);
     if (gMpfrUpstairsTutor != MPFR_UPSTAIRS_NONE)
         return !GetBoxMonData(boxMon, MON_DATA_IS_EGG) && HasMpfrUpstairsMoves(boxMon);
     if (!sRelearnTypes[state].isActive())
@@ -1070,6 +1069,8 @@ bool32 CanBoxMonRelearnMoves(struct BoxPokemon *boxMon, enum MoveRelearnerStates
 
 bool32 HasMoveToRelearn(struct BoxPokemon *boxMon, enum MoveRelearnerStates state)
 {
+    if (gMpfrTutorKind == MPFR_TUTOR_PC)
+        return MpfrPCTutorHasMoves(boxMon);
     if (gMpfrUpstairsTutor != MPFR_UPSTAIRS_NONE)
         return HasMpfrUpstairsMoves(boxMon);
     return sRelearnTypes[state].hasMoveToRelearn(boxMon);
@@ -1220,7 +1221,7 @@ static bool32 MpfrUpstairsMoveFits(enum Species species, enum Move move)
     return !isStatus;
 }
 
-static u32 GetMpfrUpstairsMoves(struct BoxPokemon *mon, u16 *moves)
+u32 GetMpfrUpstairsMoves(struct BoxPokemon *mon, u16 *moves)
 {
     enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
     const u16 *learnset = GetSpeciesMpfrUpstairsLearnset(species);
@@ -1274,7 +1275,7 @@ static void MpfrUpstairsCheckPaidData(void)
     }
 }
 
-static bool32 MpfrUpstairsIsPaid(enum Move move)
+bool32 MpfrUpstairsIsPaid(enum Move move)
 {
     MpfrUpstairsCheckPaidData();
     if (move >= MOVES_COUNT)
@@ -1282,7 +1283,7 @@ static bool32 MpfrUpstairsIsPaid(enum Move move)
     return (gSaveBlock3Ptr->mpfrTutorPaid[move / 8] >> (move % 8)) & 1;
 }
 
-static void MpfrUpstairsSetPaid(enum Move move)
+void MpfrUpstairsSetPaid(enum Move move)
 {
     MpfrUpstairsCheckPaidData();
     if (move < MOVES_COUNT)
