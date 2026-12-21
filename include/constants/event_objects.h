@@ -427,6 +427,7 @@ enum
     OBJ_EVENT_GFX_MPFR_HOVER_BIKE_RED, // MPFR note 68: male player on the Hover Bike (Jesus's sprite)
     OBJ_EVENT_GFX_MPFR_HOVER_BIKE_GREEN, // MPFR note 68: female player on the Hover Bike (Jesus's sprite)
     OBJ_EVENT_GFX_MPFR_WATER_BIKE_RED, // MPFR note 68: male player on the Water Bike (Jesus's sprite)
+    OBJ_EVENT_GFX_MPFR_WATER_BIKE_GREEN, // MPFR note 68: female player on the Water Bike (Jesus's sprite)
     OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE, // MPFR: returning item spots (old hidden items)
     NUM_OBJ_EVENT_GFX,
 };
