@@ -1,7 +1,29 @@
 @ Handled by data/scripts/day_care.inc
 
 Route5_PokemonDayCare_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route5_PokemonDayCare_OnTransition
 	.byte 0
+
+@ MPFR note 69: the Pokemon left here wanders in the pen at the top left
+Route5_PokemonDayCare_OnTransition:
+	setflag FLAG_TEMP_1
+	specialvar VAR_RESULT, MpfrGetRoute5DaycareGfx
+	goto_if_eq VAR_RESULT, FALSE, Route5_PokemonDayCare_OnTransition_End
+	clearflag FLAG_TEMP_1
+Route5_PokemonDayCare_OnTransition_End:
+	end
+
+Route5_PokemonDayCare_EventScript_PenMon::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, MpfrGetRoute5DaycareGfx
+	msgbox Route5_PokemonDayCare_Text_PenMon
+	release
+	end
+
+Route5_PokemonDayCare_Text_PenMon::
+	.string "It's enjoying its stay at the\n"
+	.string "DAY-CARE.$"
 
 Route5_PokemonDayCare_Text_WantMeToRaiseMon::
 	.string "I run the DAY-CARE service.\p"
@@ -60,6 +82,15 @@ Route5_PokemonDayCare_Text_MonHasGrownByXLevels::
 Route5_PokemonDayCare_Text_YouveGotNoRoomForIt::
 	.string "You can't take this POKéMON back\n"
 	.string "if you've got no room for it.$"
+
+@ MPFR note 71
+Route5_PokemonDayCare_Text_SentToBox::
+	.string "Your party is full, so {STR_VAR_3}\n"
+	.string "was sent to BOX “{STR_VAR_2}.”$"
+
+Route5_PokemonDayCare_Text_BoxesFull::
+	.string "Your party and your BOXES are all\n"
+	.string "full. I'll keep looking after it.$"
 
 Route5_PokemonDayCare_Text_DontHaveEnoughMoney::
 	.string "You don't have enough money.$"

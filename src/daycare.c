@@ -7,6 +7,7 @@
 #include "mail.h"
 #include "pokemon_storage_system.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "random.h"
 #include "main.h"
 #include "egg_hatch.h"
@@ -342,6 +343,26 @@ static u16 TakeSelectedPokemonFromDaycare(struct DaycareMon *daycareMon)
             experience = maxExp;
         SetMonData(&pokemon, MON_DATA_EXP, &experience);
         ApplyDaycareExperience(&pokemon);
+    }
+
+    // MPFR note 71: with a full party the Pokemon goes to the PC instead of being refused.
+    // VAR_0x800A tells the script where it went (1 = PC box, name in STR_VAR_2).
+    gSpecialVar_0x800A = 0;
+    if (CalculatePlayerPartyCount() >= PARTY_SIZE)
+    {
+        if (CopyMonToPC(&pokemon) != MON_GIVEN_TO_PC)
+            return SPECIES_NONE; // boxes full: the Day Care keeps it
+        if (daycareMon->mail.message.itemId)
+        {
+            AddBagItem(daycareMon->mail.message.itemId, 1); // a boxed mon can't hold mail
+            ClearDaycareMonMail(&daycareMon->mail);
+        }
+        StringCopy(gStringVar2, GetBoxNamePtr(gSpecialVar_MonBoxId));
+        GetMonNickname(&pokemon, gStringVar3); // STR_VAR_1 gets clobbered by the money box
+        gSpecialVar_0x800A = 1;
+        ZeroBoxMonData(&daycareMon->mon);
+        daycareMon->steps = 0;
+        return GetMonData(&pokemon, MON_DATA_SPECIES);
     }
 
     gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1] = pokemon;
@@ -1586,6 +1607,21 @@ u8 GetNumLevelsGainedForRoute5DaycareMon(void)
     return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->route5DayCareMon);
 #else
     return 0;
+#endif
+}
+
+// MPFR note 69: overworld sprite of the Route 5 Day Care Pokemon in the indoor pen
+bool8 MpfrGetRoute5DaycareGfx(void)
+{
+#if IS_FRLG
+    struct BoxPokemon *mon = &gSaveBlock1Ptr->route5DayCareMon.mon;
+    enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
+    if (species == SPECIES_NONE)
+        return FALSE;
+    VarSet(VAR_OBJ_GFX_ID_0, GetGraphicsIdForMon(species, GetBoxMonData(mon, MON_DATA_IS_SHINY), GetBoxMonGender(mon) == MON_FEMALE));
+    return TRUE;
+#else
+    return FALSE;
 #endif
 }
 

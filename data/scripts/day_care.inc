@@ -157,8 +157,7 @@ Route117_PokemonDayCare_EventScript_OneMonInDaycare::
 	end
 
 Route117_PokemonDayCare_EventScript_TryRetrieveMon::
-	specialvar VAR_RESULT, CalculatePlayerPartyCount
-	goto_if_eq VAR_RESULT, PARTY_SIZE, Route117_PokemonDayCare_EventScript_NoRoom
+	@ MPFR note 71: a full party is fine, the Pokemon goes to the PC
 	specialvar VAR_RESULT, GetDaycareState
 	setvar VAR_0x8004, 0
 	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, Route117_PokemonDayCare_EventScript_CostPrompt
@@ -186,12 +185,14 @@ Route117_PokemonDayCare_EventScript_RetrieveMon::
 	applymovement LOCALID_DAYCARE_LADY, Route117_PokemonDayCare_Movement_RetrieveDaycareMon
 	waitmovement 0
 	specialvar VAR_RESULT, TakePokemonFromDaycare
+	goto_if_eq VAR_RESULT, SPECIES_NONE, Route117_PokemonDayCare_EventScript_BoxesFull
 	special SubtractMoneyFromVar0x8005
 	playse SE_SHOP
 	msgbox Route117_PokemonDayCare_Text_HeresYourMon, MSGBOX_DEFAULT
 	waitse
 	playmoncry VAR_RESULT, CRY_MODE_NORMAL
-	msgbox Route117_PokemonDayCare_Text_TookBackMon, MSGBOX_DEFAULT
+	call_if_eq VAR_0x800A, 1, Route117_PokemonDayCare_EventScript_SentToBoxMsg
+	call_if_ne VAR_0x800A, 1, Route117_PokemonDayCare_EventScript_TookBackMsg
 	waitmoncry
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, Route117_PokemonDayCare_EventScript_AskRetrieveOtherMon
@@ -202,6 +203,19 @@ Route117_PokemonDayCare_EventScript_AskRetrieveOtherMon::
 	msgbox Route117_PokemonDayCare_Text_TakeOtherOneBackToo, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route117_PokemonDayCare_EventScript_TryRetrieveMon
 	goto Route117_PokemonDayCare_EventScript_ComeAgain
+	end
+
+Route117_PokemonDayCare_EventScript_SentToBoxMsg::
+	msgbox Route117_PokemonDayCare_Text_SentToBox, MSGBOX_DEFAULT
+	return
+
+Route117_PokemonDayCare_EventScript_TookBackMsg::
+	msgbox Route117_PokemonDayCare_Text_TookBackMon, MSGBOX_DEFAULT
+	return
+
+Route117_PokemonDayCare_EventScript_BoxesFull::
+	msgbox Route117_PokemonDayCare_Text_BoxesFull, MSGBOX_DEFAULT
+	release
 	end
 
 Route117_PokemonDayCare_EventScript_NoRoom::
@@ -363,6 +377,15 @@ Route117_PokemonDayCare_Text_GoodToSeeYou:
 Route117_PokemonDayCare_Text_YourMonHasGrownXLevels:
 	.string "By level, your {STR_VAR_1} has\n"
 	.string "grown by {STR_VAR_2}.$"
+
+@ MPFR note 71
+Route117_PokemonDayCare_Text_SentToBox:
+	.string "Your party is full, so {STR_VAR_3}\n"
+	.string "was sent to BOX “{STR_VAR_2}.”$"
+
+Route117_PokemonDayCare_Text_BoxesFull:
+	.string "Your party and your BOXES are all\n"
+	.string "full. I'll keep looking after it.$"
 
 Route117_PokemonDayCare_Text_YourTeamIsFull:
 	.string "Your POKéMON team is full.\n"
