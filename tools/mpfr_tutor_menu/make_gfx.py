@@ -7,8 +7,8 @@ from PIL import Image
 src = Image.open(sys.argv[1]).convert('RGBA')
 assert src.size == (240, 160)
 px = src.load()
-# palette index 0 = backdrop (white); the mockup's transparent pixels map to it
-PAL = [(255, 255, 255), (63, 63, 116), (91, 110, 225), (112, 96, 192), (164, 164, 172), (255, 255, 255)]
+# palette index 0 = backdrop (black); the mockup's transparent pixels map to it
+PAL = [(0, 0, 0), (63, 63, 116), (91, 110, 225), (112, 96, 192), (164, 164, 172), (255, 255, 255)]
 def idx(c):
     if c[3] == 0:
         return 0
