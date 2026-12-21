@@ -7,6 +7,11 @@ from PIL import Image
 src = Image.open(sys.argv[1]).convert('RGBA')
 assert src.size == (240, 160)
 px = src.load()
+# Jesus (Dec 21): the type-icon slot is 32 px, not 16: extend the gray slot over the white row body
+for y in range(40, 136):
+    for x in range(32, 48):
+        if px[x, y][:3] == (255, 255, 255):
+            px[x, y] = (164, 164, 172, 255)
 # palette index 0 = backdrop (black); the mockup's transparent pixels map to it
 PAL = [(0, 0, 0), (63, 63, 116), (91, 110, 225), (112, 96, 192), (164, 164, 172), (255, 255, 255)]
 def idx(c):
