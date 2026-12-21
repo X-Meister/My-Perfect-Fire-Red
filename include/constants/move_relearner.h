@@ -11,6 +11,10 @@
 #define MPFR_UPSTAIRS_NONE    0
 #define MPFR_UPSTAIRS_UTILITY 1
 #define MPFR_UPSTAIRS_COMBAT  2
+// MPFR note 54: tutor screen kinds (VAR_0x8005 for MpfrTutorMenuOpen); 2F = MPFR_UPSTAIRS_* + 1
+#define MPFR_TUTOR_PC      1
+#define MPFR_TUTOR_UTILITY 2
+#define MPFR_TUTOR_COMBAT  3
 
 // Move Relearner menu change constants
 enum MoveRelearnerStates

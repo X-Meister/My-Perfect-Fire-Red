@@ -669,9 +669,9 @@ gSpecials::
 	def_special MpfrBlaineDeviceApply
 	def_special ShowVoltorbFlip
 	def_special MpfrPewterGardenInit
-	def_special MpfrPCTutorSelect
-	def_special MpfrPCTutorCanPay
-	def_special MpfrPCTutorPay
+	def_special MpfrTutorMenuOpen, waitstate=1
+	def_special MpfrTutorHasMoves
+	def_special MpfrTutorMenuClose
 	def_special MpfrUpstairsTutorBegin
 	def_special MpfrUpstairsTutorEnd
 	def_special MpfrSetTremorMagnitude
