@@ -676,6 +676,7 @@ gSpecials::
 	def_special MpfrUpstairsTutorEnd
 	def_special MpfrSetTremorMagnitude
 	def_special MpfrNuzlockePendingKind
+	def_special MpfrMountWaterBike
 	def_special MpfrNuzlockeBufferFallen
 	def_special MpfrNuzlockeAutosave
 	def_special MpfrBadgeBoostsOn

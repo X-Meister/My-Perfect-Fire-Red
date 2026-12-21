@@ -16,5 +16,8 @@ bool8 MpfrWaterBikeRiding(void);
 bool8 MpfrBikeCollisionOverride(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction, enum Collision collision);
 u16 MpfrPlayerBikeGraphicsId(u16 graphicsId, enum Gender gender);
 u16 MpfrPlayerBikeBaseGraphicsId(u16 graphicsId);
+bool8 MpfrCanOfferWaterBike(void);
+void MpfrMountWaterBike(void);
+extern const u8 MPFR_EventScript_RideWaterBike[];
 
 #endif // GUARD_MPFR_BIKE_H
