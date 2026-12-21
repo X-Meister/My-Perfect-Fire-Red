@@ -496,6 +496,7 @@ const u16 gObjectEventPic_RedBike[] = INCGFX_U16("graphics/object_events/pics/pe
 const u16 gObjectEventPic_MpfrHoverBikeRed[] = INCGFX_U16("graphics/object_events/pics/people/red/mpfr_hover_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_MpfrWaterBikeRed[] = INCGFX_U16("graphics/object_events/pics/people/red/mpfr_water_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_MpfrHoverBikeGreen[] = INCGFX_U16("graphics/object_events/pics/people/leaf/mpfr_hover_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_MpfrWaterBikeGreen[] = INCGFX_U16("graphics/object_events/pics/people/leaf/mpfr_water_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_RedSurf[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_RedSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RedFish[] = INCGFX_U16("graphics/object_events/pics/people/red/red_fish.png", ".4bpp", "-mwidth 4 -mheight 4");

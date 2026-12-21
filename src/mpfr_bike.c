@@ -104,12 +104,7 @@ u16 MpfrPlayerBikeGraphicsId(u16 graphicsId, enum Gender gender)
         return graphicsId;
     tier = MpfrBikeTier();
     if (tier == MPFR_BIKE_WATER)
-    {
-        // Leaf's Water Bike sprite is still pending (placeholder = regular bike).
-        if (gender == MALE)
-            return OBJ_EVENT_GFX_MPFR_WATER_BIKE_RED;
-        return graphicsId;
-    }
+        return gender == MALE ? OBJ_EVENT_GFX_MPFR_WATER_BIKE_RED : OBJ_EVENT_GFX_MPFR_WATER_BIKE_GREEN;
     if (tier == MPFR_BIKE_HOVER)
         return gender == MALE ? OBJ_EVENT_GFX_MPFR_HOVER_BIKE_RED : OBJ_EVENT_GFX_MPFR_HOVER_BIKE_GREEN;
     return graphicsId;
@@ -123,6 +118,7 @@ u16 MpfrPlayerBikeBaseGraphicsId(u16 graphicsId)
     case OBJ_EVENT_GFX_MPFR_WATER_BIKE_RED:
         return OBJ_EVENT_GFX_RED_BIKE;
     case OBJ_EVENT_GFX_MPFR_HOVER_BIKE_GREEN:
+    case OBJ_EVENT_GFX_MPFR_WATER_BIKE_GREEN:
         return OBJ_EVENT_GFX_GREEN_BIKE;
     }
     return graphicsId;
