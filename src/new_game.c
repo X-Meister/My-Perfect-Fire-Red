@@ -191,6 +191,7 @@ void NewGameInitData(void)
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();
+    memset(&gSaveBlock1Ptr->mpfr, 0, sizeof(gSaveBlock1Ptr->mpfr)); // MPFR: reclaimed Secret Base area (rematches + bag)
     ClearBerryTrees();
     SetMoney(&gSaveBlock1Ptr->money, 3000);
     SetCoins(0);

@@ -97,10 +97,13 @@ struct ItemSlot NONNULL BagPocket_GetSlotData(struct BagPocket *pocket, u32 pock
     switch (pocket->id)
     {
     case POCKET_ITEMS:
+    case POCKET_MEDICINE:
     case POCKET_KEY_ITEMS:
     case POCKET_POKE_BALLS:
     case POCKET_TM_HM:
     case POCKET_BERRIES:
+    case POCKET_MEGA_STONES:
+    case POCKET_BATTLE_ITEMS:
         return BagPocket_GetSlotDataGeneric(pocket, pocketPos);
     case POCKET_DUMMY:
         return BagPocket_GetSlotDataPC(pocket, pocketPos);
@@ -120,10 +123,13 @@ void NONNULL BagPocket_SetSlotData(struct BagPocket *pocket, u32 pocketPos, stru
     switch (pocket->id)
     {
     case POCKET_ITEMS:
+    case POCKET_MEDICINE:
     case POCKET_KEY_ITEMS:
     case POCKET_POKE_BALLS:
     case POCKET_TM_HM:
     case POCKET_BERRIES:
+    case POCKET_MEGA_STONES:
+    case POCKET_BATTLE_ITEMS:
         BagPocket_SetSlotDataGeneric(pocket, pocketPos, newSlot);
         break;
     case POCKET_DUMMY:
@@ -152,11 +158,14 @@ void InitializeBagPocket(enum Pocket pocket, enum BagCounts count, struct ItemSl
 
 void SetBagItemsPointers(void)
 {
-    InitializeBagPocket(POCKET_ITEMS, BAG_ITEMS_COUNT, gSaveBlock1Ptr->bag.items);
-    InitializeBagPocket(POCKET_KEY_ITEMS, BAG_KEYITEMS_COUNT, gSaveBlock1Ptr->bag.keyItems);
-    InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
+    InitializeBagPocket(POCKET_ITEMS, BAG_ITEMS_COUNT, gSaveBlock1Ptr->mpfr.items);
+    InitializeBagPocket(POCKET_MEDICINE, BAG_MEDICINE_COUNT, gSaveBlock3Ptr->mpfrMedicine);
+    InitializeBagPocket(POCKET_KEY_ITEMS, BAG_KEYITEMS_COUNT, gSaveBlock1Ptr->mpfr.keyItems);
+    InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->mpfr.pokeBalls);
     InitializeBagPocket(POCKET_TM_HM, BAG_TMHM_COUNT, gSaveBlock3Ptr->mpfrTMsHMs);
-    InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
+    InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->mpfr.berries);
+    InitializeBagPocket(POCKET_MEGA_STONES, BAG_MEGA_STONES_COUNT, gSaveBlock3Ptr->mpfrMegaStones);
+    InitializeBagPocket(POCKET_BATTLE_ITEMS, BAG_BATTLE_ITEMS_COUNT, gSaveBlock3Ptr->mpfrBattleItems);
     // MPFR: no MpfrMigrateTmPocket() here. This runs from SetSaveBlocksPointers while
     // MoveSaveBlocks_ResetHeap has the real save data parked in gHeap and the new save block
     // location still holds stale bytes; migrating then read garbage, and its AddBagItem
@@ -165,19 +174,18 @@ void SetBagItemsPointers(void)
     // runs the migration once the save is loaded.
 }
 
-// MPFR: the TM pocket moved to SaveBlock3 (100 TMs don't fit in SaveBlock1). Saves made before
-// that keep their TMs in the old pocket: move them over once, then clear the old one.
-// Any non-TM item found in either place (seen in 09j: Poke Balls in the TM pocket) is moved
-// to the pocket it belongs in, so affected saves repair themselves on load.
-void MpfrMigrateTmPocket(void)
+// MPFR: the bag pockets moved out of the original SaveBlock1 bag (TMs to SaveBlock3 first, then
+// note 70 moved every other pocket to the reclaimed Secret Base area / SaveBlock3 and split
+// Medicine, Mega Stones and Battle Items out of Items). Saves made before that keep their items
+// in the old pockets: move them over once, then clear the old pocket. Any item found in a
+// pocket it no longer belongs to (seen in 09j: Poke Balls in the TM pocket) is moved to the
+// pocket it belongs in, so affected saves repair themselves on load.
+static void MpfrMigrateLegacyPocket(struct ItemSlot *old, u32 count)
 {
-    struct ItemSlot *old = gSaveBlock1Ptr->bag.TMsHMs;
-    struct ItemSlot *new = gSaveBlock3Ptr->mpfrTMsHMs;
     u16 key = gSaveBlock2Ptr->encryptionKey;
-    u32 i, j;
-    bool32 moved = FALSE;
+    u32 i;
 
-    for (i = 0; i < BAG_TMHM_LEGACY_COUNT; i++)
+    for (i = 0; i < count; i++)
     {
         enum Item itemId = old[i].itemId;
         u16 quantity = old[i].quantity ^ key;
@@ -186,41 +194,44 @@ void MpfrMigrateTmPocket(void)
             continue;
         old[i].itemId = ITEM_NONE;
         old[i].quantity = 0;
-        if (itemId >= ITEMS_COUNT)
-            continue;
-        if (GetItemPocket(itemId) != POCKET_TM_HM)
-        {
+        if (itemId < ITEMS_COUNT && quantity != 0)
             AddBagItem(itemId, quantity);
-            continue;
-        }
-        for (j = 0; j < BAG_TMHM_COUNT; j++)
-        {
-            if (new[j].itemId == itemId)
-                break;
-            if (new[j].itemId == ITEM_NONE)
-            {
-                new[j].itemId = itemId;
-                new[j].quantity = quantity ^ key;
-                break;
-            }
-        }
     }
+}
 
-    for (i = 0; i < BAG_TMHM_COUNT; i++)
+void MpfrMigrateTmPocket(void)
+{
+    u16 key = gSaveBlock2Ptr->encryptionKey;
+    u32 pocketId, i;
+
+    MpfrMigrateLegacyPocket(gSaveBlock1Ptr->bag.items, BAG_ITEMS_LEGACY_COUNT);
+    MpfrMigrateLegacyPocket(gSaveBlock1Ptr->bag.keyItems, BAG_KEYITEMS_LEGACY_COUNT);
+    MpfrMigrateLegacyPocket(gSaveBlock1Ptr->bag.pokeBalls, BAG_POKEBALLS_LEGACY_COUNT);
+    MpfrMigrateLegacyPocket(gSaveBlock1Ptr->bag.TMsHMs, BAG_TMHM_LEGACY_COUNT);
+    MpfrMigrateLegacyPocket(gSaveBlock1Ptr->bag.berries, BAG_BERRIES_LEGACY_COUNT);
+
+    // Re-sort anything whose pocket changed (e.g. Potions from ITEMS to MEDICINE).
+    for (pocketId = 0; pocketId < POCKETS_COUNT; pocketId++)
     {
-        enum Item itemId = new[i].itemId;
-        u16 quantity = new[i].quantity ^ key;
+        struct BagPocket *pocket = &gBagPockets[pocketId];
+        bool32 moved = FALSE;
 
-        if (itemId == ITEM_NONE || (itemId < ITEMS_COUNT && GetItemPocket(itemId) == POCKET_TM_HM))
-            continue;
-        new[i].itemId = ITEM_NONE;
-        new[i].quantity = key; // encrypted 0
-        if (itemId < ITEMS_COUNT)
-            AddBagItem(itemId, quantity);
-        moved = TRUE;
+        for (i = 0; i < pocket->capacity; i++)
+        {
+            enum Item itemId = pocket->itemSlots[i].itemId;
+            u16 quantity = pocket->itemSlots[i].quantity ^ key;
+
+            if (itemId == ITEM_NONE || (itemId < ITEMS_COUNT && GetItemPocket(itemId) == pocketId))
+                continue;
+            pocket->itemSlots[i].itemId = ITEM_NONE;
+            pocket->itemSlots[i].quantity = key; // encrypted 0
+            if (itemId < ITEMS_COUNT && quantity != 0)
+                AddBagItem(itemId, quantity);
+            moved = TRUE;
+        }
+        if (moved)
+            CompactItemsInBagPocket(pocketId);
     }
-    if (moved)
-        CompactItemsInBagPocket(POCKET_TM_HM);
 }
 
 u8 *CopyItemName(enum Item itemId, u8 *dst)

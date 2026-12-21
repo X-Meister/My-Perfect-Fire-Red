@@ -320,6 +320,9 @@ struct SaveBlock3
     u16 mpfrTutorPaidMagic; // MPFR: Pokemon Center 2F tutors; bits below are cleared until this holds the magic value
     u8 mpfrTutorPaid[(MOVES_COUNT + 7) / 8]; // MPFR: one bit per move, set once the move's first lesson is paid
     u8 mpfrNuzEncounterUsed[32]; // MPFR note 58: one bit per map section, set once its first wild encounter is used up
+    struct ItemSlot mpfrMedicine[BAG_MEDICINE_COUNT]; // MPFR note 70: Gen 4 bag pockets
+    struct ItemSlot mpfrMegaStones[BAG_MEGA_STONES_COUNT];
+    struct ItemSlot mpfrBattleItems[BAG_BATTLE_ITEMS_COUNT];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -1115,12 +1118,24 @@ struct ExternalEventFlags
 
 } __attribute__((packed));/*size = 0x15*/
 
+// MPFR: the original bag layout. Kept so old saves load; every pocket is migrated out of it on load.
 struct Bag
 {
+    struct ItemSlot items[BAG_ITEMS_LEGACY_COUNT];
+    struct ItemSlot keyItems[BAG_KEYITEMS_LEGACY_COUNT];
+    struct ItemSlot pokeBalls[BAG_POKEBALLS_LEGACY_COUNT];
+    struct ItemSlot TMsHMs[BAG_TMHM_LEGACY_COUNT]; // MPFR: legacy, see SaveBlock3 mpfrTMsHMs
+    struct ItemSlot berries[BAG_BERRIES_LEGACY_COUNT];
+};
+
+// MPFR notes 65/70: FireRed has no Secret Bases, so their 1600 bytes of SaveBlock1 hold the
+// Vs. Seeker rematch states and the bigger Gen 4 bag pockets instead (new games zero this area).
+struct MpfrSaveBlock1Ext
+{
+    u16 trainerRematches[MAX_REMATCH_ENTRIES]; // rematch trainer id per gRematchTable entry (0 = none)
     struct ItemSlot items[BAG_ITEMS_COUNT];
     struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
     struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
-    struct ItemSlot TMsHMs[BAG_TMHM_LEGACY_COUNT]; // MPFR: legacy, see SaveBlock3 mpfrTMsHMs
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
@@ -1157,7 +1172,7 @@ struct SaveBlock1
               u32 dailySeed;
 #if FREE_MATCH_CALL == FALSE
     /*0x9C8*/ u16 trainerRematchStepCounter;
-    /*0x9CA*/ u8 trainerRematches[MAX_REMATCH_ENTRIES];
+    /*0x9CA*/ u8 trainerRematchesLegacy[MAX_REMATCH_ENTRIES_LEGACY]; // MPFR: unused, see mpfr.trainerRematches
 #endif //FREE_MATCH_CALL
     /*0xA2E*/ //u8 padding3[2];
     /*0xA30*/ struct ObjectEvent objectEvents[OBJECT_EVENTS_COUNT];
@@ -1166,7 +1181,10 @@ struct SaveBlock1
     /*0x139C*/ u16 vars[VARS_COUNT];
     /*0x159C*/ u32 gameStats[NUM_GAME_STATS];
     /*0x169C*/ struct BerryTree berryTrees[BERRY_TREES_COUNT];
-    /*0x1A9C*/ struct SecretBase secretBases[SECRET_BASES_COUNT];
+    /*0x1A9C*/ union {
+        struct SecretBase secretBases[SECRET_BASES_COUNT];
+        struct MpfrSaveBlock1Ext mpfr; // MPFR: reclaimed, see struct MpfrSaveBlock1Ext
+    };
     /*0x271C*/ u8 playerRoomDecorations[DECOR_MAX_PLAYERS_HOUSE];
     /*0x2728*/ u8 playerRoomDecorationPositions[DECOR_MAX_PLAYERS_HOUSE];
     /*0x2734*/ u8 decorationDesks[10];

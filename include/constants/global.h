@@ -130,7 +130,8 @@ enum PartyBattleOrder
 #define DECOR_MAX_PLAYERS_HOUSE 12
 #define APPRENTICE_COUNT 4
 #define APPRENTICE_MAX_QUESTIONS 9
-#define MAX_REMATCH_ENTRIES 100 // only REMATCH_TABLE_ENTRIES (78) are used
+#define MAX_REMATCH_ENTRIES 300 // MPFR note 65: 78 Hoenn + 208 Kanto entries; lives in SaveBlock1 mpfrTrainerRematches
+#define MAX_REMATCH_ENTRIES_LEGACY 100 // old SaveBlock1 array, kept for the layout
 #define NUM_CONTEST_WINNERS 13
 #define UNION_ROOM_KB_ROW_COUNT 10
 #define SAVED_TRENDS_COUNT 5
@@ -139,12 +140,22 @@ enum PartyBattleOrder
 
 enum BagCounts
 {
-    BAG_ITEMS_COUNT = 30,
-    BAG_KEYITEMS_COUNT = 30,
-    BAG_POKEBALLS_COUNT = 16,
+    // MPFR note 70: Gen 4 bag. The live pockets below live in the reclaimed Secret Base area of
+    // SaveBlock1 (mpfrBag) or in SaveBlock3; the BAG_*_LEGACY_COUNT pockets are the old
+    // SaveBlock1 layout, migrated on load.
+    BAG_ITEMS_COUNT = 100,
+    BAG_KEYITEMS_COUNT = 40,
+    BAG_POKEBALLS_COUNT = 30,
+    BAG_MEDICINE_COUNT = 40,
+    BAG_MEGA_STONES_COUNT = 50,
+    BAG_BATTLE_ITEMS_COUNT = 30,
+    BAG_ITEMS_LEGACY_COUNT = 30,
+    BAG_KEYITEMS_LEGACY_COUNT = 30,
+    BAG_POKEBALLS_LEGACY_COUNT = 16,
+    BAG_BERRIES_LEGACY_COUNT = 46,
     BAG_TMHM_COUNT = 110, // MPFR: TM01-TM100 + 8 HMs; lives in SaveBlock3
     BAG_TMHM_LEGACY_COUNT = 64, // MPFR: old SaveBlock1 pocket, migrated on load
-    BAG_BERRIES_COUNT = 46,
+    BAG_BERRIES_COUNT = 68, // MPFR: one slot per berry kind
 };
 
 // Number of facilities for Ranking Hall.

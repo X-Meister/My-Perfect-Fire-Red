@@ -3,10 +3,14 @@
 
 enum Pocket
 {
+    // MPFR note 70: Gen 4 (Platinum) pocket order; Mail pocket replaced by Mega Stones
     POCKET_ITEMS,
+    POCKET_MEDICINE,
     POCKET_POKE_BALLS,
     POCKET_TM_HM,
     POCKET_BERRIES,
+    POCKET_MEGA_STONES,
+    POCKET_BATTLE_ITEMS,
     POCKET_KEY_ITEMS,
     POCKETS_COUNT,
     POCKET_DUMMY = POCKETS_COUNT,

@@ -139,3 +139,5 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - [Complete FireRed Upgrade](https://github.com/Skeli789/Complete-Fire-Red-Upgrade)
 - [pokeemerald](https://github.com/pret/pokeemerald/)
 - [PokéSprite](https://github.com/msikma/pokesprite) by msikma: Rotom Bike item icons used for the Hover Bike and Water Bike
+- [pokeemerald-platinum](https://github.com/sinnoh-remakes/pokeemerald-platinum) by the sinnoh-remakes contributors: its `feat/players-bag` branch was the reference for the eight-pocket Gen 4 bag
+- [pokeplatinum](https://github.com/pret/pokeplatinum) by pret: Platinum's item pocket assignments (`res/items/data/*.json`) used to sort the bag

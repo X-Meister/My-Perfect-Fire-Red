@@ -64,6 +64,7 @@ static u32 CalculateFishingTimeOfDayBoost(void);
 
 static const u8 sText_OhABite[] = _("Oh! A bite!");
 static const u8 sText_PokemonOnHook[] = _("A POKéMON's on the hook!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PokemonOnHookNoWait[] = _("A POKéMON's on the hook!{PAUSE 30}"); // MPFR note 67: no reel-in press
 static const u8 sText_NotEvenANibble[] = _("Not even a nibble…{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItGotAway[] = _("It got away…{PAUSE_UNTIL_PRESS}");
 
@@ -330,7 +331,8 @@ static bool32 Fishing_WaitForA(struct Task *task)
 static bool32 Fishing_APressNoMinigame(struct Task *task)
 {
     AlignFishingAnimationFrames();
-    if (JOY_NEW(A_BUTTON))
+    // MPFR note 67: a bite goes straight to the battle; no need to press A to reel in.
+    if (++task->tFrameCounter >= 30 || JOY_NEW(A_BUTTON))
         task->tStep = FISHING_MON_ON_HOOK;
     return FALSE;
 }
@@ -366,7 +368,7 @@ static bool32 Fishing_MonOnHook(struct Task *task)
 {
     AlignFishingAnimationFrames();
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
-    AddTextPrinterParameterized2(0, FONT_NORMAL, sText_PokemonOnHook, 1, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+    AddTextPrinterParameterized2(0, FONT_NORMAL, (I_FISHING_MINIGAME <= GEN_2) ? sText_PokemonOnHookNoWait : sText_PokemonOnHook, 1, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
     task->tStep = FISHING_START_ENCOUNTER;
     task->tFrameCounter = 0;
     return FALSE;
