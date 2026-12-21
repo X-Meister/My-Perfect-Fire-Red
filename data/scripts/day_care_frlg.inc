@@ -28,6 +28,10 @@ Route5_PokemonDayCare_EventScript_TryGiveMon::
 	waitmoncry
 	special PutMonInRoute5Daycare
 	callnative UpdateFollowingPokemon
+	@ MPFR note 69: show it in the pen right away
+	specialvar VAR_RESULT, MpfrGetRoute5DaycareGfx
+	clearflag FLAG_TEMP_1
+	addobject LOCALID_MPFR_DAYCARE_PEN_MON
 	incrementgamestat GAME_STAT_USED_DAYCARE
 	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
@@ -68,8 +72,7 @@ Route5_PokemonDayCare_EventScript_NotEnoughTime::
 	return
 
 Route5_PokemonDayCare_EventScript_TryRetrieveMon::
-	specialvar VAR_RESULT, CalculatePlayerPartyCount
-	goto_if_eq VAR_RESULT, PARTY_SIZE, Route5_PokemonDayCare_EventScript_NoRoomInParty
+	@ MPFR note 71: a full party is fine, the Pokemon goes to the PC
 	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
 	goto_if_eq VAR_RESULT, TRUE, Route5_PokemonDayCare_EventScript_RetrieveMon
 	msgbox Route5_PokemonDayCare_Text_DontHaveEnoughMoney
@@ -79,9 +82,13 @@ Route5_PokemonDayCare_EventScript_TryRetrieveMon::
 Route5_PokemonDayCare_EventScript_RetrieveMon::
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, TakePokemonFromRoute5Daycare
+	goto_if_eq VAR_RESULT, SPECIES_NONE, Route5_PokemonDayCare_EventScript_BoxesFull
 	special SubtractMoneyFromVar0x8005
 	updatemoneybox
+	removeobject LOCALID_MPFR_DAYCARE_PEN_MON
+	setflag FLAG_TEMP_1
 	copyvar VAR_0x8008, VAR_RESULT
+	goto_if_eq VAR_0x800A, 1, Route5_PokemonDayCare_EventScript_RetrieveMonToBox
 	getpartysize
 	subvar VAR_RESULT, 1
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -129,6 +136,23 @@ MPFR_Text_Route5DaycareWhichMove:
 MPFR_Text_Route5DaycareNothingToRelearn:
 	.string "Hm, it doesn't seem to have any\n"
 	.string "moves to remember.$"
+
+@ MPFR note 71: party was full, the Pokemon went to a PC box (nickname in STR_VAR_1, box in STR_VAR_2)
+Route5_PokemonDayCare_EventScript_RetrieveMonToBox::
+	msgbox Route5_PokemonDayCare_Text_ThankYouHeresMon
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	waitse
+	playmoncry VAR_RESULT, CRY_MODE_NORMAL
+	msgbox Route5_PokemonDayCare_Text_SentToBox
+	call EventScript_RestorePrevTextColor
+	waitmoncry
+	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+	end
+
+Route5_PokemonDayCare_EventScript_BoxesFull::
+	msgbox Route5_PokemonDayCare_Text_BoxesFull
+	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+	end
 
 Route5_PokemonDayCare_EventScript_NoRoomInParty::
 	msgbox Route5_PokemonDayCare_Text_YouveGotNoRoomForIt
