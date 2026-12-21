@@ -18,6 +18,7 @@
 #include "graphics.h"
 #include "shop_criteria.h"
 #include "constants/battle.h"
+#include "constants/opponents.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/item_effects.h"
@@ -199,11 +200,65 @@ static void MpfrMigrateLegacyPocket(struct ItemSlot *old, u32 count)
     }
 }
 
+// MPFR note 75: the reclaimed Secret Base area is not blank in saves from before the Gen 4 bag:
+// ClearSecretBases() left 7 bytes of 0xFF in every other base, which read as "Fist Plate x999"
+// item slots and as bogus rematch states. The first time such a save loads: if its old
+// SaveBlock1 bag still holds items (never loaded on the new bag), wipe the whole area before
+// migrating; otherwise (saved once on build 21f already) keep what is there and only drop the
+// slots that cannot be real (and the Fist Plates the garbage bred into) and reset rematch states.
+static void MpfrSanitizeReclaimedArea(void)
+{
+    u16 key = gSaveBlock2Ptr->encryptionKey;
+    u32 i;
+    bool32 legacyHasItems = FALSE;
+
+    if (gSaveBlock3Ptr->mpfrBagMagic == MPFR_BAG_MAGIC)
+        return;
+    for (i = 0; i < BAG_ITEMS_LEGACY_COUNT && !legacyHasItems; i++)
+        legacyHasItems = gSaveBlock1Ptr->bag.items[i].itemId != ITEM_NONE;
+    for (i = 0; i < BAG_KEYITEMS_LEGACY_COUNT && !legacyHasItems; i++)
+        legacyHasItems = gSaveBlock1Ptr->bag.keyItems[i].itemId != ITEM_NONE;
+    for (i = 0; i < BAG_POKEBALLS_LEGACY_COUNT && !legacyHasItems; i++)
+        legacyHasItems = gSaveBlock1Ptr->bag.pokeBalls[i].itemId != ITEM_NONE;
+    for (i = 0; i < BAG_BERRIES_LEGACY_COUNT && !legacyHasItems; i++)
+        legacyHasItems = gSaveBlock1Ptr->bag.berries[i].itemId != ITEM_NONE;
+
+    if (legacyHasItems)
+    {
+        memset(&gSaveBlock1Ptr->mpfr, 0, sizeof(gSaveBlock1Ptr->mpfr));
+    }
+    else
+    {
+        u32 pocketId;
+
+        memset(gSaveBlock1Ptr->mpfr.trainerRematches, 0, sizeof(gSaveBlock1Ptr->mpfr.trainerRematches));
+        for (pocketId = 0; pocketId < POCKETS_COUNT; pocketId++)
+        {
+            struct BagPocket *pocket = &gBagPockets[pocketId];
+
+            for (i = 0; i < pocket->capacity; i++)
+            {
+                u16 quantity = pocket->itemSlots[i].quantity ^ key;
+
+                // Fist Plate is the item the 0xFF bytes decode to; it is not obtainable in this hack.
+                if (pocket->itemSlots[i].itemId >= ITEMS_COUNT || pocket->itemSlots[i].itemId == ITEM_FIST_PLATE
+                 || quantity == 0 || quantity > MAX_BAG_ITEM_CAPACITY)
+                {
+                    pocket->itemSlots[i].itemId = ITEM_NONE;
+                    pocket->itemSlots[i].quantity = key; // encrypted 0
+                }
+            }
+        }
+    }
+    gSaveBlock3Ptr->mpfrBagMagic = MPFR_BAG_MAGIC;
+}
+
 void MpfrMigrateTmPocket(void)
 {
     u16 key = gSaveBlock2Ptr->encryptionKey;
     u32 pocketId, i;
 
+    MpfrSanitizeReclaimedArea();
     MpfrMigrateLegacyPocket(gSaveBlock1Ptr->bag.items, BAG_ITEMS_LEGACY_COUNT);
     MpfrMigrateLegacyPocket(gSaveBlock1Ptr->bag.keyItems, BAG_KEYITEMS_LEGACY_COUNT);
     MpfrMigrateLegacyPocket(gSaveBlock1Ptr->bag.pokeBalls, BAG_POKEBALLS_LEGACY_COUNT);

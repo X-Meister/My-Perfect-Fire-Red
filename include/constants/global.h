@@ -131,7 +131,8 @@ enum PartyBattleOrder
 #define APPRENTICE_COUNT 4
 #define APPRENTICE_MAX_QUESTIONS 9
 #define MAX_REMATCH_ENTRIES 300 // MPFR note 65: 78 Hoenn + 208 Kanto entries; lives in SaveBlock1 mpfrTrainerRematches
-#define MAX_REMATCH_ENTRIES_LEGACY 100 // old SaveBlock1 array, kept for the layout
+#define MAX_REMATCH_ENTRIES_LEGACY 100
+#define MPFR_BAG_MAGIC 0x4D50 // 'MP': SaveBlock3 mpfrBagMagic value once the reclaimed area is clean // old SaveBlock1 array, kept for the layout
 #define NUM_CONTEST_WINNERS 13
 #define UNION_ROOM_KB_ROW_COUNT 10
 #define SAVED_TRENDS_COUNT 5
