@@ -294,6 +294,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrCynthia
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrPcTutor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrItemSparkle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrHoverBikeRed;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrHoverBikeGreen;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrWaterBikeRed;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrJessie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MpfrJames;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketM;
@@ -716,6 +718,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MPFR_PC_TUTOR] = &gObjectEventGraphicsInfo_MpfrPcTutor,
     [OBJ_EVENT_GFX_MPFR_ITEM_SPARKLE] = &gObjectEventGraphicsInfo_MpfrItemSparkle,
     [OBJ_EVENT_GFX_MPFR_HOVER_BIKE_RED] = &gObjectEventGraphicsInfo_MpfrHoverBikeRed,
+    [OBJ_EVENT_GFX_MPFR_HOVER_BIKE_GREEN] = &gObjectEventGraphicsInfo_MpfrHoverBikeGreen,
+    [OBJ_EVENT_GFX_MPFR_WATER_BIKE_RED] = &gObjectEventGraphicsInfo_MpfrWaterBikeRed,
     [OBJ_EVENT_GFX_MPFR_JESSIE] = &gObjectEventGraphicsInfo_MpfrJessie,
     [OBJ_EVENT_GFX_MPFR_JAMES] = &gObjectEventGraphicsInfo_MpfrJames,
     [OBJ_EVENT_GFX_ROCKET_M]                 = &gObjectEventGraphicsInfo_RocketM,

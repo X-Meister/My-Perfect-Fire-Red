@@ -98,14 +98,32 @@ bool8 MpfrBikeCollisionOverride(struct ObjectEvent *objectEvent, s16 x, s16 y, e
 // (Female Hover Bike and both Water Bike sprites are not drawn yet: regular bike sprite for now.)
 u16 MpfrPlayerBikeGraphicsId(u16 graphicsId, enum Gender gender)
 {
-    if (graphicsId == OBJ_EVENT_GFX_RED_BIKE && gender == MALE && MpfrBikeTier() >= MPFR_BIKE_HOVER)
-        return OBJ_EVENT_GFX_MPFR_HOVER_BIKE_RED;
+    enum MpfrBikeTier tier;
+
+    if (graphicsId != OBJ_EVENT_GFX_RED_BIKE && graphicsId != OBJ_EVENT_GFX_GREEN_BIKE)
+        return graphicsId;
+    tier = MpfrBikeTier();
+    if (tier == MPFR_BIKE_WATER)
+    {
+        // Leaf's Water Bike sprite is still pending (placeholder = regular bike).
+        if (gender == MALE)
+            return OBJ_EVENT_GFX_MPFR_WATER_BIKE_RED;
+        return graphicsId;
+    }
+    if (tier == MPFR_BIKE_HOVER)
+        return gender == MALE ? OBJ_EVENT_GFX_MPFR_HOVER_BIKE_RED : OBJ_EVENT_GFX_MPFR_HOVER_BIKE_GREEN;
     return graphicsId;
 }
 
 u16 MpfrPlayerBikeBaseGraphicsId(u16 graphicsId)
 {
-    if (graphicsId == OBJ_EVENT_GFX_MPFR_HOVER_BIKE_RED)
+    switch (graphicsId)
+    {
+    case OBJ_EVENT_GFX_MPFR_HOVER_BIKE_RED:
+    case OBJ_EVENT_GFX_MPFR_WATER_BIKE_RED:
         return OBJ_EVENT_GFX_RED_BIKE;
+    case OBJ_EVENT_GFX_MPFR_HOVER_BIKE_GREEN:
+        return OBJ_EVENT_GFX_GREEN_BIKE;
+    }
     return graphicsId;
 }

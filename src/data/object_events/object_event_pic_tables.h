@@ -1386,6 +1386,12 @@ static const struct SpriteFrameImage sPicTable_RedBike[] = {
 static const struct SpriteFrameImage sPicTable_MpfrHoverBikeRed[] = {
     overworld_ascending_frames(gObjectEventPic_MpfrHoverBikeRed, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_MpfrWaterBikeRed[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrWaterBikeRed, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MpfrHoverBikeGreen[] = {
+    overworld_ascending_frames(gObjectEventPic_MpfrHoverBikeGreen, 4, 4),
+};
 
 static const struct SpriteFrameImage sPicTable_GreenNormal[] = {
     overworld_frame(gObjectEventPic_GreenNormal, 2, 4, 0),
