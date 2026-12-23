@@ -704,7 +704,9 @@
 #define TRAINER_RIVAL_OAKS_LAB_SCEPTILE                  693
 #define TRAINER_RIVAL_OAKS_LAB_SWAMPERT                  694
 
-#define TRAINERS_COUNT_FRLG                      695
+#define TRAINER_MPFR_JESUS                               695 // MPFR: Jesus's own trainer, Indigo Plateau (first fight)
+#define TRAINER_MPFR_JESUS_REMATCH                       696 // MPFR: his rematch team after the Champion
+#define TRAINERS_COUNT_FRLG                      697
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

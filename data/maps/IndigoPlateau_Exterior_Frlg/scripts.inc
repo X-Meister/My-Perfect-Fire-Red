@@ -184,3 +184,68 @@ IndigoPlateau_Exterior_Movement_OakLeave::
 IndigoPlateau_Exterior_Movement_OakExitBuilding::
 	walk_down
 	step_end
+
+@ MPFR: Jesus's own trainer. First fight any time before the Elite Four; after the Champion he offers a
+@ rematch once per Hall of Fame entry (FLAG_MPFR_JESUS_REMATCH_DONE is cleared on each entry).
+MPFR_EventScript_JesusTrainer::
+	lock
+	faceplayer
+	goto_if_not_defeated TRAINER_MPFR_JESUS, MPFR_EventScript_JesusFirstBattle
+	goto_if_set FLAG_SYS_GAME_CLEAR, MPFR_EventScript_JesusRematch
+	msgbox MPFR_Text_JesusComeBackAfterChampion
+	release
+	end
+
+MPFR_EventScript_JesusFirstBattle::
+	msgbox MPFR_Text_JesusFirstIntro
+	trainerbattle_no_intro TRAINER_MPFR_JESUS, MPFR_Text_JesusFirstDefeat
+	msgbox MPFR_Text_JesusComeBackAfterChampion
+	release
+	end
+
+MPFR_EventScript_JesusRematch::
+	goto_if_set FLAG_MPFR_JESUS_REMATCH_DONE, MPFR_EventScript_JesusRematchDone
+	msgbox MPFR_Text_JesusRematchIntro
+	cleartrainerflag TRAINER_MPFR_JESUS_REMATCH
+	trainerbattle_no_intro TRAINER_MPFR_JESUS_REMATCH, MPFR_Text_JesusRematchDefeat
+	setflag FLAG_MPFR_JESUS_REMATCH_DONE
+	msgbox MPFR_Text_JesusRematchDone
+	release
+	end
+
+MPFR_EventScript_JesusRematchDone::
+	msgbox MPFR_Text_JesusRematchDone
+	release
+	end
+
+MPFR_Text_JesusFirstIntro::
+	.string "JESUS: Hey! You made it all the way\n"
+	.string "to the POKéMON LEAGUE?\p"
+	.string "Before you walk in there, show me\n"
+	.string "what you've got!$"
+
+MPFR_Text_JesusFirstDefeat::
+	.string "You've got skill!\n"
+	.string "Come back for a rematch after\p"
+	.string "the CHAMPION… but be more\n"
+	.string "prepared next time!$"
+
+MPFR_Text_JesusComeBackAfterChampion::
+	.string "JESUS: Go on, the ELITE FOUR are\n"
+	.string "waiting.\p"
+	.string "Beat the CHAMPION and come back\n"
+	.string "here. I'll have a real team ready.$"
+
+MPFR_Text_JesusRematchIntro::
+	.string "JESUS: There's the new CHAMPION!\p"
+	.string "I've been training for this day.\n"
+	.string "No holding back this time!$"
+
+MPFR_Text_JesusRematchDefeat::
+	.string "Unbelievable…\n"
+	.string "That's a CHAMPION's team, all right!$"
+
+MPFR_Text_JesusRematchDone::
+	.string "JESUS: What a battle!\p"
+	.string "Take on the LEAGUE again and I'll be\n"
+	.string "here for another round.$"

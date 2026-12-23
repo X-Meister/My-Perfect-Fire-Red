@@ -1,0 +1,59 @@
+# Jesus (dev cameo trainer) - REMATCH team (after the first fight), pasted by Jesus Dec 22 2:01 PM ET; he clarified 2:05 PM "It's my rematch team not first fight". Showdown format.
+# Garchomp: Swords Dance (Jesus 2:06 PM, "it's supposed to be sword dance"). Open: first-fight team, placement in game.
+
+Omastar @ Leftovers
+Ability: Shell Armor
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+IVs: 0 Atk
+- Spikes
+- Toxic Spikes
+- Stealth Rock
+- Hydro Pump
+
+Greninja @ Focus Sash
+Ability: Protean
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Blizzard
+- Hydro Cannon
+- Dark Pulse
+- Sludge Wave
+
+Togekiss @ Expert Belt
+Ability: Serene Grace
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Air Slash
+- Ancient Power
+- Draining Kiss
+- Aura Sphere
+
+Machamp @ Assault Vest
+Ability: No Guard
+EVs: 248 HP / 252 Atk / 8 SpD
+Adamant Nature
+- Dynamic Punch
+- Bullet Punch
+- Knock Off
+- Stone Edge
+
+Garchomp @ Rocky Helmet
+Ability: Rough Skin
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Substitute
+- Swords Dance
+- Earthquake
+- Dragon Claw
+
+Beedrill @ Beedrillite
+Ability: Sniper
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- U-turn
+- Poison Jab
+- Drill Run
+- Fell Stinger

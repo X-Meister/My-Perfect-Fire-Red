@@ -20,6 +20,7 @@ int GameClear(void)
     } ribbonCounts[6];
 
     HealPlayerParty();
+    FlagClear(FLAG_MPFR_JESUS_REMATCH_DONE); // MPFR: Jesus's Indigo Plateau rematch is open again after every Champion win
 
     if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
     {
@@ -99,6 +100,7 @@ bool8 EnterHallOfFame(void)
     int i;
     bool8 gaveAtLeastOneRibbon;
     HealPlayerParty();
+    FlagClear(FLAG_MPFR_JESUS_REMATCH_DONE); // MPFR: Jesus's Indigo Plateau rematch is open again after every Champion win
     if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
     {
         gHasHallOfFameRecords = TRUE;

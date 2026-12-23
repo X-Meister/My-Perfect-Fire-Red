@@ -43,6 +43,7 @@
 #include "task.h"
 #include "naming_screen.h"
 #include "battle_setup.h"
+#include "mpfr_rematch.h"
 #include "overworld.h"
 #include "wild_encounter.h"
 #include "rtc.h"
@@ -3562,6 +3563,26 @@ static void Cmd_hitanimation(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// MPFR: TRUE when this trainer's side of gEnemyParty holds a Mega Stone or a Paradox species (30% prize money bonus).
+static bool32 MpfrEnemyPartyEarnsBonus(u16 trainerId)
+{
+    u32 i;
+    u32 side = (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS) && trainerId == TRAINER_BATTLE_PARAM.opponentB) ? B_TRAINER_OPPONENT_B : B_TRAINER_OPPONENT_A;
+    struct Pokemon *party = gParties[side];
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 species = GetMonData(&party[i], MON_DATA_SPECIES);
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            continue;
+        if (gSpeciesInfo[species].isParadox)
+            return TRUE;
+        if (GetItemHoldEffect(GetMonData(&party[i], MON_DATA_HELD_ITEM)) == HOLD_EFFECT_MEGA_STONE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static u32 GetTrainerMoneyToGive(u16 trainerId)
 {
     u32 lastMonLevel = 0;
@@ -3574,10 +3595,12 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
     }
     else
     {
-        const struct TrainerMon *party = GetTrainerPartyFromId(trainerId);
+        const struct Trainer *override = MpfrTrainerPartyOverride(trainerId); // MPFR: swapped-in party decides the level
+        const struct TrainerMon *party = override != NULL ? override->party : GetTrainerPartyFromId(trainerId);
+        u32 partySize = override != NULL ? override->partySize : GetTrainerPartySizeFromId(trainerId);
         if (party == NULL)
             return 20;
-        lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
+        lastMonLevel = party[partySize - 1].lvl;
         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
 
         if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
@@ -3586,6 +3609,10 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
             moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * 2 * trainerMoney;
         else
             moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * trainerMoney;
+
+        // MPFR: 30% more for Mega Stone / Paradox teams and for the listed harder rematch steps.
+        if (MpfrEnemyPartyEarnsBonus(trainerId) || MpfrRematchListMoneyBonus(trainerId))
+            moneyReward = moneyReward * 13 / 10;
     }
 
     return moneyReward;
