@@ -323,6 +323,7 @@ struct SaveBlock3
     struct ItemSlot mpfrMedicine[BAG_MEDICINE_COUNT]; // MPFR note 70: Gen 4 bag pockets
     struct ItemSlot mpfrMegaStones[BAG_MEGA_STONES_COUNT];
     struct ItemSlot mpfrBattleItems[BAG_BATTLE_ITEMS_COUNT];
+    u16 mpfrBagMagic; // MPFR note 75: MPFR_BAG_MAGIC once the reclaimed Secret Base area has been cleared/sanitized
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
