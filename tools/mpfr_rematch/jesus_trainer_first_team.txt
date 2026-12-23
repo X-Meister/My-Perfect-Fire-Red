@@ -1,0 +1,57 @@
+# Jesus (dev cameo trainer) - FIRST-FIGHT team. Line-up OKed by Jesus Dec 22 2:07 PM ET ("Use this team").
+# Moves/items OKed by Jesus 2:08 PM ("Looks good"). No setup moves, a step below the rematch team. Levels follow placement (open).
+
+Beedrill @ Beedrillite
+Ability: Sniper
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Poison Jab
+- U-turn
+- Drill Run
+- X-Scissor
+
+Tyrantrum @ Lum Berry
+Ability: Rock Head
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Head Smash
+- Dragon Claw
+- Earthquake
+- Crunch
+
+Weavile @ Never-Melt Ice
+Ability: Pressure
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Low Kick
+
+Annihilape @ Leftovers
+Ability: Defiant
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rage Fist
+- Drain Punch
+- Ice Punch
+- Stone Edge
+
+Nidoking @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Earth Power
+- Sludge Wave
+- Thunderbolt
+- Ice Beam
+
+Staraptor @ Sharp Beak
+Ability: Reckless
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- Close Combat
+- U-turn

@@ -1016,7 +1016,7 @@
 #define FLAG_MPFR_GOT_HOVER_BIKE                 0x34F // note 68: Cerulean bike shop upgrade (Thunder Badge)
 #define FLAG_MPFR_GOT_WATER_BIKE                 0x350 // note 68: Cerulean bike shop upgrade (Soul Badge)
 #define FLAG_MPFR_VS_SEEKER_CHARGING 0x351 // MPFR note 65: Vs. Seeker charging flag (I_VS_SEEKER_CHARGING)
-#define FLAG_0x352               0x352
+#define FLAG_MPFR_JESUS_REMATCH_DONE 0x352 // MPFR: Jesus's Indigo Plateau rematch won since the last Hall of Fame entry
 #define FLAG_0x353               0x353
 #define FLAG_0x354               0x354
 #define FLAG_0x355               0x355

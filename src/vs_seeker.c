@@ -17,6 +17,7 @@
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "vs_seeker.h"
+#include "mpfr_rematch.h"
 #include "menu.h"
 #include "string_util.h"
 #include "tv.h"
@@ -544,30 +545,11 @@ void ClearRematchMovementByTrainerId(void)
     }
 }
 
-static u32 GetGameProgressFlags()
-{
-    const u32 gameProgressFlags[] = {
-        FLAG_VISITED_LAVARIDGE_TOWN,
-        FLAG_VISITED_FORTREE_CITY,
-        FLAG_SYS_GAME_CLEAR,
-        FLAG_DEFEATED_METEOR_FALLS_STEVEN
-    };
-    u32 i = 0, numGameProgressFlags = 0;
-    u32 maxGameProgressFlags = ARRAY_COUNT(gameProgressFlags);
-
-    for (i = 0; i < maxGameProgressFlags; i++)
-    {
-        if (FlagGet(gameProgressFlags[i]))
-            numGameProgressFlags++;
-    }
-
-    return numGameProgressFlags;
-}
-
+// MPFR: badge-step rematch teams. The vanilla version counted Emerald flags (always 0 in FRLG) and read
+// trainerIds[-1] on the first step; the rematch team now comes from src/mpfr_rematch.c by badge count.
 u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
 {
     u32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
-    u32 rematchTrainerIdx = GetGameProgressFlags();
 
     if (!I_VS_SEEKER_CHARGING)
         return 0;
@@ -578,15 +560,10 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
     if (tableId >= REMATCH_SPECIAL_TRAINER_START)
         return GetCurrentGymLeaderRematchLevel();
 
-    while (!HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx-1]))
-    {
-        if (rematchTrainerIdx== 0)
-            break;
-
-        rematchTrainerIdx--;
-    }
-
-    return gRematchTable[tableId].trainerIds[rematchTrainerIdx];
+    // The battle keeps the trainer's own id; the party is swapped in at battle start.
+    if (MpfrRematchTeamAvailable(trainerId))
+        return trainerId;
+    return 0;
 }
 
 bool32 IsVsSeekerEnabled(void)

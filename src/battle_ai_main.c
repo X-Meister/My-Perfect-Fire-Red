@@ -7,7 +7,7 @@
 #include "battle_ai_items.h"
 #include "battle_ai_switch.h"
 #include "battle_ai_main.h"
-#include "mpfr_jj_gym.h"
+#include "mpfr_rematch.h"
 #include "battle_ai_record.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
@@ -287,8 +287,8 @@ u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
             flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT;
         else
         {
-            const struct Trainer *jjGym = MpfrJJGymPartyOverride(trainerId); // MPFR: Viridian Gym side story
-            flags = (jjGym != NULL) ? jjGym->aiFlags : GetTrainerAIFlagsFromId(trainerId);
+            const struct Trainer *override = MpfrTrainerPartyOverride(trainerId); // MPFR: Viridian Gym side story / badge-step rematch
+            flags = (override != NULL) ? override->aiFlags : GetTrainerAIFlagsFromId(trainerId);
         }
     }
 
