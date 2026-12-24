@@ -292,6 +292,7 @@ extern const u8 BattleScript_MoveUsedHealBlockPreventsRet[];
 extern const u8 BattleScript_SelectingNotAllowedMoveHealBlockInPalace[];
 extern const u8 BattleScript_DefogClearHazards[];
 extern const u8 BattleScript_MegaEvolution[];
+extern const u8 BattleScript_MpfrWildMegaEvolution[];
 extern const u8 BattleScript_MpfrVolcanicCorePowerUp[];
 extern const u8 BattleScript_WishMegaEvolution[];
 extern const u8 BattleScript_MoveEffectClearSmog[];

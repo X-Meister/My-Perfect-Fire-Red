@@ -2617,6 +2617,12 @@ BattleScript_MegaEvolutionAfterString:
 	effectsafterformchange
 	end3
 
+@ My Perfect Fire Red: wild Mega Evolution (Cerulean Cave Mewtwo): no trainer, no Mega Ring
+BattleScript_MpfrWildMegaEvolution::
+	flushtextbox
+	printstring STRINGID_MPFR_WILDMEGAEVOREACTING
+	goto BattleScript_MegaEvolutionAfterString
+
 @ My Perfect Fire Red: Volcanic Core power-up (Typhlosion, no new sprite; counts as the Mega)
 BattleScript_MpfrVolcanicCorePowerUp::
 	flushtextbox

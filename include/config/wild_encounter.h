@@ -12,7 +12,7 @@
 
 // Wild Battle Flags
 #define WE_FLAG_FORCE_DOUBLE_WILD    0     // If this flag is set, all land and surfing wild battles will be double battles.
-#define WE_SMART_WILD_AI_FLAG        0     // If this flag is set, wild Pokémon will become smart, with all AI flags enabled.
+#define WE_SMART_WILD_AI_FLAG        (0x4000 + 0x8) // MPFR: special flag (EWRAM, cleared on map load), set only for the Cerulean Cave Mewtwo fight. If this flag is set, wild Pokémon will become smart, with all AI flags enabled.
 #define WE_FLAG_NO_CATCHING          (0x4000 + 0x6) // MPFR special flag (EWRAM, not saved): Vermilion Paradox battles, also cleared on every map load    // If this flag is set, the ability to catch wild Pokémon is disabled.
 #define WE_FLAG_NO_RUNNING           (0x4000 + 0x7) // MPFR special flag (EWRAM, not saved): Vermilion Paradox battles    // If this flag is set, the ability to escape from wild battles is disabled. Also makes Roar/Whirlwind and Teleport (under Gen8) fail.
 

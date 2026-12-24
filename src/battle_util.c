@@ -8756,6 +8756,8 @@ void ActivateMegaEvolution(enum BattlerId battler)
         if (gBattleMons[battler].species == SPECIES_TYPHLOSION_POWERED
          || gBattleMons[battler].species == SPECIES_TYPHLOSION_HISUI_POWERED)
             BattleScriptPushCursorAndCallback(BattleScript_MpfrVolcanicCorePowerUp); // MPFR
+        else if (!IsOnPlayerSide(battler) && !HasAnyBattleFlags(BATTLE_TYPE_TRAINER))
+            BattleScriptPushCursorAndCallback(BattleScript_MpfrWildMegaEvolution); // MPFR: wild Mewtwo, no trainer name
         else
             BattleScriptPushCursorAndCallback(BattleScript_MegaEvolution);
     }
