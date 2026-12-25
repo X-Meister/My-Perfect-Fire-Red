@@ -6064,6 +6064,14 @@ static void Cmd_givecaughtmon(void)
                 break;
         }
 
+        // MPFR: a caught wild Pokémon never hands over a Mega Stone (Cerulean Cave Mewtwo; the stones stay as pickups).
+        if (!HasAnyBattleFlags(BATTLE_TYPE_TRAINER)
+         && GetItemHoldEffect(GetMonData(caughtMon, MON_DATA_HELD_ITEM)) == HOLD_EFFECT_MEGA_STONE)
+        {
+            u16 noItem = ITEM_NONE;
+            SetMonData(caughtMon, MON_DATA_HELD_ITEM, &noItem);
+        }
+
         if (GiveCapturedMonToPlayer(caughtMon) != MON_GIVEN_TO_PARTY
          && gBattleCommunication[MULTISTRING_CHOOSER] != B_MSG_SWAPPED_INTO_PARTY)
         {

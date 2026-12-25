@@ -246,6 +246,19 @@ void MpfrSetupStaticBattle(void)
     gSpecialVar_Result = TRUE;
 }
 
+// special: Cerulean Cave Mewtwo (Jesus, Dec 24). Lv70, holds Mewtwonite X and Mega Evolves into
+// Mega Mewtwo X in battle (smart wild AI for this fight only); fixed moves. A caught Mewtwo goes back
+// to normal and the stone is taken away in Cmd_givecaughtmon; the Mewtwonite X/Y balls stay behind it.
+void MpfrSetupMewtwoBattle(void)
+{
+    static const u16 sMoves[MAX_MON_MOVES] = { MOVE_BULK_UP, MOVE_ZEN_HEADBUTT, MOVE_DRAIN_PUNCH, MOVE_ICE_PUNCH };
+    u32 i;
+    CreateScriptedWildMon(SPECIES_MEWTWO, 70, ITEM_MEWTWONITE_X);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], sMoves[i], i);
+    FlagSet(WE_SMART_WILD_AI_FLAG);
+}
+
 // special: after a win or catch
 void MpfrMarkStaticDone(void)
 {

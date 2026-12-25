@@ -316,6 +316,7 @@ gSpecials::
 	def_special InitRoamer
 	def_special MpfrReleaseRoamers
 	def_special MpfrSetupStaticBattle
+	def_special MpfrSetupMewtwoBattle
 	def_special MpfrGuidePushPeople
 	def_special MpfrSelectMenuPush
 	def_special MpfrSelectMenuUse
