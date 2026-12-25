@@ -306,10 +306,10 @@ static const u16 sDeoxysForms[] = { SPECIES_DEOXYS_NORMAL, SPECIES_DEOXYS_ATTACK
 static s32 FindPartyDeoxys(void)
 {
     u32 i, j;
-    for (i = 0; i < gPlayerPartyCount; i++)
+    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
     {
-        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
-        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+        u16 species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
             continue;
         for (j = 0; j < ARRAY_COUNT(sDeoxysForms); j++)
             if (species == sDeoxysForms[j])
@@ -332,8 +332,8 @@ void MpfrSetDeoxysForm(void)
     if (slot < 0 || gSpecialVar_0x8004 >= ARRAY_COUNT(sDeoxysForms))
         return;
     species = sDeoxysForms[gSpecialVar_0x8004];
-    SetMonData(&gPlayerParty[slot], MON_DATA_SPECIES, &species);
-    CalculateMonStats(&gPlayerParty[slot]);
+    SetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_SPECIES, &species);
+    CalculateMonStats(&gParties[B_TRAINER_PLAYER][slot]);
     UpdateFollowingPokemon();
 }
 
@@ -618,8 +618,8 @@ void MpfrLoanRayquaza(void)
     u8 slot = gSpecialVar_0x8004;
     if (slot >= PARTY_SIZE || FlagGet(FLAG_MPFR_RAYQUAZA_LOANED))
         return;
-    memcpy(gSaveBlock3Ptr->mpfrHeldMon, &gPlayerParty[slot].box, sizeof(struct BoxPokemon));
-    loan = &gPlayerParty[slot];
+    memcpy(gSaveBlock3Ptr->mpfrHeldMon, &gParties[B_TRAINER_PLAYER][slot].box, sizeof(struct BoxPokemon));
+    loan = &gParties[B_TRAINER_PLAYER][slot];
     CreateMon(loan, SPECIES_RAYQUAZA, 70, Random32(), OTID_STRUCT_PRESET(otId));
     GiveMonInitialMoveset(loan);
     SetMonData(loan, MON_DATA_OT_NAME, sText_Birch);
@@ -627,9 +627,9 @@ void MpfrLoanRayquaza(void)
     CalculateMonStats(loan);
     if (slot != 0) // Rayquaza leads the fight
     {
-        struct Pokemon tmp = gPlayerParty[0];
-        gPlayerParty[0] = gPlayerParty[slot];
-        gPlayerParty[slot] = tmp;
+        struct Pokemon tmp = gParties[B_TRAINER_PLAYER][0];
+        gParties[B_TRAINER_PLAYER][0] = gParties[B_TRAINER_PLAYER][slot];
+        gParties[B_TRAINER_PLAYER][slot] = tmp;
     }
     FlagSet(FLAG_MPFR_RAYQUAZA_LOANED);
 }
@@ -642,16 +642,16 @@ void MpfrReturnLoan(void)
     FlagClear(FLAG_MPFR_RAYQUAZA_LOANED);
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_RAYQUAZA
-         && GetMonData(&gPlayerParty[i], MON_DATA_OT_ID) == MPFR_LOAN_OT_ID)
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_RAYQUAZA
+         && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_OT_ID) == MPFR_LOAN_OT_ID)
         {
-            u32 slot = GetMonData(&gPlayerParty[i], MON_DATA_MET_LOCATION);
-            BoxMonToMon((struct BoxPokemon *)gSaveBlock3Ptr->mpfrHeldMon, &gPlayerParty[i]);
-            if (slot < PARTY_SIZE && slot != i && GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES) != SPECIES_NONE)
+            u32 slot = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_MET_LOCATION);
+            BoxMonToMon((struct BoxPokemon *)gSaveBlock3Ptr->mpfrHeldMon, &gParties[B_TRAINER_PLAYER][i]);
+            if (slot < PARTY_SIZE && slot != i && GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_SPECIES) != SPECIES_NONE)
             {
-                struct Pokemon tmp = gPlayerParty[i];
-                gPlayerParty[i] = gPlayerParty[slot];
-                gPlayerParty[slot] = tmp;
+                struct Pokemon tmp = gParties[B_TRAINER_PLAYER][i];
+                gParties[B_TRAINER_PLAYER][i] = gParties[B_TRAINER_PLAYER][slot];
+                gParties[B_TRAINER_PLAYER][slot] = tmp;
             }
             return;
         }
@@ -685,7 +685,7 @@ void MpfrHyperTrainCheck(void)
     gSpecialVar_Result = 1;
     if (gSpecialVar_0x8004 >= PARTY_SIZE)
         return;
-    mon = &gPlayerParty[gSpecialVar_0x8004];
+    mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
     if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
         return;
     gSpecialVar_Result = 2;
@@ -701,7 +701,7 @@ void MpfrHyperTrainCheck(void)
 // VAR_RESULT TRUE if anything changed.
 void MpfrHyperTrainStat(void)
 {
-    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
     bool32 on = TRUE;
     u32 i;
     gSpecialVar_Result = FALSE;
@@ -776,7 +776,7 @@ void MpfrStarterPerfectIVs(void)
 {
     u32 count = CalculatePlayerPartyCount();
     if (count > 0)
-        MpfrApplyLegendIVs(&gPlayerParty[count - 1]);
+        MpfrApplyLegendIVs(&gParties[B_TRAINER_PLAYER][count - 1]);
 }
 
 // MPFR TM51-100 flags sit at 0x7C0+ inside the trainer-flag range; keep trainers below that.

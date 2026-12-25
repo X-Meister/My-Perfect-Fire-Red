@@ -579,11 +579,6 @@ static void MoveCursorCallback(s32 itemIndex, bool8 onInit, struct ListMenu *lis
     ShowSelectedMove();
 }
 
-static void ShowTopText(void)
-{
-    // nothing to say while browsing: the hint button carries the controls
-}
-
 static void AddArrows(void)
 {
     if (sMenu->arrowTask == TASK_NONE && sMenu->count > ROWS_SHOWN)
