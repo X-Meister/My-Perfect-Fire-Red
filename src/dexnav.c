@@ -1880,9 +1880,9 @@ static s32 MpfrGetFlyMonSlot(void)
 {
     if (!IsFieldMoveUnlocked(FIELD_MOVE_FLY) || !SetUpFieldMove_Fly())
         return -1;
-    for (u32 i = 0; i < gPlayerPartyCount; i++)
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
     {
-        struct Pokemon *mon = &gPlayerParty[i];
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
         if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
             continue;
         if (MonKnowsMove(mon, MOVE_FLY) || MonCanUseHMFieldMoveWithoutKnowing(mon, FIELD_MOVE_FLY))

@@ -385,7 +385,7 @@ static u32 GetGuidePrizeMoney(u16 trainer)
     money = 4 * data->party[data->partySize - 1].lvl * classMoney;
     if (data->battleType == TRAINER_BATTLE_TYPE_DOUBLES)
         money *= 2;
-    if (GetItemHoldEffect(GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM)) == HOLD_EFFECT_DOUBLE_PRIZE)
+    if (GetItemHoldEffect(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM)) == HOLD_EFFECT_DOUBLE_PRIZE)
         money *= 2; // the lead's Amulet Coin
     return money;
 }
@@ -396,9 +396,9 @@ static struct Pokemon *GetGuideLead(void)
     u32 i;
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
-         && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
-            return &gPlayerParty[i];
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+            return &gParties[B_TRAINER_PLAYER][i];
     }
     return NULL;
 }

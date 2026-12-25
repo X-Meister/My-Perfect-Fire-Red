@@ -30,7 +30,7 @@ void MpfrBlaineDeviceCheck(void)
         gSpecialVar_Result = MPFR_DEVICE_NO_HIDDEN;
         return;
     }
-    mon = &gPlayerParty[gSpecialVar_0x8004];
+    mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
     if (GetMonData(mon, MON_DATA_IS_EGG))
     {
         gSpecialVar_Result = MPFR_DEVICE_EGG;
@@ -56,5 +56,5 @@ void MpfrBlaineDeviceApply(void)
     u8 abilityNum = 2;
 
     if (gSpecialVar_0x8004 < PARTY_SIZE)
-        SetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_ABILITY_NUM, &abilityNum);
+        SetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_ABILITY_NUM, &abilityNum);
 }
